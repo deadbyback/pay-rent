@@ -653,11 +653,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String statementPaidOn(String amount, String date) {
-    return 'Сплачено $amount $date';
-  }
-
-  @override
   String get statementMissingReading => 'Немає показання за цей місяць';
 
   @override
@@ -723,10 +718,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get statementReopen => 'Відкрити знову';
 
   @override
-  String get statementMarkPaid => 'Позначити оплаченим';
-
-  @override
-  String get statementMarkUnpaid => 'Зняти позначку оплати';
+  String get statementMarkUnpaid => 'Скинути оплати';
 
   @override
   String get statementPaidDate => 'Дата оплати';
@@ -764,7 +756,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get reminderPaymentBody =>
-      'За два дні до терміну, у день терміну й один раз наступного дня, якщо рахунок не позначено оплаченим.';
+      'За два дні до терміну, у день терміну й один раз наступного дня, якщо рахунок не сплачено повністю.';
 
   @override
   String get reminderDay => 'День місяця';
@@ -852,5 +844,54 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String notifyAlso(String text) {
     return 'Також: $text';
+  }
+
+  @override
+  String get statementStatusUnpaid => 'Не сплачено';
+
+  @override
+  String get statementStatusUnderpaid => 'Недоплата';
+
+  @override
+  String get statementStatusOverpaid => 'Переплата';
+
+  @override
+  String statementPaidOf(String paid, String total) {
+    return 'Сплачено $paid з $total';
+  }
+
+  @override
+  String statementLeftToPay(String amount) {
+    return 'Залишилось сплатити $amount';
+  }
+
+  @override
+  String statementOverpaidBy(String amount) {
+    return 'Переплата $amount';
+  }
+
+  @override
+  String statementLastPayment(String date) {
+    return 'Остання оплата $date';
+  }
+
+  @override
+  String get statementAddPayment => 'Додати оплату';
+
+  @override
+  String get billsSummaryTitle => 'Закриті рахунки';
+
+  @override
+  String billsSummaryAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count рахунку чекають оплати',
+      many: '$count рахунків чекають оплати',
+      few: '$count рахунки чекають оплати',
+      one: '$count рахунок чекає оплати',
+      zero: 'Усе сплачено',
+    );
+    return '$_temp0';
   }
 }

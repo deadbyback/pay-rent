@@ -15,10 +15,11 @@ extension StatementLabels on AppLocalizations {
     return text.isEmpty ? text : text[0].toUpperCase() + text.substring(1);
   }
 
-  String statementStatusName(StatementStatus status) => switch (status) {
-    StatementStatus.draft => statementStatusDraft,
-    StatementStatus.closed => statementStatusClosed,
-    StatementStatus.paid => statementStatusPaid,
+  String paymentStateName(PaymentState state) => switch (state) {
+    PaymentState.unpaid => statementStatusUnpaid,
+    PaymentState.underpaid => statementStatusUnderpaid,
+    PaymentState.paid => statementStatusPaid,
+    PaymentState.overpaid => statementStatusOverpaid,
   };
 
   String lineIssueText(LineIssue issue) => switch (issue) {

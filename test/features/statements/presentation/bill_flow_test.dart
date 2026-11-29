@@ -105,7 +105,8 @@ void main() {
 
     await tester.tapKey('bill.close');
     await tester.tapKey('bill.close.confirm');
-    expect(find.text('Closed'), findsOneWidget);
+    expect(find.text('Unpaid'), findsOneWidget);
+    expect(find.text('₴11,606.34 left to pay'), findsOneWidget);
     expect(find.byKey(const Key('bill.close')), findsNothing);
 
     // A new price does not change a closed month (FR-20).
@@ -117,10 +118,33 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('₴11,606.34'), findsWidgets);
 
-    await tester.tapKey('bill.markPaid');
+    // A part payment leaves the rest to pay.
+    await tester.tapKey('bill.addPayment');
+    await tester.enterKey('bill.paid.amount', '6000');
     await tester.tapKey('bill.paid.save');
-    expect(find.text('Paid'), findsOneWidget);
-    expect(find.text('Paid ₴11,606.34 on Nov 29, 2026'), findsOneWidget);
+    expect(find.text('Underpaid'), findsOneWidget);
+    expect(find.text('Paid ₴6,000.00 of ₴11,606.34'), findsOneWidget);
+    expect(find.text('₴5,606.34 left to pay'), findsOneWidget);
+    expect(find.text('Last payment on Nov 29, 2026'), findsOneWidget);
+    expect(
+      tester
+          .widget<LinearProgressIndicator>(
+            find.descendant(
+              of: find.byKey(const Key('statement.paymentBar')),
+              matching: find.byType(LinearProgressIndicator),
+            ),
+          )
+          .value,
+      closeTo(6000 / 11606.34, 0.0001),
+    );
+
+    // The dialog suggests the rest; paying more is an overpayment.
+    await tester.tapKey('bill.addPayment');
+    expect(find.text('5606.34'), findsOneWidget);
+    await tester.enterKey('bill.paid.amount', '5700');
+    await tester.tapKey('bill.paid.save');
+    expect(find.text('Overpaid'), findsOneWidget);
+    expect(find.text('Overpaid by ₴93.66'), findsOneWidget);
 
     await tester.tapKey('bill.markUnpaid');
     await tester.tapKey('bill.reopen');

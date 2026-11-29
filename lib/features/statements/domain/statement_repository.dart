@@ -28,11 +28,14 @@ abstract interface class StatementRepository {
   /// Turns a closed statement back into a draft, keeping its adjustments.
   Future<void> reopen(String statementId);
 
-  Future<void> markPaid(
+  /// Adds a payment to a closed statement. Payments add up; the statement
+  /// counts as paid once they cover its total.
+  Future<void> addPayment(
     String statementId, {
     required DateTime paidAt,
     required Money amount,
   });
 
-  Future<void> markUnpaid(String statementId);
+  /// Forgets all payments of a statement.
+  Future<void> clearPayments(String statementId);
 }

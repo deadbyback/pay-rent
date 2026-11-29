@@ -22,18 +22,28 @@ class TotalCard extends StatelessWidget {
     final estimate = statement.isDraft && missing > 0;
     final dates = DateFormat.yMMMd(l10n.localeName);
     final money = MoneyFormat(l10n.localeName);
+    final state = statement.paymentState;
     final note = switch (statement) {
-      Statement(paidAt: final at?, paid: final paid?) => l10n.statementPaidOn(
-        money.format(paid),
+      _ when missing > 0 => l10n.statementLinesMissing(missing),
+      Statement(paidAt: final at?) => l10n.statementLastPayment(
         dates.format(at),
       ),
-      _ when missing > 0 => l10n.statementLinesMissing(missing),
       Statement(closedAt: final at?) => l10n.statementClosedOn(
         dates.format(at.toLocal()),
       ),
       _ => null,
     };
+    final balance = switch (state) {
+      PaymentState.unpaid || PaymentState.underpaid => l10n.statementLeftToPay(
+        money.format(statement.balance),
+      ),
+      PaymentState.overpaid => l10n.statementOverpaidBy(
+        money.format(-statement.balance),
+      ),
+      _ => null,
+    };
     final onContainer = colors.onPrimaryContainer;
+    final body = theme.textTheme.bodyMedium?.copyWith(color: onContainer);
     return Card(
       key: const Key('statement.total'),
       color: colors.primaryContainer,
@@ -57,7 +67,7 @@ class TotalCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  StatusChip(statement.status),
+                  StatusChip(statement),
                 ],
               ),
               const SizedBox(height: 8),
@@ -68,14 +78,37 @@ class TotalCard extends StatelessWidget {
                   color: onContainer,
                 ),
               ),
+              if (state != null) ...[
+                const SizedBox(height: 12),
+                PaymentBar(
+                  statement,
+                  key: const Key('statement.paymentBar'),
+                  track: onContainer.withValues(alpha: 0.16),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  l10n.statementPaidOf(
+                    money.format(statement.paidTotal),
+                    money.format(statement.total),
+                  ),
+                  key: const Key('statement.paidOf'),
+                  style: body,
+                ),
+                if (balance != null)
+                  Text(
+                    balance,
+                    key: const Key('statement.balance'),
+                    style: body?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: state == PaymentState.overpaid
+                          ? onContainer
+                          : colors.error,
+                    ),
+                  ),
+              ],
               if (note != null) ...[
                 const SizedBox(height: 4),
-                Text(
-                  note,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: onContainer,
-                  ),
-                ),
+                Text(note, style: body),
               ],
             ],
           ),

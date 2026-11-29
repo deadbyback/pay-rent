@@ -1216,12 +1216,6 @@ abstract class AppLocalizations {
   /// **'Closed on {date}'**
   String statementClosedOn(String date);
 
-  /// No description provided for @statementPaidOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Paid {amount} on {date}'**
-  String statementPaidOn(String amount, String date);
-
   /// No description provided for @statementMissingReading.
   ///
   /// In en, this message translates to:
@@ -1330,16 +1324,10 @@ abstract class AppLocalizations {
   /// **'Reopen'**
   String get statementReopen;
 
-  /// No description provided for @statementMarkPaid.
-  ///
-  /// In en, this message translates to:
-  /// **'Mark as paid'**
-  String get statementMarkPaid;
-
   /// No description provided for @statementMarkUnpaid.
   ///
   /// In en, this message translates to:
-  /// **'Mark as unpaid'**
+  /// **'Clear payments'**
   String get statementMarkUnpaid;
 
   /// No description provided for @statementPaidDate.
@@ -1411,7 +1399,7 @@ abstract class AppLocalizations {
   /// No description provided for @reminderPaymentBody.
   ///
   /// In en, this message translates to:
-  /// **'Two days before the due day, on it, and once the day after if the bill isn’t marked as paid.'**
+  /// **'Two days before the due day, on it, and once the day after if the bill isn’t paid in full.'**
   String get reminderPaymentBody;
 
   /// No description provided for @reminderDay.
@@ -1521,6 +1509,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Also: {text}'**
   String notifyAlso(String text);
+
+  /// Status of a closed bill with no payments.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpaid'**
+  String get statementStatusUnpaid;
+
+  /// Status of a bill paid only in part.
+  ///
+  /// In en, this message translates to:
+  /// **'Underpaid'**
+  String get statementStatusUnderpaid;
+
+  /// Status of a bill paid more than its total.
+  ///
+  /// In en, this message translates to:
+  /// **'Overpaid'**
+  String get statementStatusOverpaid;
+
+  /// No description provided for @statementPaidOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {paid} of {total}'**
+  String statementPaidOf(String paid, String total);
+
+  /// No description provided for @statementLeftToPay.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} left to pay'**
+  String statementLeftToPay(String amount);
+
+  /// No description provided for @statementOverpaidBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Overpaid by {amount}'**
+  String statementOverpaidBy(String amount);
+
+  /// No description provided for @statementLastPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Last payment on {date}'**
+  String statementLastPayment(String date);
+
+  /// No description provided for @statementAddPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Add payment'**
+  String get statementAddPayment;
+
+  /// No description provided for @billsSummaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed bills'**
+  String get billsSummaryTitle;
+
+  /// No description provided for @billsSummaryAttention.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Everything is paid} one{{count} bill needs payment} other{{count} bills need payment}}'**
+  String billsSummaryAttention(int count);
 }
 
 class _AppLocalizationsDelegate

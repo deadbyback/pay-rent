@@ -5,7 +5,6 @@ import 'package:pay_rent/features/reminders/data/drift_reminder_repository.dart'
 import 'package:pay_rent/features/reminders/domain/reminder.dart';
 import 'package:pay_rent/features/reminders/domain/reminder_planner.dart';
 import 'package:pay_rent/features/statements/domain/billing_period.dart';
-import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/presentation/statements_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -45,8 +44,9 @@ Future<List<PlannedNotification>> reminderPlan(Ref ref) async {
     final statement = await ref.watch(statementProvider(period.key).future);
     if (statement == null || statement.lines.isEmpty) continue;
     bills[period] = (
-      total: statement.total,
-      paid: statement.status == StatementStatus.paid,
+      // What is still left to pay once something was paid.
+      total: statement.isDraft ? statement.total : statement.balance,
+      paid: !statement.isDraft && !statement.needsPayment,
     );
   }
   return planReminders(

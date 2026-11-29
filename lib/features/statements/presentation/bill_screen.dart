@@ -265,7 +265,7 @@ class _AdjustmentDialogState extends State<_AdjustmentDialog> {
   }
 }
 
-/// Close month, mark as paid, reopen: what the status allows.
+/// Close month, add a payment, reopen: what the status allows.
 class _Actions extends ConsumerWidget {
   const new({required this.statement});
 
@@ -276,6 +276,19 @@ class _Actions extends ConsumerWidget {
     final l10n = context.l10n;
     final repository = ref.read(statementRepositoryProvider);
     final s = statement;
+    final addPayment = s.needsPayment
+        ? FilledButton.icon(
+            key: const Key('bill.addPayment'),
+            onPressed: () => _addPayment(context, ref),
+            icon: const Icon(Symbols.payments_rounded),
+            label: Text(l10n.statementAddPayment),
+          )
+        : OutlinedButton.icon(
+            key: const Key('bill.addPayment'),
+            onPressed: () => _addPayment(context, ref),
+            icon: const Icon(Symbols.payments_rounded),
+            label: Text(l10n.statementAddPayment),
+          );
     final buttons = switch (s.status) {
       StatementStatus.draft => [
         Expanded(
@@ -287,30 +300,23 @@ class _Actions extends ConsumerWidget {
           ),
         ),
       ],
-      StatementStatus.closed => [
+      _ when s.paidTotal.isZero => [
         TextButton(
           key: const Key('bill.reopen'),
           onPressed: () => repository.reopen(s.id!),
           child: Text(l10n.statementReopen),
         ),
         const SizedBox(width: 8),
-        Expanded(
-          child: FilledButton.icon(
-            key: const Key('bill.markPaid'),
-            onPressed: () => _markPaid(context, ref),
-            icon: const Icon(Symbols.check_rounded),
-            label: Text(l10n.statementMarkPaid),
-          ),
-        ),
+        Expanded(child: addPayment),
       ],
-      StatementStatus.paid => [
-        Expanded(
-          child: OutlinedButton(
-            key: const Key('bill.markUnpaid'),
-            onPressed: () => repository.markUnpaid(s.id!),
-            child: Text(l10n.statementMarkUnpaid),
-          ),
+      _ => [
+        TextButton(
+          key: const Key('bill.markUnpaid'),
+          onPressed: () => repository.clearPayments(s.id!),
+          child: Text(l10n.statementMarkUnpaid),
         ),
+        const SizedBox(width: 8),
+        Expanded(child: addPayment),
       ],
     };
     return SafeArea(
@@ -368,25 +374,29 @@ class _Actions extends ConsumerWidget {
         );
   }
 
-  Future<void> _markPaid(BuildContext context, WidgetRef ref) async {
+  Future<void> _addPayment(BuildContext context, WidgetRef ref) async {
     final today = ref.read(clockProvider).now().toCalendarDate();
+    final left = statement.balance;
     final result = await showDialog<({DateTime date, Money amount})>(
       context: context,
-      builder: (context) =>
-          _PaymentDialog(total: statement.total, today: today),
+      builder: (context) => _PaymentDialog(
+        amount: left > Money.zero ? left : statement.total,
+        today: today,
+      ),
     );
     if (result == null) return;
     await ref
         .read(statementRepositoryProvider)
-        .markPaid(statement.id!, paidAt: result.date, amount: result.amount);
+        .addPayment(statement.id!, paidAt: result.date, amount: result.amount);
   }
 }
 
 /// Asks when and how much was paid.
 class _PaymentDialog extends StatefulWidget {
-  const new({required this.total, required this.today});
+  const new({required this.amount, required this.today});
 
-  final Money total;
+  /// Suggested amount: what is left to pay.
+  final Money amount;
   final DateTime today;
 
   @override
@@ -395,7 +405,7 @@ class _PaymentDialog extends StatefulWidget {
 
 class _PaymentDialogState extends State<_PaymentDialog> {
   late final _amount = TextEditingController(
-    text: moneyInputText(widget.total),
+    text: moneyInputText(widget.amount),
   );
   late DateTime _date = widget.today;
   var _submitted = false;
@@ -408,7 +418,7 @@ class _PaymentDialogState extends State<_PaymentDialog> {
 
   void _save() {
     final amount = parseMoneyInput(_amount.text);
-    if (amount == null) {
+    if (amount == null || amount.isZero) {
       setState(() => _submitted = true);
       return;
     }
@@ -419,7 +429,7 @@ class _PaymentDialogState extends State<_PaymentDialog> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     return AlertDialog(
-      title: Text(l10n.statementMarkPaid),
+      title: Text(l10n.statementAddPayment),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -439,7 +449,8 @@ class _PaymentDialogState extends State<_PaymentDialog> {
             decoration: InputDecoration(
               labelText: l10n.statementPaidAmount,
               suffixText: MoneyFormat(l10n.localeName).symbol,
-              errorText: _submitted && parseMoneyInput(_amount.text) == null
+              errorText:
+                  _submitted && (parseMoneyInput(_amount.text)?.isZero ?? true)
                   ? l10n.statementAmountInvalid
                   : null,
             ),

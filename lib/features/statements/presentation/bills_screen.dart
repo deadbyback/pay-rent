@@ -4,6 +4,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
+import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
@@ -36,11 +37,80 @@ class BillsScreen extends ConsumerWidget {
         ),
         (_, AsyncData(value: final list)) => ListView.builder(
           padding: const EdgeInsets.symmetric(vertical: 8),
-          itemCount: list.length,
-          itemBuilder: (context, index) => _BillTile(list[index]),
+          itemCount: list.length + 1,
+          itemBuilder: (context, index) =>
+              index == 0 ? _Summary(list) : _BillTile(list[index - 1]),
         ),
         _ => const SizedBox.shrink(),
       },
+    );
+  }
+}
+
+/// Paid against billed over the closed months, and how many still need
+/// paying. Hidden until a month is closed.
+class _Summary extends ConsumerWidget {
+  const new(this.periods);
+
+  final List<BillingPeriod> periods;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final closed = [
+      for (final period in periods)
+        if (ref.watch(statementProvider(period.key)).value case final s?
+            when !s.isDraft)
+          s,
+    ];
+    if (closed.isEmpty) return const SizedBox.shrink();
+    final money = MoneyFormat(l10n.localeName);
+    final billed = Money.sum([for (final s in closed) s.total]);
+    final paid = Money.sum([
+      for (final s in closed)
+        // An overpayment does not cover another month's debt.
+        if (s.paidTotal > s.total) s.total else s.paidTotal,
+    ]);
+    final due = closed.where((s) => s.needsPayment).length;
+    final share = billed.minor <= 0 ? 1.0 : paid.minor / billed.minor;
+    final colors = theme.colorScheme;
+    return Card(
+      key: const Key('bills.summary'),
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      color: colors.surfaceContainer,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.billsSummaryTitle, style: theme.textTheme.labelLarge),
+            const SizedBox(height: 4),
+            Text(
+              l10n.statementPaidOf(money.format(paid), money.format(billed)),
+              style: theme.textTheme.titleMedium,
+            ),
+            const SizedBox(height: 8),
+            LinearProgressIndicator(
+              value: share.clamp(0, 1),
+              minHeight: 8,
+              color: due > 0 ? colors.error : colors.primary,
+              backgroundColor: colors.surfaceContainerHighest,
+              borderRadius: BorderRadius.circular(4),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.billsSummaryAttention(due),
+              key: const Key('bills.summary.attention'),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: due > 0 ? colors.error : colors.onSurfaceVariant,
+                fontWeight: due > 0 ? FontWeight.w600 : null,
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }
@@ -55,29 +125,55 @@ class _BillTile extends ConsumerWidget {
     final l10n = context.l10n;
     final statement = ref.watch(statementProvider(period.key)).value;
     final missing = statement?.lines.where((l) => l.issue != null).length ?? 0;
+    final money = MoneyFormat(l10n.localeName);
     return ListTile(
       key: Key('bills.${period.key}'),
       title: Text(l10n.periodName(period)),
       subtitle: statement == null
           ? null
-          : Row(
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                StatusChip(statement.status),
-                if (statement.isDraft && missing > 0) ...[
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      l10n.statementLinesMissing(missing),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    StatusChip(statement),
+                    if (statement.isDraft && missing > 0) ...[
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          l10n.statementLinesMissing(missing),
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                    ],
+                    if (statement.needsPayment) ...[
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          l10n.statementLeftToPay(
+                            money.format(statement.balance),
+                          ),
+                          key: Key('bills.${period.key}.balance'),
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Theme.of(context).colorScheme.error,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+                if (!statement.isDraft) ...[
+                  const SizedBox(height: 8),
+                  PaymentBar(statement, height: 4),
                 ],
               ],
             ),
       trailing: statement == null
           ? null
           : Text(
-              MoneyFormat(l10n.localeName).format(statement.total),
+              money.format(statement.total),
               style: context.appTextStyles.amountRow,
             ),
       onTap: () => context.push(AppRoutes.bill(period.key)),

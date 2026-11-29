@@ -129,7 +129,7 @@ void main() {
     );
   });
 
-  test('marks a closed statement paid and unpaid', () async {
+  test('adds up payments and clears them', () async {
     await statements.close(
       propertyId: property.id,
       period: november,
@@ -137,20 +137,58 @@ void main() {
       closedAt: testNow,
     );
     final id = (await stored())!.id!;
-    await statements.markPaid(
+    await statements.addPayment(
       id,
       paidAt: DateTime.utc(2026, 12, 5),
-      amount: const Money.minor(1200000),
+      amount: const Money.minor(200000),
+    );
+    final part = (await stored())!;
+    expect(part.status, StatementStatus.closed);
+    expect(part.paymentState, PaymentState.underpaid);
+    expect(part.balance, const Money.minor(1000000));
+
+    await statements.addPayment(
+      id,
+      paidAt: DateTime.utc(2026, 12, 3),
+      amount: const Money.minor(1000000),
     );
     final paid = (await stored())!;
     expect(paid.status, StatementStatus.paid);
+    expect(paid.paymentState, PaymentState.paid);
     expect(
       (paid.paidAt, paid.paid),
       (DateTime.utc(2026, 12, 5), const Money.minor(1200000)),
     );
 
-    await statements.markUnpaid(id);
+    await statements.addPayment(
+      id,
+      paidAt: DateTime.utc(2026, 12, 6),
+      amount: const Money.minor(100),
+    );
+    final over = (await stored())!;
+    expect(over.paymentState, PaymentState.overpaid);
+    expect(over.paidAt, DateTime.utc(2026, 12, 6));
+
+    await statements.clearPayments(id);
     final unpaid = (await stored())!;
     expect((unpaid.status, unpaid.paidAt), (StatementStatus.closed, null));
+    expect(unpaid.paymentState, PaymentState.unpaid);
+  });
+
+  test('a draft cannot be paid', () async {
+    await statements.setAdjustment(
+      propertyId: property.id,
+      period: november,
+      line: rent,
+      amount: const Money.minor(100),
+    );
+    expect(
+      statements.addPayment(
+        (await stored())!.id!,
+        paidAt: testNow,
+        amount: const Money.minor(100),
+      ),
+      throwsStateError,
+    );
   });
 }

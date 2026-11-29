@@ -648,11 +648,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String statementPaidOn(String amount, String date) {
-    return 'Paid $amount on $date';
-  }
-
-  @override
   String get statementMissingReading => 'No reading this month';
 
   @override
@@ -719,10 +714,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statementReopen => 'Reopen';
 
   @override
-  String get statementMarkPaid => 'Mark as paid';
-
-  @override
-  String get statementMarkUnpaid => 'Mark as unpaid';
+  String get statementMarkUnpaid => 'Clear payments';
 
   @override
   String get statementPaidDate => 'Paid on';
@@ -760,7 +752,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderPaymentBody =>
-      'Two days before the due day, on it, and once the day after if the bill isn’t marked as paid.';
+      'Two days before the due day, on it, and once the day after if the bill isn’t paid in full.';
 
   @override
   String get reminderDay => 'Day of the month';
@@ -844,5 +836,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String notifyAlso(String text) {
     return 'Also: $text';
+  }
+
+  @override
+  String get statementStatusUnpaid => 'Unpaid';
+
+  @override
+  String get statementStatusUnderpaid => 'Underpaid';
+
+  @override
+  String get statementStatusOverpaid => 'Overpaid';
+
+  @override
+  String statementPaidOf(String paid, String total) {
+    return 'Paid $paid of $total';
+  }
+
+  @override
+  String statementLeftToPay(String amount) {
+    return '$amount left to pay';
+  }
+
+  @override
+  String statementOverpaidBy(String amount) {
+    return 'Overpaid by $amount';
+  }
+
+  @override
+  String statementLastPayment(String date) {
+    return 'Last payment on $date';
+  }
+
+  @override
+  String get statementAddPayment => 'Add payment';
+
+  @override
+  String get billsSummaryTitle => 'Closed bills';
+
+  @override
+  String billsSummaryAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills need payment',
+      one: '$count bill needs payment',
+      zero: 'Everything is paid',
+    );
+    return '$_temp0';
   }
 }

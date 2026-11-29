@@ -4,45 +4,95 @@ import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/presentation/statement_labels.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
-/// Draft, Closed or Paid, styled as in docs/DESIGN.md.
+/// Draft, or how much of a closed bill is paid (docs/DESIGN.md).
 class StatusChip extends StatelessWidget {
-  const new(this.status, {super.key});
+  const new(this.statement, {super.key});
 
-  final StatementStatus status;
+  final Statement statement;
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final text = Theme.of(context).textTheme.labelMedium;
-    final label = context.l10n.statementStatusName(status);
-    return switch (status) {
-      StatementStatus.draft => Container(
+    final l10n = context.l10n;
+    final state = statement.paymentState;
+    if (state == null) {
+      return Container(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
         decoration: BoxDecoration(
           border: Border.all(color: colors.outline),
           borderRadius: BorderRadius.circular(8),
         ),
-        child: Text(label, style: text),
+        child: Text(l10n.statementStatusDraft, style: text),
+      );
+    }
+    final (icon, background, foreground) = switch (state) {
+      PaymentState.unpaid => (
+        Symbols.error_rounded,
+        colors.errorContainer,
+        colors.onErrorContainer,
       ),
-      StatementStatus.closed => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-        decoration: BoxDecoration(
-          color: colors.secondaryContainer,
-          borderRadius: BorderRadius.circular(8),
-        ),
-        child: Text(
-          label,
-          style: text?.copyWith(color: colors.onSecondaryContainer),
-        ),
+      PaymentState.underpaid => (
+        Symbols.timelapse_rounded,
+        colors.errorContainer,
+        colors.onErrorContainer,
       ),
-      StatementStatus.paid => Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(Symbols.check_circle_rounded, size: 16, color: colors.primary),
-          const SizedBox(width: 4),
-          Text(label, style: text?.copyWith(color: colors.primary)),
-        ],
+      PaymentState.paid => (
+        Symbols.check_circle_rounded,
+        colors.primary,
+        colors.onPrimary,
+      ),
+      PaymentState.overpaid => (
+        Symbols.add_circle_rounded,
+        colors.tertiaryContainer,
+        colors.onTertiaryContainer,
       ),
     };
+    return Container(
+      key: Key('statement.payment.${state.name}'),
+      padding: const EdgeInsets.fromLTRB(6, 2, 8, 2),
+      decoration: BoxDecoration(
+        color: background,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 16, color: foreground, fill: 1),
+          const SizedBox(width: 4),
+          Text(
+            l10n.paymentStateName(state),
+            style: text?.copyWith(color: foreground),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Paid share of a closed bill as a bar: the error color while something
+/// is left to pay.
+class PaymentBar extends StatelessWidget {
+  const new(this.statement, {this.height = 8, this.track, super.key});
+
+  final Statement statement;
+  final double height;
+  final Color? track;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
+    final color = switch (statement.paymentState) {
+      PaymentState.unpaid || PaymentState.underpaid => colors.error,
+      PaymentState.overpaid => colors.tertiary,
+      _ => colors.primary,
+    };
+    return LinearProgressIndicator(
+      value: statement.paidShare,
+      minHeight: height,
+      color: color,
+      backgroundColor: track ?? colors.surfaceContainerHighest,
+      borderRadius: BorderRadius.circular(height / 2),
+    );
   }
 }
