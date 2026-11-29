@@ -1,0 +1,162 @@
+# Pay Rent — Архитектура
+
+Версия: 0.1 (черновик) · Дата: 2026-11-29
+
+## 1. Обзор
+
+Local-first мобильное приложение на Flutter. На этапах 1–2 все данные живут на устройстве (SQLite). На этапе 3 добавляется сервер на Go с PostgreSQL для синхронизации и режима арендодателя; клиент при этом не переписывается, а получает дополнительную реализацию синхронизации за теми же репозиториями.
+
+```
+┌──────────────────────── Android-устройство ────────────────────────┐
+│  UI (Flutter widgets)                                              │
+│     │                                                              │
+│  State / DI (Riverpod)                                             │
+│     │                                                              │
+│  Domain: сущности, use cases, калькулятор сметы (чистый Dart)       │
+│     │                                                              │
+│  Data: репозитории ── Drift (SQLite) ── файлы фото                  │
+│                   └── [этап 3] SyncService ──┐                     │
+│  Сервисы: Camera, OCR (ML Kit), PDF, Notifications                 │
+└──────────────────────────────────────────────┼─────────────────────┘
+                                               │ HTTPS (этап 3)
+                              ┌────────────────▼────────────────┐
+                              │ Go API ── PostgreSQL            │
+                              │       └── S3-хранилище (фото)   │
+                              └─────────────────────────────────┘
+```
+
+## 2. Стек клиента
+
+| Задача | Решение |
+|---|---|
+| Фреймворк | Flutter (stable), Dart 3 |
+| Состояние и DI | Riverpod (riverpod_generator) |
+| Навигация | go_router |
+| Локальная БД | Drift (SQLite), миграции через schema versions |
+| Модели | freezed + json_serializable |
+| OCR | google_mlkit_text_recognition (на устройстве); позже своя TFLite-модель |
+| Камера | camera |
+| PDF / печать | pdf + printing |
+| Изображение сметы | рендер виджета в PNG (RepaintBoundary) |
+| Уведомления | flutter_local_notifications + timezone |
+| Поделиться | share_plus |
+| Локализация | flutter_localizations + ARB (en, uk, ru) |
+| ID | uuid (v7) |
+| Тесты | flutter_test, mocktail, drift in-memory |
+| Линт | very_good_analysis или flutter_lints (строгий) |
+
+## 3. Структура проекта
+
+Структура по фичам, внутри каждой — слои.
+
+```
+lib/
+  app/                 # MaterialApp, роутер, тема, локализация
+  core/
+    db/                # Drift: database.dart, таблицы, миграции
+    money/             # Money (копейки), форматирование
+    ids/               # генерация UUID v7
+    files/             # хранение фото, хеширование
+    notifications/
+  features/
+    properties/
+      domain/          # сущности, интерфейсы репозиториев
+      data/            # реализации на Drift, DAO, мапперы
+      presentation/    # экраны, виджеты, провайдеры
+    meters/
+    readings/
+    tariffs/
+    statements/        # расчёт и закрытие смет
+    export/            # PDF, PNG
+    ocr/
+    reminders/
+    backup/
+  l10n/                # app_en.arb, app_uk.arb, app_ru.arb
+test/                  # зеркалит lib/
+```
+
+Правила зависимостей: `presentation → domain ← data`. Domain не импортирует Flutter и Drift. Фичи общаются через domain-интерфейсы.
+
+## 4. Модель данных
+
+Все таблицы содержат: `id` (UUID v7, TEXT PK), `created_at`, `updated_at`, `deleted_at` (soft delete). Это задел под синхронизацию.
+
+```
+Property        id, name, address, area_m2, residents, role(own|tenant|landlord), currency
+Meter           id, property_id, type(cold_water|hot_water|electricity|gas|heat),
+                unit, serial, digits, installed_at, initial_value, replaced_by_id
+MeterScheme     id, meter_id, scheme(single|day_night), valid_from      -- смена схемы электроэнергии
+Reading         id, meter_id, taken_at, value, value_night?, source(manual|ocr|ocr_edited),
+                photo_id?, note
+Photo           id, path, sha256, taken_at, width, height
+Charge          id, property_id, kind(per_unit|per_area|fixed|per_person),
+                meter_id?, zone(day|night|any), title, active_months(bitmask)
+TariffRate      id, charge_id, price_minor, valid_from                  -- история цен
+Statement       id, property_id, period(YYYY-MM), status(draft|closed|paid),
+                total_minor, closed_at, paid_at, paid_minor
+StatementLine   id, statement_id, charge_id, title, quantity, unit_price_minor,
+                amount_minor, prev_reading_id?, curr_reading_id?, adjustment_minor, comment
+Reminder        id, property_id, type(readings|payment), day_of_month, time, enabled
+```
+
+Ключевые решения:
+- **Деньги** — `int` в копейках (`*_minor`). Расход — `Decimal` (пакет `decimal`), хранится как TEXT.
+- **Тарифы версионируются** через `valid_from`; при расчёте берётся тариф, действующий на конец периода (правило настраиваемое позже).
+- **Закрытая смета — снимок**: `StatementLine` хранит копию названия, цены и количества, поэтому изменение тарифов не меняет историю.
+- **Фото** — файлы в каталоге приложения, в БД путь и SHA-256 для доказательности.
+
+## 5. Расчёт сметы
+
+`StatementCalculator` — чистая функция в domain:
+
+```
+input:  property, period, meters + readings, charges + rates
+output: List<StatementLine>, total
+```
+
+1. Для каждого счётчика найти показание на конец периода и предыдущее закрытое (учесть замену счётчика).
+2. Расход = текущее − предыдущее (для day_night — по зонам).
+3. Для каждого начисления выбрать действующий тариф и посчитать сумму по виду: per_unit, per_area, fixed, per_person.
+4. Учесть сезонность (`active_months`).
+5. Округление до копейки построчно (банковское — обсудить), итог — сумма строк.
+
+Покрывается unit-тестами с табличными кейсами.
+
+## 6. OCR-конвейер (этап 2)
+
+```
+Камера с рамкой → кроп по рамке → предобработка (grayscale, контраст)
+ → ML Kit Text Recognition → фильтр цифр, выбор наиболее вероятной строки
+ → эвристики (число знаков, не меньше прошлого, разумный расход)
+ → экран подтверждения (значение редактируемо) → Reading(source=ocr|ocr_edited)
+```
+
+Риски: 7-сегментные табло электросчётчиков и красные дробные барабаны. План: собрать датасет из подтверждённых фото (с согласия пользователя), затем дообучить TFLite-модель (детекция табло + распознавание цифр).
+
+## 7. Уведомления
+
+Планирование через `flutter_local_notifications` с `zonedSchedule`, пересоздание расписания при старте приложения и после перезагрузки (receiver BOOT_COMPLETED). Для Android 13+ — запрос POST_NOTIFICATIONS; точные будильники только при необходимости.
+
+## 8. Синхронизация и бэкенд (этап 3)
+
+- **Сервер**: Go (chi или echo), PostgreSQL, sqlc для запросов, миграции через goose, хранение фото в S3-совместимом хранилище (MinIO локально).
+- **Аутентификация**: email + одноразовый код или OAuth (Google), JWT access + refresh.
+- **Протокол**: push/pull изменений по `updated_at` и курсору; конфликт — last-write-wins на уровне записи, для показаний — без конфликтов (append-only).
+- **Режим арендодателя**: таблица `PropertyMember(property_id, user_id, role)`, приглашение по коду; арендатор публикует закрытые сметы, арендодатель видит их и отмечает оплату.
+
+## 9. Качество и CI
+
+- GitHub Actions: `flutter analyze`, `dart format --set-exit-if-changed`, `flutter test`, сборка debug APK на каждый PR.
+- Релизные сборки — подписанный AAB, позже публикация в Google Play (internal testing).
+- iOS — сборка в облаке (Codemagic или GitHub Actions macOS), когда дойдём.
+
+## 10. Архитектурные решения (ADR, кратко)
+
+| # | Решение | Альтернативы | Причина |
+|---|---|---|---|
+| 1 | Flutter | KMP, React Native | Опыт Dart, одна кодовая база, готовые плагины |
+| 2 | Local-first, SQLite/Drift | Сразу облако | MVP для себя, офлайн, без затрат на сервер |
+| 3 | Riverpod | Bloc | Меньше шаблонного кода, удобный DI и тестирование |
+| 4 | UUID v7 + soft delete с первого дня | Автоинкремент | Безболезненная синхронизация позже |
+| 5 | ML Kit на устройстве | Облачный OCR | Офлайн, бесплатно, приватно |
+| 6 | Go + PostgreSQL для бэкенда | PHP/Yii, Rust | Производительность и простота деплоя; Rust не окупается для CRUD |
