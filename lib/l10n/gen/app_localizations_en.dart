@@ -466,4 +466,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meterReplaceNew => 'New meter';
+
+  @override
+  String get tariffsTitle => 'Tariffs';
+
+  @override
+  String get tariffsSubtitle => 'Prices and regular payments';
+
+  @override
+  String get tariffsEmptyTitle => 'No charges yet';
+
+  @override
+  String get tariffsEmptyBody =>
+      'Add what you pay every month: utilities by meter, rent, heating and other fees. Tap a suggestion to start.';
+
+  @override
+  String get tariffsSuggested => 'Suggested';
+
+  @override
+  String get chargeAdd => 'Add charge';
+
+  @override
+  String get chargeAddTitle => 'New charge';
+
+  @override
+  String get chargeEditTitle => 'Edit charge';
+
+  @override
+  String get chargeKind => 'How it’s calculated';
+
+  @override
+  String get chargeKindLocked =>
+      'The calculation can’t be changed after saving. Delete the charge and add a new one instead.';
+
+  @override
+  String get chargeKindPerUnit => 'By meter';
+
+  @override
+  String get chargeKindPerArea => 'Per m² of area';
+
+  @override
+  String get chargeKindFixed => 'Fixed monthly amount';
+
+  @override
+  String get chargeKindPerPerson => 'Per resident';
+
+  @override
+  String get chargeTitle => 'Name';
+
+  @override
+  String get chargeTitleRequired => 'Enter a name';
+
+  @override
+  String chargeTitleDay(String meter) {
+    return '$meter, day';
+  }
+
+  @override
+  String chargeTitleNight(String meter) {
+    return '$meter, night';
+  }
+
+  @override
+  String get chargeMeter => 'Meter';
+
+  @override
+  String get chargeMeterRequired =>
+      'No meters yet. Add one on the Meters tab first.';
+
+  @override
+  String get chargeZone => 'Zone';
+
+  @override
+  String get chargeZoneAny => 'Both';
+
+  @override
+  String get chargeZoneDay => 'Day';
+
+  @override
+  String get chargeZoneNight => 'Night';
+
+  @override
+  String get chargePrice => 'Price';
+
+  @override
+  String chargePriceInvalid(int digits) {
+    return 'Enter a price with up to $digits decimal places';
+  }
+
+  @override
+  String get chargeValidFrom => 'Price applies from';
+
+  @override
+  String get chargeAllYear => 'All year';
+
+  @override
+  String get chargeSeasonHelper =>
+      'Turn off to bill only in some months, like heating.';
+
+  @override
+  String get chargeMonthsRequired => 'Pick at least one month';
+
+  @override
+  String get chargeAreaMissing =>
+      'Set the area in the property settings so this charge can be calculated.';
+
+  @override
+  String get chargeRates => 'Price history';
+
+  @override
+  String get chargeRateAdd => 'New price';
+
+  @override
+  String chargeRateSince(String date) {
+    return 'since $date';
+  }
+
+  @override
+  String get chargeRateCurrent => 'current';
+
+  @override
+  String get chargeRateUpcoming => 'upcoming';
+
+  @override
+  String get chargeRateDeleteTitle => 'Delete this price?';
+
+  @override
+  String chargeDeleteTitle(String charge) {
+    return 'Delete “$charge”?';
+  }
+
+  @override
+  String get chargeDeleteBody => 'Closed months keep their amounts.';
+
+  @override
+  String get chargePresetRent => 'Rent';
+
+  @override
+  String get chargePresetHeating => 'Heating';
+
+  @override
+  String get chargePresetMaintenance => 'Building maintenance';
+
+  @override
+  String get chargePresetGasDistribution => 'Gas distribution';
+
+  @override
+  String get chargePresetGarbage => 'Waste collection';
+
+  @override
+  String get chargePresetInternet => 'Internet';
+
+  @override
+  String get unitMonth => 'month';
+
+  @override
+  String get unitPerson => 'person';
 }

@@ -17,4 +17,12 @@ abstract final class AppRoutes {
   static String readingNew(String meterId) => '/meters/$meterId/readings/new';
   static String readingEdit(String meterId, String readingId) =>
       '/meters/$meterId/readings/$readingId';
+
+  static const tariffs = '/tariffs';
+
+  /// A new charge, optionally filled from a suggestion.
+  static String chargeNew({String? presetId}) => presetId == null
+      ? '/tariffs/new'
+      : '/tariffs/new?preset=${Uri.encodeQueryComponent(presetId)}';
+  static String chargeEdit(String id) => '/tariffs/$id';
 }

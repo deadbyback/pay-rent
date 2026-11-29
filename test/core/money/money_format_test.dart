@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
@@ -18,5 +19,15 @@ void main() {
 
   test('keeps kopiykas exact', () {
     expect(MoneyFormat('en').format(const Money.minor(5)), '₴0.05');
+  });
+
+  test('formats prices with 2 to 4 decimals', () {
+    expect(MoneyFormat('en').formatPrice(Decimal.parse('4.32')), '₴4.32');
+    expect(MoneyFormat('en').formatPrice(Decimal.parse('5')), '₴5.00');
+    expect(
+      MoneyFormat('uk').formatPrice(Decimal.parse('30.384')),
+      '30,384$nnbsp₴',
+    );
+    expect(MoneyFormat('en').symbol, '₴');
   });
 }

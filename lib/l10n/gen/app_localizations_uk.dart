@@ -469,4 +469,160 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get meterReplaceNew => 'Новий лічильник';
+
+  @override
+  String get tariffsTitle => 'Тарифи';
+
+  @override
+  String get tariffsSubtitle => 'Ціни та регулярні платежі';
+
+  @override
+  String get tariffsEmptyTitle => 'Нарахувань ще немає';
+
+  @override
+  String get tariffsEmptyBody =>
+      'Додайте те, що сплачуєте щомісяця: комуналку за лічильниками, оренду, опалення та інші внески. Почніть з пропозиції нижче.';
+
+  @override
+  String get tariffsSuggested => 'Пропозиції';
+
+  @override
+  String get chargeAdd => 'Додати нарахування';
+
+  @override
+  String get chargeAddTitle => 'Нове нарахування';
+
+  @override
+  String get chargeEditTitle => 'Редагувати нарахування';
+
+  @override
+  String get chargeKind => 'Як рахується';
+
+  @override
+  String get chargeKindLocked =>
+      'Спосіб розрахунку не можна змінити після збереження. Видаліть нарахування й додайте нове.';
+
+  @override
+  String get chargeKindPerUnit => 'За лічильником';
+
+  @override
+  String get chargeKindPerArea => 'За м² площі';
+
+  @override
+  String get chargeKindFixed => 'Фіксована сума на місяць';
+
+  @override
+  String get chargeKindPerPerson => 'За кожного мешканця';
+
+  @override
+  String get chargeTitle => 'Назва';
+
+  @override
+  String get chargeTitleRequired => 'Вкажіть назву';
+
+  @override
+  String chargeTitleDay(String meter) {
+    return '$meter, день';
+  }
+
+  @override
+  String chargeTitleNight(String meter) {
+    return '$meter, ніч';
+  }
+
+  @override
+  String get chargeMeter => 'Лічильник';
+
+  @override
+  String get chargeMeterRequired =>
+      'Лічильників ще немає. Спершу додайте його на вкладці «Лічильники».';
+
+  @override
+  String get chargeZone => 'Зона';
+
+  @override
+  String get chargeZoneAny => 'Обидві';
+
+  @override
+  String get chargeZoneDay => 'День';
+
+  @override
+  String get chargeZoneNight => 'Ніч';
+
+  @override
+  String get chargePrice => 'Ціна';
+
+  @override
+  String chargePriceInvalid(int digits) {
+    return 'Вкажіть ціну, до $digits знаків після коми';
+  }
+
+  @override
+  String get chargeValidFrom => 'Ціна діє з';
+
+  @override
+  String get chargeAllYear => 'Цілий рік';
+
+  @override
+  String get chargeSeasonHelper =>
+      'Вимкніть, щоб нараховувати лише в певні місяці, як-от опалення.';
+
+  @override
+  String get chargeMonthsRequired => 'Оберіть хоча б один місяць';
+
+  @override
+  String get chargeAreaMissing =>
+      'Вкажіть площу в налаштуваннях житла, щоб це нарахування можна було розрахувати.';
+
+  @override
+  String get chargeRates => 'Історія цін';
+
+  @override
+  String get chargeRateAdd => 'Нова ціна';
+
+  @override
+  String chargeRateSince(String date) {
+    return 'з $date';
+  }
+
+  @override
+  String get chargeRateCurrent => 'діє зараз';
+
+  @override
+  String get chargeRateUpcoming => 'майбутня';
+
+  @override
+  String get chargeRateDeleteTitle => 'Видалити цю ціну?';
+
+  @override
+  String chargeDeleteTitle(String charge) {
+    return 'Видалити «$charge»?';
+  }
+
+  @override
+  String get chargeDeleteBody => 'Закриті місяці збережуть свої суми.';
+
+  @override
+  String get chargePresetRent => 'Оренда';
+
+  @override
+  String get chargePresetHeating => 'Опалення';
+
+  @override
+  String get chargePresetMaintenance => 'Утримання будинку';
+
+  @override
+  String get chargePresetGasDistribution => 'Розподіл газу';
+
+  @override
+  String get chargePresetGarbage => 'Вивезення сміття';
+
+  @override
+  String get chargePresetInternet => 'Інтернет';
+
+  @override
+  String get unitMonth => 'міс.';
+
+  @override
+  String get unitPerson => 'особу';
 }
