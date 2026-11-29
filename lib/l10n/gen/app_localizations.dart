@@ -1377,6 +1377,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Readings to enter'**
   String get monthReadingsDue;
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter readings and payment'**
+  String get remindersSubtitle;
+
+  /// No description provided for @reminderReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the meters'**
+  String get reminderReadings;
+
+  /// No description provided for @reminderReadingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'On the chosen day, and on the last day of the month if a reading is still missing.'**
+  String get reminderReadingsBody;
+
+  /// No description provided for @reminderPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay the bill'**
+  String get reminderPayment;
+
+  /// No description provided for @reminderPaymentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Two days before the due day, on it, and once the day after if the bill isn’t marked as paid.'**
+  String get reminderPaymentBody;
+
+  /// No description provided for @reminderDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day of the month'**
+  String get reminderDay;
+
+  /// A month's bill is due on this day of the following month.
+  ///
+  /// In en, this message translates to:
+  /// **'Due day of the next month'**
+  String get reminderDueDay;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get reminderTime;
+
+  /// No description provided for @remindersQuietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'No notifications from 22:00 to 8:00, and at most one a day.'**
+  String get remindersQuietHours;
+
+  /// No description provided for @remindersPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Pay Rent. Turn them on in Android settings.'**
+  String get remindersPermissionDenied;
+
+  /// Android notification channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter readings'**
+  String get notificationChannelReadings;
+
+  /// Android notification channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments'**
+  String get notificationChannelPayments;
+
+  /// No description provided for @notifyReadingsDueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to read your meters'**
+  String get notifyReadingsDueTitle;
+
+  /// No description provided for @notifyReadingsDueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{month}: {count, plural, one{{count} meter} other{{count} meters}} to read'**
+  String notifyReadingsDueBody(String month, int count);
+
+  /// No description provided for @notifyReadingMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{meter} reading is still missing'**
+  String notifyReadingMissingTitle(String meter);
+
+  /// No description provided for @notifyReadingsMissingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} reading is still missing} other{{count} readings are still missing}}'**
+  String notifyReadingsMissingTitle(int count);
+
+  /// No description provided for @notifyReadingsMissingBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter them to close the month.'**
+  String get notifyReadingsMissingBody;
+
+  /// No description provided for @notifyPaymentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} bill: {amount}'**
+  String notifyPaymentTitle(String month, String amount);
+
+  /// No description provided for @notifyPaymentDueOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Due on {date}'**
+  String notifyPaymentDueOn(String date);
+
+  /// No description provided for @notifyPaymentDueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Due today'**
+  String get notifyPaymentDueToday;
+
+  /// No description provided for @notifyOverdueTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{month} bill is overdue'**
+  String notifyOverdueTitle(String month);
+
+  /// No description provided for @notifyOverdueBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{amount} was due on {date}'**
+  String notifyOverdueBody(String amount, String date);
+
+  /// No description provided for @notifyAlso.
+  ///
+  /// In en, this message translates to:
+  /// **'Also: {text}'**
+  String notifyAlso(String text);
 }
 
 class _AppLocalizationsDelegate

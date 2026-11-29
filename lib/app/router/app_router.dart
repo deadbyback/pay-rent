@@ -10,6 +10,7 @@ import 'package:pay_rent/features/properties/presentation/property_screen.dart';
 import 'package:pay_rent/features/readings/presentation/meter_detail_screen.dart';
 import 'package:pay_rent/features/readings/presentation/reading_form_screen.dart';
 import 'package:pay_rent/features/readings/presentation/replace_meter_screen.dart';
+import 'package:pay_rent/features/reminders/presentation/reminders_screen.dart';
 import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
 import 'package:pay_rent/features/statements/presentation/bill_screen.dart';
 import 'package:pay_rent/features/statements/presentation/bills_screen.dart';
@@ -126,6 +127,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.property,
         builder: (context, state) => const PropertyScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.reminders,
+        builder: (context, state) => const RemindersScreen(),
       ),
       GoRoute(
         path: AppRoutes.tariffs,

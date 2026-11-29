@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_router.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
+import 'package:pay_rent/features/reminders/presentation/reminder_sync.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -35,6 +36,8 @@ class PayRentApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(appRouterProvider),
+      builder: (context, child) =>
+          ReminderSync(child: child ?? const SizedBox.shrink()),
     );
   }
 }
