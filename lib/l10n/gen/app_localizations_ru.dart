@@ -894,4 +894,101 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get exportTitle => 'Отправить счёт';
+
+  @override
+  String get exportFormatPdf => 'PDF';
+
+  @override
+  String get exportFormatImage => 'Изображение';
+
+  @override
+  String get exportLanguage => 'Язык документа';
+
+  @override
+  String get exportPhotos => 'Фото счётчиков';
+
+  @override
+  String exportPhotosCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count фото',
+      many: '$count фото',
+      few: '$count фото',
+      one: '$count фото',
+      zero: 'В этом месяце фото нет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportPdfHint =>
+      'В PDF те же данные, а фото на отдельных страницах в полном размере.';
+
+  @override
+  String get exportImageHint =>
+      'Компактная картинка для мессенджеров, с миниатюрами фото.';
+
+  @override
+  String get exportShare => 'Поделиться';
+
+  @override
+  String get exportFailed => 'Не удалось создать файл. Попробуйте ещё раз.';
+
+  @override
+  String get docSubtitle => 'Счёт за коммунальные услуги';
+
+  @override
+  String get docCharges => 'Начисления';
+
+  @override
+  String get docService => 'Услуга';
+
+  @override
+  String get docCalculation => 'Расчёт';
+
+  @override
+  String get docAmount => 'Сумма';
+
+  @override
+  String get docReadings => 'Показания счётчиков';
+
+  @override
+  String get docMeter => 'Счётчик';
+
+  @override
+  String get docPrevious => 'Предыдущее';
+
+  @override
+  String get docCurrent => 'Текущее';
+
+  @override
+  String get docUsage => 'Расход';
+
+  @override
+  String get docDay => 'день';
+
+  @override
+  String get docNight => 'ночь';
+
+  @override
+  String docPhotoTaken(String date) {
+    return 'Снято $date';
+  }
+
+  @override
+  String get docDraft => 'Предварительный расчёт: месяц ещё не закрыт.';
+
+  @override
+  String docMadeWith(String date) {
+    return 'Создано в Pay Rent $date';
+  }
+
+  @override
+  String docPage(int page, int pages) {
+    return 'Страница $page из $pages';
+  }
 }

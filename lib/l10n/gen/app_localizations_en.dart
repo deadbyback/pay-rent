@@ -884,4 +884,99 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get exportTitle => 'Send bill';
+
+  @override
+  String get exportFormatPdf => 'PDF';
+
+  @override
+  String get exportFormatImage => 'Image';
+
+  @override
+  String get exportLanguage => 'Document language';
+
+  @override
+  String get exportPhotos => 'Meter photos';
+
+  @override
+  String exportPhotosCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '$count photo',
+      zero: 'No photos this month',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get exportPdfHint =>
+      'The PDF holds the same, with full-size photos on their own pages.';
+
+  @override
+  String get exportImageHint =>
+      'A compact picture for messengers, with photo thumbnails.';
+
+  @override
+  String get exportShare => 'Share';
+
+  @override
+  String get exportFailed => 'Couldn’t create the file. Try again.';
+
+  @override
+  String get docSubtitle => 'Utility bill';
+
+  @override
+  String get docCharges => 'Charges';
+
+  @override
+  String get docService => 'Service';
+
+  @override
+  String get docCalculation => 'Calculation';
+
+  @override
+  String get docAmount => 'Amount';
+
+  @override
+  String get docReadings => 'Meter readings';
+
+  @override
+  String get docMeter => 'Meter';
+
+  @override
+  String get docPrevious => 'Previous';
+
+  @override
+  String get docCurrent => 'Current';
+
+  @override
+  String get docUsage => 'Usage';
+
+  @override
+  String get docDay => 'day';
+
+  @override
+  String get docNight => 'night';
+
+  @override
+  String docPhotoTaken(String date) {
+    return 'Taken $date';
+  }
+
+  @override
+  String get docDraft => 'Preliminary: the month is not closed yet.';
+
+  @override
+  String docMadeWith(String date) {
+    return 'Made with Pay Rent on $date';
+  }
+
+  @override
+  String docPage(int page, int pages) {
+    return 'Page $page of $pages';
+  }
 }

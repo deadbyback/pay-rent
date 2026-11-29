@@ -1,5 +1,6 @@
 import 'package:pay_rent/core/ids/id_generator.dart';
 import 'package:pay_rent/core/time/clock.dart';
+import 'package:pay_rent/features/export/data/share_service.dart';
 import 'package:pay_rent/features/reminders/data/notification_service.dart';
 
 /// The moment tests run at, unless they set their own.
@@ -48,5 +49,19 @@ class FakeNotificationService implements NotificationService {
   @override
   Future<void> replaceAll(List<NotificationRequest> requests) async {
     scheduled.add(requests);
+  }
+}
+
+/// Records shared files instead of opening the share sheet.
+class FakeShareService implements ShareService {
+  final shared = <({String path, String mimeType, String? subject})>[];
+
+  @override
+  Future<void> shareFile(
+    String path, {
+    required String mimeType,
+    String? subject,
+  }) async {
+    shared.add((path: path, mimeType: mimeType, subject: subject));
   }
 }

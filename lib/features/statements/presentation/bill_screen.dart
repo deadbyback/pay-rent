@@ -37,7 +37,18 @@ class BillScreen extends ConsumerWidget {
     };
     return switch (statement) {
       AsyncData(value: final s?) => Scaffold(
-        appBar: AppBar(title: Text(l10n.periodName(s.period))),
+        appBar: AppBar(
+          title: Text(l10n.periodName(s.period)),
+          actions: [
+            if (s.lines.isNotEmpty)
+              IconButton(
+                key: const Key('bill.export'),
+                tooltip: l10n.exportTitle,
+                onPressed: () => context.push(AppRoutes.billExport(periodKey)),
+                icon: const Icon(Symbols.share_rounded),
+              ),
+          ],
+        ),
         body: s.lines.isEmpty
             ? EmptyState(
                 icon: Symbols.receipt_long_rounded,

@@ -1,0 +1,238 @@
+import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/core/time/clock.dart';
+import 'package:pay_rent/core/widgets/empty_state.dart';
+import 'package:pay_rent/features/export/data/share_service.dart';
+import 'package:pay_rent/features/export/domain/bill_document.dart';
+import 'package:pay_rent/features/export/presentation/bill_image.dart';
+import 'package:pay_rent/features/export/presentation/bill_pdf.dart';
+import 'package:pay_rent/features/export/presentation/bill_texts.dart';
+import 'package:pay_rent/features/export/presentation/export_providers.dart';
+import 'package:pay_rent/features/settings/domain/app_settings.dart';
+import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
+import 'package:pay_rent/l10n/l10n.dart';
+
+enum ExportFormat { pdf, image }
+
+/// Width of the exported picture in pixels.
+const double exportImageWidth = 1200;
+
+/// Export preview: format, document language and photos, then the system
+/// share sheet (FR-22 – FR-25).
+class ExportScreen extends ConsumerStatefulWidget {
+  const new({required this.periodKey, super.key});
+
+  final String periodKey;
+
+  @override
+  ConsumerState<ExportScreen> createState() => _ExportScreenState();
+}
+
+class _ExportScreenState extends ConsumerState<ExportScreen> {
+  final GlobalKey<State<StatefulWidget>> _preview = GlobalKey();
+  ExportFormat _format = ExportFormat.pdf;
+  var _photos = true;
+  var _busy = false;
+
+  AppLanguage _language(BuildContext context) =>
+      ref.watch(exportLanguageControllerProvider) ??
+      AppLanguage.fromCode(context.l10n.localeName) ??
+      AppLanguage.en;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final document = ref.watch(billDocumentProvider(widget.periodKey));
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.exportTitle)),
+      body: switch (document) {
+        AsyncData(value: final doc?) => _body(context, doc),
+        AsyncError() => EmptyState(
+          icon: Symbols.error_rounded,
+          title: l10n.errorGeneric,
+        ),
+        AsyncData() => EmptyState(
+          icon: Symbols.receipt_long_rounded,
+          title: l10n.errorGeneric,
+        ),
+        _ => const SizedBox.shrink(),
+      },
+      bottomNavigationBar: switch (document) {
+        AsyncData(value: final doc?) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            child: FilledButton.icon(
+              key: const Key('export.share'),
+              onPressed: _busy ? null : () => _share(doc),
+              icon: _busy
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Symbols.share_rounded),
+              label: Text(l10n.exportShare),
+            ),
+          ),
+        ),
+        _ => null,
+      },
+    );
+  }
+
+  Widget _body(BuildContext context, BillDocument doc) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final language = _language(context);
+    final texts = BillTexts(lookupAppLocalizations(Locale(language.code)));
+    final photoCount = doc.photos.length;
+    // Not lazy: the preview must stay built to be captured.
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SegmentedButton<ExportFormat>(
+            segments: [
+              ButtonSegment(
+                value: ExportFormat.pdf,
+                label: Text(l10n.exportFormatPdf),
+                icon: const Icon(Symbols.picture_as_pdf_rounded),
+              ),
+              ButtonSegment(
+                value: ExportFormat.image,
+                label: Text(l10n.exportFormatImage),
+                icon: const Icon(Symbols.image_rounded),
+              ),
+            ],
+            selected: {_format},
+            onSelectionChanged: (s) => setState(() => _format = s.single),
+          ),
+          const SizedBox(height: 16),
+          DropdownButtonFormField<AppLanguage>(
+            key: const Key('export.language'),
+            initialValue: language,
+            decoration: InputDecoration(labelText: l10n.exportLanguage),
+            items: [
+              for (final value in AppLanguage.values)
+                DropdownMenuItem(value: value, child: Text(value.nativeName)),
+            ],
+            onChanged: (value) {
+              if (value != null) {
+                unawaited(
+                  ref
+                      .read(exportLanguageControllerProvider.notifier)
+                      .select(value),
+                );
+              }
+            },
+          ),
+          SwitchListTile(
+            key: const Key('export.photos'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.exportPhotos),
+            subtitle: Text(l10n.exportPhotosCount(photoCount)),
+            value: _photos && photoCount > 0,
+            onChanged: photoCount == 0
+                ? null
+                : (on) => setState(() => _photos = on),
+          ),
+          Text(
+            _format == ExportFormat.pdf
+                ? l10n.exportPdfHint
+                : l10n.exportImageHint,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 16),
+          DecoratedBox(
+            decoration: BoxDecoration(
+              border: Border.all(color: theme.colorScheme.outlineVariant),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(12),
+              child: RepaintBoundary(
+                key: _preview,
+                child: BillImage(
+                  key: const Key('export.preview'),
+                  document: doc,
+                  texts: texts,
+                  createdAt: ref.read(clockProvider).now(),
+                  photos: _photos,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _share(BillDocument doc) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final texts = BillTexts(
+      lookupAppLocalizations(Locale(_language(context).code)),
+    );
+    setState(() => _busy = true);
+    try {
+      final period = doc.statement.period.key;
+      final (name, mime, bytes) = switch (_format) {
+        ExportFormat.pdf => (
+          'bill-$period.pdf',
+          'application/pdf',
+          await buildBillPdf(
+            doc,
+            texts,
+            fonts: await PdfFonts.load(),
+            createdAt: ref.read(clockProvider).now(),
+            photos: _photos,
+          ),
+        ),
+        ExportFormat.image => (
+          'bill-$period.png',
+          'image/png',
+          await _capture(),
+        ),
+      };
+      final path = await ref.read(exportFilesProvider).write(name, bytes);
+      await ref
+          .read(shareServiceProvider)
+          .shareFile(
+            path,
+            mimeType: mime,
+            subject:
+                '${texts.l10n.docSubtitle} · ${texts.period(doc.statement)}',
+          );
+    } on Object catch (error, stack) {
+      FlutterError.reportError(
+        FlutterErrorDetails(exception: error, stack: stack),
+      );
+      messenger.showSnackBar(SnackBar(content: Text(l10n.exportFailed)));
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  /// The preview as a PNG [exportImageWidth] pixels wide.
+  Future<Uint8List> _capture() async {
+    final boundary =
+        _preview.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+    final image = await boundary.toImage(
+      pixelRatio: exportImageWidth / boundary.size.width,
+    );
+    try {
+      final data = await image.toByteData(format: ui.ImageByteFormat.png);
+      return data!.buffer.asUint8List();
+    } finally {
+      image.dispose();
+    }
+  }
+}
