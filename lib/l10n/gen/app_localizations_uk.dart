@@ -323,4 +323,150 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get done => 'Готово';
+
+  @override
+  String get readingSourceManual => 'Введено';
+
+  @override
+  String get readingSourceOcr => 'Розпізнано';
+
+  @override
+  String get readingSourceOcrEdited => 'Виправлено';
+
+  @override
+  String get readingDateBeforeStart =>
+      'Це раніше за початкове показання лічильника';
+
+  @override
+  String get readingDateInFuture => 'Дата не може бути в майбутньому';
+
+  @override
+  String get readingDateDuplicate =>
+      'На цей день уже є показання. Відредагуйте його.';
+
+  @override
+  String readingBelowPrevious(String value) {
+    return 'Це менше за попереднє показання $value. Перевірте цифри або замініть лічильник.';
+  }
+
+  @override
+  String readingAboveNext(String value) {
+    return 'Це більше за наступне показання $value. Перевірте цифри.';
+  }
+
+  @override
+  String get readingDeleteTitle => 'Видалити це показання?';
+
+  @override
+  String get readingDeleteBody =>
+      'Розхід буде перераховано за сусідніми показаннями.';
+
+  @override
+  String readingPrevious(String value, String date) {
+    return 'Попереднє: $value, $date';
+  }
+
+  @override
+  String readingUsage(String usage) {
+    return 'Розхід: $usage';
+  }
+
+  @override
+  String readingAnomaly(int factor) {
+    return 'Це більш ніж у $factor рази більше за звичайний розхід. Перевірте цифри перед збереженням.';
+  }
+
+  @override
+  String get readingValue => 'Показання';
+
+  @override
+  String get readingValueDay => 'Показання «день»';
+
+  @override
+  String get readingValueNight => 'Показання «ніч»';
+
+  @override
+  String get readingDate => 'Дата';
+
+  @override
+  String get readingPhoto => 'Фото';
+
+  @override
+  String get readingPhotoTake => 'Зробити фото';
+
+  @override
+  String get readingPhotoPick => 'З галереї';
+
+  @override
+  String get readingPhotoRemove => 'Прибрати';
+
+  @override
+  String get readingNote => 'Примітка';
+
+  @override
+  String get readingAdd => 'Додати показання';
+
+  @override
+  String get readingLatest => 'Останнє показання';
+
+  @override
+  String get readingLatestDay => 'Останнє показання, день';
+
+  @override
+  String get readingLatestNight => 'Останнє показання, ніч';
+
+  @override
+  String get meterReplace => 'Замінити лічильник';
+
+  @override
+  String get meterUsageTitle => 'Розхід';
+
+  @override
+  String get meterHistoryTitle => 'Історія';
+
+  @override
+  String get meterPrevious => 'Попередній лічильник';
+
+  @override
+  String meterStartedOn(String date) {
+    return 'Початок: $date';
+  }
+
+  @override
+  String meterLastReadOn(String date) {
+    return 'Останнє показання: $date';
+  }
+
+  @override
+  String get meterReplacedNote =>
+      'Цей лічильник замінено. Його історію збережено для минулих рахунків.';
+
+  @override
+  String meterReplaceTitle(String meter) {
+    return 'Заміна: $meter';
+  }
+
+  @override
+  String get meterReplaceBody =>
+      'Старий лічильник зберігає історію. Новий починає з власного показання, тож заміна не дасть від\'ємного розходу.';
+
+  @override
+  String get meterReplaceDate => 'Дата заміни';
+
+  @override
+  String get meterReplaceDateTooEarly =>
+      'Старий лічильник має показання після цієї дати';
+
+  @override
+  String get meterReplaceOld => 'Старий лічильник';
+
+  @override
+  String get meterReplaceFinal => 'Останнє показання';
+
+  @override
+  String get meterReplaceFinalHelper =>
+      'Необов\'язково. Враховується в рахунку за місяць.';
+
+  @override
+  String get meterReplaceNew => 'Новий лічильник';
 }

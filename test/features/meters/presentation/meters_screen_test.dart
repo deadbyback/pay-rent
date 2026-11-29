@@ -49,6 +49,12 @@ void main() {
     await tester.tapAndSettle(find.text('Meters'));
   }
 
+  Future<void> openEditor(WidgetTester tester, Meter meter) async {
+    await tester.tapKey('meters.tile.${meter.id}');
+    await tester.tapKey('meterDetail.menu');
+    await tester.tapKey('meterDetail.edit');
+  }
+
   testWidgets('without meters offers to add the first one', (tester) async {
     await openMeters(tester);
 
@@ -110,7 +116,7 @@ void main() {
     final meter = await addMeter(MeterType.coldWater);
     await openMeters(tester);
 
-    await tester.tapKey('meters.tile.${meter.id}');
+    await openEditor(tester, meter);
     expect(find.text('Edit meter'), findsOneWidget);
     await tester.enterKey('meter.serial', 'CW-1');
     await tester.tapKey('meter.save');
@@ -125,7 +131,7 @@ void main() {
     final meter = await addMeter(MeterType.electricity, value: '18427');
     await openMeters(tester);
 
-    await tester.tapKey('meters.tile.${meter.id}');
+    await openEditor(tester, meter);
     expect(find.byKey(const Key('meter.schemeSince')), findsNothing);
     await tester.tapKey('meter.scheme.dayNight');
     expect(find.byKey(const Key('meter.schemeSince')), findsOneWidget);
@@ -143,7 +149,7 @@ void main() {
     final meter = await addMeter(MeterType.hotWater);
     await openMeters(tester);
 
-    await tester.tapKey('meters.tile.${meter.id}');
+    await openEditor(tester, meter);
     await tester.tapKey('meter.delete');
     expect(find.text('Delete Hot water meter?'), findsOneWidget);
     await tester.tapKey('meter.delete.confirm');

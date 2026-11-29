@@ -11,5 +11,10 @@ abstract final class AppRoutes {
   static const property = '/property';
 
   static const meterNew = '/meters/new';
-  static String meterEdit(String id) => '/meters/$id';
+  static String meterDetail(String id) => '/meters/$id';
+  static String meterEdit(String id) => '/meters/$id/edit';
+  static String meterReplace(String id) => '/meters/$id/replace';
+  static String readingNew(String meterId) => '/meters/$meterId/readings/new';
+  static String readingEdit(String meterId, String readingId) =>
+      '/meters/$meterId/readings/$readingId';
 }

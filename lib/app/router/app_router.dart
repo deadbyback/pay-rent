@@ -8,6 +8,9 @@ import 'package:pay_rent/features/meters/presentation/meters_screen.dart';
 import 'package:pay_rent/features/month/presentation/month_screen.dart';
 import 'package:pay_rent/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:pay_rent/features/properties/presentation/property_screen.dart';
+import 'package:pay_rent/features/readings/presentation/meter_detail_screen.dart';
+import 'package:pay_rent/features/readings/presentation/reading_form_screen.dart';
+import 'package:pay_rent/features/readings/presentation/replace_meter_screen.dart';
 import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -50,7 +53,38 @@ GoRouter appRouter(Ref ref) {
                     path: ':id',
                     parentNavigatorKey: rootKey,
                     builder: (context, state) =>
-                        MeterFormScreen(meterId: state.pathParameters['id']),
+                        MeterDetailScreen(meterId: state.pathParameters['id']!),
+                    routes: [
+                      GoRoute(
+                        path: 'edit',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => MeterFormScreen(
+                          meterId: state.pathParameters['id'],
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'replace',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => ReplaceMeterScreen(
+                          meterId: state.pathParameters['id']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'readings/new',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => ReadingFormScreen(
+                          meterId: state.pathParameters['id']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'readings/:readingId',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => ReadingFormScreen(
+                          meterId: state.pathParameters['id']!,
+                          readingId: state.pathParameters['readingId'],
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),

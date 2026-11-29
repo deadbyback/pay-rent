@@ -1,6 +1,7 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
@@ -11,6 +12,7 @@ import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/meter_drum.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
+import 'package:pay_rent/features/readings/presentation/readings_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 class MetersScreen extends ConsumerWidget {
@@ -75,13 +77,14 @@ class MetersScreen extends ConsumerWidget {
 }
 
 /// A meter in the Meters list: type, serial and its starting reading.
-class MeterTile extends StatelessWidget {
+class MeterTile extends ConsumerWidget {
   const new({required this.meter, super.key});
 
   final Meter meter;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final latest = ref.watch(meterReadingsProvider(meter.id)).value?.lastOrNull;
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final scheme = meter.latestScheme;
@@ -116,13 +119,21 @@ class MeterTile extends StatelessWidget {
       ],
     );
 
-    final night = meter.initialValueNight;
+    final value = latest?.value ?? meter.initialValue;
+    final night = latest == null ? meter.initialValueNight : latest.valueNight;
+    final dateText = DateFormat.yMMMd(l10n.localeName)
+        .format(latest?.takenAt ?? meter.installedAt);
+    final dayLabel = latest == null
+        ? (night == null
+              ? l10n.meterInitialReading
+              : l10n.meterInitialReadingDay)
+        : (night == null ? l10n.readingLatest : l10n.readingLatestDay);
     return Card(
       color: theme.colorScheme.surfaceContainerLow,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         key: Key('meters.tile.${meter.id}'),
-        onTap: () => context.push(AppRoutes.meterEdit(meter.id)),
+        onTap: () => context.push(AppRoutes.meterDetail(meter.id)),
         child: Padding(
           padding: const EdgeInsets.all(16),
           child: Column(
@@ -156,13 +167,26 @@ class MeterTile extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              if (night == null)
-                drum(l10n.meterInitialReading, meter.initialValue)
-              else ...[
-                drum(l10n.meterInitialReadingDay, meter.initialValue),
+              drum(dayLabel, value),
+              if (night != null) ...[
                 const SizedBox(height: 8),
-                drum(l10n.meterInitialReadingNight, night),
+                drum(
+                  latest == null
+                      ? l10n.meterInitialReadingNight
+                      : l10n.readingLatestNight,
+                  night,
+                ),
               ],
+              const SizedBox(height: 4),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(
+                  dateText,
+                  style: theme.textTheme.labelSmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
             ],
           ),
         ),

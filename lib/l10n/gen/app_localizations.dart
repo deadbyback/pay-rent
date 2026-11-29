@@ -657,6 +657,252 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
+
+  /// Reading source: typed by the user.
+  ///
+  /// In en, this message translates to:
+  /// **'Typed'**
+  String get readingSourceManual;
+
+  /// Reading source: recognized from a photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanned'**
+  String get readingSourceOcr;
+
+  /// Reading source: recognized, then corrected.
+  ///
+  /// In en, this message translates to:
+  /// **'Corrected'**
+  String get readingSourceOcrEdited;
+
+  /// Date validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'This is before the meter\'s starting reading'**
+  String get readingDateBeforeStart;
+
+  /// Date validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'The date cannot be in the future'**
+  String get readingDateInFuture;
+
+  /// Date validation error.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a reading on this day. Edit it instead.'**
+  String get readingDateDuplicate;
+
+  /// Value is below the previous reading.
+  ///
+  /// In en, this message translates to:
+  /// **'This is lower than the previous reading {value}. Check the digits or replace the meter.'**
+  String readingBelowPrevious(String value);
+
+  /// Value is above a later reading.
+  ///
+  /// In en, this message translates to:
+  /// **'This is higher than the next reading {value}. Check the digits.'**
+  String readingAboveNext(String value);
+
+  /// Delete confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this reading?'**
+  String get readingDeleteTitle;
+
+  /// Delete confirmation text.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption is recalculated from the readings around it.'**
+  String get readingDeleteBody;
+
+  /// Previous reading shown above the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous: {value} on {date}'**
+  String readingPrevious(String value, String date);
+
+  /// Consumption since the previous reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Used: {usage}'**
+  String readingUsage(String usage);
+
+  /// Unusual consumption warning.
+  ///
+  /// In en, this message translates to:
+  /// **'That is over {factor} times your usual consumption. Check the digits before saving.'**
+  String readingAnomaly(int factor);
+
+  /// Reading value field.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get readingValue;
+
+  /// Day zone value.
+  ///
+  /// In en, this message translates to:
+  /// **'Day reading'**
+  String get readingValueDay;
+
+  /// Night zone value.
+  ///
+  /// In en, this message translates to:
+  /// **'Night reading'**
+  String get readingValueNight;
+
+  /// Reading date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get readingDate;
+
+  /// Photo section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo'**
+  String get readingPhoto;
+
+  /// Opens the camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photo'**
+  String get readingPhotoTake;
+
+  /// Opens the gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'From gallery'**
+  String get readingPhotoPick;
+
+  /// Removes the attached photo.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get readingPhotoRemove;
+
+  /// Reading note field.
+  ///
+  /// In en, this message translates to:
+  /// **'Note'**
+  String get readingNote;
+
+  /// Button that opens the new reading form.
+  ///
+  /// In en, this message translates to:
+  /// **'Add reading'**
+  String get readingAdd;
+
+  /// Label of the latest reading in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reading'**
+  String get readingLatest;
+
+  /// Latest day reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reading, day'**
+  String get readingLatestDay;
+
+  /// Latest night reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reading, night'**
+  String get readingLatestNight;
+
+  /// Menu item.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace meter'**
+  String get meterReplace;
+
+  /// Chart section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Consumption'**
+  String get meterUsageTitle;
+
+  /// Reading history section title.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get meterHistoryTitle;
+
+  /// Link to the meter this one replaced.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous meter'**
+  String get meterPrevious;
+
+  /// Meter has only its starting reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Started on {date}'**
+  String meterStartedOn(String date);
+
+  /// Date of the latest reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Last read on {date}'**
+  String meterLastReadOn(String date);
+
+  /// Shown on a replaced meter.
+  ///
+  /// In en, this message translates to:
+  /// **'This meter was replaced. Its history is kept for past bills.'**
+  String get meterReplacedNote;
+
+  /// Replace screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Replace {meter} meter'**
+  String meterReplaceTitle(String meter);
+
+  /// Explains replacement.
+  ///
+  /// In en, this message translates to:
+  /// **'The old meter keeps its history. The new one starts from its own reading, so the swap never shows negative consumption.'**
+  String get meterReplaceBody;
+
+  /// Replacement date field.
+  ///
+  /// In en, this message translates to:
+  /// **'Replacement date'**
+  String get meterReplaceDate;
+
+  /// Replacement date validation.
+  ///
+  /// In en, this message translates to:
+  /// **'The old meter has readings after this date'**
+  String get meterReplaceDateTooEarly;
+
+  /// Section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Old meter'**
+  String get meterReplaceOld;
+
+  /// Old meter final reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Final reading'**
+  String get meterReplaceFinal;
+
+  /// Helper under the final reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional. Counts towards this month\'s bill.'**
+  String get meterReplaceFinalHelper;
+
+  /// Section title.
+  ///
+  /// In en, this message translates to:
+  /// **'New meter'**
+  String get meterReplaceNew;
 }
 
 class _AppLocalizationsDelegate

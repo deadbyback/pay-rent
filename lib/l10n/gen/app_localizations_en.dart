@@ -320,4 +320,150 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get done => 'Done';
+
+  @override
+  String get readingSourceManual => 'Typed';
+
+  @override
+  String get readingSourceOcr => 'Scanned';
+
+  @override
+  String get readingSourceOcrEdited => 'Corrected';
+
+  @override
+  String get readingDateBeforeStart =>
+      'This is before the meter\'s starting reading';
+
+  @override
+  String get readingDateInFuture => 'The date cannot be in the future';
+
+  @override
+  String get readingDateDuplicate =>
+      'There is already a reading on this day. Edit it instead.';
+
+  @override
+  String readingBelowPrevious(String value) {
+    return 'This is lower than the previous reading $value. Check the digits or replace the meter.';
+  }
+
+  @override
+  String readingAboveNext(String value) {
+    return 'This is higher than the next reading $value. Check the digits.';
+  }
+
+  @override
+  String get readingDeleteTitle => 'Delete this reading?';
+
+  @override
+  String get readingDeleteBody =>
+      'Consumption is recalculated from the readings around it.';
+
+  @override
+  String readingPrevious(String value, String date) {
+    return 'Previous: $value on $date';
+  }
+
+  @override
+  String readingUsage(String usage) {
+    return 'Used: $usage';
+  }
+
+  @override
+  String readingAnomaly(int factor) {
+    return 'That is over $factor times your usual consumption. Check the digits before saving.';
+  }
+
+  @override
+  String get readingValue => 'Reading';
+
+  @override
+  String get readingValueDay => 'Day reading';
+
+  @override
+  String get readingValueNight => 'Night reading';
+
+  @override
+  String get readingDate => 'Date';
+
+  @override
+  String get readingPhoto => 'Photo';
+
+  @override
+  String get readingPhotoTake => 'Take photo';
+
+  @override
+  String get readingPhotoPick => 'From gallery';
+
+  @override
+  String get readingPhotoRemove => 'Remove';
+
+  @override
+  String get readingNote => 'Note';
+
+  @override
+  String get readingAdd => 'Add reading';
+
+  @override
+  String get readingLatest => 'Last reading';
+
+  @override
+  String get readingLatestDay => 'Last reading, day';
+
+  @override
+  String get readingLatestNight => 'Last reading, night';
+
+  @override
+  String get meterReplace => 'Replace meter';
+
+  @override
+  String get meterUsageTitle => 'Consumption';
+
+  @override
+  String get meterHistoryTitle => 'History';
+
+  @override
+  String get meterPrevious => 'Previous meter';
+
+  @override
+  String meterStartedOn(String date) {
+    return 'Started on $date';
+  }
+
+  @override
+  String meterLastReadOn(String date) {
+    return 'Last read on $date';
+  }
+
+  @override
+  String get meterReplacedNote =>
+      'This meter was replaced. Its history is kept for past bills.';
+
+  @override
+  String meterReplaceTitle(String meter) {
+    return 'Replace $meter meter';
+  }
+
+  @override
+  String get meterReplaceBody =>
+      'The old meter keeps its history. The new one starts from its own reading, so the swap never shows negative consumption.';
+
+  @override
+  String get meterReplaceDate => 'Replacement date';
+
+  @override
+  String get meterReplaceDateTooEarly =>
+      'The old meter has readings after this date';
+
+  @override
+  String get meterReplaceOld => 'Old meter';
+
+  @override
+  String get meterReplaceFinal => 'Final reading';
+
+  @override
+  String get meterReplaceFinalHelper =>
+      'Optional. Counts towards this month\'s bill.';
+
+  @override
+  String get meterReplaceNew => 'New meter';
 }
