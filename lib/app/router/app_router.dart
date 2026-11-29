@@ -1,24 +1,25 @@
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/shell/app_shell.dart';
 import 'package:pay_rent/features/bills/presentation/bills_screen.dart';
+import 'package:pay_rent/features/meters/presentation/meter_form_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meters_screen.dart';
 import 'package:pay_rent/features/month/presentation/month_screen.dart';
+import 'package:pay_rent/features/onboarding/presentation/onboarding_screen.dart';
+import 'package:pay_rent/features/properties/presentation/property_screen.dart';
 import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-part 'app_router.g.dart';
+export 'package:pay_rent/app/router/app_routes.dart';
 
-/// Route paths. Notification deep links will target these.
-abstract final class AppRoutes {
-  static const month = '/month';
-  static const meters = '/meters';
-  static const bills = '/bills';
-  static const more = '/more';
-}
+part 'app_router.g.dart';
 
 @Riverpod(keepAlive: true)
 GoRouter appRouter(Ref ref) {
+  final rootKey = GlobalKey<NavigatorState>();
   final router = GoRouter(
+    navigatorKey: rootKey,
     initialLocation: AppRoutes.month,
     routes: [
       StatefulShellRoute.indexedStack(
@@ -38,6 +39,20 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: AppRoutes.meters,
                 builder: (context, state) => const MetersScreen(),
+                routes: [
+                  // Forms cover the navigation bar, as in docs/DESIGN.md.
+                  GoRoute(
+                    path: 'new',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) => const MeterFormScreen(),
+                  ),
+                  GoRoute(
+                    path: ':id',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        MeterFormScreen(meterId: state.pathParameters['id']),
+                  ),
+                ],
               ),
             ],
           ),
@@ -58,6 +73,14 @@ GoRouter appRouter(Ref ref) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.onboarding,
+        builder: (context, state) => const OnboardingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.property,
+        builder: (context, state) => const PropertyScreen(),
       ),
     ],
   );

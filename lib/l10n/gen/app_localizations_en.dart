@@ -35,7 +35,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get metersEmptyTitle => 'No meters yet';
 
   @override
-  String get metersEmptyBody => 'Add a place first, then add its meters.';
+  String get metersEmptyBody => 'Add the meters you pay for.';
 
   @override
   String get billsEmptyTitle => 'No bills yet';
@@ -64,4 +64,260 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get errorGeneric =>
       'Something went wrong. Restart the app and try again.';
+
+  @override
+  String get propertyAdd => 'Add your place';
+
+  @override
+  String get propertyTitle => 'Your place';
+
+  @override
+  String get propertyNotSet => 'Not set up yet';
+
+  @override
+  String get propertyName => 'Name';
+
+  @override
+  String get propertyNameHint => 'Home, Kyiv flat';
+
+  @override
+  String get propertyNameRequired => 'Enter a name';
+
+  @override
+  String get propertyAddress => 'Address';
+
+  @override
+  String get propertyArea => 'Area';
+
+  @override
+  String get propertyAreaHelper => 'For heating and building fees';
+
+  @override
+  String get propertyAreaNotPositive => 'Area must be more than 0';
+
+  @override
+  String get propertyAreaTooLarge => 'That looks too large. Check the number.';
+
+  @override
+  String get propertyAreaTooPrecise => 'Use at most two decimal places';
+
+  @override
+  String get propertyResidents => 'Residents';
+
+  @override
+  String propertyResidentsInvalid(int min, int max) {
+    return 'From $min to $max';
+  }
+
+  @override
+  String get propertyRole => 'How you use it';
+
+  @override
+  String get propertyRoleOwn => 'I live in my own place';
+
+  @override
+  String get propertyRoleTenant => 'I rent it and report bills to the landlord';
+
+  @override
+  String get propertyRoleLandlord => 'I rent it out';
+
+  @override
+  String onboardingStep(int step, int total) {
+    return 'Step $step of $total';
+  }
+
+  @override
+  String get onboardingPlaceTitle => 'Your place';
+
+  @override
+  String get onboardingPlaceBody =>
+      'Area and residents are used to split bills that are not metered.';
+
+  @override
+  String get onboardingMetersTitle => 'Your meters';
+
+  @override
+  String get onboardingMetersBody =>
+      'Tick the meters you have and enter what they show today. Serial numbers can be added later.';
+
+  @override
+  String get monthNoReadingsTitle => 'No readings yet';
+
+  @override
+  String get monthNoReadingsBody =>
+      'Readings and this month\'s bill will appear here.';
+
+  @override
+  String get metersNoPlaceBody => 'Add your place first, then its meters.';
+
+  @override
+  String get meterAdd => 'Add meter';
+
+  @override
+  String get meterAddTitle => 'New meter';
+
+  @override
+  String get meterEditTitle => 'Edit meter';
+
+  @override
+  String get meterTypeColdWater => 'Cold water';
+
+  @override
+  String get meterTypeHotWater => 'Hot water';
+
+  @override
+  String get meterTypeElectricity => 'Electricity';
+
+  @override
+  String get meterTypeGas => 'Gas';
+
+  @override
+  String get meterTypeHeat => 'Heat';
+
+  @override
+  String get meterType => 'Type';
+
+  @override
+  String get meterTypeLocked =>
+      'To change the type, delete the meter and add a new one';
+
+  @override
+  String get meterScheme => 'Tariff';
+
+  @override
+  String get meterSchemeSingle => 'Single';
+
+  @override
+  String get meterSchemeDayNight => 'Day/night';
+
+  @override
+  String get meterSchemeSince => 'New tariff since';
+
+  @override
+  String get meterSchemeSinceHelper => 'Earlier months keep the old tariff';
+
+  @override
+  String get meterInitialReading => 'Starting reading';
+
+  @override
+  String get meterInitialReadingDay => 'Starting reading, day';
+
+  @override
+  String get meterInitialReadingNight => 'Starting reading, night';
+
+  @override
+  String get meterReadingNow => 'Reading today';
+
+  @override
+  String get meterReadingDay => 'Day reading today';
+
+  @override
+  String get meterReadingNight => 'Night reading today';
+
+  @override
+  String get meterInstalledAt => 'Starting reading date';
+
+  @override
+  String get meterInstalledAtHelper =>
+      'When the meter was installed or first read';
+
+  @override
+  String get meterSerial => 'Serial number';
+
+  @override
+  String meterSerialShort(String serial) {
+    return 'No. $serial';
+  }
+
+  @override
+  String get meterFace => 'Meter face';
+
+  @override
+  String get meterFaceHelper => 'Unit and number of digits';
+
+  @override
+  String get meterUnit => 'Unit';
+
+  @override
+  String get meterUnitRequired => 'Enter a unit';
+
+  @override
+  String get meterDigits => 'Whole digits';
+
+  @override
+  String get meterFractionDigits => 'Red digits';
+
+  @override
+  String meterDeleteTitle(String meter) {
+    return 'Delete $meter meter?';
+  }
+
+  @override
+  String get meterDeleteBody =>
+      'It disappears from the list and from future bills.';
+
+  @override
+  String get readingErrorNegative => 'A reading cannot be negative';
+
+  @override
+  String readingErrorTooManyDigits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The meter has $count whole digits',
+      one: 'The meter has 1 whole digit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readingErrorTooManyFractionDigits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The meter has $count red digits',
+      one: 'The meter has 1 red digit',
+      zero: 'The meter shows whole numbers only',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get numberInvalid => 'Enter a number, for example 142.371';
+
+  @override
+  String get unitCubicMeters => 'm³';
+
+  @override
+  String get unitKilowattHours => 'kWh';
+
+  @override
+  String get unitGigacalories => 'Gcal';
+
+  @override
+  String get unitSquareMeters => 'm²';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saveFailed => 'Could not save. Try again.';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get done => 'Done';
 }

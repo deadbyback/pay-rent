@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -20,9 +22,19 @@ class MonthScreen extends ConsumerWidget {
           icon: Symbols.home_rounded,
           title: l10n.monthEmptyTitle,
           message: l10n.monthEmptyBody,
+          action: FilledButton.icon(
+            key: const Key('month.addProperty'),
+            onPressed: () => context.push(AppRoutes.onboarding),
+            icon: const Icon(Symbols.add_home_rounded),
+            label: Text(l10n.propertyAdd),
+          ),
         ),
-        // The month overview arrives in stage 1.
-        AsyncData() => const SizedBox.shrink(),
+        // The month overview arrives with readings and bills.
+        AsyncData() => EmptyState(
+          icon: Symbols.calendar_month_rounded,
+          title: l10n.monthNoReadingsTitle,
+          message: l10n.monthNoReadingsBody,
+        ),
         AsyncError() => EmptyState(
           icon: Symbols.error_rounded,
           title: l10n.errorGeneric,
