@@ -108,7 +108,7 @@ Reading         id, meter_id, taken_at(день, одно показание в 
 Photo           id, path, sha256, taken_at                         -- path относительно каталога фото
 Charge          id, property_id, kind(per_unit|per_area|fixed|per_person),
                 meter_id?, zone(day|night|any), title, active_months(bitmask)
-TariffRate      id, charge_id, price_minor, valid_from                  -- история цен
+TariffRate      id, charge_id, price, valid_from                        -- история цен; price — Decimal TEXT
 Statement       id, property_id, period(YYYY-MM), status(draft|closed|paid),
                 total_minor, closed_at, paid_at, paid_minor
 StatementLine   id, statement_id, charge_id, title, quantity, unit_price_minor,
@@ -118,6 +118,7 @@ Reminder        id, property_id, type(readings|payment), day_of_month, time, ena
 
 Ключевые решения:
 - **Деньги** — `int` в копейках (`*_minor`). Расход — `Decimal` (пакет `decimal`), хранится как TEXT.
+- **Цена тарифа** — `Decimal` (TEXT, до 4 знаков): тарифы бывают точнее копейки (вода 30,384 ₴/м³). Округление до копеек — один раз, при умножении на количество в строке сметы.
 - **Тарифы версионируются** через `valid_from`; при расчёте берётся тариф, действующий на конец периода (правило настраиваемое позже).
 - **Закрытая смета — снимок**: `StatementLine` хранит копию названия, цены и количества, поэтому изменение тарифов не меняет историю.
 - **Фото** — файлы в каталоге приложения, в БД путь и SHA-256 для доказательности.

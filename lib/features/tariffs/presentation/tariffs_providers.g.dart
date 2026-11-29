@@ -1,0 +1,176 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'tariffs_providers.dart';
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+/// Charges of the current property; empty while there is no property.
+
+@ProviderFor(charges)
+final chargesProvider = ChargesProvider._();
+
+/// Charges of the current property; empty while there is no property.
+
+final class ChargesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Charge>>,
+          List<Charge>,
+          Stream<List<Charge>>
+        >
+    with $FutureModifier<List<Charge>>, $StreamProvider<List<Charge>> {
+  /// Charges of the current property; empty while there is no property.
+  ChargesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'chargesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$chargesHash();
+
+  @$internal
+  @override
+  $StreamProviderElement<List<Charge>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<Charge>> create(Ref ref) {
+    return charges(ref);
+  }
+}
+
+String _$chargesHash() => r'935dff45044d4c030c49b405794c989f6108ae07';
+
+/// One charge, or `null` once it is deleted.
+
+@ProviderFor(charge)
+final chargeProvider = ChargeFamily._();
+
+/// One charge, or `null` once it is deleted.
+
+final class ChargeProvider
+    extends $FunctionalProvider<AsyncValue<Charge?>, Charge?, Stream<Charge?>>
+    with $FutureModifier<Charge?>, $StreamProvider<Charge?> {
+  /// One charge, or `null` once it is deleted.
+  ChargeProvider._({
+    required ChargeFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'chargeProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$chargeHash();
+
+  @override
+  String toString() {
+    return r'chargeProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<Charge?> $createElement($ProviderPointer pointer) =>
+      $StreamProviderElement(pointer);
+
+  @override
+  Stream<Charge?> create(Ref ref) {
+    final argument = this.argument as String;
+    return charge(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ChargeProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$chargeHash() => r'92cdafa541b7f59b04d0bd9b6185b0b93d2a4e5c';
+
+/// One charge, or `null` once it is deleted.
+
+final class ChargeFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<Charge?>, String> {
+  ChargeFamily._()
+    : super(
+        retry: null,
+        name: r'chargeProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// One charge, or `null` once it is deleted.
+
+  ChargeProvider call(String id) => ChargeProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'chargeProvider';
+}
+
+/// Suggested charges for meters and common fees not billed yet.
+
+@ProviderFor(suggestedCharges)
+final suggestedChargesProvider = SuggestedChargesProvider._();
+
+/// Suggested charges for meters and common fees not billed yet.
+
+final class SuggestedChargesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<ChargePreset>>,
+          List<ChargePreset>,
+          FutureOr<List<ChargePreset>>
+        >
+    with
+        $FutureModifier<List<ChargePreset>>,
+        $FutureProvider<List<ChargePreset>> {
+  /// Suggested charges for meters and common fees not billed yet.
+  SuggestedChargesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'suggestedChargesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$suggestedChargesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<List<ChargePreset>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<ChargePreset>> create(Ref ref) {
+    return suggestedCharges(ref);
+  }
+}
+
+String _$suggestedChargesHash() => r'da53734b388c3817e5af729466f3b423baa39e61';

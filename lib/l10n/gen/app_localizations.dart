@@ -903,6 +903,288 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New meter'**
   String get meterReplaceNew;
+
+  /// Tariffs screen and its entry in More.
+  ///
+  /// In en, this message translates to:
+  /// **'Tariffs'**
+  String get tariffsTitle;
+
+  /// Subtitle of the Tariffs entry in More.
+  ///
+  /// In en, this message translates to:
+  /// **'Prices and regular payments'**
+  String get tariffsSubtitle;
+
+  /// Tariffs screen with no charges.
+  ///
+  /// In en, this message translates to:
+  /// **'No charges yet'**
+  String get tariffsEmptyTitle;
+
+  /// No description provided for @tariffsEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add what you pay every month: utilities by meter, rent, heating and other fees. Tap a suggestion to start.'**
+  String get tariffsEmptyBody;
+
+  /// Section of one-tap charge suggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggested'**
+  String get tariffsSuggested;
+
+  /// No description provided for @chargeAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add charge'**
+  String get chargeAdd;
+
+  /// No description provided for @chargeAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New charge'**
+  String get chargeAddTitle;
+
+  /// No description provided for @chargeEditTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit charge'**
+  String get chargeEditTitle;
+
+  /// Charge kind field.
+  ///
+  /// In en, this message translates to:
+  /// **'How it’s calculated'**
+  String get chargeKind;
+
+  /// No description provided for @chargeKindLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'The calculation can’t be changed after saving. Delete the charge and add a new one instead.'**
+  String get chargeKindLocked;
+
+  /// No description provided for @chargeKindPerUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'By meter'**
+  String get chargeKindPerUnit;
+
+  /// No description provided for @chargeKindPerArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Per m² of area'**
+  String get chargeKindPerArea;
+
+  /// No description provided for @chargeKindFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed monthly amount'**
+  String get chargeKindFixed;
+
+  /// No description provided for @chargeKindPerPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Per resident'**
+  String get chargeKindPerPerson;
+
+  /// No description provided for @chargeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get chargeTitle;
+
+  /// No description provided for @chargeTitleRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a name'**
+  String get chargeTitleRequired;
+
+  /// Default title of a day-zone charge.
+  ///
+  /// In en, this message translates to:
+  /// **'{meter}, day'**
+  String chargeTitleDay(String meter);
+
+  /// Default title of a night-zone charge.
+  ///
+  /// In en, this message translates to:
+  /// **'{meter}, night'**
+  String chargeTitleNight(String meter);
+
+  /// No description provided for @chargeMeter.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter'**
+  String get chargeMeter;
+
+  /// No description provided for @chargeMeterRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'No meters yet. Add one on the Meters tab first.'**
+  String get chargeMeterRequired;
+
+  /// Day/night zone billed by a charge.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone'**
+  String get chargeZone;
+
+  /// Both zones at one price.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get chargeZoneAny;
+
+  /// No description provided for @chargeZoneDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get chargeZoneDay;
+
+  /// No description provided for @chargeZoneNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Night'**
+  String get chargeZoneNight;
+
+  /// No description provided for @chargePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get chargePrice;
+
+  /// No description provided for @chargePriceInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a price with up to {digits} decimal places'**
+  String chargePriceInvalid(int digits);
+
+  /// No description provided for @chargeValidFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Price applies from'**
+  String get chargeValidFrom;
+
+  /// No description provided for @chargeAllYear.
+  ///
+  /// In en, this message translates to:
+  /// **'All year'**
+  String get chargeAllYear;
+
+  /// No description provided for @chargeSeasonHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn off to bill only in some months, like heating.'**
+  String get chargeSeasonHelper;
+
+  /// No description provided for @chargeMonthsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick at least one month'**
+  String get chargeMonthsRequired;
+
+  /// No description provided for @chargeAreaMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the area in the property settings so this charge can be calculated.'**
+  String get chargeAreaMissing;
+
+  /// No description provided for @chargeRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Price history'**
+  String get chargeRates;
+
+  /// No description provided for @chargeRateAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'New price'**
+  String get chargeRateAdd;
+
+  /// Start date of a price.
+  ///
+  /// In en, this message translates to:
+  /// **'since {date}'**
+  String chargeRateSince(String date);
+
+  /// The price in effect today.
+  ///
+  /// In en, this message translates to:
+  /// **'current'**
+  String get chargeRateCurrent;
+
+  /// A price that starts later.
+  ///
+  /// In en, this message translates to:
+  /// **'upcoming'**
+  String get chargeRateUpcoming;
+
+  /// No description provided for @chargeRateDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this price?'**
+  String get chargeRateDeleteTitle;
+
+  /// No description provided for @chargeDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete “{charge}”?'**
+  String chargeDeleteTitle(String charge);
+
+  /// No description provided for @chargeDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed months keep their amounts.'**
+  String get chargeDeleteBody;
+
+  /// No description provided for @chargePresetRent.
+  ///
+  /// In en, this message translates to:
+  /// **'Rent'**
+  String get chargePresetRent;
+
+  /// No description provided for @chargePresetHeating.
+  ///
+  /// In en, this message translates to:
+  /// **'Heating'**
+  String get chargePresetHeating;
+
+  /// No description provided for @chargePresetMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Building maintenance'**
+  String get chargePresetMaintenance;
+
+  /// No description provided for @chargePresetGasDistribution.
+  ///
+  /// In en, this message translates to:
+  /// **'Gas distribution'**
+  String get chargePresetGasDistribution;
+
+  /// No description provided for @chargePresetGarbage.
+  ///
+  /// In en, this message translates to:
+  /// **'Waste collection'**
+  String get chargePresetGarbage;
+
+  /// No description provided for @chargePresetInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'Internet'**
+  String get chargePresetInternet;
+
+  /// Price per month, as in ₴/month.
+  ///
+  /// In en, this message translates to:
+  /// **'month'**
+  String get unitMonth;
+
+  /// Price per resident, as in ₴/person.
+  ///
+  /// In en, this message translates to:
+  /// **'person'**
+  String get unitPerson;
 }
 
 class _AppLocalizationsDelegate

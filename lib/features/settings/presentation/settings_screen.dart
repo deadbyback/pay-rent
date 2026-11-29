@@ -8,7 +8,7 @@ import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
-/// The More tab. Tariffs, reminders and backup join it later in stage 1.
+/// The More tab. Reminders and backup join it later in stage 1.
 class SettingsScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -31,6 +31,13 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push(
               property == null ? AppRoutes.onboarding : AppRoutes.property,
             ),
+          ),
+          ListTile(
+            key: const Key('settings.tariffs'),
+            leading: const Icon(Symbols.receipt_long_rounded),
+            title: Text(l10n.tariffsTitle),
+            subtitle: Text(l10n.tariffsSubtitle),
+            onTap: () => context.push(AppRoutes.tariffs),
           ),
           const Divider(),
           ListTile(

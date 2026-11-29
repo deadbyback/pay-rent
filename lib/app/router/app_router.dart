@@ -12,6 +12,8 @@ import 'package:pay_rent/features/readings/presentation/meter_detail_screen.dart
 import 'package:pay_rent/features/readings/presentation/reading_form_screen.dart';
 import 'package:pay_rent/features/readings/presentation/replace_meter_screen.dart';
 import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
+import 'package:pay_rent/features/tariffs/presentation/charge_form_screen.dart';
+import 'package:pay_rent/features/tariffs/presentation/tariffs_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 export 'package:pay_rent/app/router/app_routes.dart';
@@ -115,6 +117,22 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.property,
         builder: (context, state) => const PropertyScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.tariffs,
+        builder: (context, state) => const TariffsScreen(),
+        routes: [
+          GoRoute(
+            path: 'new',
+            builder: (context, state) =>
+                ChargeFormScreen(presetId: state.uri.queryParameters['preset']),
+          ),
+          GoRoute(
+            path: ':id',
+            builder: (context, state) =>
+                ChargeFormScreen(chargeId: state.pathParameters['id']),
+          ),
+        ],
       ),
     ],
   );
