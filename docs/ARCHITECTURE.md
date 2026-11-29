@@ -1,6 +1,6 @@
 # Pay Rent — Архитектура
 
-Версия: 0.1 (черновик) · Дата: 2026-11-29
+Версия: 0.2 · Дата: 2026-11-29 · Уточнено по итогам этапа 0
 
 ## 1. Обзор
 
@@ -29,7 +29,7 @@ Local-first мобильное приложение на Flutter. На этап�
 
 | Задача | Решение |
 |---|---|
-| Фреймворк | Flutter (stable), Dart 3 |
+| Фреймворк | Flutter 3.50 (stable), Dart 3.14; виджеты Material из пакета `material_ui` (замена `package:flutter/material.dart`) |
 | Состояние и DI | Riverpod (riverpod_generator) |
 | Навигация | go_router |
 | Локальная БД | Drift (SQLite), миграции через schema versions |
@@ -43,7 +43,9 @@ Local-first мобильное приложение на Flutter. На этап�
 | Локализация | flutter_localizations + ARB (en, uk, ru) |
 | ID | uuid (v7) |
 | Тесты | flutter_test, mocktail, drift in-memory |
-| Линт | very_good_analysis или flutter_lints (строгий) |
+| Линт | very_good_analysis (без `public_member_api_docs`), `flutter analyze --fatal-infos` в CI |
+| Настройки устройства | shared_preferences (`SharedPreferencesWithCache`): язык, тема |
+| Иконки | material_symbols_icons (Rounded) |
 
 ## 3. Структура проекта
 
@@ -51,31 +53,43 @@ Local-first мобильное приложение на Flutter. На этап�
 
 ```
 lib/
-  app/                 # MaterialApp, роутер, тема, локализация
+  main.dart            # только вызов bootstrap()
+  app/                 # bootstrap, PayRentApp, роутер, оболочка с NavigationBar, тема
   core/
-    db/                # Drift: database.dart, таблицы, миграции
-    money/             # Money (копейки), форматирование
-    ids/               # генерация UUID v7
-    files/             # хранение фото, хеширование
-    notifications/
+    db/                # Drift: app_database.dart, tables/, миграции
+    money/             # Money (копейки), MoneyFormat
+    ids/               # IdGenerator (UUID v7)
+    time/              # Clock (внедряемое время, UTC)
+    preferences/       # SharedPreferences-провайдер
+    widgets/           # общие виджеты (EmptyState)
+    files/             # [этап 1] хранение фото, хеширование
+    notifications/     # [этап 1]
   features/
     properties/
-      domain/          # сущности, интерфейсы репозиториев
-      data/            # реализации на Drift, DAO, мапперы
-      presentation/    # экраны, виджеты, провайдеры
+      domain/          # сущности (freezed), интерфейсы репозиториев; чистый Dart
+      data/            # реализации на Drift, мапперы row ↔ entity, провайдеры
+      presentation/    # экраны, виджеты, провайдеры состояния
     meters/
-    readings/
-    tariffs/
-    statements/        # расчёт и закрытие смет
-    export/            # PDF, PNG
-    ocr/
-    reminders/
-    backup/
-  l10n/                # app_en.arb, app_uk.arb, app_ru.arb
-test/                  # зеркалит lib/
+    month/             # вкладка Month
+    bills/             # вкладка Bills
+    settings/          # вкладка More: язык, тема
+    readings/ tariffs/ statements/ export/ ocr/ reminders/ backup/   # следующие этапы
+  l10n/
+    arb/               # app_en.arb (источник), app_uk.arb, app_ru.arb
+    gen/               # сгенерированный AppLocalizations
+test/                  # зеркалит lib/; helpers/ с фейками и in-memory БД
+drift_schemas/         # снимки схемы БД по версиям для тестов миграций
 ```
 
 Правила зависимостей: `presentation → domain ← data`. Domain не импортирует Flutter и Drift. Фичи общаются через domain-интерфейсы.
+
+Соглашения каркаса (этап 0):
+- **DI через Riverpod с кодогенерацией** (`@riverpod`). Репозитории — `keepAlive`-провайдеры, возвращающие интерфейс; в тестах подменяются через `overrides`.
+- **Таблицы Drift хранят enum как TEXT** со стабильным именем (`cold_water`), маппинг в enum домена — в `data/*_mapper.dart`. Таблицы не зависят от домена.
+- **Время** берётся только из `Clock` (UTC), id — из `IdGenerator`; так репозитории детерминированно тестируются.
+- **Даты в SQLite — ISO-8601 TEXT** (`store_date_time_values_as_text`), с миллисекундами — удобно для курсора синхронизации.
+- **Сгенерированный код коммитится** (`*.g.dart`, `*.freezed.dart`, `lib/l10n/gen/`); CI перегенерирует и падает, если есть расхождение.
+- **Миграции**: `dart run drift_dev make-migrations` сохраняет снимок схемы в `drift_schemas/` и генерирует тесты переходов между версиями.
 
 ## 4. Модель данных
 
@@ -84,7 +98,7 @@ test/                  # зеркалит lib/
 ```
 Property        id, name, address, area_m2, residents, role(own|tenant|landlord), currency
 Meter           id, property_id, type(cold_water|hot_water|electricity|gas|heat),
-                unit, serial, digits, installed_at, initial_value, replaced_by_id
+                unit, serial, digits, fraction_digits, installed_at, initial_value, replaced_by_id
 MeterScheme     id, meter_id, scheme(single|day_night), valid_from      -- смена схемы электроэнергии
 Reading         id, meter_id, taken_at, value, value_night?, source(manual|ocr|ocr_edited),
                 photo_id?, note
