@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pay_rent/app/app.dart';
 import 'package:pay_rent/core/db/app_database.dart';
@@ -39,6 +40,7 @@ extension PumpApp on WidgetTester {
     Map<String, String> preferences = const {},
     Property? property,
     AppDatabase? database,
+    List<Override> overrides = const [],
   }) async {
     final prefs = await createTestPreferences(preferences);
     await pumpWidget(
@@ -52,6 +54,7 @@ extension PumpApp on WidgetTester {
             currentPropertyProvider.overrideWith(
               (ref) => Stream.value(property),
             ),
+          ...overrides,
         ],
         child: const PayRentApp(),
       ),

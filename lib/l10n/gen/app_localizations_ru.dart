@@ -321,4 +321,150 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get done => 'Готово';
+
+  @override
+  String get readingSourceManual => 'Введено';
+
+  @override
+  String get readingSourceOcr => 'Распознано';
+
+  @override
+  String get readingSourceOcrEdited => 'Исправлено';
+
+  @override
+  String get readingDateBeforeStart =>
+      'Это раньше начального показания счётчика';
+
+  @override
+  String get readingDateInFuture => 'Дата не может быть в будущем';
+
+  @override
+  String get readingDateDuplicate =>
+      'На этот день уже есть показание. Измените его.';
+
+  @override
+  String readingBelowPrevious(String value) {
+    return 'Это меньше предыдущего показания $value. Проверьте цифры или замените счётчик.';
+  }
+
+  @override
+  String readingAboveNext(String value) {
+    return 'Это больше следующего показания $value. Проверьте цифры.';
+  }
+
+  @override
+  String get readingDeleteTitle => 'Удалить это показание?';
+
+  @override
+  String get readingDeleteBody =>
+      'Расход пересчитается по соседним показаниям.';
+
+  @override
+  String readingPrevious(String value, String date) {
+    return 'Предыдущее: $value, $date';
+  }
+
+  @override
+  String readingUsage(String usage) {
+    return 'Расход: $usage';
+  }
+
+  @override
+  String readingAnomaly(int factor) {
+    return 'Это больше чем в $factor раза выше обычного расхода. Проверьте цифры перед сохранением.';
+  }
+
+  @override
+  String get readingValue => 'Показание';
+
+  @override
+  String get readingValueDay => 'Показание «день»';
+
+  @override
+  String get readingValueNight => 'Показание «ночь»';
+
+  @override
+  String get readingDate => 'Дата';
+
+  @override
+  String get readingPhoto => 'Фото';
+
+  @override
+  String get readingPhotoTake => 'Сделать фото';
+
+  @override
+  String get readingPhotoPick => 'Из галереи';
+
+  @override
+  String get readingPhotoRemove => 'Убрать';
+
+  @override
+  String get readingNote => 'Заметка';
+
+  @override
+  String get readingAdd => 'Добавить показание';
+
+  @override
+  String get readingLatest => 'Последнее показание';
+
+  @override
+  String get readingLatestDay => 'Последнее показание, день';
+
+  @override
+  String get readingLatestNight => 'Последнее показание, ночь';
+
+  @override
+  String get meterReplace => 'Заменить счётчик';
+
+  @override
+  String get meterUsageTitle => 'Расход';
+
+  @override
+  String get meterHistoryTitle => 'История';
+
+  @override
+  String get meterPrevious => 'Предыдущий счётчик';
+
+  @override
+  String meterStartedOn(String date) {
+    return 'Начало: $date';
+  }
+
+  @override
+  String meterLastReadOn(String date) {
+    return 'Последнее показание: $date';
+  }
+
+  @override
+  String get meterReplacedNote =>
+      'Этот счётчик заменён. Его история сохранена для прошлых счетов.';
+
+  @override
+  String meterReplaceTitle(String meter) {
+    return 'Замена: $meter';
+  }
+
+  @override
+  String get meterReplaceBody =>
+      'Старый счётчик сохраняет историю. Новый начинает со своего показания, поэтому замена не даст отрицательного расхода.';
+
+  @override
+  String get meterReplaceDate => 'Дата замены';
+
+  @override
+  String get meterReplaceDateTooEarly =>
+      'У старого счётчика есть показания после этой даты';
+
+  @override
+  String get meterReplaceOld => 'Старый счётчик';
+
+  @override
+  String get meterReplaceFinal => 'Последнее показание';
+
+  @override
+  String get meterReplaceFinalHelper =>
+      'Необязательно. Учитывается в счёте за месяц.';
+
+  @override
+  String get meterReplaceNew => 'Новый счётчик';
 }

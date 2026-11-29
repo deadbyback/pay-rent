@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/core/numbers/decimal_input.dart';
 import 'package:pay_rent/core/time/calendar_date.dart';
@@ -229,7 +230,8 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
     );
     if (confirmed != true || !mounted) return;
     await ref.read(meterRepositoryProvider).delete(meter.id);
-    if (mounted) context.pop();
+    // The meter's own screen is gone too: back to the list.
+    if (mounted) context.go(AppRoutes.meters);
   }
 
   @override

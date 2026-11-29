@@ -15,6 +15,7 @@ class DateFormField extends StatelessWidget {
     required this.firstDate,
     required this.lastDate,
     this.helperText,
+    this.errorText,
     super.key,
   });
 
@@ -24,6 +25,7 @@ class DateFormField extends StatelessWidget {
   final DateTime firstDate;
   final DateTime lastDate;
   final String? helperText;
+  final String? errorText;
 
   @override
   Widget build(BuildContext context) {
@@ -35,6 +37,9 @@ class DateFormField extends StatelessWidget {
         decoration: InputDecoration(
           labelText: label,
           helperText: helperText,
+          errorText: errorText,
+          helperMaxLines: 2,
+          errorMaxLines: 2,
           suffixIcon: const Icon(Symbols.calendar_today_rounded),
         ),
         child: Text(DateFormat.yMMMd(locale).format(value)),

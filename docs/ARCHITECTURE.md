@@ -102,9 +102,10 @@ Meter           id, property_id, type(cold_water|hot_water|electricity|gas|heat)
                 initial_value_night?, replaced_by_id
 MeterScheme     id, meter_id, scheme(single|day_night), valid_from      -- смена схемы электроэнергии;
                 первая запись действует с установки, setScheme(дата) заменяет всё начиная с даты
-Reading         id, meter_id, taken_at, value, value_night?, source(manual|ocr|ocr_edited),
+Reading         id, meter_id, taken_at(день, одно показание в день), value, value_night?,
+                source(manual|ocr|ocr_edited),
                 photo_id?, note
-Photo           id, path, sha256, taken_at, width, height
+Photo           id, path, sha256, taken_at                         -- path относительно каталога фото
 Charge          id, property_id, kind(per_unit|per_area|fixed|per_person),
                 meter_id?, zone(day|night|any), title, active_months(bitmask)
 TariffRate      id, charge_id, price_minor, valid_from                  -- история цен
