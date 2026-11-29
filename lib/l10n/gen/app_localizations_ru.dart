@@ -141,12 +141,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Отметьте свои счётчики и введите, что они показывают сегодня. Серийные номера можно добавить позже.';
 
   @override
-  String get monthNoReadingsTitle => 'Показаний пока нет';
-
-  @override
-  String get monthNoReadingsBody => 'Здесь появятся показания и счёт за месяц.';
-
-  @override
   String get metersNoPlaceBody => 'Сначала добавьте жильё, затем его счётчики.';
 
   @override
@@ -623,4 +617,132 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get unitPerson => 'чел.';
+
+  @override
+  String get statementStatusDraft => 'Черновик';
+
+  @override
+  String get statementStatusClosed => 'Закрыт';
+
+  @override
+  String get statementStatusPaid => 'Оплачен';
+
+  @override
+  String get statementTotal => 'Итого';
+
+  @override
+  String get statementEstimate => 'Ориентировочно';
+
+  @override
+  String statementLinesMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Не хватает данных для $count строки',
+      many: 'Не хватает данных для $count строк',
+      few: 'Не хватает данных для $count строк',
+      one: 'Не хватает данных для $count строки',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementClosedOn(String date) {
+    return 'Закрыт $date';
+  }
+
+  @override
+  String statementPaidOn(String amount, String date) {
+    return 'Оплачено $amount $date';
+  }
+
+  @override
+  String get statementMissingReading => 'Нет показания за этот месяц';
+
+  @override
+  String get statementMissingArea => 'Не указана площадь жилья';
+
+  @override
+  String get statementEnterReading => 'Внести';
+
+  @override
+  String get statementSetArea => 'Указать';
+
+  @override
+  String get statementNoCharges => 'Пока нечего начислять';
+
+  @override
+  String get statementNoChargesBody =>
+      'Добавьте тарифы, чтобы увидеть счёт за месяц.';
+
+  @override
+  String get statementAdjustHint =>
+      'Нажмите на строку, чтобы скорректировать её, например после перерасчёта или для скидки.';
+
+  @override
+  String statementAdjustment(String amount) {
+    return 'Корректировка $amount';
+  }
+
+  @override
+  String statementAdjustTitle(String line) {
+    return 'Корректировка: «$line»';
+  }
+
+  @override
+  String get statementAdjustAmount => 'Сумма к счёту';
+
+  @override
+  String get statementAdjustAmountHelper =>
+      'Минус для скидки или возврата. Пустое поле убирает корректировку.';
+
+  @override
+  String get statementAdjustComment => 'Комментарий';
+
+  @override
+  String get statementAmountInvalid =>
+      'Укажите сумму, до 2 знаков после запятой';
+
+  @override
+  String get statementClose => 'Закрыть месяц';
+
+  @override
+  String statementCloseTitle(String period) {
+    return 'Закрыть $period?';
+  }
+
+  @override
+  String get statementCloseBody =>
+      'Счёт будет зафиксирован: дальнейшие изменения показаний и тарифов его не изменят. Его можно открыть снова.';
+
+  @override
+  String get statementCloseBlocked =>
+      'Заполните строки без данных, чтобы закрыть месяц.';
+
+  @override
+  String get statementReopen => 'Открыть снова';
+
+  @override
+  String get statementMarkPaid => 'Отметить оплаченным';
+
+  @override
+  String get statementMarkUnpaid => 'Снять отметку оплаты';
+
+  @override
+  String get statementPaidDate => 'Дата оплаты';
+
+  @override
+  String get statementPaidAmount => 'Оплаченная сумма';
+
+  @override
+  String get monthOpenBill => 'Открыть счёт';
+
+  @override
+  String get monthPrevious => 'Предыдущий месяц';
+
+  @override
+  String get monthNext => 'Следующий месяц';
+
+  @override
+  String get monthReadingsDue => 'Нужно внести показания';
 }

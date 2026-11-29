@@ -141,13 +141,6 @@ class AppLocalizationsUk extends AppLocalizations {
       'Позначте свої лічильники й введіть, що вони показують сьогодні. Серійні номери можна додати пізніше.';
 
   @override
-  String get monthNoReadingsTitle => 'Показань ще немає';
-
-  @override
-  String get monthNoReadingsBody =>
-      'Тут з\'являться показання й рахунок за місяць.';
-
-  @override
   String get metersNoPlaceBody =>
       'Спершу додайте житло, потім його лічильники.';
 
@@ -625,4 +618,131 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get unitPerson => 'особу';
+
+  @override
+  String get statementStatusDraft => 'Чернетка';
+
+  @override
+  String get statementStatusClosed => 'Закрито';
+
+  @override
+  String get statementStatusPaid => 'Оплачено';
+
+  @override
+  String get statementTotal => 'Разом';
+
+  @override
+  String get statementEstimate => 'Орієнтовно';
+
+  @override
+  String statementLinesMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Ще бракує даних для $count рядка',
+      many: 'Ще бракує даних для $count рядків',
+      few: 'Ще бракує даних для $count рядків',
+      one: 'Ще бракує даних для $count рядка',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementClosedOn(String date) {
+    return 'Закрито $date';
+  }
+
+  @override
+  String statementPaidOn(String amount, String date) {
+    return 'Сплачено $amount $date';
+  }
+
+  @override
+  String get statementMissingReading => 'Немає показання за цей місяць';
+
+  @override
+  String get statementMissingArea => 'Не вказано площу житла';
+
+  @override
+  String get statementEnterReading => 'Внести';
+
+  @override
+  String get statementSetArea => 'Вказати';
+
+  @override
+  String get statementNoCharges => 'Поки нічого нараховувати';
+
+  @override
+  String get statementNoChargesBody =>
+      'Додайте тарифи, щоб побачити рахунок за місяць.';
+
+  @override
+  String get statementAdjustHint =>
+      'Торкніться рядка, щоб скоригувати його, наприклад після перерахунку чи для знижки.';
+
+  @override
+  String statementAdjustment(String amount) {
+    return 'Коригування $amount';
+  }
+
+  @override
+  String statementAdjustTitle(String line) {
+    return 'Коригування: «$line»';
+  }
+
+  @override
+  String get statementAdjustAmount => 'Сума до рахунку';
+
+  @override
+  String get statementAdjustAmountHelper =>
+      'Мінус для знижки чи повернення. Порожнє поле прибирає коригування.';
+
+  @override
+  String get statementAdjustComment => 'Коментар';
+
+  @override
+  String get statementAmountInvalid => 'Вкажіть суму, до 2 знаків після коми';
+
+  @override
+  String get statementClose => 'Закрити місяць';
+
+  @override
+  String statementCloseTitle(String period) {
+    return 'Закрити $period?';
+  }
+
+  @override
+  String get statementCloseBody =>
+      'Рахунок буде зафіксовано: подальші зміни показань і тарифів його не змінять. Його можна відкрити знову.';
+
+  @override
+  String get statementCloseBlocked =>
+      'Заповніть рядки без даних, щоб закрити місяць.';
+
+  @override
+  String get statementReopen => 'Відкрити знову';
+
+  @override
+  String get statementMarkPaid => 'Позначити оплаченим';
+
+  @override
+  String get statementMarkUnpaid => 'Зняти позначку оплати';
+
+  @override
+  String get statementPaidDate => 'Дата оплати';
+
+  @override
+  String get statementPaidAmount => 'Сплачена сума';
+
+  @override
+  String get monthOpenBill => 'Відкрити рахунок';
+
+  @override
+  String get monthPrevious => 'Попередній місяць';
+
+  @override
+  String get monthNext => 'Наступний місяць';
+
+  @override
+  String get monthReadingsDue => 'Треба внести показання';
 }

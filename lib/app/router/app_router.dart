@@ -2,7 +2,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/shell/app_shell.dart';
-import 'package:pay_rent/features/bills/presentation/bills_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meter_form_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meters_screen.dart';
 import 'package:pay_rent/features/month/presentation/month_screen.dart';
@@ -12,6 +11,8 @@ import 'package:pay_rent/features/readings/presentation/meter_detail_screen.dart
 import 'package:pay_rent/features/readings/presentation/reading_form_screen.dart';
 import 'package:pay_rent/features/readings/presentation/replace_meter_screen.dart';
 import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
+import 'package:pay_rent/features/statements/presentation/bill_screen.dart';
+import 'package:pay_rent/features/statements/presentation/bills_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/charge_form_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/tariffs_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -97,6 +98,14 @@ GoRouter appRouter(Ref ref) {
               GoRoute(
                 path: AppRoutes.bills,
                 builder: (context, state) => const BillsScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':period',
+                    parentNavigatorKey: rootKey,
+                    builder: (context, state) =>
+                        BillScreen(periodKey: state.pathParameters['period']!),
+                  ),
+                ],
               ),
             ],
           ),

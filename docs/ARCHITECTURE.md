@@ -111,8 +111,10 @@ Charge          id, property_id, kind(per_unit|per_area|fixed|per_person),
 TariffRate      id, charge_id, price, valid_from                        -- история цен; price — Decimal TEXT
 Statement       id, property_id, period(YYYY-MM), status(draft|closed|paid),
                 total_minor, closed_at, paid_at, paid_minor
-StatementLine   id, statement_id, charge_id, title, quantity, unit_price_minor,
-                amount_minor, prev_reading_id?, curr_reading_id?, adjustment_minor, comment
+StatementLine   id, statement_id, charge_id, position, title, kind, unit, meter_id?,
+                quantity?, unit_price?, amount_minor?, prev_value?, curr_value?,
+                prev_reading_id?, curr_reading_id?, adjustment_minor, comment?
+                -- в черновике хранится только корректировка, при закрытии — полный снимок
 Reminder        id, property_id, type(readings|payment), day_of_month, time, enabled
 ```
 
@@ -125,18 +127,20 @@ Reminder        id, property_id, type(readings|payment), day_of_month, time, ena
 
 ## 5. Расчёт сметы
 
-`StatementCalculator` — чистая функция в domain:
+`calculateStatement` — чистая функция в domain (`features/statements/domain`):
 
 ```
-input:  property, period, meters + readings, charges + rates
-output: List<StatementLine>, total
+input:  property, period, meters, readings by meter, charges, adjustments
+output: List<StatementLine>
 ```
 
-1. Для каждого счётчика найти показание на конец периода и предыдущее закрытое (учесть замену счётчика).
-2. Расход = текущее − предыдущее (для day_night — по зонам).
-3. Для каждого начисления выбрать действующий тариф и посчитать сумму по виду: per_unit, per_area, fixed, per_person.
-4. Учесть сезонность (`active_months`).
-5. Округление до копейки построчно (банковское — обсудить), итог — сумма строк.
+1. Черновик не хранится: он считается заново при каждом изменении показаний и тарифов. Строка `statements` появляется, когда у месяца есть корректировка или он закрыт.
+2. Расход по начислению за единицу — сумма расхода показаний, снятых в этом месяце, от предыдущего показания (или начального значения счётчика). Нет показания в месяце — строка без суммы, месяц нельзя закрыть.
+3. Замена счётчика: начисление указывает на новый счётчик, к расходу добавляется последний расход старого. В прошлых месяцах считается счётчик, который тогда работал.
+4. День/ночь — по зонам, `any` — сумма зон.
+5. Тариф — действующий на последний день месяца; начисление, у которого первая цена начинается позже, в месяц не входит. Сезонность — `active_months`.
+6. per_area × площадь, per_person × жильцы, fixed × 1.
+7. Сумма строки округляется до копейки один раз (половина — от нуля), итог — сумма строк с корректировками.
 
 Покрывается unit-тестами с табличными кейсами.
 

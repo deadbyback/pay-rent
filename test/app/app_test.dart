@@ -1,11 +1,14 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/settings/data/shared_prefs_settings_repository.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 
+import '../helpers/fakes.dart';
 import '../helpers/pump_app.dart';
+import '../helpers/test_database.dart';
 
 void main() {
   group('first launch shows the empty place screen', () {
@@ -28,13 +31,14 @@ void main() {
   });
 
   testWidgets('shows the property name once a property exists', (tester) async {
-    await tester.pumpApp(
-      property: const Property(
-        id: 'p1',
-        name: 'Kyiv flat',
-        role: PropertyRole.tenant,
-      ),
-    );
+    final db = createTestDatabase();
+    addTearDown(db.close);
+    await DriftPropertyRepository(
+      db,
+      SequentialIdGenerator(),
+      FakeClock(testNow),
+    ).create(const PropertyDraft(name: 'Kyiv flat', role: PropertyRole.tenant));
+    await tester.pumpApp(database: db);
 
     expect(find.text('Kyiv flat'), findsOneWidget);
     expect(find.text('No place yet'), findsNothing);

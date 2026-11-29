@@ -141,13 +141,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Tick the meters you have and enter what they show today. Serial numbers can be added later.';
 
   @override
-  String get monthNoReadingsTitle => 'No readings yet';
-
-  @override
-  String get monthNoReadingsBody =>
-      'Readings and this month\'s bill will appear here.';
-
-  @override
   String get metersNoPlaceBody => 'Add your place first, then its meters.';
 
   @override
@@ -622,4 +615,130 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get unitPerson => 'person';
+
+  @override
+  String get statementStatusDraft => 'Draft';
+
+  @override
+  String get statementStatusClosed => 'Closed';
+
+  @override
+  String get statementStatusPaid => 'Paid';
+
+  @override
+  String get statementTotal => 'Total';
+
+  @override
+  String get statementEstimate => 'Estimated total';
+
+  @override
+  String statementLinesMissing(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count lines still need data',
+      one: '$count line still needs data',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String statementClosedOn(String date) {
+    return 'Closed on $date';
+  }
+
+  @override
+  String statementPaidOn(String amount, String date) {
+    return 'Paid $amount on $date';
+  }
+
+  @override
+  String get statementMissingReading => 'No reading this month';
+
+  @override
+  String get statementMissingArea => 'The area of the place is not set';
+
+  @override
+  String get statementEnterReading => 'Enter';
+
+  @override
+  String get statementSetArea => 'Set area';
+
+  @override
+  String get statementNoCharges => 'Nothing to bill yet';
+
+  @override
+  String get statementNoChargesBody =>
+      'Add tariffs to see the bill for the month.';
+
+  @override
+  String get statementAdjustHint =>
+      'Tap a line to adjust it, for example after a recalculation or for a discount.';
+
+  @override
+  String statementAdjustment(String amount) {
+    return 'Adjustment $amount';
+  }
+
+  @override
+  String statementAdjustTitle(String line) {
+    return 'Adjust “$line”';
+  }
+
+  @override
+  String get statementAdjustAmount => 'Amount to add';
+
+  @override
+  String get statementAdjustAmountHelper =>
+      'Use a minus for a discount or a refund. Empty removes the adjustment.';
+
+  @override
+  String get statementAdjustComment => 'Comment';
+
+  @override
+  String get statementAmountInvalid =>
+      'Enter an amount with up to 2 decimal places';
+
+  @override
+  String get statementClose => 'Close month';
+
+  @override
+  String statementCloseTitle(String period) {
+    return 'Close $period?';
+  }
+
+  @override
+  String get statementCloseBody =>
+      'The bill will be fixed: later changes to readings and tariffs won’t alter it. You can reopen it.';
+
+  @override
+  String get statementCloseBlocked =>
+      'Fill in the missing lines to close the month.';
+
+  @override
+  String get statementReopen => 'Reopen';
+
+  @override
+  String get statementMarkPaid => 'Mark as paid';
+
+  @override
+  String get statementMarkUnpaid => 'Mark as unpaid';
+
+  @override
+  String get statementPaidDate => 'Paid on';
+
+  @override
+  String get statementPaidAmount => 'Amount paid';
+
+  @override
+  String get monthOpenBill => 'Open bill';
+
+  @override
+  String get monthPrevious => 'Previous month';
+
+  @override
+  String get monthNext => 'Next month';
+
+  @override
+  String get monthReadingsDue => 'Readings to enter';
 }

@@ -346,18 +346,6 @@ abstract class AppLocalizations {
   /// **'Tick the meters you have and enter what they show today. Serial numbers can be added later.'**
   String get onboardingMetersBody;
 
-  /// Month tab when the property exists but has no readings.
-  ///
-  /// In en, this message translates to:
-  /// **'No readings yet'**
-  String get monthNoReadingsTitle;
-
-  /// Month tab hint.
-  ///
-  /// In en, this message translates to:
-  /// **'Readings and this month\'s bill will appear here.'**
-  String get monthNoReadingsBody;
-
   /// Meters tab when no property exists.
   ///
   /// In en, this message translates to:
@@ -1185,6 +1173,210 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'person'**
   String get unitPerson;
+
+  /// No description provided for @statementStatusDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get statementStatusDraft;
+
+  /// Status of a closed bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get statementStatusClosed;
+
+  /// Status of a paid bill.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get statementStatusPaid;
+
+  /// No description provided for @statementTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get statementTotal;
+
+  /// Total while some readings are missing.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated total'**
+  String get statementEstimate;
+
+  /// No description provided for @statementLinesMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} line still needs data} other{{count} lines still need data}}'**
+  String statementLinesMissing(int count);
+
+  /// No description provided for @statementClosedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed on {date}'**
+  String statementClosedOn(String date);
+
+  /// No description provided for @statementPaidOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid {amount} on {date}'**
+  String statementPaidOn(String amount, String date);
+
+  /// No description provided for @statementMissingReading.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading this month'**
+  String get statementMissingReading;
+
+  /// No description provided for @statementMissingArea.
+  ///
+  /// In en, this message translates to:
+  /// **'The area of the place is not set'**
+  String get statementMissingArea;
+
+  /// Button that opens the reading form.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter'**
+  String get statementEnterReading;
+
+  /// Button that opens the property settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Set area'**
+  String get statementSetArea;
+
+  /// No description provided for @statementNoCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to bill yet'**
+  String get statementNoCharges;
+
+  /// No description provided for @statementNoChargesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add tariffs to see the bill for the month.'**
+  String get statementNoChargesBody;
+
+  /// No description provided for @statementAdjustHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a line to adjust it, for example after a recalculation or for a discount.'**
+  String get statementAdjustHint;
+
+  /// No description provided for @statementAdjustment.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustment {amount}'**
+  String statementAdjustment(String amount);
+
+  /// No description provided for @statementAdjustTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust “{line}”'**
+  String statementAdjustTitle(String line);
+
+  /// No description provided for @statementAdjustAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount to add'**
+  String get statementAdjustAmount;
+
+  /// No description provided for @statementAdjustAmountHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a minus for a discount or a refund. Empty removes the adjustment.'**
+  String get statementAdjustAmountHelper;
+
+  /// No description provided for @statementAdjustComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment'**
+  String get statementAdjustComment;
+
+  /// No description provided for @statementAmountInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an amount with up to 2 decimal places'**
+  String get statementAmountInvalid;
+
+  /// No description provided for @statementClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Close month'**
+  String get statementClose;
+
+  /// No description provided for @statementCloseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Close {period}?'**
+  String statementCloseTitle(String period);
+
+  /// No description provided for @statementCloseBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The bill will be fixed: later changes to readings and tariffs won’t alter it. You can reopen it.'**
+  String get statementCloseBody;
+
+  /// No description provided for @statementCloseBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the missing lines to close the month.'**
+  String get statementCloseBlocked;
+
+  /// No description provided for @statementReopen.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen'**
+  String get statementReopen;
+
+  /// No description provided for @statementMarkPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get statementMarkPaid;
+
+  /// No description provided for @statementMarkUnpaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as unpaid'**
+  String get statementMarkUnpaid;
+
+  /// No description provided for @statementPaidDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid on'**
+  String get statementPaidDate;
+
+  /// No description provided for @statementPaidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount paid'**
+  String get statementPaidAmount;
+
+  /// No description provided for @monthOpenBill.
+  ///
+  /// In en, this message translates to:
+  /// **'Open bill'**
+  String get monthOpenBill;
+
+  /// No description provided for @monthPrevious.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous month'**
+  String get monthPrevious;
+
+  /// No description provided for @monthNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next month'**
+  String get monthNext;
+
+  /// No description provided for @monthReadingsDue.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings to enter'**
+  String get monthReadingsDue;
 }
 
 class _AppLocalizationsDelegate
