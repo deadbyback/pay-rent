@@ -10,7 +10,6 @@ dependencies:
   cupertino_ui: ^1.1.7
   decimal: ^3.2.7
   drift: ^2.35.4
-  drift_flutter: ^0.3.1
   flutter:
     sdk: flutter
   flutter_localizations:
@@ -21,6 +20,7 @@ dependencies:
   intl: ^0.20.3
   material_symbols_icons: ^4.2960.0
   material_ui: ^1.11.1
+  path: ^1.9.1
   path_provider: ^2.1.6
   riverpod_annotation: ^4.0.8
   shared_preferences: ^2.5.6

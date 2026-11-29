@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:drift/drift.dart';
-import 'package:drift_flutter/drift_flutter.dart';
+import 'package:drift/native.dart';
+import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:pay_rent/core/db/tables/meters.dart';
 import 'package:pay_rent/core/db/tables/properties.dart';
@@ -17,12 +20,13 @@ class AppDatabase extends _$AppDatabase {
 
   /// Opens the on-device database file.
   factory open() => AppDatabase(
-    driftDatabase(
-      name: 'pay_rent',
-      native: const DriftNativeOptions(
-        databaseDirectory: getApplicationSupportDirectory,
-      ),
-    ),
+    LazyDatabase(() async {
+      final directory = await getApplicationSupportDirectory();
+      // SQLite runs in a background isolate so queries never block the UI.
+      return NativeDatabase.createInBackground(
+        File(p.join(directory.path, 'pay_rent.sqlite')),
+      );
+    }),
   );
 
   @override
