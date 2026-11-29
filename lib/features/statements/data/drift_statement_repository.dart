@@ -292,34 +292,46 @@ class DriftStatementRepository implements StatementRepository {
   });
 
   @override
-  Future<void> markPaid(
+  Future<void> addPayment(
     String statementId, {
     required DateTime paidAt,
     required Money amount,
-  }) async {
-    final updated =
-        await (_db.update(_db.statements)..where(
-              (s) =>
-                  s.id.equals(statementId) &
-                  s.status.equals(StatementStatus.closed.dbName),
-            ))
-            .write(
-              StatementsCompanion(
-                status: Value(StatementStatus.paid.dbName),
-                paidAt: Value(paidAt),
-                paidMinor: Value(amount.minor),
-                updatedAt: Value(_clock.now()),
-              ),
-            );
-    if (updated == 0) throw StateError('Only a closed statement can be paid');
-  }
+  }) => _db.transaction(() async {
+    if (amount.isNegative || amount.isZero) {
+      throw ArgumentError.value(amount, 'amount', 'must be positive');
+    }
+    final row = await (_db.select(
+      _db.statements,
+    )..where((s) => s.id.equals(statementId))).getSingleOrNull();
+    if (row == null || row.status == StatementStatus.draft.dbName) {
+      throw StateError('Only a closed statement can be paid');
+    }
+    final paid = (row.paidMinor ?? 0) + amount.minor;
+    final latest = row.paidAt;
+    await (_db.update(
+      _db.statements,
+    )..where((s) => s.id.equals(statementId))).write(
+      StatementsCompanion(
+        status: Value(
+          paid >= (row.totalMinor ?? 0)
+              ? StatementStatus.paid.dbName
+              : StatementStatus.closed.dbName,
+        ),
+        paidAt: Value(
+          latest != null && latest.isAfter(paidAt) ? latest : paidAt,
+        ),
+        paidMinor: Value(paid),
+        updatedAt: Value(_clock.now()),
+      ),
+    );
+  });
 
   @override
-  Future<void> markUnpaid(String statementId) async {
+  Future<void> clearPayments(String statementId) async {
     await (_db.update(_db.statements)..where(
           (s) =>
               s.id.equals(statementId) &
-              s.status.equals(StatementStatus.paid.dbName),
+              s.status.equals(StatementStatus.draft.dbName).not(),
         ))
         .write(
           StatementsCompanion(

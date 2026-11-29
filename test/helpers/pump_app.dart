@@ -7,6 +7,7 @@ import 'package:pay_rent/core/preferences/shared_preferences_provider.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
+import 'package:pay_rent/features/reminders/data/notification_service.dart';
 import 'package:pay_rent/features/settings/data/shared_prefs_settings_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -41,6 +42,7 @@ extension PumpApp on WidgetTester {
     Property? property,
     AppDatabase? database,
     List<Override> overrides = const [],
+    NotificationService? notifications,
   }) async {
     final prefs = await createTestPreferences(preferences);
     await pumpWidget(
@@ -48,6 +50,9 @@ extension PumpApp on WidgetTester {
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
           clockProvider.overrideWithValue(FakeClock(testNow)),
+          notificationServiceProvider.overrideWithValue(
+            notifications ?? FakeNotificationService(),
+          ),
           if (database != null)
             appDatabaseProvider.overrideWithValue(database)
           else

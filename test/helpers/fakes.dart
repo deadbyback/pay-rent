@@ -1,5 +1,6 @@
 import 'package:pay_rent/core/ids/id_generator.dart';
 import 'package:pay_rent/core/time/clock.dart';
+import 'package:pay_rent/features/reminders/data/notification_service.dart';
 
 /// The moment tests run at, unless they set their own.
 final testNow = DateTime.utc(2026, 11, 29, 10);
@@ -18,4 +19,34 @@ class SequentialIdGenerator implements IdGenerator {
 
   @override
   String newId() => 'id-${_next++}';
+}
+
+/// Records what the app schedules instead of calling the plugin.
+class FakeNotificationService implements NotificationService {
+  final scheduled = <List<NotificationRequest>>[];
+  bool permissionGranted = true;
+  int permissionRequests = 0;
+  void Function(String route)? onTap;
+  String? launch;
+
+  List<NotificationRequest> get latest => scheduled.lastOrNull ?? const [];
+
+  @override
+  Future<void> init({required void Function(String route) onTap}) async {
+    this.onTap = onTap;
+  }
+
+  @override
+  Future<String?> launchRoute() async => launch;
+
+  @override
+  Future<bool> requestPermission() async {
+    permissionRequests++;
+    return permissionGranted;
+  }
+
+  @override
+  Future<void> replaceAll(List<NotificationRequest> requests) async {
+    scheduled.add(requests);
+  }
 }

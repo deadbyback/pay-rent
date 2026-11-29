@@ -648,11 +648,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String statementPaidOn(String amount, String date) {
-    return 'Paid $amount on $date';
-  }
-
-  @override
   String get statementMissingReading => 'No reading this month';
 
   @override
@@ -719,10 +714,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statementReopen => 'Reopen';
 
   @override
-  String get statementMarkPaid => 'Mark as paid';
-
-  @override
-  String get statementMarkUnpaid => 'Mark as unpaid';
+  String get statementMarkUnpaid => 'Clear payments';
 
   @override
   String get statementPaidDate => 'Paid on';
@@ -741,4 +733,155 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get monthReadingsDue => 'Readings to enter';
+
+  @override
+  String get remindersTitle => 'Reminders';
+
+  @override
+  String get remindersSubtitle => 'Meter readings and payment';
+
+  @override
+  String get reminderReadings => 'Read the meters';
+
+  @override
+  String get reminderReadingsBody =>
+      'On the chosen day, and on the last day of the month if a reading is still missing.';
+
+  @override
+  String get reminderPayment => 'Pay the bill';
+
+  @override
+  String get reminderPaymentBody =>
+      'Two days before the due day, on it, and once the day after if the bill isn’t paid in full.';
+
+  @override
+  String get reminderDay => 'Day of the month';
+
+  @override
+  String get reminderDueDay => 'Due day of the next month';
+
+  @override
+  String get reminderTime => 'Time';
+
+  @override
+  String get remindersQuietHours =>
+      'No notifications from 22:00 to 8:00, and at most one a day.';
+
+  @override
+  String get remindersPermissionDenied =>
+      'Notifications are off for Pay Rent. Turn them on in Android settings.';
+
+  @override
+  String get notificationChannelReadings => 'Meter readings';
+
+  @override
+  String get notificationChannelPayments => 'Payments';
+
+  @override
+  String get notifyReadingsDueTitle => 'Time to read your meters';
+
+  @override
+  String notifyReadingsDueBody(String month, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count meters',
+      one: '$count meter',
+    );
+    return '$month: $_temp0 to read';
+  }
+
+  @override
+  String notifyReadingMissingTitle(String meter) {
+    return '$meter reading is still missing';
+  }
+
+  @override
+  String notifyReadingsMissingTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count readings are still missing',
+      one: '$count reading is still missing',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifyReadingsMissingBody => 'Enter them to close the month.';
+
+  @override
+  String notifyPaymentTitle(String month, String amount) {
+    return '$month bill: $amount';
+  }
+
+  @override
+  String notifyPaymentDueOn(String date) {
+    return 'Due on $date';
+  }
+
+  @override
+  String get notifyPaymentDueToday => 'Due today';
+
+  @override
+  String notifyOverdueTitle(String month) {
+    return '$month bill is overdue';
+  }
+
+  @override
+  String notifyOverdueBody(String amount, String date) {
+    return '$amount was due on $date';
+  }
+
+  @override
+  String notifyAlso(String text) {
+    return 'Also: $text';
+  }
+
+  @override
+  String get statementStatusUnpaid => 'Unpaid';
+
+  @override
+  String get statementStatusUnderpaid => 'Underpaid';
+
+  @override
+  String get statementStatusOverpaid => 'Overpaid';
+
+  @override
+  String statementPaidOf(String paid, String total) {
+    return 'Paid $paid of $total';
+  }
+
+  @override
+  String statementLeftToPay(String amount) {
+    return '$amount left to pay';
+  }
+
+  @override
+  String statementOverpaidBy(String amount) {
+    return 'Overpaid by $amount';
+  }
+
+  @override
+  String statementLastPayment(String date) {
+    return 'Last payment on $date';
+  }
+
+  @override
+  String get statementAddPayment => 'Add payment';
+
+  @override
+  String get billsSummaryTitle => 'Closed bills';
+
+  @override
+  String billsSummaryAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bills need payment',
+      one: '$count bill needs payment',
+      zero: 'Everything is paid',
+    );
+    return '$_temp0';
+  }
 }

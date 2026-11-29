@@ -330,7 +330,9 @@ as LineIssue?,
 mixin _$Statement {
 
  String get propertyId; BillingPeriod get period; StatementStatus get status; List<StatementLine> get lines;/// The stored row; `null` for a draft nobody has adjusted yet.
- String? get id; DateTime? get closedAt; DateTime? get paidAt; Money? get paid;
+ String? get id; DateTime? get closedAt;/// The day of the latest payment.
+ DateTime? get paidAt;/// Sum of all payments.
+ Money? get paid;
 /// Create a copy of Statement
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -550,7 +552,9 @@ class _Statement extends Statement {
 /// The stored row; `null` for a draft nobody has adjusted yet.
 @override final  String? id;
 @override final  DateTime? closedAt;
+/// The day of the latest payment.
 @override final  DateTime? paidAt;
+/// Sum of all payments.
 @override final  Money? paid;
 
 /// Create a copy of Statement

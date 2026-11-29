@@ -653,11 +653,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String statementPaidOn(String amount, String date) {
-    return 'Сплачено $amount $date';
-  }
-
-  @override
   String get statementMissingReading => 'Немає показання за цей місяць';
 
   @override
@@ -723,10 +718,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get statementReopen => 'Відкрити знову';
 
   @override
-  String get statementMarkPaid => 'Позначити оплаченим';
-
-  @override
-  String get statementMarkUnpaid => 'Зняти позначку оплати';
+  String get statementMarkUnpaid => 'Скинути оплати';
 
   @override
   String get statementPaidDate => 'Дата оплати';
@@ -745,4 +737,161 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get monthReadingsDue => 'Треба внести показання';
+
+  @override
+  String get remindersTitle => 'Нагадування';
+
+  @override
+  String get remindersSubtitle => 'Показання та оплата';
+
+  @override
+  String get reminderReadings => 'Зняти показання';
+
+  @override
+  String get reminderReadingsBody =>
+      'У вибраний день і в останній день місяця, якщо якогось показання ще немає.';
+
+  @override
+  String get reminderPayment => 'Сплатити рахунок';
+
+  @override
+  String get reminderPaymentBody =>
+      'За два дні до терміну, у день терміну й один раз наступного дня, якщо рахунок не сплачено повністю.';
+
+  @override
+  String get reminderDay => 'День місяця';
+
+  @override
+  String get reminderDueDay => 'Термін: число наступного місяця';
+
+  @override
+  String get reminderTime => 'Час';
+
+  @override
+  String get remindersQuietHours =>
+      'Без сповіщень з 22:00 до 8:00 і не більше одного на день.';
+
+  @override
+  String get remindersPermissionDenied =>
+      'Сповіщення для Pay Rent вимкнено. Увімкніть їх у налаштуваннях Android.';
+
+  @override
+  String get notificationChannelReadings => 'Показання лічильників';
+
+  @override
+  String get notificationChannelPayments => 'Платежі';
+
+  @override
+  String get notifyReadingsDueTitle => 'Час зняти показання';
+
+  @override
+  String notifyReadingsDueBody(String month, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count лічильника',
+      many: '$count лічильників',
+      few: '$count лічильники',
+      one: '$count лічильник',
+    );
+    return '$month: $_temp0';
+  }
+
+  @override
+  String notifyReadingMissingTitle(String meter) {
+    return 'Бракує показання: $meter';
+  }
+
+  @override
+  String notifyReadingsMissingTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Бракує $count показання',
+      many: 'Бракує $count показань',
+      few: 'Бракує $count показань',
+      one: 'Бракує $count показання',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get notifyReadingsMissingBody => 'Внесіть їх, щоб закрити місяць.';
+
+  @override
+  String notifyPaymentTitle(String month, String amount) {
+    return 'Рахунок за $month: $amount';
+  }
+
+  @override
+  String notifyPaymentDueOn(String date) {
+    return 'Сплатити до $date';
+  }
+
+  @override
+  String get notifyPaymentDueToday => 'Сплатити сьогодні';
+
+  @override
+  String notifyOverdueTitle(String month) {
+    return 'Рахунок за $month прострочено';
+  }
+
+  @override
+  String notifyOverdueBody(String amount, String date) {
+    return '$amount, термін був $date';
+  }
+
+  @override
+  String notifyAlso(String text) {
+    return 'Також: $text';
+  }
+
+  @override
+  String get statementStatusUnpaid => 'Не сплачено';
+
+  @override
+  String get statementStatusUnderpaid => 'Недоплата';
+
+  @override
+  String get statementStatusOverpaid => 'Переплата';
+
+  @override
+  String statementPaidOf(String paid, String total) {
+    return 'Сплачено $paid з $total';
+  }
+
+  @override
+  String statementLeftToPay(String amount) {
+    return 'Залишилось сплатити $amount';
+  }
+
+  @override
+  String statementOverpaidBy(String amount) {
+    return 'Переплата $amount';
+  }
+
+  @override
+  String statementLastPayment(String date) {
+    return 'Остання оплата $date';
+  }
+
+  @override
+  String get statementAddPayment => 'Додати оплату';
+
+  @override
+  String get billsSummaryTitle => 'Закриті рахунки';
+
+  @override
+  String billsSummaryAttention(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count рахунку чекають оплати',
+      many: '$count рахунків чекають оплати',
+      few: '$count рахунки чекають оплати',
+      one: '$count рахунок чекає оплати',
+      zero: 'Усе сплачено',
+    );
+    return '$_temp0';
+  }
 }

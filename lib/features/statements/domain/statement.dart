@@ -14,7 +14,7 @@ enum StatementStatus {
   /// Fixed: later changes to readings or tariffs do not alter it.
   closed(dbName: 'closed'),
 
-  /// Closed and paid.
+  /// Closed, and the payments cover the total.
   paid(dbName: 'paid');
 
   new({required this.dbName});
@@ -23,6 +23,21 @@ enum StatementStatus {
 
   static StatementStatus fromDbName(String value) =>
       values.firstWhere((status) => status.dbName == value);
+}
+
+/// How much of a closed bill the payments cover.
+enum PaymentState {
+  /// Nothing paid yet.
+  unpaid,
+
+  /// Paid less than the total.
+  underpaid,
+
+  /// Paid exactly the total.
+  paid,
+
+  /// Paid more than the total.
+  overpaid,
 }
 
 /// Why a line has no amount yet.
@@ -93,7 +108,11 @@ abstract class Statement with _$Statement {
     /// The stored row; `null` for a draft nobody has adjusted yet.
     String? id,
     DateTime? closedAt,
+
+    /// The day of the latest payment.
     DateTime? paidAt,
+
+    /// Sum of all payments.
     Money? paid,
   }) = _Statement;
 
@@ -106,4 +125,32 @@ abstract class Statement with _$Statement {
   bool get isComplete => lines.every((line) => line.issue == null);
 
   bool get isDraft => status == StatementStatus.draft;
+
+  /// Sum of the payments, zero when nothing was paid.
+  Money get paidTotal => paid ?? Money.zero;
+
+  /// What is left to pay; negative when overpaid.
+  Money get balance => total - paidTotal;
+
+  /// How much of the bill is paid; `null` while a draft.
+  PaymentState? get paymentState {
+    if (isDraft) return null;
+    if (balance.isZero) return PaymentState.paid;
+    if (balance.isNegative) {
+      return paidTotal.isZero ? PaymentState.paid : PaymentState.overpaid;
+    }
+    return paidTotal.isZero ? PaymentState.unpaid : PaymentState.underpaid;
+  }
+
+  /// Share of the total covered by the payments, from 0 to 1.
+  double get paidShare {
+    if (total.minor <= 0) return 1;
+    return (paidTotal.minor / total.minor).clamp(0, 1).toDouble();
+  }
+
+  /// A closed bill with something still to pay.
+  bool get needsPayment => switch (paymentState) {
+    PaymentState.unpaid || PaymentState.underpaid => true,
+    _ => false,
+  };
 }

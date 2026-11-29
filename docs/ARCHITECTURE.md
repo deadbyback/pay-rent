@@ -115,7 +115,7 @@ StatementLine   id, statement_id, charge_id, position, title, kind, unit, meter_
                 quantity?, unit_price?, amount_minor?, prev_value?, curr_value?,
                 prev_reading_id?, curr_reading_id?, adjustment_minor, comment?
                 -- в черновике хранится только корректировка, при закрытии — полный снимок
-Reminder        id, property_id, type(readings|payment), day_of_month, time, enabled
+Reminder        id, property_id, type(readings|payment), day_of_month(1–28), time_minutes, enabled
 ```
 
 Ключевые решения:
@@ -158,6 +158,12 @@ output: List<StatementLine>
 ## 7. Уведомления
 
 Планирование через `flutter_local_notifications` с `zonedSchedule`, пересоздание расписания при старте приложения и после перезагрузки (receiver BOOT_COMPLETED). Для Android 13+ — запрос POST_NOTIFICATIONS; точные будильники только при необходимости.
+
+Как устроено (этап 1, ч.5):
+- `planReminders` (domain, чистая функция) строит план на 62 дня вперёд по настройкам, показаниям и сметам: «пора снять показания» в выбранный день, «не хватает показания» в последний день месяца, «счёт за месяц» за 2 дня до срока и в день срока, «просрочен» один раз на следующий день. Тихие часы 22:00–8:00, не больше одного уведомления в день: напоминания одного дня объединяются, впереди самое важное.
+- `ReminderSync` (в `MaterialApp.builder`) пересобирает план при каждом изменении данных или языка и заменяет все запланированные уведомления. Тексты уведомлений на языке приложения.
+- Нажатие на уведомление открывает нужный экран (payload — маршрут go_router).
+- Будильники неточные (`inexactAllowWhileIdle`): для ежемесячных напоминаний хватает, а разрешение на точные будильники не нужно.
 
 ## 8. Синхронизация и бэкенд (этап 3)
 

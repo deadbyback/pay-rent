@@ -28,4 +28,6 @@ abstract final class AppRoutes {
 
   /// The bill of a month, by its `YYYY-MM` key.
   static String bill(String periodKey) => '/bills/$periodKey';
+
+  static const reminders = '/reminders';
 }
