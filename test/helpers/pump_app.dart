@@ -1,13 +1,17 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pay_rent/app/app.dart';
+import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/core/preferences/shared_preferences_provider.dart';
+import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/settings/data/shared_prefs_settings_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+import 'fakes.dart';
 
 /// Preferences backed by memory, optionally pre-filled with [values].
 Future<SharedPreferencesWithCache> createTestPreferences([
@@ -27,17 +31,27 @@ Future<SharedPreferencesWithCache> createTestPreferences([
 }
 
 extension PumpApp on WidgetTester {
-  /// Pumps the whole app with in-memory preferences and no stored property.
+  /// Pumps the whole app with in-memory preferences.
+  ///
+  /// With a [database], the app reads and writes it for real; otherwise
+  /// the current property is fixed to [property].
   Future<ProviderContainer> pumpApp({
     Map<String, String> preferences = const {},
     Property? property,
+    AppDatabase? database,
   }) async {
     final prefs = await createTestPreferences(preferences);
     await pumpWidget(
       ProviderScope(
         overrides: [
           sharedPreferencesProvider.overrideWithValue(prefs),
-          currentPropertyProvider.overrideWith((ref) => Stream.value(property)),
+          clockProvider.overrideWithValue(FakeClock(testNow)),
+          if (database != null)
+            appDatabaseProvider.overrideWithValue(database)
+          else
+            currentPropertyProvider.overrideWith(
+              (ref) => Stream.value(property),
+            ),
         ],
         child: const PayRentApp(),
       ),

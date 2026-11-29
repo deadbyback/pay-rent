@@ -34,7 +34,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get metersEmptyTitle => 'Пока нет счётчиков';
 
   @override
-  String get metersEmptyBody => 'Сначала добавьте жильё, затем его счётчики.';
+  String get metersEmptyBody => 'Добавьте счётчики, по которым платите.';
 
   @override
   String get billsEmptyTitle => 'Пока нет счетов';
@@ -63,4 +63,262 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get errorGeneric =>
       'Что-то пошло не так. Перезапустите приложение и попробуйте снова.';
+
+  @override
+  String get propertyAdd => 'Добавить жильё';
+
+  @override
+  String get propertyTitle => 'Ваше жильё';
+
+  @override
+  String get propertyNotSet => 'Ещё не добавлено';
+
+  @override
+  String get propertyName => 'Название';
+
+  @override
+  String get propertyNameHint => 'Дом, квартира в Киеве';
+
+  @override
+  String get propertyNameRequired => 'Введите название';
+
+  @override
+  String get propertyAddress => 'Адрес';
+
+  @override
+  String get propertyArea => 'Площадь';
+
+  @override
+  String get propertyAreaHelper => 'Для отопления и взносов за дом';
+
+  @override
+  String get propertyAreaNotPositive => 'Площадь должна быть больше 0';
+
+  @override
+  String get propertyAreaTooLarge =>
+      'Слишком большая площадь. Проверьте число.';
+
+  @override
+  String get propertyAreaTooPrecise => 'Не больше двух знаков после запятой';
+
+  @override
+  String get propertyResidents => 'Жильцов';
+
+  @override
+  String propertyResidentsInvalid(int min, int max) {
+    return 'От $min до $max';
+  }
+
+  @override
+  String get propertyRole => 'Кто вы здесь';
+
+  @override
+  String get propertyRoleOwn => 'Живу в своём жилье';
+
+  @override
+  String get propertyRoleTenant => 'Снимаю и отчитываюсь арендодателю';
+
+  @override
+  String get propertyRoleLandlord => 'Сдаю в аренду';
+
+  @override
+  String onboardingStep(int step, int total) {
+    return 'Шаг $step из $total';
+  }
+
+  @override
+  String get onboardingPlaceTitle => 'Ваше жильё';
+
+  @override
+  String get onboardingPlaceBody =>
+      'Площадь и число жильцов нужны для счетов без счётчика.';
+
+  @override
+  String get onboardingMetersTitle => 'Ваши счётчики';
+
+  @override
+  String get onboardingMetersBody =>
+      'Отметьте свои счётчики и введите, что они показывают сегодня. Серийные номера можно добавить позже.';
+
+  @override
+  String get monthNoReadingsTitle => 'Показаний пока нет';
+
+  @override
+  String get monthNoReadingsBody => 'Здесь появятся показания и счёт за месяц.';
+
+  @override
+  String get metersNoPlaceBody => 'Сначала добавьте жильё, затем его счётчики.';
+
+  @override
+  String get meterAdd => 'Добавить счётчик';
+
+  @override
+  String get meterAddTitle => 'Новый счётчик';
+
+  @override
+  String get meterEditTitle => 'Изменить счётчик';
+
+  @override
+  String get meterTypeColdWater => 'Холодная вода';
+
+  @override
+  String get meterTypeHotWater => 'Горячая вода';
+
+  @override
+  String get meterTypeElectricity => 'Электроэнергия';
+
+  @override
+  String get meterTypeGas => 'Газ';
+
+  @override
+  String get meterTypeHeat => 'Тепло';
+
+  @override
+  String get meterType => 'Тип';
+
+  @override
+  String get meterTypeLocked =>
+      'Чтобы сменить тип, удалите счётчик и добавьте новый';
+
+  @override
+  String get meterScheme => 'Тариф';
+
+  @override
+  String get meterSchemeSingle => 'Однозонный';
+
+  @override
+  String get meterSchemeDayNight => 'День/ночь';
+
+  @override
+  String get meterSchemeSince => 'Новый тариф с';
+
+  @override
+  String get meterSchemeSinceHelper =>
+      'Прошлые месяцы останутся по старому тарифу';
+
+  @override
+  String get meterInitialReading => 'Начальное показание';
+
+  @override
+  String get meterInitialReadingDay => 'Начальное показание, день';
+
+  @override
+  String get meterInitialReadingNight => 'Начальное показание, ночь';
+
+  @override
+  String get meterReadingNow => 'Показание сегодня';
+
+  @override
+  String get meterReadingDay => 'Показание «день» сегодня';
+
+  @override
+  String get meterReadingNight => 'Показание «ночь» сегодня';
+
+  @override
+  String get meterInstalledAt => 'Дата начального показания';
+
+  @override
+  String get meterInstalledAtHelper =>
+      'Когда счётчик установили или впервые сняли показания';
+
+  @override
+  String get meterSerial => 'Серийный номер';
+
+  @override
+  String meterSerialShort(String serial) {
+    return '№ $serial';
+  }
+
+  @override
+  String get meterFace => 'Циферблат';
+
+  @override
+  String get meterFaceHelper => 'Единица и количество цифр';
+
+  @override
+  String get meterUnit => 'Единица';
+
+  @override
+  String get meterUnitRequired => 'Введите единицу';
+
+  @override
+  String get meterDigits => 'Целых цифр';
+
+  @override
+  String get meterFractionDigits => 'Красных цифр';
+
+  @override
+  String meterDeleteTitle(String meter) {
+    return 'Удалить счётчик «$meter»?';
+  }
+
+  @override
+  String get meterDeleteBody => 'Он исчезнет из списка и будущих счетов.';
+
+  @override
+  String get readingErrorNegative => 'Показание не может быть отрицательным';
+
+  @override
+  String readingErrorTooManyDigits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'У счётчика $count целых цифр',
+      few: 'У счётчика $count целые цифры',
+      one: 'У счётчика $count целая цифра',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String readingErrorTooManyFractionDigits(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'У счётчика $count красных цифр',
+      few: 'У счётчика $count красные цифры',
+      one: 'У счётчика $count красная цифра',
+      zero: 'Счётчик показывает только целые числа',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get numberInvalid => 'Введите число, например 142,371';
+
+  @override
+  String get unitCubicMeters => 'м³';
+
+  @override
+  String get unitKilowattHours => 'кВт·ч';
+
+  @override
+  String get unitGigacalories => 'Гкал';
+
+  @override
+  String get unitSquareMeters => 'м²';
+
+  @override
+  String get optional => 'Необязательно';
+
+  @override
+  String get save => 'Сохранить';
+
+  @override
+  String get saveFailed => 'Не удалось сохранить. Попробуйте ещё раз.';
+
+  @override
+  String get cancel => 'Отмена';
+
+  @override
+  String get delete => 'Удалить';
+
+  @override
+  String get back => 'Назад';
+
+  @override
+  String get next => 'Далее';
+
+  @override
+  String get done => 'Готово';
 }

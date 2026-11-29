@@ -98,8 +98,10 @@ drift_schemas/         # снимки схемы БД по версиям для
 ```
 Property        id, name, address, area_m2, residents, role(own|tenant|landlord), currency
 Meter           id, property_id, type(cold_water|hot_water|electricity|gas|heat),
-                unit, serial, digits, fraction_digits, installed_at, initial_value, replaced_by_id
-MeterScheme     id, meter_id, scheme(single|day_night), valid_from      -- смена схемы электроэнергии
+                unit, serial, digits, fraction_digits, installed_at, initial_value,
+                initial_value_night?, replaced_by_id
+MeterScheme     id, meter_id, scheme(single|day_night), valid_from      -- смена схемы электроэнергии;
+                первая запись действует с установки, setScheme(дата) заменяет всё начиная с даты
 Reading         id, meter_id, taken_at, value, value_night?, source(manual|ocr|ocr_edited),
                 photo_id?, note
 Photo           id, path, sha256, taken_at, width, height

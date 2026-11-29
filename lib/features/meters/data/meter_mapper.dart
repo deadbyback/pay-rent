@@ -2,10 +2,11 @@ import 'package:decimal/decimal.dart';
 import 'package:drift/drift.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
+import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 
 extension MeterRowMapper on MeterRow {
-  Meter toDomain() => Meter(
+  Meter toDomain({List<MeterSchemeChange> schemes = const []}) => Meter(
     id: id,
     propertyId: propertyId,
     type: MeterType.fromDbName(type),
@@ -14,8 +15,19 @@ extension MeterRowMapper on MeterRow {
     fractionDigits: fractionDigits,
     installedAt: installedAt,
     initialValue: Decimal.parse(initialValue),
+    initialValueNight: initialValueNight == null
+        ? null
+        : Decimal.parse(initialValueNight!),
     serial: serial,
     replacedById: replacedById,
+    schemes: schemes,
+  );
+}
+
+extension MeterSchemeRowMapper on MeterSchemeRow {
+  MeterSchemeChange toDomain() => MeterSchemeChange(
+    scheme: MeterScheme.fromDbName(scheme),
+    validFrom: validFrom,
   );
 }
 
@@ -29,6 +41,7 @@ extension MeterCompanionMapper on Meter {
     fractionDigits: Value(fractionDigits),
     installedAt: Value(installedAt),
     initialValue: Value(initialValue.toString()),
+    initialValueNight: Value(initialValueNight?.toString()),
     serial: Value(serial),
     replacedById: Value(replacedById),
   );

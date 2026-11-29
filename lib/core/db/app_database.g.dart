@@ -745,6 +745,18 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _initialValueNightMeta = const VerificationMeta(
+    'initialValueNight',
+  );
+  @override
+  late final GeneratedColumn<String> initialValueNight =
+      GeneratedColumn<String>(
+        'initial_value_night',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
   static const VerificationMeta _replacedByIdMeta = const VerificationMeta(
     'replacedById',
   );
@@ -773,6 +785,7 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
     fractionDigits,
     installedAt,
     initialValue,
+    initialValueNight,
     replacedById,
   ];
   @override
@@ -883,6 +896,15 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
     } else if (isInserting) {
       context.missing(_initialValueMeta);
     }
+    if (data.containsKey('initial_value_night')) {
+      context.handle(
+        _initialValueNightMeta,
+        initialValueNight.isAcceptableOrUnknown(
+          data['initial_value_night']!,
+          _initialValueNightMeta,
+        ),
+      );
+    }
     if (data.containsKey('replaced_by_id')) {
       context.handle(
         _replacedByIdMeta,
@@ -949,6 +971,10 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
         DriftSqlType.string,
         data['${effectivePrefix}initial_value'],
       )!,
+      initialValueNight: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}initial_value_night'],
+      ),
       replacedById: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}replaced_by_id'],
@@ -986,6 +1012,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
   /// Reading at installation as a decimal string.
   final String initialValue;
 
+  /// Night-zone reading at installation for day/night meters.
+  final String? initialValueNight;
+
   /// The meter that replaced this one, if any.
   final String? replacedById;
   const MeterRow({
@@ -1001,6 +1030,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     required this.fractionDigits,
     required this.installedAt,
     required this.initialValue,
+    this.initialValueNight,
     this.replacedById,
   });
   @override
@@ -1022,6 +1052,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     map['fraction_digits'] = Variable<int>(fractionDigits);
     map['installed_at'] = Variable<DateTime>(installedAt);
     map['initial_value'] = Variable<String>(initialValue);
+    if (!nullToAbsent || initialValueNight != null) {
+      map['initial_value_night'] = Variable<String>(initialValueNight);
+    }
     if (!nullToAbsent || replacedById != null) {
       map['replaced_by_id'] = Variable<String>(replacedById);
     }
@@ -1046,6 +1079,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       fractionDigits: Value(fractionDigits),
       installedAt: Value(installedAt),
       initialValue: Value(initialValue),
+      initialValueNight: initialValueNight == null && nullToAbsent
+          ? const Value.absent()
+          : Value(initialValueNight),
       replacedById: replacedById == null && nullToAbsent
           ? const Value.absent()
           : Value(replacedById),
@@ -1070,6 +1106,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       fractionDigits: serializer.fromJson<int>(json['fractionDigits']),
       installedAt: serializer.fromJson<DateTime>(json['installedAt']),
       initialValue: serializer.fromJson<String>(json['initialValue']),
+      initialValueNight: serializer.fromJson<String?>(
+        json['initialValueNight'],
+      ),
       replacedById: serializer.fromJson<String?>(json['replacedById']),
     );
   }
@@ -1089,6 +1128,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       'fractionDigits': serializer.toJson<int>(fractionDigits),
       'installedAt': serializer.toJson<DateTime>(installedAt),
       'initialValue': serializer.toJson<String>(initialValue),
+      'initialValueNight': serializer.toJson<String?>(initialValueNight),
       'replacedById': serializer.toJson<String?>(replacedById),
     };
   }
@@ -1106,6 +1146,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     int? fractionDigits,
     DateTime? installedAt,
     String? initialValue,
+    Value<String?> initialValueNight = const Value.absent(),
     Value<String?> replacedById = const Value.absent(),
   }) => MeterRow(
     id: id ?? this.id,
@@ -1120,6 +1161,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     fractionDigits: fractionDigits ?? this.fractionDigits,
     installedAt: installedAt ?? this.installedAt,
     initialValue: initialValue ?? this.initialValue,
+    initialValueNight: initialValueNight.present
+        ? initialValueNight.value
+        : this.initialValueNight,
     replacedById: replacedById.present ? replacedById.value : this.replacedById,
   );
   MeterRow copyWithCompanion(MetersCompanion data) {
@@ -1144,6 +1188,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       initialValue: data.initialValue.present
           ? data.initialValue.value
           : this.initialValue,
+      initialValueNight: data.initialValueNight.present
+          ? data.initialValueNight.value
+          : this.initialValueNight,
       replacedById: data.replacedById.present
           ? data.replacedById.value
           : this.replacedById,
@@ -1165,6 +1212,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
           ..write('fractionDigits: $fractionDigits, ')
           ..write('installedAt: $installedAt, ')
           ..write('initialValue: $initialValue, ')
+          ..write('initialValueNight: $initialValueNight, ')
           ..write('replacedById: $replacedById')
           ..write(')'))
         .toString();
@@ -1184,6 +1232,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     fractionDigits,
     installedAt,
     initialValue,
+    initialValueNight,
     replacedById,
   );
   @override
@@ -1202,6 +1251,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
           other.fractionDigits == this.fractionDigits &&
           other.installedAt == this.installedAt &&
           other.initialValue == this.initialValue &&
+          other.initialValueNight == this.initialValueNight &&
           other.replacedById == this.replacedById);
 }
 
@@ -1218,6 +1268,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
   final Value<int> fractionDigits;
   final Value<DateTime> installedAt;
   final Value<String> initialValue;
+  final Value<String?> initialValueNight;
   final Value<String?> replacedById;
   final Value<int> rowid;
   const MetersCompanion({
@@ -1233,6 +1284,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     this.fractionDigits = const Value.absent(),
     this.installedAt = const Value.absent(),
     this.initialValue = const Value.absent(),
+    this.initialValueNight = const Value.absent(),
     this.replacedById = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -1249,6 +1301,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     this.fractionDigits = const Value.absent(),
     required DateTime installedAt,
     required String initialValue,
+    this.initialValueNight = const Value.absent(),
     this.replacedById = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -1273,6 +1326,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     Expression<int>? fractionDigits,
     Expression<DateTime>? installedAt,
     Expression<String>? initialValue,
+    Expression<String>? initialValueNight,
     Expression<String>? replacedById,
     Expression<int>? rowid,
   }) {
@@ -1289,6 +1343,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
       if (fractionDigits != null) 'fraction_digits': fractionDigits,
       if (installedAt != null) 'installed_at': installedAt,
       if (initialValue != null) 'initial_value': initialValue,
+      if (initialValueNight != null) 'initial_value_night': initialValueNight,
       if (replacedById != null) 'replaced_by_id': replacedById,
       if (rowid != null) 'rowid': rowid,
     });
@@ -1307,6 +1362,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     Value<int>? fractionDigits,
     Value<DateTime>? installedAt,
     Value<String>? initialValue,
+    Value<String?>? initialValueNight,
     Value<String?>? replacedById,
     Value<int>? rowid,
   }) {
@@ -1323,6 +1379,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
       fractionDigits: fractionDigits ?? this.fractionDigits,
       installedAt: installedAt ?? this.installedAt,
       initialValue: initialValue ?? this.initialValue,
+      initialValueNight: initialValueNight ?? this.initialValueNight,
       replacedById: replacedById ?? this.replacedById,
       rowid: rowid ?? this.rowid,
     );
@@ -1367,6 +1424,9 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     if (initialValue.present) {
       map['initial_value'] = Variable<String>(initialValue.value);
     }
+    if (initialValueNight.present) {
+      map['initial_value_night'] = Variable<String>(initialValueNight.value);
+    }
     if (replacedById.present) {
       map['replaced_by_id'] = Variable<String>(replacedById.value);
     }
@@ -1391,7 +1451,476 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
           ..write('fractionDigits: $fractionDigits, ')
           ..write('installedAt: $installedAt, ')
           ..write('initialValue: $initialValue, ')
+          ..write('initialValueNight: $initialValueNight, ')
           ..write('replacedById: $replacedById, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MeterSchemesTable extends MeterSchemes
+    with TableInfo<$MeterSchemesTable, MeterSchemeRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MeterSchemesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _meterIdMeta = const VerificationMeta(
+    'meterId',
+  );
+  @override
+  late final GeneratedColumn<String> meterId = GeneratedColumn<String>(
+    'meter_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES meters (id)',
+    ),
+  );
+  static const VerificationMeta _schemeMeta = const VerificationMeta('scheme');
+  @override
+  late final GeneratedColumn<String> scheme = GeneratedColumn<String>(
+    'scheme',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _validFromMeta = const VerificationMeta(
+    'validFrom',
+  );
+  @override
+  late final GeneratedColumn<DateTime> validFrom = GeneratedColumn<DateTime>(
+    'valid_from',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    meterId,
+    scheme,
+    validFrom,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meter_schemes';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MeterSchemeRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('meter_id')) {
+      context.handle(
+        _meterIdMeta,
+        meterId.isAcceptableOrUnknown(data['meter_id']!, _meterIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_meterIdMeta);
+    }
+    if (data.containsKey('scheme')) {
+      context.handle(
+        _schemeMeta,
+        scheme.isAcceptableOrUnknown(data['scheme']!, _schemeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_schemeMeta);
+    }
+    if (data.containsKey('valid_from')) {
+      context.handle(
+        _validFromMeta,
+        validFrom.isAcceptableOrUnknown(data['valid_from']!, _validFromMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_validFromMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MeterSchemeRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MeterSchemeRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      meterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}meter_id'],
+      )!,
+      scheme: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}scheme'],
+      )!,
+      validFrom: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}valid_from'],
+      )!,
+    );
+  }
+
+  @override
+  $MeterSchemesTable createAlias(String alias) {
+    return $MeterSchemesTable(attachedDatabase, alias);
+  }
+}
+
+class MeterSchemeRow extends DataClass implements Insertable<MeterSchemeRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final String meterId;
+
+  /// `single` or `day_night`.
+  final String scheme;
+  final DateTime validFrom;
+  const MeterSchemeRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.meterId,
+    required this.scheme,
+    required this.validFrom,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['meter_id'] = Variable<String>(meterId);
+    map['scheme'] = Variable<String>(scheme);
+    map['valid_from'] = Variable<DateTime>(validFrom);
+    return map;
+  }
+
+  MeterSchemesCompanion toCompanion(bool nullToAbsent) {
+    return MeterSchemesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      meterId: Value(meterId),
+      scheme: Value(scheme),
+      validFrom: Value(validFrom),
+    );
+  }
+
+  factory MeterSchemeRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MeterSchemeRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      meterId: serializer.fromJson<String>(json['meterId']),
+      scheme: serializer.fromJson<String>(json['scheme']),
+      validFrom: serializer.fromJson<DateTime>(json['validFrom']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'meterId': serializer.toJson<String>(meterId),
+      'scheme': serializer.toJson<String>(scheme),
+      'validFrom': serializer.toJson<DateTime>(validFrom),
+    };
+  }
+
+  MeterSchemeRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? meterId,
+    String? scheme,
+    DateTime? validFrom,
+  }) => MeterSchemeRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    meterId: meterId ?? this.meterId,
+    scheme: scheme ?? this.scheme,
+    validFrom: validFrom ?? this.validFrom,
+  );
+  MeterSchemeRow copyWithCompanion(MeterSchemesCompanion data) {
+    return MeterSchemeRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      meterId: data.meterId.present ? data.meterId.value : this.meterId,
+      scheme: data.scheme.present ? data.scheme.value : this.scheme,
+      validFrom: data.validFrom.present ? data.validFrom.value : this.validFrom,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MeterSchemeRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('meterId: $meterId, ')
+          ..write('scheme: $scheme, ')
+          ..write('validFrom: $validFrom')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    meterId,
+    scheme,
+    validFrom,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MeterSchemeRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.meterId == this.meterId &&
+          other.scheme == this.scheme &&
+          other.validFrom == this.validFrom);
+}
+
+class MeterSchemesCompanion extends UpdateCompanion<MeterSchemeRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> meterId;
+  final Value<String> scheme;
+  final Value<DateTime> validFrom;
+  final Value<int> rowid;
+  const MeterSchemesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.meterId = const Value.absent(),
+    this.scheme = const Value.absent(),
+    this.validFrom = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MeterSchemesCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String meterId,
+    required String scheme,
+    required DateTime validFrom,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       meterId = Value(meterId),
+       scheme = Value(scheme),
+       validFrom = Value(validFrom);
+  static Insertable<MeterSchemeRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? meterId,
+    Expression<String>? scheme,
+    Expression<DateTime>? validFrom,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (meterId != null) 'meter_id': meterId,
+      if (scheme != null) 'scheme': scheme,
+      if (validFrom != null) 'valid_from': validFrom,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MeterSchemesCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? meterId,
+    Value<String>? scheme,
+    Value<DateTime>? validFrom,
+    Value<int>? rowid,
+  }) {
+    return MeterSchemesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      meterId: meterId ?? this.meterId,
+      scheme: scheme ?? this.scheme,
+      validFrom: validFrom ?? this.validFrom,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (meterId.present) {
+      map['meter_id'] = Variable<String>(meterId.value);
+    }
+    if (scheme.present) {
+      map['scheme'] = Variable<String>(scheme.value);
+    }
+    if (validFrom.present) {
+      map['valid_from'] = Variable<DateTime>(validFrom.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MeterSchemesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('meterId: $meterId, ')
+          ..write('scheme: $scheme, ')
+          ..write('validFrom: $validFrom, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1403,9 +1932,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
   late final $PropertiesTable properties = $PropertiesTable(this);
   late final $MetersTable meters = $MetersTable(this);
+  late final $MeterSchemesTable meterSchemes = $MeterSchemesTable(this);
   late final Index metersPropertyId = Index(
     'meters_property_id',
     'CREATE INDEX meters_property_id ON meters (property_id)',
+  );
+  late final Index meterSchemesMeterId = Index(
+    'meter_schemes_meter_id',
+    'CREATE INDEX meter_schemes_meter_id ON meter_schemes (meter_id)',
   );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
@@ -1414,7 +1948,9 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [
     properties,
     meters,
+    meterSchemes,
     metersPropertyId,
+    meterSchemesMeterId,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -1826,6 +2362,7 @@ typedef $$MetersTableCreateCompanionBuilder = MetersCompanion Function({
   Value<int> fractionDigits,
   required DateTime installedAt,
   required String initialValue,
+  Value<String?> initialValueNight,
   Value<String?> replacedById,
   Value<int> rowid,
 });
@@ -1842,6 +2379,7 @@ typedef $$MetersTableUpdateCompanionBuilder = MetersCompanion Function({
   Value<int> fractionDigits,
   Value<DateTime> installedAt,
   Value<String> initialValue,
+  Value<String?> initialValueNight,
   Value<String?> replacedById,
   Value<int> rowid,
 });
@@ -1881,6 +2419,24 @@ final class $$MetersTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$MeterSchemesTable, List<MeterSchemeRow>>
+  _meterSchemesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.meterSchemes,
+    aliasName: 'meters__id__meter_schemes__meter_id',
+  );
+
+  $$MeterSchemesTableProcessedTableManager get meterSchemesRefs {
+    final manager = $$MeterSchemesTableTableManager(
+      $_db,
+      $_db.meterSchemes,
+    ).filter((f) => f.meterId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_meterSchemesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -1949,6 +2505,11 @@ class $$MetersTableFilterComposer
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<String> get initialValueNight => $composableBuilder(
+    column: $table.initialValueNight,
+    builder: (column) => ColumnFilters(column),
+  );
+
   $$PropertiesTableFilterComposer get propertyId {
     final $$PropertiesTableFilterComposer composer = $composerBuilder(
       composer: this,
@@ -1993,6 +2554,31 @@ class $$MetersTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> meterSchemesRefs(
+    Expression<bool> Function($$MeterSchemesTableFilterComposer f) f,
+  ) {
+    final $$MeterSchemesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meterSchemes,
+      getReferencedColumn: (t) => t.meterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MeterSchemesTableFilterComposer(
+            $db: $db,
+            $table: $db.meterSchemes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -2057,6 +2643,11 @@ class $$MetersTableOrderingComposer
 
   ColumnOrderings<String> get initialValue => $composableBuilder(
     column: $table.initialValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get initialValueNight => $composableBuilder(
+    column: $table.initialValueNight,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -2155,6 +2746,11 @@ class $$MetersTableAnnotationComposer
     builder: (column) => column,
   );
 
+  GeneratedColumn<String> get initialValueNight => $composableBuilder(
+    column: $table.initialValueNight,
+    builder: (column) => column,
+  );
+
   $$PropertiesTableAnnotationComposer get propertyId {
     final $$PropertiesTableAnnotationComposer composer = $composerBuilder(
       composer: this,
@@ -2200,6 +2796,31 @@ class $$MetersTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> meterSchemesRefs<T extends Object>(
+    Expression<T> Function($$MeterSchemesTableAnnotationComposer a) f,
+  ) {
+    final $$MeterSchemesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meterSchemes,
+      getReferencedColumn: (t) => t.meterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MeterSchemesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meterSchemes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$MetersTableTableManager
@@ -2215,7 +2836,11 @@ class $$MetersTableTableManager
           $$MetersTableUpdateCompanionBuilder,
           (MeterRow, $$MetersTableReferences),
           MeterRow,
-          PrefetchHooks Function({bool propertyId, bool replacedById})
+          PrefetchHooks Function({
+            bool propertyId,
+            bool replacedById,
+            bool meterSchemesRefs,
+          })
         > {
   $$MetersTableTableManager(_$AppDatabase db, $MetersTable table)
     : super(
@@ -2242,6 +2867,7 @@ class $$MetersTableTableManager
                 Value<int> fractionDigits = const Value.absent(),
                 Value<DateTime> installedAt = const Value.absent(),
                 Value<String> initialValue = const Value.absent(),
+                Value<String?> initialValueNight = const Value.absent(),
                 Value<String?> replacedById = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MetersCompanion(
@@ -2257,6 +2883,7 @@ class $$MetersTableTableManager
                 fractionDigits: fractionDigits,
                 installedAt: installedAt,
                 initialValue: initialValue,
+                initialValueNight: initialValueNight,
                 replacedById: replacedById,
                 rowid: rowid,
               ),
@@ -2274,6 +2901,7 @@ class $$MetersTableTableManager
                 Value<int> fractionDigits = const Value.absent(),
                 required DateTime installedAt,
                 required String initialValue,
+                Value<String?> initialValueNight = const Value.absent(),
                 Value<String?> replacedById = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MetersCompanion.insert(
@@ -2289,6 +2917,7 @@ class $$MetersTableTableManager
                 fractionDigits: fractionDigits,
                 installedAt: installedAt,
                 initialValue: initialValue,
+                initialValueNight: initialValueNight,
                 replacedById: replacedById,
                 rowid: rowid,
               ),
@@ -2300,7 +2929,403 @@ class $$MetersTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({propertyId = false, replacedById = false}) {
+          prefetchHooksCallback:
+              ({
+                propertyId = false,
+                replacedById = false,
+                meterSchemesRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (meterSchemesRefs) db.meterSchemes,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (propertyId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.propertyId,
+                            referencedTable: $$MetersTableReferences
+                                ._propertyIdTable(db),
+                            referencedColumn: $$MetersTableReferences
+                                ._propertyIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (replacedById) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.replacedById,
+                            referencedTable: $$MetersTableReferences
+                                ._replacedByIdTable(db),
+                            referencedColumn: $$MetersTableReferences
+                                ._replacedByIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (meterSchemesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          MeterRow,
+                          $MetersTable,
+                          MeterSchemeRow,
+                          $MeterSchemesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MetersTableReferences
+                              ._meterSchemesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MetersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).meterSchemesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'meter_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$MetersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MetersTable,
+      MeterRow,
+      $$MetersTableFilterComposer,
+      $$MetersTableOrderingComposer,
+      $$MetersTableAnnotationComposer,
+      $$MetersTableCreateCompanionBuilder,
+      $$MetersTableUpdateCompanionBuilder,
+      (MeterRow, $$MetersTableReferences),
+      MeterRow,
+      PrefetchHooks Function({
+        bool propertyId,
+        bool replacedById,
+        bool meterSchemesRefs,
+      })
+    >;
+typedef $$MeterSchemesTableCreateCompanionBuilder =
+    MeterSchemesCompanion Function({
+      required String id,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      required String meterId,
+      required String scheme,
+      required DateTime validFrom,
+      Value<int> rowid,
+    });
+typedef $$MeterSchemesTableUpdateCompanionBuilder =
+    MeterSchemesCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<String> meterId,
+      Value<String> scheme,
+      Value<DateTime> validFrom,
+      Value<int> rowid,
+    });
+
+final class $$MeterSchemesTableReferences
+    extends BaseReferences<_$AppDatabase, $MeterSchemesTable, MeterSchemeRow> {
+  $$MeterSchemesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $MetersTable _meterIdTable(_$AppDatabase db) =>
+      db.meters.createAlias('meter_schemes__meter_id__meters__id');
+
+  $$MetersTableProcessedTableManager get meterId {
+    final $_column = $_itemColumn<String>('meter_id')!;
+
+    final manager = $$MetersTableTableManager(
+      $_db,
+      $_db.meters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_meterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MeterSchemesTableFilterComposer
+    extends Composer<_$AppDatabase, $MeterSchemesTable> {
+  $$MeterSchemesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get scheme => $composableBuilder(
+    column: $table.scheme,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get validFrom => $composableBuilder(
+    column: $table.validFrom,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MetersTableFilterComposer get meterId {
+    final $$MetersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableFilterComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MeterSchemesTableOrderingComposer
+    extends Composer<_$AppDatabase, $MeterSchemesTable> {
+  $$MeterSchemesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get scheme => $composableBuilder(
+    column: $table.scheme,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get validFrom => $composableBuilder(
+    column: $table.validFrom,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MetersTableOrderingComposer get meterId {
+    final $$MetersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableOrderingComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MeterSchemesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MeterSchemesTable> {
+  $$MeterSchemesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get scheme =>
+      $composableBuilder(column: $table.scheme, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get validFrom =>
+      $composableBuilder(column: $table.validFrom, builder: (column) => column);
+
+  $$MetersTableAnnotationComposer get meterId {
+    final $$MetersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MeterSchemesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MeterSchemesTable,
+          MeterSchemeRow,
+          $$MeterSchemesTableFilterComposer,
+          $$MeterSchemesTableOrderingComposer,
+          $$MeterSchemesTableAnnotationComposer,
+          $$MeterSchemesTableCreateCompanionBuilder,
+          $$MeterSchemesTableUpdateCompanionBuilder,
+          (MeterSchemeRow, $$MeterSchemesTableReferences),
+          MeterSchemeRow,
+          PrefetchHooks Function({bool meterId})
+        > {
+  $$MeterSchemesTableTableManager(_$AppDatabase db, $MeterSchemesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MeterSchemesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MeterSchemesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MeterSchemesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> meterId = const Value.absent(),
+                Value<String> scheme = const Value.absent(),
+                Value<DateTime> validFrom = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MeterSchemesCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                meterId: meterId,
+                scheme: scheme,
+                validFrom: validFrom,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String meterId,
+                required String scheme,
+                required DateTime validFrom,
+                Value<int> rowid = const Value.absent(),
+              }) => MeterSchemesCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                meterId: meterId,
+                scheme: scheme,
+                validFrom: validFrom,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MeterSchemesTable, MeterSchemeRow>(table),
+                  $$MeterSchemesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({meterId = false}) {
             return PrefetchHooks(
               db: db,
               explicitlyWatchedTables: [],
@@ -2320,25 +3345,14 @@ class $$MetersTableTableManager
                       dynamic
                     >
                   >(state) {
-                    if (propertyId) {
+                    if (meterId) {
                       state = state.withJoin(
                         currentTable: table,
-                        currentColumn: table.propertyId,
-                        referencedTable: $$MetersTableReferences
-                            ._propertyIdTable(db),
-                        referencedColumn: $$MetersTableReferences
-                            ._propertyIdTable(db)
-                            .id,
-                      ) as T;
-                    }
-                    if (replacedById) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.replacedById,
-                        referencedTable: $$MetersTableReferences
-                            ._replacedByIdTable(db),
-                        referencedColumn: $$MetersTableReferences
-                            ._replacedByIdTable(db)
+                        currentColumn: table.meterId,
+                        referencedTable: $$MeterSchemesTableReferences
+                            ._meterIdTable(db),
+                        referencedColumn: $$MeterSchemesTableReferences
+                            ._meterIdTable(db)
                             .id,
                       ) as T;
                     }
@@ -2354,19 +3368,19 @@ class $$MetersTableTableManager
       );
 }
 
-typedef $$MetersTableProcessedTableManager =
+typedef $$MeterSchemesTableProcessedTableManager =
     ProcessedTableManager<
       _$AppDatabase,
-      $MetersTable,
-      MeterRow,
-      $$MetersTableFilterComposer,
-      $$MetersTableOrderingComposer,
-      $$MetersTableAnnotationComposer,
-      $$MetersTableCreateCompanionBuilder,
-      $$MetersTableUpdateCompanionBuilder,
-      (MeterRow, $$MetersTableReferences),
-      MeterRow,
-      PrefetchHooks Function({bool propertyId, bool replacedById})
+      $MeterSchemesTable,
+      MeterSchemeRow,
+      $$MeterSchemesTableFilterComposer,
+      $$MeterSchemesTableOrderingComposer,
+      $$MeterSchemesTableAnnotationComposer,
+      $$MeterSchemesTableCreateCompanionBuilder,
+      $$MeterSchemesTableUpdateCompanionBuilder,
+      (MeterSchemeRow, $$MeterSchemesTableReferences),
+      MeterSchemeRow,
+      PrefetchHooks Function({bool meterId})
     >;
 
 class $AppDatabaseManager {
@@ -2376,6 +3390,8 @@ class $AppDatabaseManager {
       $$PropertiesTableTableManager(_db, _db.properties);
   $$MetersTableTableManager get meters =>
       $$MetersTableTableManager(_db, _db.meters);
+  $$MeterSchemesTableTableManager get meterSchemes =>
+      $$MeterSchemesTableTableManager(_db, _db.meterSchemes);
 }
 
 // **************************************************************************
@@ -2425,3 +3441,50 @@ final class AppDatabaseProvider
 }
 
 String _$appDatabaseHash() => r'365ef3f215d780c29a21b6328f0b547a8363c6a6';
+
+@ProviderFor(transactionRunner)
+final transactionRunnerProvider = TransactionRunnerProvider._();
+
+final class TransactionRunnerProvider
+    extends
+        $FunctionalProvider<
+          TransactionRunner,
+          TransactionRunner,
+          TransactionRunner
+        >
+    with $Provider<TransactionRunner> {
+  TransactionRunnerProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'transactionRunnerProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$transactionRunnerHash();
+
+  @$internal
+  @override
+  $ProviderElement<TransactionRunner> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  TransactionRunner create(Ref ref) {
+    return transactionRunner(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(TransactionRunner value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<TransactionRunner>(value),
+    );
+  }
+}
+
+String _$transactionRunnerHash() => r'f5a6c0df77701e173caafce27eeb3ad5d87f4b28';

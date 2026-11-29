@@ -1,12 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/router/app_routes.dart';
+import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
-/// The More tab. Tariffs, property, reminders and backup join it in
-/// stage 1.
+/// The More tab. Tariffs, reminders and backup join it later in stage 1.
 class SettingsScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -15,11 +17,22 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final language = ref.watch(languageControllerProvider);
     final themeMode = ref.watch(themeModeControllerProvider);
+    final property = ref.watch(currentPropertyProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navMore)),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
+          ListTile(
+            key: const Key('settings.property'),
+            leading: const Icon(Symbols.home_rounded),
+            title: Text(l10n.propertyTitle),
+            subtitle: Text(property?.name ?? l10n.propertyNotSet),
+            onTap: () => context.push(
+              property == null ? AppRoutes.onboarding : AppRoutes.property,
+            ),
+          ),
+          const Divider(),
           ListTile(
             key: const Key('settings.language'),
             leading: const Icon(Symbols.language_rounded),

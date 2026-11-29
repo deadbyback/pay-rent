@@ -47,7 +47,7 @@ void main() {
 
     await tester.tap(find.text('Meters'));
     await tester.pumpAndSettle();
-    expect(find.text('No meters yet'), findsOneWidget);
+    expect(find.text('Add your place first, then its meters.'), findsOneWidget);
 
     await tester.tap(find.text('Bills'));
     await tester.pumpAndSettle();
