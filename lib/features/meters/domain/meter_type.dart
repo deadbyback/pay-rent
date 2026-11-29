@@ -26,6 +26,9 @@ enum MeterType {
   /// Default number of fractional drums.
   final int fractionDigits;
 
+  /// Whether the meter can count day and night zones separately.
+  bool get supportsZones => this == electricity;
+
   static MeterType fromDbName(String value) =>
       values.firstWhere((type) => type.dbName == value);
 }
