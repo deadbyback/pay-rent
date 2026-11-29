@@ -27,6 +27,9 @@ class Meters extends Table with SyncColumns {
   /// Reading at installation as a decimal string.
   TextColumn get initialValue => text()();
 
+  /// Night-zone reading at installation for day/night meters.
+  TextColumn get initialValueNight => text().nullable()();
+
   /// The meter that replaced this one, if any.
   TextColumn get replacedById => text().nullable().references(Meters, #id)();
 }
