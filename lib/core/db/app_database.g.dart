@@ -1,0 +1,2427 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'app_database.dart';
+
+// ignore_for_file: type=lint
+class $PropertiesTable extends Properties
+    with TableInfo<$PropertiesTable, PropertyRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PropertiesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _nameMeta = const VerificationMeta('name');
+  @override
+  late final GeneratedColumn<String> name = GeneratedColumn<String>(
+    'name',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 1,
+      maxTextLength: 100,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _addressMeta = const VerificationMeta(
+    'address',
+  );
+  @override
+  late final GeneratedColumn<String> address = GeneratedColumn<String>(
+    'address',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _areaM2Meta = const VerificationMeta('areaM2');
+  @override
+  late final GeneratedColumn<String> areaM2 = GeneratedColumn<String>(
+    'area_m2',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _residentsMeta = const VerificationMeta(
+    'residents',
+  );
+  @override
+  late final GeneratedColumn<int> residents = GeneratedColumn<int>(
+    'residents',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
+  static const VerificationMeta _roleMeta = const VerificationMeta('role');
+  @override
+  late final GeneratedColumn<String> role = GeneratedColumn<String>(
+    'role',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _currencyMeta = const VerificationMeta(
+    'currency',
+  );
+  @override
+  late final GeneratedColumn<String> currency = GeneratedColumn<String>(
+    'currency',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('UAH'),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    name,
+    address,
+    areaM2,
+    residents,
+    role,
+    currency,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'properties';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PropertyRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('name')) {
+      context.handle(
+        _nameMeta,
+        name.isAcceptableOrUnknown(data['name']!, _nameMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_nameMeta);
+    }
+    if (data.containsKey('address')) {
+      context.handle(
+        _addressMeta,
+        address.isAcceptableOrUnknown(data['address']!, _addressMeta),
+      );
+    }
+    if (data.containsKey('area_m2')) {
+      context.handle(
+        _areaM2Meta,
+        areaM2.isAcceptableOrUnknown(data['area_m2']!, _areaM2Meta),
+      );
+    }
+    if (data.containsKey('residents')) {
+      context.handle(
+        _residentsMeta,
+        residents.isAcceptableOrUnknown(data['residents']!, _residentsMeta),
+      );
+    }
+    if (data.containsKey('role')) {
+      context.handle(
+        _roleMeta,
+        role.isAcceptableOrUnknown(data['role']!, _roleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_roleMeta);
+    }
+    if (data.containsKey('currency')) {
+      context.handle(
+        _currencyMeta,
+        currency.isAcceptableOrUnknown(data['currency']!, _currencyMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PropertyRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PropertyRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      name: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}name'],
+      )!,
+      address: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}address'],
+      ),
+      areaM2: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}area_m2'],
+      ),
+      residents: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}residents'],
+      )!,
+      role: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}role'],
+      )!,
+      currency: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}currency'],
+      )!,
+    );
+  }
+
+  @override
+  $PropertiesTable createAlias(String alias) {
+    return $PropertiesTable(attachedDatabase, alias);
+  }
+}
+
+class PropertyRow extends DataClass implements Insertable<PropertyRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final String name;
+  final String? address;
+
+  /// Area in square meters as a decimal string, for example `54.3`.
+  final String? areaM2;
+  final int residents;
+
+  /// `own`, `tenant` or `landlord`.
+  final String role;
+
+  /// ISO 4217 code.
+  final String currency;
+  const PropertyRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.name,
+    this.address,
+    this.areaM2,
+    required this.residents,
+    required this.role,
+    required this.currency,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['name'] = Variable<String>(name);
+    if (!nullToAbsent || address != null) {
+      map['address'] = Variable<String>(address);
+    }
+    if (!nullToAbsent || areaM2 != null) {
+      map['area_m2'] = Variable<String>(areaM2);
+    }
+    map['residents'] = Variable<int>(residents);
+    map['role'] = Variable<String>(role);
+    map['currency'] = Variable<String>(currency);
+    return map;
+  }
+
+  PropertiesCompanion toCompanion(bool nullToAbsent) {
+    return PropertiesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      name: Value(name),
+      address: address == null && nullToAbsent
+          ? const Value.absent()
+          : Value(address),
+      areaM2: areaM2 == null && nullToAbsent
+          ? const Value.absent()
+          : Value(areaM2),
+      residents: Value(residents),
+      role: Value(role),
+      currency: Value(currency),
+    );
+  }
+
+  factory PropertyRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PropertyRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      name: serializer.fromJson<String>(json['name']),
+      address: serializer.fromJson<String?>(json['address']),
+      areaM2: serializer.fromJson<String?>(json['areaM2']),
+      residents: serializer.fromJson<int>(json['residents']),
+      role: serializer.fromJson<String>(json['role']),
+      currency: serializer.fromJson<String>(json['currency']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'name': serializer.toJson<String>(name),
+      'address': serializer.toJson<String?>(address),
+      'areaM2': serializer.toJson<String?>(areaM2),
+      'residents': serializer.toJson<int>(residents),
+      'role': serializer.toJson<String>(role),
+      'currency': serializer.toJson<String>(currency),
+    };
+  }
+
+  PropertyRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? name,
+    Value<String?> address = const Value.absent(),
+    Value<String?> areaM2 = const Value.absent(),
+    int? residents,
+    String? role,
+    String? currency,
+  }) => PropertyRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    name: name ?? this.name,
+    address: address.present ? address.value : this.address,
+    areaM2: areaM2.present ? areaM2.value : this.areaM2,
+    residents: residents ?? this.residents,
+    role: role ?? this.role,
+    currency: currency ?? this.currency,
+  );
+  PropertyRow copyWithCompanion(PropertiesCompanion data) {
+    return PropertyRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      name: data.name.present ? data.name.value : this.name,
+      address: data.address.present ? data.address.value : this.address,
+      areaM2: data.areaM2.present ? data.areaM2.value : this.areaM2,
+      residents: data.residents.present ? data.residents.value : this.residents,
+      role: data.role.present ? data.role.value : this.role,
+      currency: data.currency.present ? data.currency.value : this.currency,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PropertyRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('address: $address, ')
+          ..write('areaM2: $areaM2, ')
+          ..write('residents: $residents, ')
+          ..write('role: $role, ')
+          ..write('currency: $currency')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    name,
+    address,
+    areaM2,
+    residents,
+    role,
+    currency,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PropertyRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.name == this.name &&
+          other.address == this.address &&
+          other.areaM2 == this.areaM2 &&
+          other.residents == this.residents &&
+          other.role == this.role &&
+          other.currency == this.currency);
+}
+
+class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> name;
+  final Value<String?> address;
+  final Value<String?> areaM2;
+  final Value<int> residents;
+  final Value<String> role;
+  final Value<String> currency;
+  final Value<int> rowid;
+  const PropertiesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.name = const Value.absent(),
+    this.address = const Value.absent(),
+    this.areaM2 = const Value.absent(),
+    this.residents = const Value.absent(),
+    this.role = const Value.absent(),
+    this.currency = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PropertiesCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String name,
+    this.address = const Value.absent(),
+    this.areaM2 = const Value.absent(),
+    this.residents = const Value.absent(),
+    required String role,
+    this.currency = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       name = Value(name),
+       role = Value(role);
+  static Insertable<PropertyRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? name,
+    Expression<String>? address,
+    Expression<String>? areaM2,
+    Expression<int>? residents,
+    Expression<String>? role,
+    Expression<String>? currency,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (name != null) 'name': name,
+      if (address != null) 'address': address,
+      if (areaM2 != null) 'area_m2': areaM2,
+      if (residents != null) 'residents': residents,
+      if (role != null) 'role': role,
+      if (currency != null) 'currency': currency,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PropertiesCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? name,
+    Value<String?>? address,
+    Value<String?>? areaM2,
+    Value<int>? residents,
+    Value<String>? role,
+    Value<String>? currency,
+    Value<int>? rowid,
+  }) {
+    return PropertiesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      name: name ?? this.name,
+      address: address ?? this.address,
+      areaM2: areaM2 ?? this.areaM2,
+      residents: residents ?? this.residents,
+      role: role ?? this.role,
+      currency: currency ?? this.currency,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (name.present) {
+      map['name'] = Variable<String>(name.value);
+    }
+    if (address.present) {
+      map['address'] = Variable<String>(address.value);
+    }
+    if (areaM2.present) {
+      map['area_m2'] = Variable<String>(areaM2.value);
+    }
+    if (residents.present) {
+      map['residents'] = Variable<int>(residents.value);
+    }
+    if (role.present) {
+      map['role'] = Variable<String>(role.value);
+    }
+    if (currency.present) {
+      map['currency'] = Variable<String>(currency.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PropertiesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('name: $name, ')
+          ..write('address: $address, ')
+          ..write('areaM2: $areaM2, ')
+          ..write('residents: $residents, ')
+          ..write('role: $role, ')
+          ..write('currency: $currency, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $MetersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _propertyIdMeta = const VerificationMeta(
+    'propertyId',
+  );
+  @override
+  late final GeneratedColumn<String> propertyId = GeneratedColumn<String>(
+    'property_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES properties (id)',
+    ),
+  );
+  static const VerificationMeta _typeMeta = const VerificationMeta('type');
+  @override
+  late final GeneratedColumn<String> type = GeneratedColumn<String>(
+    'type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+    'unit',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _serialMeta = const VerificationMeta('serial');
+  @override
+  late final GeneratedColumn<String> serial = GeneratedColumn<String>(
+    'serial',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _digitsMeta = const VerificationMeta('digits');
+  @override
+  late final GeneratedColumn<int> digits = GeneratedColumn<int>(
+    'digits',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _fractionDigitsMeta = const VerificationMeta(
+    'fractionDigits',
+  );
+  @override
+  late final GeneratedColumn<int> fractionDigits = GeneratedColumn<int>(
+    'fraction_digits',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _installedAtMeta = const VerificationMeta(
+    'installedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> installedAt = GeneratedColumn<DateTime>(
+    'installed_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _initialValueMeta = const VerificationMeta(
+    'initialValue',
+  );
+  @override
+  late final GeneratedColumn<String> initialValue = GeneratedColumn<String>(
+    'initial_value',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _replacedByIdMeta = const VerificationMeta(
+    'replacedById',
+  );
+  @override
+  late final GeneratedColumn<String> replacedById = GeneratedColumn<String>(
+    'replaced_by_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES meters (id)',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    propertyId,
+    type,
+    unit,
+    serial,
+    digits,
+    fractionDigits,
+    installedAt,
+    initialValue,
+    replacedById,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'meters';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<MeterRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('property_id')) {
+      context.handle(
+        _propertyIdMeta,
+        propertyId.isAcceptableOrUnknown(data['property_id']!, _propertyIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_propertyIdMeta);
+    }
+    if (data.containsKey('type')) {
+      context.handle(
+        _typeMeta,
+        type.isAcceptableOrUnknown(data['type']!, _typeMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_typeMeta);
+    }
+    if (data.containsKey('unit')) {
+      context.handle(
+        _unitMeta,
+        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitMeta);
+    }
+    if (data.containsKey('serial')) {
+      context.handle(
+        _serialMeta,
+        serial.isAcceptableOrUnknown(data['serial']!, _serialMeta),
+      );
+    }
+    if (data.containsKey('digits')) {
+      context.handle(
+        _digitsMeta,
+        digits.isAcceptableOrUnknown(data['digits']!, _digitsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_digitsMeta);
+    }
+    if (data.containsKey('fraction_digits')) {
+      context.handle(
+        _fractionDigitsMeta,
+        fractionDigits.isAcceptableOrUnknown(
+          data['fraction_digits']!,
+          _fractionDigitsMeta,
+        ),
+      );
+    }
+    if (data.containsKey('installed_at')) {
+      context.handle(
+        _installedAtMeta,
+        installedAt.isAcceptableOrUnknown(
+          data['installed_at']!,
+          _installedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_installedAtMeta);
+    }
+    if (data.containsKey('initial_value')) {
+      context.handle(
+        _initialValueMeta,
+        initialValue.isAcceptableOrUnknown(
+          data['initial_value']!,
+          _initialValueMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_initialValueMeta);
+    }
+    if (data.containsKey('replaced_by_id')) {
+      context.handle(
+        _replacedByIdMeta,
+        replacedById.isAcceptableOrUnknown(
+          data['replaced_by_id']!,
+          _replacedByIdMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  MeterRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return MeterRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      propertyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}property_id'],
+      )!,
+      type: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}type'],
+      )!,
+      unit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit'],
+      )!,
+      serial: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}serial'],
+      ),
+      digits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}digits'],
+      )!,
+      fractionDigits: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}fraction_digits'],
+      )!,
+      installedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}installed_at'],
+      )!,
+      initialValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}initial_value'],
+      )!,
+      replacedById: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}replaced_by_id'],
+      ),
+    );
+  }
+
+  @override
+  $MetersTable createAlias(String alias) {
+    return $MetersTable(attachedDatabase, alias);
+  }
+}
+
+class MeterRow extends DataClass implements Insertable<MeterRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final String propertyId;
+
+  /// `cold_water`, `hot_water`, `electricity`, `gas` or `heat`.
+  final String type;
+
+  /// Unit of measure, for example `m3` or `kWh`.
+  final String unit;
+  final String? serial;
+
+  /// Number of whole-number drums on the meter face.
+  final int digits;
+
+  /// Number of fractional (red) drums on the meter face.
+  final int fractionDigits;
+  final DateTime installedAt;
+
+  /// Reading at installation as a decimal string.
+  final String initialValue;
+
+  /// The meter that replaced this one, if any.
+  final String? replacedById;
+  const MeterRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.propertyId,
+    required this.type,
+    required this.unit,
+    this.serial,
+    required this.digits,
+    required this.fractionDigits,
+    required this.installedAt,
+    required this.initialValue,
+    this.replacedById,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['property_id'] = Variable<String>(propertyId);
+    map['type'] = Variable<String>(type);
+    map['unit'] = Variable<String>(unit);
+    if (!nullToAbsent || serial != null) {
+      map['serial'] = Variable<String>(serial);
+    }
+    map['digits'] = Variable<int>(digits);
+    map['fraction_digits'] = Variable<int>(fractionDigits);
+    map['installed_at'] = Variable<DateTime>(installedAt);
+    map['initial_value'] = Variable<String>(initialValue);
+    if (!nullToAbsent || replacedById != null) {
+      map['replaced_by_id'] = Variable<String>(replacedById);
+    }
+    return map;
+  }
+
+  MetersCompanion toCompanion(bool nullToAbsent) {
+    return MetersCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      propertyId: Value(propertyId),
+      type: Value(type),
+      unit: Value(unit),
+      serial: serial == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serial),
+      digits: Value(digits),
+      fractionDigits: Value(fractionDigits),
+      installedAt: Value(installedAt),
+      initialValue: Value(initialValue),
+      replacedById: replacedById == null && nullToAbsent
+          ? const Value.absent()
+          : Value(replacedById),
+    );
+  }
+
+  factory MeterRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return MeterRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      propertyId: serializer.fromJson<String>(json['propertyId']),
+      type: serializer.fromJson<String>(json['type']),
+      unit: serializer.fromJson<String>(json['unit']),
+      serial: serializer.fromJson<String?>(json['serial']),
+      digits: serializer.fromJson<int>(json['digits']),
+      fractionDigits: serializer.fromJson<int>(json['fractionDigits']),
+      installedAt: serializer.fromJson<DateTime>(json['installedAt']),
+      initialValue: serializer.fromJson<String>(json['initialValue']),
+      replacedById: serializer.fromJson<String?>(json['replacedById']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'propertyId': serializer.toJson<String>(propertyId),
+      'type': serializer.toJson<String>(type),
+      'unit': serializer.toJson<String>(unit),
+      'serial': serializer.toJson<String?>(serial),
+      'digits': serializer.toJson<int>(digits),
+      'fractionDigits': serializer.toJson<int>(fractionDigits),
+      'installedAt': serializer.toJson<DateTime>(installedAt),
+      'initialValue': serializer.toJson<String>(initialValue),
+      'replacedById': serializer.toJson<String?>(replacedById),
+    };
+  }
+
+  MeterRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? propertyId,
+    String? type,
+    String? unit,
+    Value<String?> serial = const Value.absent(),
+    int? digits,
+    int? fractionDigits,
+    DateTime? installedAt,
+    String? initialValue,
+    Value<String?> replacedById = const Value.absent(),
+  }) => MeterRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    propertyId: propertyId ?? this.propertyId,
+    type: type ?? this.type,
+    unit: unit ?? this.unit,
+    serial: serial.present ? serial.value : this.serial,
+    digits: digits ?? this.digits,
+    fractionDigits: fractionDigits ?? this.fractionDigits,
+    installedAt: installedAt ?? this.installedAt,
+    initialValue: initialValue ?? this.initialValue,
+    replacedById: replacedById.present ? replacedById.value : this.replacedById,
+  );
+  MeterRow copyWithCompanion(MetersCompanion data) {
+    return MeterRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      propertyId: data.propertyId.present
+          ? data.propertyId.value
+          : this.propertyId,
+      type: data.type.present ? data.type.value : this.type,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      serial: data.serial.present ? data.serial.value : this.serial,
+      digits: data.digits.present ? data.digits.value : this.digits,
+      fractionDigits: data.fractionDigits.present
+          ? data.fractionDigits.value
+          : this.fractionDigits,
+      installedAt: data.installedAt.present
+          ? data.installedAt.value
+          : this.installedAt,
+      initialValue: data.initialValue.present
+          ? data.initialValue.value
+          : this.initialValue,
+      replacedById: data.replacedById.present
+          ? data.replacedById.value
+          : this.replacedById,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MeterRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('propertyId: $propertyId, ')
+          ..write('type: $type, ')
+          ..write('unit: $unit, ')
+          ..write('serial: $serial, ')
+          ..write('digits: $digits, ')
+          ..write('fractionDigits: $fractionDigits, ')
+          ..write('installedAt: $installedAt, ')
+          ..write('initialValue: $initialValue, ')
+          ..write('replacedById: $replacedById')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    propertyId,
+    type,
+    unit,
+    serial,
+    digits,
+    fractionDigits,
+    installedAt,
+    initialValue,
+    replacedById,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is MeterRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.propertyId == this.propertyId &&
+          other.type == this.type &&
+          other.unit == this.unit &&
+          other.serial == this.serial &&
+          other.digits == this.digits &&
+          other.fractionDigits == this.fractionDigits &&
+          other.installedAt == this.installedAt &&
+          other.initialValue == this.initialValue &&
+          other.replacedById == this.replacedById);
+}
+
+class MetersCompanion extends UpdateCompanion<MeterRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> propertyId;
+  final Value<String> type;
+  final Value<String> unit;
+  final Value<String?> serial;
+  final Value<int> digits;
+  final Value<int> fractionDigits;
+  final Value<DateTime> installedAt;
+  final Value<String> initialValue;
+  final Value<String?> replacedById;
+  final Value<int> rowid;
+  const MetersCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.propertyId = const Value.absent(),
+    this.type = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.serial = const Value.absent(),
+    this.digits = const Value.absent(),
+    this.fractionDigits = const Value.absent(),
+    this.installedAt = const Value.absent(),
+    this.initialValue = const Value.absent(),
+    this.replacedById = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  MetersCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String propertyId,
+    required String type,
+    required String unit,
+    this.serial = const Value.absent(),
+    required int digits,
+    this.fractionDigits = const Value.absent(),
+    required DateTime installedAt,
+    required String initialValue,
+    this.replacedById = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       propertyId = Value(propertyId),
+       type = Value(type),
+       unit = Value(unit),
+       digits = Value(digits),
+       installedAt = Value(installedAt),
+       initialValue = Value(initialValue);
+  static Insertable<MeterRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? propertyId,
+    Expression<String>? type,
+    Expression<String>? unit,
+    Expression<String>? serial,
+    Expression<int>? digits,
+    Expression<int>? fractionDigits,
+    Expression<DateTime>? installedAt,
+    Expression<String>? initialValue,
+    Expression<String>? replacedById,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (propertyId != null) 'property_id': propertyId,
+      if (type != null) 'type': type,
+      if (unit != null) 'unit': unit,
+      if (serial != null) 'serial': serial,
+      if (digits != null) 'digits': digits,
+      if (fractionDigits != null) 'fraction_digits': fractionDigits,
+      if (installedAt != null) 'installed_at': installedAt,
+      if (initialValue != null) 'initial_value': initialValue,
+      if (replacedById != null) 'replaced_by_id': replacedById,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  MetersCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? propertyId,
+    Value<String>? type,
+    Value<String>? unit,
+    Value<String?>? serial,
+    Value<int>? digits,
+    Value<int>? fractionDigits,
+    Value<DateTime>? installedAt,
+    Value<String>? initialValue,
+    Value<String?>? replacedById,
+    Value<int>? rowid,
+  }) {
+    return MetersCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      propertyId: propertyId ?? this.propertyId,
+      type: type ?? this.type,
+      unit: unit ?? this.unit,
+      serial: serial ?? this.serial,
+      digits: digits ?? this.digits,
+      fractionDigits: fractionDigits ?? this.fractionDigits,
+      installedAt: installedAt ?? this.installedAt,
+      initialValue: initialValue ?? this.initialValue,
+      replacedById: replacedById ?? this.replacedById,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (propertyId.present) {
+      map['property_id'] = Variable<String>(propertyId.value);
+    }
+    if (type.present) {
+      map['type'] = Variable<String>(type.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
+    if (serial.present) {
+      map['serial'] = Variable<String>(serial.value);
+    }
+    if (digits.present) {
+      map['digits'] = Variable<int>(digits.value);
+    }
+    if (fractionDigits.present) {
+      map['fraction_digits'] = Variable<int>(fractionDigits.value);
+    }
+    if (installedAt.present) {
+      map['installed_at'] = Variable<DateTime>(installedAt.value);
+    }
+    if (initialValue.present) {
+      map['initial_value'] = Variable<String>(initialValue.value);
+    }
+    if (replacedById.present) {
+      map['replaced_by_id'] = Variable<String>(replacedById.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('MetersCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('propertyId: $propertyId, ')
+          ..write('type: $type, ')
+          ..write('unit: $unit, ')
+          ..write('serial: $serial, ')
+          ..write('digits: $digits, ')
+          ..write('fractionDigits: $fractionDigits, ')
+          ..write('installedAt: $installedAt, ')
+          ..write('initialValue: $initialValue, ')
+          ..write('replacedById: $replacedById, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+abstract class _$AppDatabase extends GeneratedDatabase {
+  _$AppDatabase(QueryExecutor e) : super(e);
+  $AppDatabaseManager get managers => $AppDatabaseManager(this);
+  late final $PropertiesTable properties = $PropertiesTable(this);
+  late final $MetersTable meters = $MetersTable(this);
+  late final Index metersPropertyId = Index(
+    'meters_property_id',
+    'CREATE INDEX meters_property_id ON meters (property_id)',
+  );
+  @override
+  Iterable<TableInfo<Table, Object?>> get allTables =>
+      allSchemaEntities.whereType<TableInfo<Table, Object?>>();
+  @override
+  List<DatabaseSchemaEntity> get allSchemaEntities => [
+    properties,
+    meters,
+    metersPropertyId,
+  ];
+  @override
+  DriftDatabaseOptions get options =>
+      const DriftDatabaseOptions(storeDateTimeAsText: true);
+}
+
+typedef $$PropertiesTableCreateCompanionBuilder = PropertiesCompanion Function({
+  required String id,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  required String name,
+  Value<String?> address,
+  Value<String?> areaM2,
+  Value<int> residents,
+  required String role,
+  Value<String> currency,
+  Value<int> rowid,
+});
+typedef $$PropertiesTableUpdateCompanionBuilder = PropertiesCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<String> name,
+  Value<String?> address,
+  Value<String?> areaM2,
+  Value<int> residents,
+  Value<String> role,
+  Value<String> currency,
+  Value<int> rowid,
+});
+
+final class $$PropertiesTableReferences
+    extends BaseReferences<_$AppDatabase, $PropertiesTable, PropertyRow> {
+  $$PropertiesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$MetersTable, List<MeterRow>> _metersRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.meters,
+    aliasName: 'properties__id__meters__property_id',
+  );
+
+  $$MetersTableProcessedTableManager get metersRefs {
+    final manager = $$MetersTableTableManager(
+      $_db,
+      $_db.meters,
+    ).filter((f) => f.propertyId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_metersRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$PropertiesTableFilterComposer
+    extends Composer<_$AppDatabase, $PropertiesTable> {
+  $$PropertiesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get address => $composableBuilder(
+    column: $table.address,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get areaM2 => $composableBuilder(
+    column: $table.areaM2,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get residents => $composableBuilder(
+    column: $table.residents,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> metersRefs(
+    Expression<bool> Function($$MetersTableFilterComposer f) f,
+  ) {
+    final $$MetersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.propertyId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableFilterComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PropertiesTableOrderingComposer
+    extends Composer<_$AppDatabase, $PropertiesTable> {
+  $$PropertiesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get name => $composableBuilder(
+    column: $table.name,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get address => $composableBuilder(
+    column: $table.address,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get areaM2 => $composableBuilder(
+    column: $table.areaM2,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get residents => $composableBuilder(
+    column: $table.residents,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get role => $composableBuilder(
+    column: $table.role,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currency => $composableBuilder(
+    column: $table.currency,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PropertiesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PropertiesTable> {
+  $$PropertiesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get name =>
+      $composableBuilder(column: $table.name, builder: (column) => column);
+
+  GeneratedColumn<String> get address =>
+      $composableBuilder(column: $table.address, builder: (column) => column);
+
+  GeneratedColumn<String> get areaM2 =>
+      $composableBuilder(column: $table.areaM2, builder: (column) => column);
+
+  GeneratedColumn<int> get residents =>
+      $composableBuilder(column: $table.residents, builder: (column) => column);
+
+  GeneratedColumn<String> get role =>
+      $composableBuilder(column: $table.role, builder: (column) => column);
+
+  GeneratedColumn<String> get currency =>
+      $composableBuilder(column: $table.currency, builder: (column) => column);
+
+  Expression<T> metersRefs<T extends Object>(
+    Expression<T> Function($$MetersTableAnnotationComposer a) f,
+  ) {
+    final $$MetersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.propertyId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PropertiesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PropertiesTable,
+          PropertyRow,
+          $$PropertiesTableFilterComposer,
+          $$PropertiesTableOrderingComposer,
+          $$PropertiesTableAnnotationComposer,
+          $$PropertiesTableCreateCompanionBuilder,
+          $$PropertiesTableUpdateCompanionBuilder,
+          (PropertyRow, $$PropertiesTableReferences),
+          PropertyRow,
+          PrefetchHooks Function({bool metersRefs})
+        > {
+  $$PropertiesTableTableManager(_$AppDatabase db, $PropertiesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PropertiesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PropertiesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PropertiesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> name = const Value.absent(),
+                Value<String?> address = const Value.absent(),
+                Value<String?> areaM2 = const Value.absent(),
+                Value<int> residents = const Value.absent(),
+                Value<String> role = const Value.absent(),
+                Value<String> currency = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PropertiesCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                name: name,
+                address: address,
+                areaM2: areaM2,
+                residents: residents,
+                role: role,
+                currency: currency,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String name,
+                Value<String?> address = const Value.absent(),
+                Value<String?> areaM2 = const Value.absent(),
+                Value<int> residents = const Value.absent(),
+                required String role,
+                Value<String> currency = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PropertiesCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                name: name,
+                address: address,
+                areaM2: areaM2,
+                residents: residents,
+                role: role,
+                currency: currency,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PropertiesTable, PropertyRow>(table),
+                  $$PropertiesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({metersRefs = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [if (metersRefs) db.meters],
+              addJoins: null,
+              getPrefetchedDataCallback: (items) async {
+                return [
+                  if (metersRefs)
+                    await $_getPrefetchedDataByColumns<
+                      PropertyRow,
+                      $PropertiesTable,
+                      MeterRow,
+                      $MetersTable
+                    >(
+                      currentTable: table,
+                      referencedTable: $$PropertiesTableReferences
+                          ._metersRefsTable(db),
+                      managerFromTypedResult: (p0) =>
+                          $$PropertiesTableReferences(db, table, p0).metersRefs,
+                      currentColumn: 'id',
+                      referencedColumn: 'property_id',
+                      typedResults: items,
+                    ),
+                ];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PropertiesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PropertiesTable,
+      PropertyRow,
+      $$PropertiesTableFilterComposer,
+      $$PropertiesTableOrderingComposer,
+      $$PropertiesTableAnnotationComposer,
+      $$PropertiesTableCreateCompanionBuilder,
+      $$PropertiesTableUpdateCompanionBuilder,
+      (PropertyRow, $$PropertiesTableReferences),
+      PropertyRow,
+      PrefetchHooks Function({bool metersRefs})
+    >;
+typedef $$MetersTableCreateCompanionBuilder = MetersCompanion Function({
+  required String id,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  required String propertyId,
+  required String type,
+  required String unit,
+  Value<String?> serial,
+  required int digits,
+  Value<int> fractionDigits,
+  required DateTime installedAt,
+  required String initialValue,
+  Value<String?> replacedById,
+  Value<int> rowid,
+});
+typedef $$MetersTableUpdateCompanionBuilder = MetersCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<String> propertyId,
+  Value<String> type,
+  Value<String> unit,
+  Value<String?> serial,
+  Value<int> digits,
+  Value<int> fractionDigits,
+  Value<DateTime> installedAt,
+  Value<String> initialValue,
+  Value<String?> replacedById,
+  Value<int> rowid,
+});
+
+final class $$MetersTableReferences
+    extends BaseReferences<_$AppDatabase, $MetersTable, MeterRow> {
+  $$MetersTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PropertiesTable _propertyIdTable(_$AppDatabase db) =>
+      db.properties.createAlias('meters__property_id__properties__id');
+
+  $$PropertiesTableProcessedTableManager get propertyId {
+    final $_column = $_itemColumn<String>('property_id')!;
+
+    final manager = $$PropertiesTableTableManager(
+      $_db,
+      $_db.properties,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_propertyIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $MetersTable _replacedByIdTable(_$AppDatabase db) =>
+      db.meters.createAlias('meters__replaced_by_id__meters__id');
+
+  $$MetersTableProcessedTableManager? get replacedById {
+    final $_column = $_itemColumn<String>('replaced_by_id');
+    if ($_column == null) return null;
+    final manager = $$MetersTableTableManager(
+      $_db,
+      $_db.meters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_replacedByIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$MetersTableFilterComposer
+    extends Composer<_$AppDatabase, $MetersTable> {
+  $$MetersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get serial => $composableBuilder(
+    column: $table.serial,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get digits => $composableBuilder(
+    column: $table.digits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get fractionDigits => $composableBuilder(
+    column: $table.fractionDigits,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get installedAt => $composableBuilder(
+    column: $table.installedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get initialValue => $composableBuilder(
+    column: $table.initialValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PropertiesTableFilterComposer get propertyId {
+    final $$PropertiesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.propertyId,
+      referencedTable: $db.properties,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PropertiesTableFilterComposer(
+            $db: $db,
+            $table: $db.properties,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MetersTableFilterComposer get replacedById {
+    final $$MetersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.replacedById,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableFilterComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MetersTableOrderingComposer
+    extends Composer<_$AppDatabase, $MetersTable> {
+  $$MetersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get type => $composableBuilder(
+    column: $table.type,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serial => $composableBuilder(
+    column: $table.serial,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get digits => $composableBuilder(
+    column: $table.digits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get fractionDigits => $composableBuilder(
+    column: $table.fractionDigits,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get installedAt => $composableBuilder(
+    column: $table.installedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get initialValue => $composableBuilder(
+    column: $table.initialValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PropertiesTableOrderingComposer get propertyId {
+    final $$PropertiesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.propertyId,
+      referencedTable: $db.properties,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PropertiesTableOrderingComposer(
+            $db: $db,
+            $table: $db.properties,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MetersTableOrderingComposer get replacedById {
+    final $$MetersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.replacedById,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableOrderingComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MetersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $MetersTable> {
+  $$MetersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get type =>
+      $composableBuilder(column: $table.type, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumn<String> get serial =>
+      $composableBuilder(column: $table.serial, builder: (column) => column);
+
+  GeneratedColumn<int> get digits =>
+      $composableBuilder(column: $table.digits, builder: (column) => column);
+
+  GeneratedColumn<int> get fractionDigits => $composableBuilder(
+    column: $table.fractionDigits,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get installedAt => $composableBuilder(
+    column: $table.installedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get initialValue => $composableBuilder(
+    column: $table.initialValue,
+    builder: (column) => column,
+  );
+
+  $$PropertiesTableAnnotationComposer get propertyId {
+    final $$PropertiesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.propertyId,
+      referencedTable: $db.properties,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PropertiesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.properties,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$MetersTableAnnotationComposer get replacedById {
+    final $$MetersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.replacedById,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$MetersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $MetersTable,
+          MeterRow,
+          $$MetersTableFilterComposer,
+          $$MetersTableOrderingComposer,
+          $$MetersTableAnnotationComposer,
+          $$MetersTableCreateCompanionBuilder,
+          $$MetersTableUpdateCompanionBuilder,
+          (MeterRow, $$MetersTableReferences),
+          MeterRow,
+          PrefetchHooks Function({bool propertyId, bool replacedById})
+        > {
+  $$MetersTableTableManager(_$AppDatabase db, $MetersTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$MetersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$MetersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$MetersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> propertyId = const Value.absent(),
+                Value<String> type = const Value.absent(),
+                Value<String> unit = const Value.absent(),
+                Value<String?> serial = const Value.absent(),
+                Value<int> digits = const Value.absent(),
+                Value<int> fractionDigits = const Value.absent(),
+                Value<DateTime> installedAt = const Value.absent(),
+                Value<String> initialValue = const Value.absent(),
+                Value<String?> replacedById = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MetersCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                propertyId: propertyId,
+                type: type,
+                unit: unit,
+                serial: serial,
+                digits: digits,
+                fractionDigits: fractionDigits,
+                installedAt: installedAt,
+                initialValue: initialValue,
+                replacedById: replacedById,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String propertyId,
+                required String type,
+                required String unit,
+                Value<String?> serial = const Value.absent(),
+                required int digits,
+                Value<int> fractionDigits = const Value.absent(),
+                required DateTime installedAt,
+                required String initialValue,
+                Value<String?> replacedById = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => MetersCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                propertyId: propertyId,
+                type: type,
+                unit: unit,
+                serial: serial,
+                digits: digits,
+                fractionDigits: fractionDigits,
+                installedAt: installedAt,
+                initialValue: initialValue,
+                replacedById: replacedById,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$MetersTable, MeterRow>(table),
+                  $$MetersTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({propertyId = false, replacedById = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (propertyId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.propertyId,
+                        referencedTable: $$MetersTableReferences
+                            ._propertyIdTable(db),
+                        referencedColumn: $$MetersTableReferences
+                            ._propertyIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (replacedById) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.replacedById,
+                        referencedTable: $$MetersTableReferences
+                            ._replacedByIdTable(db),
+                        referencedColumn: $$MetersTableReferences
+                            ._replacedByIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$MetersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $MetersTable,
+      MeterRow,
+      $$MetersTableFilterComposer,
+      $$MetersTableOrderingComposer,
+      $$MetersTableAnnotationComposer,
+      $$MetersTableCreateCompanionBuilder,
+      $$MetersTableUpdateCompanionBuilder,
+      (MeterRow, $$MetersTableReferences),
+      MeterRow,
+      PrefetchHooks Function({bool propertyId, bool replacedById})
+    >;
+
+class $AppDatabaseManager {
+  final _$AppDatabase _db;
+  $AppDatabaseManager(this._db);
+  $$PropertiesTableTableManager get properties =>
+      $$PropertiesTableTableManager(_db, _db.properties);
+  $$MetersTableTableManager get meters =>
+      $$MetersTableTableManager(_db, _db.meters);
+}
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(appDatabase)
+final appDatabaseProvider = AppDatabaseProvider._();
+
+final class AppDatabaseProvider
+    extends $FunctionalProvider<AppDatabase, AppDatabase, AppDatabase>
+    with $Provider<AppDatabase> {
+  AppDatabaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'appDatabaseProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$appDatabaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<AppDatabase> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  AppDatabase create(Ref ref) {
+    return appDatabase(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(AppDatabase value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<AppDatabase>(value),
+    );
+  }
+}
+
+String _$appDatabaseHash() => r'365ef3f215d780c29a21b6328f0b547a8363c6a6';

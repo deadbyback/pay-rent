@@ -1,0 +1,48 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:pay_rent/app/app.dart';
+import 'package:pay_rent/core/preferences/shared_preferences_provider.dart';
+import 'package:pay_rent/features/properties/domain/property.dart';
+import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
+import 'package:pay_rent/features/settings/data/shared_prefs_settings_repository.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
+
+/// Preferences backed by memory, optionally pre-filled with [values].
+Future<SharedPreferencesWithCache> createTestPreferences([
+  Map<String, String> values = const {},
+]) async {
+  SharedPreferencesAsyncPlatform.instance =
+      InMemorySharedPreferencesAsync.empty();
+  final prefs = await SharedPreferencesWithCache.create(
+    cacheOptions: const SharedPreferencesWithCacheOptions(
+      allowList: SharedPrefsSettingsRepository.keys,
+    ),
+  );
+  for (final MapEntry(:key, :value) in values.entries) {
+    await prefs.setString(key, value);
+  }
+  return prefs;
+}
+
+extension PumpApp on WidgetTester {
+  /// Pumps the whole app with in-memory preferences and no stored property.
+  Future<ProviderContainer> pumpApp({
+    Map<String, String> preferences = const {},
+    Property? property,
+  }) async {
+    final prefs = await createTestPreferences(preferences);
+    await pumpWidget(
+      ProviderScope(
+        overrides: [
+          sharedPreferencesProvider.overrideWithValue(prefs),
+          currentPropertyProvider.overrideWith((ref) => Stream.value(property)),
+        ],
+        child: const PayRentApp(),
+      ),
+    );
+    await pumpAndSettle();
+    return ProviderScope.containerOf(element(find.byType(PayRentApp)));
+  }
+}

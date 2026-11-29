@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "House + drum" app icon (docs/DESIGN.md, section 10). Artwork stays
+     inside the 66dp safe zone of the 108dp adaptive icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- House silhouette, primaryContainer -->
+    <path
+        android:fillColor="#A8F2DB"
+        android:pathData="M54,27 L84,52 L77,52 L77,80 Q77,82 75,82 L33,82 Q31,82 31,80 L31,52 L24,52 Z" />
+    <!-- Drum body -->
+    <path
+        android:fillColor="#16191F"
+        android:pathData="M38,57 L70,57 Q72,57 72,59 L72,71 Q72,73 70,73 L38,73 Q36,73 36,71 L36,59 Q36,57 38,57 Z" />
+    <!-- Drum cells: two whole-number cells and one red fractional cell -->
+    <path
+        android:fillColor="#2A2F38"
+        android:pathData="M39,59 L47,59 L47,71 L39,71 Z M50,59 L58,59 L58,71 L50,71 Z" />
+    <path
+        android:fillColor="#D0453C"
+        android:pathData="M61,59 L69,59 L69,71 L61,71 Z" />
+</vector>

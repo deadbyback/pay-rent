@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed icon (Android 13+): house silhouette with three cut-out cells. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M54,27 L84,52 L77,52 L77,80 Q77,82 75,82 L33,82 Q31,82 31,80 L31,52 L24,52 Z M38,59 L47,59 L47,71 L38,71 Z M50,59 L58,59 L58,71 L50,71 Z M61,59 L70,59 L70,71 L61,71 Z" />
+</vector>

@@ -1,0 +1,21 @@
+{
+  "@@locale": "uk",
+  "appTitle": "Pay Rent",
+  "navMonth": "Місяць",
+  "navMeters": "Лічильники",
+  "navBills": "Рахунки",
+  "navMore": "Ще",
+  "monthEmptyTitle": "Ще немає житла",
+  "monthEmptyBody": "Додайте житло, щоб вести лічильники й рахунки.",
+  "metersEmptyTitle": "Ще немає лічильників",
+  "metersEmptyBody": "Спершу додайте житло, потім його лічильники.",
+  "billsEmptyTitle": "Ще немає рахунків",
+  "billsEmptyBody": "Рахунки з'являться тут після перших показників.",
+  "settingsLanguage": "Мова",
+  "languageSystem": "Як у системі",
+  "settingsTheme": "Тема",
+  "themeSystem": "Системна",
+  "themeLight": "Світла",
+  "themeDark": "Темна",
+  "errorGeneric": "Щось пішло не так. Перезапустіть застосунок і спробуйте ще раз."
+}
