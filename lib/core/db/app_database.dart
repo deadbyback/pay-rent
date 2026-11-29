@@ -7,7 +7,9 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pay_rent/core/db/app_database.steps.dart';
 import 'package:pay_rent/core/db/tables/meter_schemes.dart';
 import 'package:pay_rent/core/db/tables/meters.dart';
+import 'package:pay_rent/core/db/tables/photos.dart';
 import 'package:pay_rent/core/db/tables/properties.dart';
+import 'package:pay_rent/core/db/tables/readings.dart';
 import 'package:pay_rent/core/transactions/transaction_runner.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -17,7 +19,7 @@ part 'app_database.g.dart';
 ///
 /// Schema changes: bump [schemaVersion], run
 /// `dart run drift_dev make-migrations`, then fill in the generated step.
-@DriftDatabase(tables: [Properties, Meters, MeterSchemes])
+@DriftDatabase(tables: [Properties, Meters, MeterSchemes, Photos, Readings])
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
@@ -33,7 +35,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -43,6 +45,11 @@ class AppDatabase extends _$AppDatabase {
         await m.addColumn(schema.meters, schema.meters.initialValueNight);
         await m.createTable(schema.meterSchemes);
         await m.createIndex(schema.meterSchemesMeterId);
+      },
+      from2To3: (m, schema) async {
+        await m.createTable(schema.photos);
+        await m.createTable(schema.readings);
+        await m.createIndex(schema.readingsMeterId);
       },
     ),
     beforeOpen: (details) async {
