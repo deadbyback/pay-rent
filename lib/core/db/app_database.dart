@@ -11,6 +11,8 @@ import 'package:pay_rent/core/db/tables/meters.dart';
 import 'package:pay_rent/core/db/tables/photos.dart';
 import 'package:pay_rent/core/db/tables/properties.dart';
 import 'package:pay_rent/core/db/tables/readings.dart';
+import 'package:pay_rent/core/db/tables/statement_lines.dart';
+import 'package:pay_rent/core/db/tables/statements.dart';
 import 'package:pay_rent/core/db/tables/tariff_rates.dart';
 import 'package:pay_rent/core/transactions/transaction_runner.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -30,6 +32,8 @@ part 'app_database.g.dart';
     Readings,
     Charges,
     TariffRates,
+    Statements,
+    StatementLines,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -47,7 +51,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 4;
+  int get schemaVersion => 5;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -68,6 +72,12 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.tariffRates);
         await m.createIndex(schema.chargesPropertyId);
         await m.createIndex(schema.tariffRatesChargeId);
+      },
+      from4To5: (m, schema) async {
+        await m.createTable(schema.statements);
+        await m.createTable(schema.statementLines);
+        await m.createIndex(schema.statementsPropertyId);
+        await m.createIndex(schema.statementLinesStatementId);
       },
     ),
     beforeOpen: (details) async {

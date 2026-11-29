@@ -6,6 +6,9 @@ abstract interface class ReadingRepository {
 
   Future<List<Reading>> listByMeter(String meterId);
 
+  /// Live readings of all live meters of a property, oldest first.
+  Stream<List<Reading>> watchByProperty(String propertyId);
+
   Future<Reading?> findById(String id);
 
   Future<Reading> create(ReadingDraft draft);

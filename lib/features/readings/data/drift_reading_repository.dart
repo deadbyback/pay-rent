@@ -33,6 +33,25 @@ class DriftReadingRepository implements ReadingRepository {
   ];
 
   @override
+  Stream<List<Reading>> watchByProperty(String propertyId) {
+    final readings = _db.readings;
+    final meters = _db.meters;
+    final query =
+        _db.select(readings).join([
+            innerJoin(meters, meters.id.equalsExp(readings.meterId)),
+          ])
+          ..where(
+            meters.propertyId.equals(propertyId) &
+                meters.deletedAt.isNull() &
+                readings.deletedAt.isNull(),
+          )
+          ..orderBy([OrderingTerm.asc(readings.takenAt)]);
+    return query.watch().map(
+      (rows) => [for (final row in rows) row.readTable(readings).toDomain()],
+    );
+  }
+
+  @override
   Future<Reading?> findById(String id) async {
     final row = await (_db.select(
       _db.readings,

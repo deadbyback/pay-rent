@@ -4148,6 +4148,1817 @@ class TariffRatesCompanion extends UpdateCompanion<TariffRateRow> {
   }
 }
 
+class $StatementsTable extends Statements
+    with TableInfo<$StatementsTable, StatementRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StatementsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _propertyIdMeta = const VerificationMeta(
+    'propertyId',
+  );
+  @override
+  late final GeneratedColumn<String> propertyId = GeneratedColumn<String>(
+    'property_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES properties (id)',
+    ),
+  );
+  static const VerificationMeta _periodMeta = const VerificationMeta('period');
+  @override
+  late final GeneratedColumn<String> period = GeneratedColumn<String>(
+    'period',
+    aliasedName,
+    false,
+    additionalChecks: GeneratedColumn.checkTextLength(
+      minTextLength: 7,
+      maxTextLength: 7,
+    ),
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalMinorMeta = const VerificationMeta(
+    'totalMinor',
+  );
+  @override
+  late final GeneratedColumn<int> totalMinor = GeneratedColumn<int>(
+    'total_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _closedAtMeta = const VerificationMeta(
+    'closedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> closedAt = GeneratedColumn<DateTime>(
+    'closed_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paidAtMeta = const VerificationMeta('paidAt');
+  @override
+  late final GeneratedColumn<DateTime> paidAt = GeneratedColumn<DateTime>(
+    'paid_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _paidMinorMeta = const VerificationMeta(
+    'paidMinor',
+  );
+  @override
+  late final GeneratedColumn<int> paidMinor = GeneratedColumn<int>(
+    'paid_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    propertyId,
+    period,
+    status,
+    totalMinor,
+    closedAt,
+    paidAt,
+    paidMinor,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'statements';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StatementRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('property_id')) {
+      context.handle(
+        _propertyIdMeta,
+        propertyId.isAcceptableOrUnknown(data['property_id']!, _propertyIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_propertyIdMeta);
+    }
+    if (data.containsKey('period')) {
+      context.handle(
+        _periodMeta,
+        period.isAcceptableOrUnknown(data['period']!, _periodMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_periodMeta);
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_statusMeta);
+    }
+    if (data.containsKey('total_minor')) {
+      context.handle(
+        _totalMinorMeta,
+        totalMinor.isAcceptableOrUnknown(data['total_minor']!, _totalMinorMeta),
+      );
+    }
+    if (data.containsKey('closed_at')) {
+      context.handle(
+        _closedAtMeta,
+        closedAt.isAcceptableOrUnknown(data['closed_at']!, _closedAtMeta),
+      );
+    }
+    if (data.containsKey('paid_at')) {
+      context.handle(
+        _paidAtMeta,
+        paidAt.isAcceptableOrUnknown(data['paid_at']!, _paidAtMeta),
+      );
+    }
+    if (data.containsKey('paid_minor')) {
+      context.handle(
+        _paidMinorMeta,
+        paidMinor.isAcceptableOrUnknown(data['paid_minor']!, _paidMinorMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StatementRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StatementRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      propertyId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}property_id'],
+      )!,
+      period: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}period'],
+      )!,
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      totalMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_minor'],
+      ),
+      closedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}closed_at'],
+      ),
+      paidAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}paid_at'],
+      ),
+      paidMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paid_minor'],
+      ),
+    );
+  }
+
+  @override
+  $StatementsTable createAlias(String alias) {
+    return $StatementsTable(attachedDatabase, alias);
+  }
+}
+
+class StatementRow extends DataClass implements Insertable<StatementRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final String propertyId;
+
+  /// `YYYY-MM`.
+  final String period;
+
+  /// `draft`, `closed` or `paid`.
+  final String status;
+
+  /// Total in kopiykas, fixed when the month is closed.
+  final int? totalMinor;
+  final DateTime? closedAt;
+
+  /// Calendar day of the payment (UTC midnight).
+  final DateTime? paidAt;
+  final int? paidMinor;
+  const StatementRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.propertyId,
+    required this.period,
+    required this.status,
+    this.totalMinor,
+    this.closedAt,
+    this.paidAt,
+    this.paidMinor,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['property_id'] = Variable<String>(propertyId);
+    map['period'] = Variable<String>(period);
+    map['status'] = Variable<String>(status);
+    if (!nullToAbsent || totalMinor != null) {
+      map['total_minor'] = Variable<int>(totalMinor);
+    }
+    if (!nullToAbsent || closedAt != null) {
+      map['closed_at'] = Variable<DateTime>(closedAt);
+    }
+    if (!nullToAbsent || paidAt != null) {
+      map['paid_at'] = Variable<DateTime>(paidAt);
+    }
+    if (!nullToAbsent || paidMinor != null) {
+      map['paid_minor'] = Variable<int>(paidMinor);
+    }
+    return map;
+  }
+
+  StatementsCompanion toCompanion(bool nullToAbsent) {
+    return StatementsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      propertyId: Value(propertyId),
+      period: Value(period),
+      status: Value(status),
+      totalMinor: totalMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(totalMinor),
+      closedAt: closedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(closedAt),
+      paidAt: paidAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paidAt),
+      paidMinor: paidMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(paidMinor),
+    );
+  }
+
+  factory StatementRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StatementRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      propertyId: serializer.fromJson<String>(json['propertyId']),
+      period: serializer.fromJson<String>(json['period']),
+      status: serializer.fromJson<String>(json['status']),
+      totalMinor: serializer.fromJson<int?>(json['totalMinor']),
+      closedAt: serializer.fromJson<DateTime?>(json['closedAt']),
+      paidAt: serializer.fromJson<DateTime?>(json['paidAt']),
+      paidMinor: serializer.fromJson<int?>(json['paidMinor']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'propertyId': serializer.toJson<String>(propertyId),
+      'period': serializer.toJson<String>(period),
+      'status': serializer.toJson<String>(status),
+      'totalMinor': serializer.toJson<int?>(totalMinor),
+      'closedAt': serializer.toJson<DateTime?>(closedAt),
+      'paidAt': serializer.toJson<DateTime?>(paidAt),
+      'paidMinor': serializer.toJson<int?>(paidMinor),
+    };
+  }
+
+  StatementRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? propertyId,
+    String? period,
+    String? status,
+    Value<int?> totalMinor = const Value.absent(),
+    Value<DateTime?> closedAt = const Value.absent(),
+    Value<DateTime?> paidAt = const Value.absent(),
+    Value<int?> paidMinor = const Value.absent(),
+  }) => StatementRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    propertyId: propertyId ?? this.propertyId,
+    period: period ?? this.period,
+    status: status ?? this.status,
+    totalMinor: totalMinor.present ? totalMinor.value : this.totalMinor,
+    closedAt: closedAt.present ? closedAt.value : this.closedAt,
+    paidAt: paidAt.present ? paidAt.value : this.paidAt,
+    paidMinor: paidMinor.present ? paidMinor.value : this.paidMinor,
+  );
+  StatementRow copyWithCompanion(StatementsCompanion data) {
+    return StatementRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      propertyId: data.propertyId.present
+          ? data.propertyId.value
+          : this.propertyId,
+      period: data.period.present ? data.period.value : this.period,
+      status: data.status.present ? data.status.value : this.status,
+      totalMinor: data.totalMinor.present
+          ? data.totalMinor.value
+          : this.totalMinor,
+      closedAt: data.closedAt.present ? data.closedAt.value : this.closedAt,
+      paidAt: data.paidAt.present ? data.paidAt.value : this.paidAt,
+      paidMinor: data.paidMinor.present ? data.paidMinor.value : this.paidMinor,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatementRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('propertyId: $propertyId, ')
+          ..write('period: $period, ')
+          ..write('status: $status, ')
+          ..write('totalMinor: $totalMinor, ')
+          ..write('closedAt: $closedAt, ')
+          ..write('paidAt: $paidAt, ')
+          ..write('paidMinor: $paidMinor')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    propertyId,
+    period,
+    status,
+    totalMinor,
+    closedAt,
+    paidAt,
+    paidMinor,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StatementRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.propertyId == this.propertyId &&
+          other.period == this.period &&
+          other.status == this.status &&
+          other.totalMinor == this.totalMinor &&
+          other.closedAt == this.closedAt &&
+          other.paidAt == this.paidAt &&
+          other.paidMinor == this.paidMinor);
+}
+
+class StatementsCompanion extends UpdateCompanion<StatementRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> propertyId;
+  final Value<String> period;
+  final Value<String> status;
+  final Value<int?> totalMinor;
+  final Value<DateTime?> closedAt;
+  final Value<DateTime?> paidAt;
+  final Value<int?> paidMinor;
+  final Value<int> rowid;
+  const StatementsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.propertyId = const Value.absent(),
+    this.period = const Value.absent(),
+    this.status = const Value.absent(),
+    this.totalMinor = const Value.absent(),
+    this.closedAt = const Value.absent(),
+    this.paidAt = const Value.absent(),
+    this.paidMinor = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StatementsCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String propertyId,
+    required String period,
+    required String status,
+    this.totalMinor = const Value.absent(),
+    this.closedAt = const Value.absent(),
+    this.paidAt = const Value.absent(),
+    this.paidMinor = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       propertyId = Value(propertyId),
+       period = Value(period),
+       status = Value(status);
+  static Insertable<StatementRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? propertyId,
+    Expression<String>? period,
+    Expression<String>? status,
+    Expression<int>? totalMinor,
+    Expression<DateTime>? closedAt,
+    Expression<DateTime>? paidAt,
+    Expression<int>? paidMinor,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (propertyId != null) 'property_id': propertyId,
+      if (period != null) 'period': period,
+      if (status != null) 'status': status,
+      if (totalMinor != null) 'total_minor': totalMinor,
+      if (closedAt != null) 'closed_at': closedAt,
+      if (paidAt != null) 'paid_at': paidAt,
+      if (paidMinor != null) 'paid_minor': paidMinor,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StatementsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? propertyId,
+    Value<String>? period,
+    Value<String>? status,
+    Value<int?>? totalMinor,
+    Value<DateTime?>? closedAt,
+    Value<DateTime?>? paidAt,
+    Value<int?>? paidMinor,
+    Value<int>? rowid,
+  }) {
+    return StatementsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      propertyId: propertyId ?? this.propertyId,
+      period: period ?? this.period,
+      status: status ?? this.status,
+      totalMinor: totalMinor ?? this.totalMinor,
+      closedAt: closedAt ?? this.closedAt,
+      paidAt: paidAt ?? this.paidAt,
+      paidMinor: paidMinor ?? this.paidMinor,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (propertyId.present) {
+      map['property_id'] = Variable<String>(propertyId.value);
+    }
+    if (period.present) {
+      map['period'] = Variable<String>(period.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (totalMinor.present) {
+      map['total_minor'] = Variable<int>(totalMinor.value);
+    }
+    if (closedAt.present) {
+      map['closed_at'] = Variable<DateTime>(closedAt.value);
+    }
+    if (paidAt.present) {
+      map['paid_at'] = Variable<DateTime>(paidAt.value);
+    }
+    if (paidMinor.present) {
+      map['paid_minor'] = Variable<int>(paidMinor.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatementsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('propertyId: $propertyId, ')
+          ..write('period: $period, ')
+          ..write('status: $status, ')
+          ..write('totalMinor: $totalMinor, ')
+          ..write('closedAt: $closedAt, ')
+          ..write('paidAt: $paidAt, ')
+          ..write('paidMinor: $paidMinor, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $StatementLinesTable extends StatementLines
+    with TableInfo<$StatementLinesTable, StatementLineRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $StatementLinesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statementIdMeta = const VerificationMeta(
+    'statementId',
+  );
+  @override
+  late final GeneratedColumn<String> statementId = GeneratedColumn<String>(
+    'statement_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES statements (id)',
+    ),
+  );
+  static const VerificationMeta _chargeIdMeta = const VerificationMeta(
+    'chargeId',
+  );
+  @override
+  late final GeneratedColumn<String> chargeId = GeneratedColumn<String>(
+    'charge_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES charges (id)',
+    ),
+  );
+  static const VerificationMeta _positionMeta = const VerificationMeta(
+    'position',
+  );
+  @override
+  late final GeneratedColumn<int> position = GeneratedColumn<int>(
+    'position',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _titleMeta = const VerificationMeta('title');
+  @override
+  late final GeneratedColumn<String> title = GeneratedColumn<String>(
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _kindMeta = const VerificationMeta('kind');
+  @override
+  late final GeneratedColumn<String> kind = GeneratedColumn<String>(
+    'kind',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitMeta = const VerificationMeta('unit');
+  @override
+  late final GeneratedColumn<String> unit = GeneratedColumn<String>(
+    'unit',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _meterIdMeta = const VerificationMeta(
+    'meterId',
+  );
+  @override
+  late final GeneratedColumn<String> meterId = GeneratedColumn<String>(
+    'meter_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _quantityMeta = const VerificationMeta(
+    'quantity',
+  );
+  @override
+  late final GeneratedColumn<String> quantity = GeneratedColumn<String>(
+    'quantity',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _unitPriceMeta = const VerificationMeta(
+    'unitPrice',
+  );
+  @override
+  late final GeneratedColumn<String> unitPrice = GeneratedColumn<String>(
+    'unit_price',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _amountMinorMeta = const VerificationMeta(
+    'amountMinor',
+  );
+  @override
+  late final GeneratedColumn<int> amountMinor = GeneratedColumn<int>(
+    'amount_minor',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _prevValueMeta = const VerificationMeta(
+    'prevValue',
+  );
+  @override
+  late final GeneratedColumn<String> prevValue = GeneratedColumn<String>(
+    'prev_value',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currValueMeta = const VerificationMeta(
+    'currValue',
+  );
+  @override
+  late final GeneratedColumn<String> currValue = GeneratedColumn<String>(
+    'curr_value',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _prevReadingIdMeta = const VerificationMeta(
+    'prevReadingId',
+  );
+  @override
+  late final GeneratedColumn<String> prevReadingId = GeneratedColumn<String>(
+    'prev_reading_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _currReadingIdMeta = const VerificationMeta(
+    'currReadingId',
+  );
+  @override
+  late final GeneratedColumn<String> currReadingId = GeneratedColumn<String>(
+    'curr_reading_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _adjustmentMinorMeta = const VerificationMeta(
+    'adjustmentMinor',
+  );
+  @override
+  late final GeneratedColumn<int> adjustmentMinor = GeneratedColumn<int>(
+    'adjustment_minor',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  static const VerificationMeta _commentMeta = const VerificationMeta(
+    'comment',
+  );
+  @override
+  late final GeneratedColumn<String> comment = GeneratedColumn<String>(
+    'comment',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    statementId,
+    chargeId,
+    position,
+    title,
+    kind,
+    unit,
+    meterId,
+    quantity,
+    unitPrice,
+    amountMinor,
+    prevValue,
+    currValue,
+    prevReadingId,
+    currReadingId,
+    adjustmentMinor,
+    comment,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'statement_lines';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<StatementLineRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('statement_id')) {
+      context.handle(
+        _statementIdMeta,
+        statementId.isAcceptableOrUnknown(
+          data['statement_id']!,
+          _statementIdMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_statementIdMeta);
+    }
+    if (data.containsKey('charge_id')) {
+      context.handle(
+        _chargeIdMeta,
+        chargeId.isAcceptableOrUnknown(data['charge_id']!, _chargeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_chargeIdMeta);
+    }
+    if (data.containsKey('position')) {
+      context.handle(
+        _positionMeta,
+        position.isAcceptableOrUnknown(data['position']!, _positionMeta),
+      );
+    }
+    if (data.containsKey('title')) {
+      context.handle(
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_titleMeta);
+    }
+    if (data.containsKey('kind')) {
+      context.handle(
+        _kindMeta,
+        kind.isAcceptableOrUnknown(data['kind']!, _kindMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_kindMeta);
+    }
+    if (data.containsKey('unit')) {
+      context.handle(
+        _unitMeta,
+        unit.isAcceptableOrUnknown(data['unit']!, _unitMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_unitMeta);
+    }
+    if (data.containsKey('meter_id')) {
+      context.handle(
+        _meterIdMeta,
+        meterId.isAcceptableOrUnknown(data['meter_id']!, _meterIdMeta),
+      );
+    }
+    if (data.containsKey('quantity')) {
+      context.handle(
+        _quantityMeta,
+        quantity.isAcceptableOrUnknown(data['quantity']!, _quantityMeta),
+      );
+    }
+    if (data.containsKey('unit_price')) {
+      context.handle(
+        _unitPriceMeta,
+        unitPrice.isAcceptableOrUnknown(data['unit_price']!, _unitPriceMeta),
+      );
+    }
+    if (data.containsKey('amount_minor')) {
+      context.handle(
+        _amountMinorMeta,
+        amountMinor.isAcceptableOrUnknown(
+          data['amount_minor']!,
+          _amountMinorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('prev_value')) {
+      context.handle(
+        _prevValueMeta,
+        prevValue.isAcceptableOrUnknown(data['prev_value']!, _prevValueMeta),
+      );
+    }
+    if (data.containsKey('curr_value')) {
+      context.handle(
+        _currValueMeta,
+        currValue.isAcceptableOrUnknown(data['curr_value']!, _currValueMeta),
+      );
+    }
+    if (data.containsKey('prev_reading_id')) {
+      context.handle(
+        _prevReadingIdMeta,
+        prevReadingId.isAcceptableOrUnknown(
+          data['prev_reading_id']!,
+          _prevReadingIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('curr_reading_id')) {
+      context.handle(
+        _currReadingIdMeta,
+        currReadingId.isAcceptableOrUnknown(
+          data['curr_reading_id']!,
+          _currReadingIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('adjustment_minor')) {
+      context.handle(
+        _adjustmentMinorMeta,
+        adjustmentMinor.isAcceptableOrUnknown(
+          data['adjustment_minor']!,
+          _adjustmentMinorMeta,
+        ),
+      );
+    }
+    if (data.containsKey('comment')) {
+      context.handle(
+        _commentMeta,
+        comment.isAcceptableOrUnknown(data['comment']!, _commentMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  StatementLineRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return StatementLineRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      statementId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}statement_id'],
+      )!,
+      chargeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}charge_id'],
+      )!,
+      position: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}position'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      kind: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}kind'],
+      )!,
+      unit: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit'],
+      )!,
+      meterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}meter_id'],
+      ),
+      quantity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}quantity'],
+      ),
+      unitPrice: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}unit_price'],
+      ),
+      amountMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_minor'],
+      ),
+      prevValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}prev_value'],
+      ),
+      currValue: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}curr_value'],
+      ),
+      prevReadingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}prev_reading_id'],
+      ),
+      currReadingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}curr_reading_id'],
+      ),
+      adjustmentMinor: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}adjustment_minor'],
+      )!,
+      comment: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}comment'],
+      ),
+    );
+  }
+
+  @override
+  $StatementLinesTable createAlias(String alias) {
+    return $StatementLinesTable(attachedDatabase, alias);
+  }
+}
+
+class StatementLineRow extends DataClass
+    implements Insertable<StatementLineRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final String statementId;
+  final String chargeId;
+
+  /// Order of the line in the statement.
+  final int position;
+  final String title;
+
+  /// `per_unit`, `per_area`, `fixed` or `per_person`.
+  final String kind;
+
+  /// What the quantity counts: a meter unit such as `kWh`, or `m2`,
+  /// `month` or `person`.
+  final String unit;
+  final String? meterId;
+
+  /// Decimal strings; null in a draft.
+  final String? quantity;
+  final String? unitPrice;
+  final int? amountMinor;
+
+  /// Meter values the consumption was taken from, as decimal strings.
+  final String? prevValue;
+  final String? currValue;
+  final String? prevReadingId;
+  final String? currReadingId;
+
+  /// Manual correction in kopiykas, positive or negative (FR-21).
+  final int adjustmentMinor;
+  final String? comment;
+  const StatementLineRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.statementId,
+    required this.chargeId,
+    required this.position,
+    required this.title,
+    required this.kind,
+    required this.unit,
+    this.meterId,
+    this.quantity,
+    this.unitPrice,
+    this.amountMinor,
+    this.prevValue,
+    this.currValue,
+    this.prevReadingId,
+    this.currReadingId,
+    required this.adjustmentMinor,
+    this.comment,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['statement_id'] = Variable<String>(statementId);
+    map['charge_id'] = Variable<String>(chargeId);
+    map['position'] = Variable<int>(position);
+    map['title'] = Variable<String>(title);
+    map['kind'] = Variable<String>(kind);
+    map['unit'] = Variable<String>(unit);
+    if (!nullToAbsent || meterId != null) {
+      map['meter_id'] = Variable<String>(meterId);
+    }
+    if (!nullToAbsent || quantity != null) {
+      map['quantity'] = Variable<String>(quantity);
+    }
+    if (!nullToAbsent || unitPrice != null) {
+      map['unit_price'] = Variable<String>(unitPrice);
+    }
+    if (!nullToAbsent || amountMinor != null) {
+      map['amount_minor'] = Variable<int>(amountMinor);
+    }
+    if (!nullToAbsent || prevValue != null) {
+      map['prev_value'] = Variable<String>(prevValue);
+    }
+    if (!nullToAbsent || currValue != null) {
+      map['curr_value'] = Variable<String>(currValue);
+    }
+    if (!nullToAbsent || prevReadingId != null) {
+      map['prev_reading_id'] = Variable<String>(prevReadingId);
+    }
+    if (!nullToAbsent || currReadingId != null) {
+      map['curr_reading_id'] = Variable<String>(currReadingId);
+    }
+    map['adjustment_minor'] = Variable<int>(adjustmentMinor);
+    if (!nullToAbsent || comment != null) {
+      map['comment'] = Variable<String>(comment);
+    }
+    return map;
+  }
+
+  StatementLinesCompanion toCompanion(bool nullToAbsent) {
+    return StatementLinesCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      statementId: Value(statementId),
+      chargeId: Value(chargeId),
+      position: Value(position),
+      title: Value(title),
+      kind: Value(kind),
+      unit: Value(unit),
+      meterId: meterId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(meterId),
+      quantity: quantity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(quantity),
+      unitPrice: unitPrice == null && nullToAbsent
+          ? const Value.absent()
+          : Value(unitPrice),
+      amountMinor: amountMinor == null && nullToAbsent
+          ? const Value.absent()
+          : Value(amountMinor),
+      prevValue: prevValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(prevValue),
+      currValue: currValue == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currValue),
+      prevReadingId: prevReadingId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(prevReadingId),
+      currReadingId: currReadingId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(currReadingId),
+      adjustmentMinor: Value(adjustmentMinor),
+      comment: comment == null && nullToAbsent
+          ? const Value.absent()
+          : Value(comment),
+    );
+  }
+
+  factory StatementLineRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return StatementLineRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      statementId: serializer.fromJson<String>(json['statementId']),
+      chargeId: serializer.fromJson<String>(json['chargeId']),
+      position: serializer.fromJson<int>(json['position']),
+      title: serializer.fromJson<String>(json['title']),
+      kind: serializer.fromJson<String>(json['kind']),
+      unit: serializer.fromJson<String>(json['unit']),
+      meterId: serializer.fromJson<String?>(json['meterId']),
+      quantity: serializer.fromJson<String?>(json['quantity']),
+      unitPrice: serializer.fromJson<String?>(json['unitPrice']),
+      amountMinor: serializer.fromJson<int?>(json['amountMinor']),
+      prevValue: serializer.fromJson<String?>(json['prevValue']),
+      currValue: serializer.fromJson<String?>(json['currValue']),
+      prevReadingId: serializer.fromJson<String?>(json['prevReadingId']),
+      currReadingId: serializer.fromJson<String?>(json['currReadingId']),
+      adjustmentMinor: serializer.fromJson<int>(json['adjustmentMinor']),
+      comment: serializer.fromJson<String?>(json['comment']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'statementId': serializer.toJson<String>(statementId),
+      'chargeId': serializer.toJson<String>(chargeId),
+      'position': serializer.toJson<int>(position),
+      'title': serializer.toJson<String>(title),
+      'kind': serializer.toJson<String>(kind),
+      'unit': serializer.toJson<String>(unit),
+      'meterId': serializer.toJson<String?>(meterId),
+      'quantity': serializer.toJson<String?>(quantity),
+      'unitPrice': serializer.toJson<String?>(unitPrice),
+      'amountMinor': serializer.toJson<int?>(amountMinor),
+      'prevValue': serializer.toJson<String?>(prevValue),
+      'currValue': serializer.toJson<String?>(currValue),
+      'prevReadingId': serializer.toJson<String?>(prevReadingId),
+      'currReadingId': serializer.toJson<String?>(currReadingId),
+      'adjustmentMinor': serializer.toJson<int>(adjustmentMinor),
+      'comment': serializer.toJson<String?>(comment),
+    };
+  }
+
+  StatementLineRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? statementId,
+    String? chargeId,
+    int? position,
+    String? title,
+    String? kind,
+    String? unit,
+    Value<String?> meterId = const Value.absent(),
+    Value<String?> quantity = const Value.absent(),
+    Value<String?> unitPrice = const Value.absent(),
+    Value<int?> amountMinor = const Value.absent(),
+    Value<String?> prevValue = const Value.absent(),
+    Value<String?> currValue = const Value.absent(),
+    Value<String?> prevReadingId = const Value.absent(),
+    Value<String?> currReadingId = const Value.absent(),
+    int? adjustmentMinor,
+    Value<String?> comment = const Value.absent(),
+  }) => StatementLineRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    statementId: statementId ?? this.statementId,
+    chargeId: chargeId ?? this.chargeId,
+    position: position ?? this.position,
+    title: title ?? this.title,
+    kind: kind ?? this.kind,
+    unit: unit ?? this.unit,
+    meterId: meterId.present ? meterId.value : this.meterId,
+    quantity: quantity.present ? quantity.value : this.quantity,
+    unitPrice: unitPrice.present ? unitPrice.value : this.unitPrice,
+    amountMinor: amountMinor.present ? amountMinor.value : this.amountMinor,
+    prevValue: prevValue.present ? prevValue.value : this.prevValue,
+    currValue: currValue.present ? currValue.value : this.currValue,
+    prevReadingId: prevReadingId.present
+        ? prevReadingId.value
+        : this.prevReadingId,
+    currReadingId: currReadingId.present
+        ? currReadingId.value
+        : this.currReadingId,
+    adjustmentMinor: adjustmentMinor ?? this.adjustmentMinor,
+    comment: comment.present ? comment.value : this.comment,
+  );
+  StatementLineRow copyWithCompanion(StatementLinesCompanion data) {
+    return StatementLineRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      statementId: data.statementId.present
+          ? data.statementId.value
+          : this.statementId,
+      chargeId: data.chargeId.present ? data.chargeId.value : this.chargeId,
+      position: data.position.present ? data.position.value : this.position,
+      title: data.title.present ? data.title.value : this.title,
+      kind: data.kind.present ? data.kind.value : this.kind,
+      unit: data.unit.present ? data.unit.value : this.unit,
+      meterId: data.meterId.present ? data.meterId.value : this.meterId,
+      quantity: data.quantity.present ? data.quantity.value : this.quantity,
+      unitPrice: data.unitPrice.present ? data.unitPrice.value : this.unitPrice,
+      amountMinor: data.amountMinor.present
+          ? data.amountMinor.value
+          : this.amountMinor,
+      prevValue: data.prevValue.present ? data.prevValue.value : this.prevValue,
+      currValue: data.currValue.present ? data.currValue.value : this.currValue,
+      prevReadingId: data.prevReadingId.present
+          ? data.prevReadingId.value
+          : this.prevReadingId,
+      currReadingId: data.currReadingId.present
+          ? data.currReadingId.value
+          : this.currReadingId,
+      adjustmentMinor: data.adjustmentMinor.present
+          ? data.adjustmentMinor.value
+          : this.adjustmentMinor,
+      comment: data.comment.present ? data.comment.value : this.comment,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatementLineRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('statementId: $statementId, ')
+          ..write('chargeId: $chargeId, ')
+          ..write('position: $position, ')
+          ..write('title: $title, ')
+          ..write('kind: $kind, ')
+          ..write('unit: $unit, ')
+          ..write('meterId: $meterId, ')
+          ..write('quantity: $quantity, ')
+          ..write('unitPrice: $unitPrice, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('prevValue: $prevValue, ')
+          ..write('currValue: $currValue, ')
+          ..write('prevReadingId: $prevReadingId, ')
+          ..write('currReadingId: $currReadingId, ')
+          ..write('adjustmentMinor: $adjustmentMinor, ')
+          ..write('comment: $comment')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    statementId,
+    chargeId,
+    position,
+    title,
+    kind,
+    unit,
+    meterId,
+    quantity,
+    unitPrice,
+    amountMinor,
+    prevValue,
+    currValue,
+    prevReadingId,
+    currReadingId,
+    adjustmentMinor,
+    comment,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is StatementLineRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.statementId == this.statementId &&
+          other.chargeId == this.chargeId &&
+          other.position == this.position &&
+          other.title == this.title &&
+          other.kind == this.kind &&
+          other.unit == this.unit &&
+          other.meterId == this.meterId &&
+          other.quantity == this.quantity &&
+          other.unitPrice == this.unitPrice &&
+          other.amountMinor == this.amountMinor &&
+          other.prevValue == this.prevValue &&
+          other.currValue == this.currValue &&
+          other.prevReadingId == this.prevReadingId &&
+          other.currReadingId == this.currReadingId &&
+          other.adjustmentMinor == this.adjustmentMinor &&
+          other.comment == this.comment);
+}
+
+class StatementLinesCompanion extends UpdateCompanion<StatementLineRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> statementId;
+  final Value<String> chargeId;
+  final Value<int> position;
+  final Value<String> title;
+  final Value<String> kind;
+  final Value<String> unit;
+  final Value<String?> meterId;
+  final Value<String?> quantity;
+  final Value<String?> unitPrice;
+  final Value<int?> amountMinor;
+  final Value<String?> prevValue;
+  final Value<String?> currValue;
+  final Value<String?> prevReadingId;
+  final Value<String?> currReadingId;
+  final Value<int> adjustmentMinor;
+  final Value<String?> comment;
+  final Value<int> rowid;
+  const StatementLinesCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.statementId = const Value.absent(),
+    this.chargeId = const Value.absent(),
+    this.position = const Value.absent(),
+    this.title = const Value.absent(),
+    this.kind = const Value.absent(),
+    this.unit = const Value.absent(),
+    this.meterId = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.unitPrice = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.prevValue = const Value.absent(),
+    this.currValue = const Value.absent(),
+    this.prevReadingId = const Value.absent(),
+    this.currReadingId = const Value.absent(),
+    this.adjustmentMinor = const Value.absent(),
+    this.comment = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  StatementLinesCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String statementId,
+    required String chargeId,
+    this.position = const Value.absent(),
+    required String title,
+    required String kind,
+    required String unit,
+    this.meterId = const Value.absent(),
+    this.quantity = const Value.absent(),
+    this.unitPrice = const Value.absent(),
+    this.amountMinor = const Value.absent(),
+    this.prevValue = const Value.absent(),
+    this.currValue = const Value.absent(),
+    this.prevReadingId = const Value.absent(),
+    this.currReadingId = const Value.absent(),
+    this.adjustmentMinor = const Value.absent(),
+    this.comment = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       statementId = Value(statementId),
+       chargeId = Value(chargeId),
+       title = Value(title),
+       kind = Value(kind),
+       unit = Value(unit);
+  static Insertable<StatementLineRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? statementId,
+    Expression<String>? chargeId,
+    Expression<int>? position,
+    Expression<String>? title,
+    Expression<String>? kind,
+    Expression<String>? unit,
+    Expression<String>? meterId,
+    Expression<String>? quantity,
+    Expression<String>? unitPrice,
+    Expression<int>? amountMinor,
+    Expression<String>? prevValue,
+    Expression<String>? currValue,
+    Expression<String>? prevReadingId,
+    Expression<String>? currReadingId,
+    Expression<int>? adjustmentMinor,
+    Expression<String>? comment,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (statementId != null) 'statement_id': statementId,
+      if (chargeId != null) 'charge_id': chargeId,
+      if (position != null) 'position': position,
+      if (title != null) 'title': title,
+      if (kind != null) 'kind': kind,
+      if (unit != null) 'unit': unit,
+      if (meterId != null) 'meter_id': meterId,
+      if (quantity != null) 'quantity': quantity,
+      if (unitPrice != null) 'unit_price': unitPrice,
+      if (amountMinor != null) 'amount_minor': amountMinor,
+      if (prevValue != null) 'prev_value': prevValue,
+      if (currValue != null) 'curr_value': currValue,
+      if (prevReadingId != null) 'prev_reading_id': prevReadingId,
+      if (currReadingId != null) 'curr_reading_id': currReadingId,
+      if (adjustmentMinor != null) 'adjustment_minor': adjustmentMinor,
+      if (comment != null) 'comment': comment,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  StatementLinesCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? statementId,
+    Value<String>? chargeId,
+    Value<int>? position,
+    Value<String>? title,
+    Value<String>? kind,
+    Value<String>? unit,
+    Value<String?>? meterId,
+    Value<String?>? quantity,
+    Value<String?>? unitPrice,
+    Value<int?>? amountMinor,
+    Value<String?>? prevValue,
+    Value<String?>? currValue,
+    Value<String?>? prevReadingId,
+    Value<String?>? currReadingId,
+    Value<int>? adjustmentMinor,
+    Value<String?>? comment,
+    Value<int>? rowid,
+  }) {
+    return StatementLinesCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      statementId: statementId ?? this.statementId,
+      chargeId: chargeId ?? this.chargeId,
+      position: position ?? this.position,
+      title: title ?? this.title,
+      kind: kind ?? this.kind,
+      unit: unit ?? this.unit,
+      meterId: meterId ?? this.meterId,
+      quantity: quantity ?? this.quantity,
+      unitPrice: unitPrice ?? this.unitPrice,
+      amountMinor: amountMinor ?? this.amountMinor,
+      prevValue: prevValue ?? this.prevValue,
+      currValue: currValue ?? this.currValue,
+      prevReadingId: prevReadingId ?? this.prevReadingId,
+      currReadingId: currReadingId ?? this.currReadingId,
+      adjustmentMinor: adjustmentMinor ?? this.adjustmentMinor,
+      comment: comment ?? this.comment,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (statementId.present) {
+      map['statement_id'] = Variable<String>(statementId.value);
+    }
+    if (chargeId.present) {
+      map['charge_id'] = Variable<String>(chargeId.value);
+    }
+    if (position.present) {
+      map['position'] = Variable<int>(position.value);
+    }
+    if (title.present) {
+      map['title'] = Variable<String>(title.value);
+    }
+    if (kind.present) {
+      map['kind'] = Variable<String>(kind.value);
+    }
+    if (unit.present) {
+      map['unit'] = Variable<String>(unit.value);
+    }
+    if (meterId.present) {
+      map['meter_id'] = Variable<String>(meterId.value);
+    }
+    if (quantity.present) {
+      map['quantity'] = Variable<String>(quantity.value);
+    }
+    if (unitPrice.present) {
+      map['unit_price'] = Variable<String>(unitPrice.value);
+    }
+    if (amountMinor.present) {
+      map['amount_minor'] = Variable<int>(amountMinor.value);
+    }
+    if (prevValue.present) {
+      map['prev_value'] = Variable<String>(prevValue.value);
+    }
+    if (currValue.present) {
+      map['curr_value'] = Variable<String>(currValue.value);
+    }
+    if (prevReadingId.present) {
+      map['prev_reading_id'] = Variable<String>(prevReadingId.value);
+    }
+    if (currReadingId.present) {
+      map['curr_reading_id'] = Variable<String>(currReadingId.value);
+    }
+    if (adjustmentMinor.present) {
+      map['adjustment_minor'] = Variable<int>(adjustmentMinor.value);
+    }
+    if (comment.present) {
+      map['comment'] = Variable<String>(comment.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('StatementLinesCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('statementId: $statementId, ')
+          ..write('chargeId: $chargeId, ')
+          ..write('position: $position, ')
+          ..write('title: $title, ')
+          ..write('kind: $kind, ')
+          ..write('unit: $unit, ')
+          ..write('meterId: $meterId, ')
+          ..write('quantity: $quantity, ')
+          ..write('unitPrice: $unitPrice, ')
+          ..write('amountMinor: $amountMinor, ')
+          ..write('prevValue: $prevValue, ')
+          ..write('currValue: $currValue, ')
+          ..write('prevReadingId: $prevReadingId, ')
+          ..write('currReadingId: $currReadingId, ')
+          ..write('adjustmentMinor: $adjustmentMinor, ')
+          ..write('comment: $comment, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -4158,6 +5969,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $ReadingsTable readings = $ReadingsTable(this);
   late final $ChargesTable charges = $ChargesTable(this);
   late final $TariffRatesTable tariffRates = $TariffRatesTable(this);
+  late final $StatementsTable statements = $StatementsTable(this);
+  late final $StatementLinesTable statementLines = $StatementLinesTable(this);
   late final Index metersPropertyId = Index(
     'meters_property_id',
     'CREATE INDEX meters_property_id ON meters (property_id)',
@@ -4178,6 +5991,14 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'tariff_rates_charge_id',
     'CREATE INDEX tariff_rates_charge_id ON tariff_rates (charge_id)',
   );
+  late final Index statementsPropertyId = Index(
+    'statements_property_id',
+    'CREATE INDEX statements_property_id ON statements (property_id)',
+  );
+  late final Index statementLinesStatementId = Index(
+    'statement_lines_statement_id',
+    'CREATE INDEX statement_lines_statement_id ON statement_lines (statement_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -4190,11 +6011,15 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     readings,
     charges,
     tariffRates,
+    statements,
+    statementLines,
     metersPropertyId,
     meterSchemesMeterId,
     readingsMeterId,
     chargesPropertyId,
     tariffRatesChargeId,
+    statementsPropertyId,
+    statementLinesStatementId,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -4265,6 +6090,24 @@ final class $$PropertiesTableReferences
     ).filter((f) => f.propertyId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_chargesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$StatementsTable, List<StatementRow>>
+  _statementsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.statements,
+    aliasName: 'properties__id__statements__property_id',
+  );
+
+  $$StatementsTableProcessedTableManager get statementsRefs {
+    final manager = $$StatementsTableTableManager(
+      $_db,
+      $_db.statements,
+    ).filter((f) => f.propertyId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_statementsRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -4371,6 +6214,31 @@ class $$PropertiesTableFilterComposer
           }) => $$ChargesTableFilterComposer(
             $db: $db,
             $table: $db.charges,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> statementsRefs(
+    Expression<bool> Function($$StatementsTableFilterComposer f) f,
+  ) {
+    final $$StatementsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.statements,
+      getReferencedColumn: (t) => t.propertyId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StatementsTableFilterComposer(
+            $db: $db,
+            $table: $db.statements,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -4529,6 +6397,31 @@ class $$PropertiesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> statementsRefs<T extends Object>(
+    Expression<T> Function($$StatementsTableAnnotationComposer a) f,
+  ) {
+    final $$StatementsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.statements,
+      getReferencedColumn: (t) => t.propertyId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StatementsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.statements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$PropertiesTableTableManager
@@ -4544,7 +6437,11 @@ class $$PropertiesTableTableManager
           $$PropertiesTableUpdateCompanionBuilder,
           (PropertyRow, $$PropertiesTableReferences),
           PropertyRow,
-          PrefetchHooks Function({bool metersRefs, bool chargesRefs})
+          PrefetchHooks Function({
+            bool metersRefs,
+            bool chargesRefs,
+            bool statementsRefs,
+          })
         > {
   $$PropertiesTableTableManager(_$AppDatabase db, $PropertiesTable table)
     : super(
@@ -4617,56 +6514,86 @@ class $$PropertiesTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({metersRefs = false, chargesRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [
-                if (metersRefs) db.meters,
-                if (chargesRefs) db.charges,
-              ],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (metersRefs)
-                    await $_getPrefetchedDataByColumns<
-                      PropertyRow,
-                      $PropertiesTable,
-                      MeterRow,
-                      $MetersTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$PropertiesTableReferences
-                          ._metersRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$PropertiesTableReferences(db, table, p0).metersRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'property_id',
-                      typedResults: items,
-                    ),
-                  if (chargesRefs)
-                    await $_getPrefetchedDataByColumns<
-                      PropertyRow,
-                      $PropertiesTable,
-                      ChargeRow,
-                      $ChargesTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$PropertiesTableReferences
-                          ._chargesRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$PropertiesTableReferences(
-                            db,
-                            table,
-                            p0,
-                          ).chargesRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'property_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({
+                metersRefs = false,
+                chargesRefs = false,
+                statementsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (metersRefs) db.meters,
+                    if (chargesRefs) db.charges,
+                    if (statementsRefs) db.statements,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (metersRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PropertyRow,
+                          $PropertiesTable,
+                          MeterRow,
+                          $MetersTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PropertiesTableReferences
+                              ._metersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PropertiesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).metersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'property_id',
+                          typedResults: items,
+                        ),
+                      if (chargesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PropertyRow,
+                          $PropertiesTable,
+                          ChargeRow,
+                          $ChargesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PropertiesTableReferences
+                              ._chargesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PropertiesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).chargesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'property_id',
+                          typedResults: items,
+                        ),
+                      if (statementsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PropertyRow,
+                          $PropertiesTable,
+                          StatementRow,
+                          $StatementsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PropertiesTableReferences
+                              ._statementsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PropertiesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).statementsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'property_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -4683,7 +6610,11 @@ typedef $$PropertiesTableProcessedTableManager =
       $$PropertiesTableUpdateCompanionBuilder,
       (PropertyRow, $$PropertiesTableReferences),
       PropertyRow,
-      PrefetchHooks Function({bool metersRefs, bool chargesRefs})
+      PrefetchHooks Function({
+        bool metersRefs,
+        bool chargesRefs,
+        bool statementsRefs,
+      })
     >;
 typedef $$MetersTableCreateCompanionBuilder = MetersCompanion Function({
   required String id,
@@ -6832,6 +8763,24 @@ final class $$ChargesTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$StatementLinesTable, List<StatementLineRow>>
+  _statementLinesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.statementLines,
+    aliasName: 'charges__id__statement_lines__charge_id',
+  );
+
+  $$StatementLinesTableProcessedTableManager get statementLinesRefs {
+    final manager = $$StatementLinesTableTableManager(
+      $_db,
+      $_db.statementLines,
+    ).filter((f) => f.chargeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_statementLinesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ChargesTableFilterComposer
@@ -6945,6 +8894,31 @@ class $$ChargesTableFilterComposer
           }) => $$TariffRatesTableFilterComposer(
             $db: $db,
             $table: $db.tariffRates,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> statementLinesRefs(
+    Expression<bool> Function($$StatementLinesTableFilterComposer f) f,
+  ) {
+    final $$StatementLinesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.statementLines,
+      getReferencedColumn: (t) => t.chargeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StatementLinesTableFilterComposer(
+            $db: $db,
+            $table: $db.statementLines,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -7156,6 +9130,31 @@ class $$ChargesTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> statementLinesRefs<T extends Object>(
+    Expression<T> Function($$StatementLinesTableAnnotationComposer a) f,
+  ) {
+    final $$StatementLinesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.statementLines,
+      getReferencedColumn: (t) => t.chargeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StatementLinesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.statementLines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ChargesTableTableManager
@@ -7175,6 +9174,7 @@ class $$ChargesTableTableManager
             bool propertyId,
             bool meterId,
             bool tariffRatesRefs,
+            bool statementLinesRefs,
           })
         > {
   $$ChargesTableTableManager(_$AppDatabase db, $ChargesTable table)
@@ -7249,11 +9249,17 @@ class $$ChargesTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({propertyId = false, meterId = false, tariffRatesRefs = false}) {
+              ({
+                propertyId = false,
+                meterId = false,
+                tariffRatesRefs = false,
+                statementLinesRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (tariffRatesRefs) db.tariffRates,
+                    if (statementLinesRefs) db.statementLines,
                   ],
                   addJoins:
                       <
@@ -7318,6 +9324,26 @@ class $$ChargesTableTableManager
                           referencedColumn: 'charge_id',
                           typedResults: items,
                         ),
+                      if (statementLinesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ChargeRow,
+                          $ChargesTable,
+                          StatementLineRow,
+                          $StatementLinesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ChargesTableReferences
+                              ._statementLinesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ChargesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).statementLinesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'charge_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -7342,6 +9368,7 @@ typedef $$ChargesTableProcessedTableManager =
         bool propertyId,
         bool meterId,
         bool tariffRatesRefs,
+        bool statementLinesRefs,
       })
     >;
 typedef $$TariffRatesTableCreateCompanionBuilder =
@@ -7697,6 +9724,1226 @@ typedef $$TariffRatesTableProcessedTableManager =
       TariffRateRow,
       PrefetchHooks Function({bool chargeId})
     >;
+typedef $$StatementsTableCreateCompanionBuilder = StatementsCompanion Function({
+  required String id,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  required String propertyId,
+  required String period,
+  required String status,
+  Value<int?> totalMinor,
+  Value<DateTime?> closedAt,
+  Value<DateTime?> paidAt,
+  Value<int?> paidMinor,
+  Value<int> rowid,
+});
+typedef $$StatementsTableUpdateCompanionBuilder = StatementsCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<String> propertyId,
+  Value<String> period,
+  Value<String> status,
+  Value<int?> totalMinor,
+  Value<DateTime?> closedAt,
+  Value<DateTime?> paidAt,
+  Value<int?> paidMinor,
+  Value<int> rowid,
+});
+
+final class $$StatementsTableReferences
+    extends BaseReferences<_$AppDatabase, $StatementsTable, StatementRow> {
+  $$StatementsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $PropertiesTable _propertyIdTable(_$AppDatabase db) =>
+      db.properties.createAlias('statements__property_id__properties__id');
+
+  $$PropertiesTableProcessedTableManager get propertyId {
+    final $_column = $_itemColumn<String>('property_id')!;
+
+    final manager = $$PropertiesTableTableManager(
+      $_db,
+      $_db.properties,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_propertyIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$StatementLinesTable, List<StatementLineRow>>
+  _statementLinesRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.statementLines,
+    aliasName: 'statements__id__statement_lines__statement_id',
+  );
+
+  $$StatementLinesTableProcessedTableManager get statementLinesRefs {
+    final manager = $$StatementLinesTableTableManager(
+      $_db,
+      $_db.statementLines,
+    ).filter((f) => f.statementId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_statementLinesRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$StatementsTableFilterComposer
+    extends Composer<_$AppDatabase, $StatementsTable> {
+  $$StatementsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get period => $composableBuilder(
+    column: $table.period,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalMinor => $composableBuilder(
+    column: $table.totalMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get closedAt => $composableBuilder(
+    column: $table.closedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get paidAt => $composableBuilder(
+    column: $table.paidAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get paidMinor => $composableBuilder(
+    column: $table.paidMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$PropertiesTableFilterComposer get propertyId {
+    final $$PropertiesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.propertyId,
+      referencedTable: $db.properties,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PropertiesTableFilterComposer(
+            $db: $db,
+            $table: $db.properties,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> statementLinesRefs(
+    Expression<bool> Function($$StatementLinesTableFilterComposer f) f,
+  ) {
+    final $$StatementLinesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.statementLines,
+      getReferencedColumn: (t) => t.statementId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StatementLinesTableFilterComposer(
+            $db: $db,
+            $table: $db.statementLines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$StatementsTableOrderingComposer
+    extends Composer<_$AppDatabase, $StatementsTable> {
+  $$StatementsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get period => $composableBuilder(
+    column: $table.period,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalMinor => $composableBuilder(
+    column: $table.totalMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get closedAt => $composableBuilder(
+    column: $table.closedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get paidAt => $composableBuilder(
+    column: $table.paidAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get paidMinor => $composableBuilder(
+    column: $table.paidMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$PropertiesTableOrderingComposer get propertyId {
+    final $$PropertiesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.propertyId,
+      referencedTable: $db.properties,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PropertiesTableOrderingComposer(
+            $db: $db,
+            $table: $db.properties,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StatementsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StatementsTable> {
+  $$StatementsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get period =>
+      $composableBuilder(column: $table.period, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<int> get totalMinor => $composableBuilder(
+    column: $table.totalMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get closedAt =>
+      $composableBuilder(column: $table.closedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get paidAt =>
+      $composableBuilder(column: $table.paidAt, builder: (column) => column);
+
+  GeneratedColumn<int> get paidMinor =>
+      $composableBuilder(column: $table.paidMinor, builder: (column) => column);
+
+  $$PropertiesTableAnnotationComposer get propertyId {
+    final $$PropertiesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.propertyId,
+      referencedTable: $db.properties,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PropertiesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.properties,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> statementLinesRefs<T extends Object>(
+    Expression<T> Function($$StatementLinesTableAnnotationComposer a) f,
+  ) {
+    final $$StatementLinesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.statementLines,
+      getReferencedColumn: (t) => t.statementId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StatementLinesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.statementLines,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$StatementsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StatementsTable,
+          StatementRow,
+          $$StatementsTableFilterComposer,
+          $$StatementsTableOrderingComposer,
+          $$StatementsTableAnnotationComposer,
+          $$StatementsTableCreateCompanionBuilder,
+          $$StatementsTableUpdateCompanionBuilder,
+          (StatementRow, $$StatementsTableReferences),
+          StatementRow,
+          PrefetchHooks Function({bool propertyId, bool statementLinesRefs})
+        > {
+  $$StatementsTableTableManager(_$AppDatabase db, $StatementsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StatementsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StatementsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StatementsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> propertyId = const Value.absent(),
+                Value<String> period = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<int?> totalMinor = const Value.absent(),
+                Value<DateTime?> closedAt = const Value.absent(),
+                Value<DateTime?> paidAt = const Value.absent(),
+                Value<int?> paidMinor = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StatementsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                propertyId: propertyId,
+                period: period,
+                status: status,
+                totalMinor: totalMinor,
+                closedAt: closedAt,
+                paidAt: paidAt,
+                paidMinor: paidMinor,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String propertyId,
+                required String period,
+                required String status,
+                Value<int?> totalMinor = const Value.absent(),
+                Value<DateTime?> closedAt = const Value.absent(),
+                Value<DateTime?> paidAt = const Value.absent(),
+                Value<int?> paidMinor = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StatementsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                propertyId: propertyId,
+                period: period,
+                status: status,
+                totalMinor: totalMinor,
+                closedAt: closedAt,
+                paidAt: paidAt,
+                paidMinor: paidMinor,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StatementsTable, StatementRow>(table),
+                  $$StatementsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({propertyId = false, statementLinesRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (statementLinesRefs) db.statementLines,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (propertyId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.propertyId,
+                            referencedTable: $$StatementsTableReferences
+                                ._propertyIdTable(db),
+                            referencedColumn: $$StatementsTableReferences
+                                ._propertyIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (statementLinesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          StatementRow,
+                          $StatementsTable,
+                          StatementLineRow,
+                          $StatementLinesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$StatementsTableReferences
+                              ._statementLinesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StatementsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).statementLinesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'statement_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$StatementsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StatementsTable,
+      StatementRow,
+      $$StatementsTableFilterComposer,
+      $$StatementsTableOrderingComposer,
+      $$StatementsTableAnnotationComposer,
+      $$StatementsTableCreateCompanionBuilder,
+      $$StatementsTableUpdateCompanionBuilder,
+      (StatementRow, $$StatementsTableReferences),
+      StatementRow,
+      PrefetchHooks Function({bool propertyId, bool statementLinesRefs})
+    >;
+typedef $$StatementLinesTableCreateCompanionBuilder =
+    StatementLinesCompanion Function({
+      required String id,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      required String statementId,
+      required String chargeId,
+      Value<int> position,
+      required String title,
+      required String kind,
+      required String unit,
+      Value<String?> meterId,
+      Value<String?> quantity,
+      Value<String?> unitPrice,
+      Value<int?> amountMinor,
+      Value<String?> prevValue,
+      Value<String?> currValue,
+      Value<String?> prevReadingId,
+      Value<String?> currReadingId,
+      Value<int> adjustmentMinor,
+      Value<String?> comment,
+      Value<int> rowid,
+    });
+typedef $$StatementLinesTableUpdateCompanionBuilder =
+    StatementLinesCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<String> statementId,
+      Value<String> chargeId,
+      Value<int> position,
+      Value<String> title,
+      Value<String> kind,
+      Value<String> unit,
+      Value<String?> meterId,
+      Value<String?> quantity,
+      Value<String?> unitPrice,
+      Value<int?> amountMinor,
+      Value<String?> prevValue,
+      Value<String?> currValue,
+      Value<String?> prevReadingId,
+      Value<String?> currReadingId,
+      Value<int> adjustmentMinor,
+      Value<String?> comment,
+      Value<int> rowid,
+    });
+
+final class $$StatementLinesTableReferences
+    extends
+        BaseReferences<_$AppDatabase, $StatementLinesTable, StatementLineRow> {
+  $$StatementLinesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $StatementsTable _statementIdTable(_$AppDatabase db) => db.statements
+      .createAlias('statement_lines__statement_id__statements__id');
+
+  $$StatementsTableProcessedTableManager get statementId {
+    final $_column = $_itemColumn<String>('statement_id')!;
+
+    final manager = $$StatementsTableTableManager(
+      $_db,
+      $_db.statements,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_statementIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ChargesTable _chargeIdTable(_$AppDatabase db) =>
+      db.charges.createAlias('statement_lines__charge_id__charges__id');
+
+  $$ChargesTableProcessedTableManager get chargeId {
+    final $_column = $_itemColumn<String>('charge_id')!;
+
+    final manager = $$ChargesTableTableManager(
+      $_db,
+      $_db.charges,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_chargeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$StatementLinesTableFilterComposer
+    extends Composer<_$AppDatabase, $StatementLinesTable> {
+  $$StatementLinesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get meterId => $composableBuilder(
+    column: $table.meterId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get quantity => $composableBuilder(
+    column: $table.quantity,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get unitPrice => $composableBuilder(
+    column: $table.unitPrice,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get prevValue => $composableBuilder(
+    column: $table.prevValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currValue => $composableBuilder(
+    column: $table.currValue,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get prevReadingId => $composableBuilder(
+    column: $table.prevReadingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get currReadingId => $composableBuilder(
+    column: $table.currReadingId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get adjustmentMinor => $composableBuilder(
+    column: $table.adjustmentMinor,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get comment => $composableBuilder(
+    column: $table.comment,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StatementsTableFilterComposer get statementId {
+    final $$StatementsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.statementId,
+      referencedTable: $db.statements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StatementsTableFilterComposer(
+            $db: $db,
+            $table: $db.statements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ChargesTableFilterComposer get chargeId {
+    final $$ChargesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chargeId,
+      referencedTable: $db.charges,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChargesTableFilterComposer(
+            $db: $db,
+            $table: $db.charges,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StatementLinesTableOrderingComposer
+    extends Composer<_$AppDatabase, $StatementLinesTable> {
+  $$StatementLinesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get position => $composableBuilder(
+    column: $table.position,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get title => $composableBuilder(
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get kind => $composableBuilder(
+    column: $table.kind,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unit => $composableBuilder(
+    column: $table.unit,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get meterId => $composableBuilder(
+    column: $table.meterId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get quantity => $composableBuilder(
+    column: $table.quantity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get unitPrice => $composableBuilder(
+    column: $table.unitPrice,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get prevValue => $composableBuilder(
+    column: $table.prevValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currValue => $composableBuilder(
+    column: $table.currValue,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get prevReadingId => $composableBuilder(
+    column: $table.prevReadingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get currReadingId => $composableBuilder(
+    column: $table.currReadingId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get adjustmentMinor => $composableBuilder(
+    column: $table.adjustmentMinor,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get comment => $composableBuilder(
+    column: $table.comment,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StatementsTableOrderingComposer get statementId {
+    final $$StatementsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.statementId,
+      referencedTable: $db.statements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StatementsTableOrderingComposer(
+            $db: $db,
+            $table: $db.statements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ChargesTableOrderingComposer get chargeId {
+    final $$ChargesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chargeId,
+      referencedTable: $db.charges,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChargesTableOrderingComposer(
+            $db: $db,
+            $table: $db.charges,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StatementLinesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $StatementLinesTable> {
+  $$StatementLinesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<int> get position =>
+      $composableBuilder(column: $table.position, builder: (column) => column);
+
+  GeneratedColumn<String> get title =>
+      $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get kind =>
+      $composableBuilder(column: $table.kind, builder: (column) => column);
+
+  GeneratedColumn<String> get unit =>
+      $composableBuilder(column: $table.unit, builder: (column) => column);
+
+  GeneratedColumn<String> get meterId =>
+      $composableBuilder(column: $table.meterId, builder: (column) => column);
+
+  GeneratedColumn<String> get quantity =>
+      $composableBuilder(column: $table.quantity, builder: (column) => column);
+
+  GeneratedColumn<String> get unitPrice =>
+      $composableBuilder(column: $table.unitPrice, builder: (column) => column);
+
+  GeneratedColumn<int> get amountMinor => $composableBuilder(
+    column: $table.amountMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get prevValue =>
+      $composableBuilder(column: $table.prevValue, builder: (column) => column);
+
+  GeneratedColumn<String> get currValue =>
+      $composableBuilder(column: $table.currValue, builder: (column) => column);
+
+  GeneratedColumn<String> get prevReadingId => $composableBuilder(
+    column: $table.prevReadingId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get currReadingId => $composableBuilder(
+    column: $table.currReadingId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get adjustmentMinor => $composableBuilder(
+    column: $table.adjustmentMinor,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get comment =>
+      $composableBuilder(column: $table.comment, builder: (column) => column);
+
+  $$StatementsTableAnnotationComposer get statementId {
+    final $$StatementsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.statementId,
+      referencedTable: $db.statements,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StatementsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.statements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ChargesTableAnnotationComposer get chargeId {
+    final $$ChargesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.chargeId,
+      referencedTable: $db.charges,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ChargesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.charges,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$StatementLinesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $StatementLinesTable,
+          StatementLineRow,
+          $$StatementLinesTableFilterComposer,
+          $$StatementLinesTableOrderingComposer,
+          $$StatementLinesTableAnnotationComposer,
+          $$StatementLinesTableCreateCompanionBuilder,
+          $$StatementLinesTableUpdateCompanionBuilder,
+          (StatementLineRow, $$StatementLinesTableReferences),
+          StatementLineRow,
+          PrefetchHooks Function({bool statementId, bool chargeId})
+        > {
+  $$StatementLinesTableTableManager(
+    _$AppDatabase db,
+    $StatementLinesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$StatementLinesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$StatementLinesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$StatementLinesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> statementId = const Value.absent(),
+                Value<String> chargeId = const Value.absent(),
+                Value<int> position = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<String> kind = const Value.absent(),
+                Value<String> unit = const Value.absent(),
+                Value<String?> meterId = const Value.absent(),
+                Value<String?> quantity = const Value.absent(),
+                Value<String?> unitPrice = const Value.absent(),
+                Value<int?> amountMinor = const Value.absent(),
+                Value<String?> prevValue = const Value.absent(),
+                Value<String?> currValue = const Value.absent(),
+                Value<String?> prevReadingId = const Value.absent(),
+                Value<String?> currReadingId = const Value.absent(),
+                Value<int> adjustmentMinor = const Value.absent(),
+                Value<String?> comment = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StatementLinesCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                statementId: statementId,
+                chargeId: chargeId,
+                position: position,
+                title: title,
+                kind: kind,
+                unit: unit,
+                meterId: meterId,
+                quantity: quantity,
+                unitPrice: unitPrice,
+                amountMinor: amountMinor,
+                prevValue: prevValue,
+                currValue: currValue,
+                prevReadingId: prevReadingId,
+                currReadingId: currReadingId,
+                adjustmentMinor: adjustmentMinor,
+                comment: comment,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String statementId,
+                required String chargeId,
+                Value<int> position = const Value.absent(),
+                required String title,
+                required String kind,
+                required String unit,
+                Value<String?> meterId = const Value.absent(),
+                Value<String?> quantity = const Value.absent(),
+                Value<String?> unitPrice = const Value.absent(),
+                Value<int?> amountMinor = const Value.absent(),
+                Value<String?> prevValue = const Value.absent(),
+                Value<String?> currValue = const Value.absent(),
+                Value<String?> prevReadingId = const Value.absent(),
+                Value<String?> currReadingId = const Value.absent(),
+                Value<int> adjustmentMinor = const Value.absent(),
+                Value<String?> comment = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => StatementLinesCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                statementId: statementId,
+                chargeId: chargeId,
+                position: position,
+                title: title,
+                kind: kind,
+                unit: unit,
+                meterId: meterId,
+                quantity: quantity,
+                unitPrice: unitPrice,
+                amountMinor: amountMinor,
+                prevValue: prevValue,
+                currValue: currValue,
+                prevReadingId: prevReadingId,
+                currReadingId: currReadingId,
+                adjustmentMinor: adjustmentMinor,
+                comment: comment,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$StatementLinesTable, StatementLineRow>(table),
+                  $$StatementLinesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({statementId = false, chargeId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (statementId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.statementId,
+                        referencedTable: $$StatementLinesTableReferences
+                            ._statementIdTable(db),
+                        referencedColumn: $$StatementLinesTableReferences
+                            ._statementIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+                    if (chargeId) {
+                      state = state.withJoin(
+                        currentTable: table,
+                        currentColumn: table.chargeId,
+                        referencedTable: $$StatementLinesTableReferences
+                            ._chargeIdTable(db),
+                        referencedColumn: $$StatementLinesTableReferences
+                            ._chargeIdTable(db)
+                            .id,
+                      ) as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$StatementLinesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $StatementLinesTable,
+      StatementLineRow,
+      $$StatementLinesTableFilterComposer,
+      $$StatementLinesTableOrderingComposer,
+      $$StatementLinesTableAnnotationComposer,
+      $$StatementLinesTableCreateCompanionBuilder,
+      $$StatementLinesTableUpdateCompanionBuilder,
+      (StatementLineRow, $$StatementLinesTableReferences),
+      StatementLineRow,
+      PrefetchHooks Function({bool statementId, bool chargeId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -7715,6 +10962,10 @@ class $AppDatabaseManager {
       $$ChargesTableTableManager(_db, _db.charges);
   $$TariffRatesTableTableManager get tariffRates =>
       $$TariffRatesTableTableManager(_db, _db.tariffRates);
+  $$StatementsTableTableManager get statements =>
+      $$StatementsTableTableManager(_db, _db.statements);
+  $$StatementLinesTableTableManager get statementLines =>
+      $$StatementLinesTableTableManager(_db, _db.statementLines);
 }
 
 // **************************************************************************

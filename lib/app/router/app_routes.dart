@@ -25,4 +25,7 @@ abstract final class AppRoutes {
       ? '/tariffs/new'
       : '/tariffs/new?preset=${Uri.encodeQueryComponent(presetId)}';
   static String chargeEdit(String id) => '/tariffs/$id';
+
+  /// The bill of a month, by its `YYYY-MM` key.
+  static String bill(String periodKey) => '/bills/$periodKey';
 }
