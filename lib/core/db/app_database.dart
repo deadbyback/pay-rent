@@ -5,11 +5,13 @@ import 'package:drift/native.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:pay_rent/core/db/app_database.steps.dart';
+import 'package:pay_rent/core/db/tables/charges.dart';
 import 'package:pay_rent/core/db/tables/meter_schemes.dart';
 import 'package:pay_rent/core/db/tables/meters.dart';
 import 'package:pay_rent/core/db/tables/photos.dart';
 import 'package:pay_rent/core/db/tables/properties.dart';
 import 'package:pay_rent/core/db/tables/readings.dart';
+import 'package:pay_rent/core/db/tables/tariff_rates.dart';
 import 'package:pay_rent/core/transactions/transaction_runner.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -19,7 +21,17 @@ part 'app_database.g.dart';
 ///
 /// Schema changes: bump [schemaVersion], run
 /// `dart run drift_dev make-migrations`, then fill in the generated step.
-@DriftDatabase(tables: [Properties, Meters, MeterSchemes, Photos, Readings])
+@DriftDatabase(
+  tables: [
+    Properties,
+    Meters,
+    MeterSchemes,
+    Photos,
+    Readings,
+    Charges,
+    TariffRates,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   new(super.e);
 
@@ -35,7 +47,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -50,6 +62,12 @@ class AppDatabase extends _$AppDatabase {
         await m.createTable(schema.photos);
         await m.createTable(schema.readings);
         await m.createIndex(schema.readingsMeterId);
+      },
+      from3To4: (m, schema) async {
+        await m.createTable(schema.charges);
+        await m.createTable(schema.tariffRates);
+        await m.createIndex(schema.chargesPropertyId);
+        await m.createIndex(schema.tariffRatesChargeId);
       },
     ),
     beforeOpen: (details) async {
