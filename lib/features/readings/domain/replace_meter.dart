@@ -4,15 +4,18 @@ import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_repository.dart';
 import 'package:pay_rent/features/readings/domain/reading.dart';
 import 'package:pay_rent/features/readings/domain/reading_repository.dart';
+import 'package:pay_rent/features/tariffs/domain/charge_repository.dart';
 
 /// Replaces a meter with a new one (FR-6). The old meter keeps its history
 /// and takes no more readings; the new one starts from its own starting
-/// value, so the swap never shows negative consumption.
+/// value, so the swap never shows negative consumption. Per-unit charges
+/// move to the new meter.
 class ReplaceMeter {
-  new(this._meters, this._readings, this._transactions);
+  new(this._meters, this._readings, this._charges, this._transactions);
 
   final MeterRepository _meters;
   final ReadingRepository _readings;
+  final ChargeRepository _charges;
   final TransactionRunner _transactions;
 
   /// [finalValue] is the old meter's last reading on [replacedAt], if the
@@ -55,6 +58,8 @@ class ReplaceMeter {
       ),
     );
     await _meters.update(old.copyWith(replacedById: replacement.id));
+    // Tariffs follow the meter: the same utility is billed by the new one.
+    await _charges.reassignMeter(old.id, replacement.id);
     return replacement;
   });
 }

@@ -13,6 +13,8 @@ import 'package:pay_rent/features/readings/data/drift_photo_repository.dart';
 import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
 import 'package:pay_rent/features/readings/domain/reading.dart';
 import 'package:pay_rent/features/readings/domain/replace_meter.dart';
+import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
+import 'package:pay_rent/features/tariffs/domain/charge.dart';
 
 import '../../../helpers/fakes.dart';
 import '../../../helpers/test_database.dart';
@@ -122,10 +124,38 @@ void main() {
   });
 
   group('ReplaceMeter', () {
+    late DriftChargeRepository charges;
     late ReplaceMeter replace;
 
     setUp(() {
-      replace = ReplaceMeter(meters, readings, DriftTransactionRunner(db));
+      charges = DriftChargeRepository(db, ids, clock);
+      replace = ReplaceMeter(
+        meters,
+        readings,
+        charges,
+        DriftTransactionRunner(db),
+      );
+    });
+
+    test("moves the meter's charges to the new meter", () async {
+      final charge = await charges.create(
+        ChargeDraft(
+          propertyId: meter.propertyId,
+          kind: ChargeKind.perUnit,
+          title: 'Electricity',
+          price: Decimal.parse('4.32'),
+          validFrom: DateTime.utc(2026),
+          meterId: meter.id,
+        ),
+      );
+
+      final replacement = await replace(
+        meter,
+        replacedAt: DateTime.utc(2026, 3),
+        initialValue: Decimal.zero,
+      );
+
+      expect((await charges.findById(charge.id))?.meterId, replacement.id);
     });
 
     test('closes the old meter and starts a new one', () async {
