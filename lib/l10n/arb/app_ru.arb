@@ -1,0 +1,21 @@
+{
+  "@@locale": "ru",
+  "appTitle": "Pay Rent",
+  "navMonth": "Месяц",
+  "navMeters": "Счётчики",
+  "navBills": "Счета",
+  "navMore": "Ещё",
+  "monthEmptyTitle": "Пока нет жилья",
+  "monthEmptyBody": "Добавьте жильё, чтобы вести счётчики и счета.",
+  "metersEmptyTitle": "Пока нет счётчиков",
+  "metersEmptyBody": "Сначала добавьте жильё, затем его счётчики.",
+  "billsEmptyTitle": "Пока нет счетов",
+  "billsEmptyBody": "Счета появятся здесь после первых показаний.",
+  "settingsLanguage": "Язык",
+  "languageSystem": "Как в системе",
+  "settingsTheme": "Тема",
+  "themeSystem": "Системная",
+  "themeLight": "Светлая",
+  "themeDark": "Тёмная",
+  "errorGeneric": "Что-то пошло не так. Перезапустите приложение и попробуйте снова."
+}

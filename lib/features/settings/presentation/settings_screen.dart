@@ -1,0 +1,106 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_symbols_icons/symbols.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/features/settings/domain/app_settings.dart';
+import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
+import 'package:pay_rent/l10n/l10n.dart';
+
+/// The More tab. Tariffs, property, reminders and backup join it in
+/// stage 1.
+class SettingsScreen extends ConsumerWidget {
+  const new({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final language = ref.watch(languageControllerProvider);
+    final themeMode = ref.watch(themeModeControllerProvider);
+    return Scaffold(
+      appBar: AppBar(title: Text(l10n.navMore)),
+      body: ListView(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        children: [
+          ListTile(
+            key: const Key('settings.language'),
+            leading: const Icon(Symbols.language_rounded),
+            title: Text(l10n.settingsLanguage),
+            subtitle: Text(language?.nativeName ?? l10n.languageSystem),
+            onTap: () => _pickLanguage(context, ref, language),
+          ),
+          ListTile(
+            leading: const Icon(Symbols.contrast_rounded),
+            title: Text(l10n.settingsTheme),
+          ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: SegmentedButton<AppThemeMode>(
+              segments: [
+                ButtonSegment(
+                  value: AppThemeMode.system,
+                  label: Text(l10n.themeSystem),
+                ),
+                ButtonSegment(
+                  value: AppThemeMode.light,
+                  label: Text(l10n.themeLight),
+                ),
+                ButtonSegment(
+                  value: AppThemeMode.dark,
+                  label: Text(l10n.themeDark),
+                ),
+              ],
+              selected: {themeMode},
+              onSelectionChanged: (selection) => ref
+                  .read(themeModeControllerProvider.notifier)
+                  .select(selection.single),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _pickLanguage(
+    BuildContext context,
+    WidgetRef ref,
+    AppLanguage? current,
+  ) async {
+    final l10n = context.l10n;
+    // Wrapped so that "System default" (null) is distinguishable from a
+    // dismissed sheet.
+    final picked = await showModalBottomSheet<({AppLanguage? language})>(
+      context: context,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: RadioGroup<AppLanguage?>(
+          groupValue: current,
+          onChanged: (value) => Navigator.of(context).pop((language: value)),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RadioListTile<AppLanguage?>(
+                value: null,
+                title: Text(l10n.languageSystem),
+              ),
+              for (final language in AppLanguage.values)
+                RadioListTile<AppLanguage?>(
+                  value: language,
+                  title: Text(language.nativeName),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked == null) return;
+    await ref.read(languageControllerProvider.notifier).select(picked.language);
+  }
+}
+
+extension on AppLanguage {
+  /// Each language is shown in its own name, as is conventional.
+  String get nativeName => switch (this) {
+    AppLanguage.en => 'English',
+    AppLanguage.uk => 'Українська',
+    AppLanguage.ru => 'Русский',
+  };
+}
