@@ -62,6 +62,7 @@ flutter:
   assets:
     - assets/fonts/export/
     - assets/suppliers/
+    - assets/tariffs/
     - assets/images/
 
   fonts:

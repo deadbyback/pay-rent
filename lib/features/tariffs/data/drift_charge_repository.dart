@@ -81,6 +81,10 @@ class DriftChargeRepository implements ChargeRepository {
       _select(_db.charges.propertyId.equals(propertyId)).watch().map(_group);
 
   @override
+  Future<List<Charge>> findByProperty(String propertyId) async =>
+      _group(await _select(_db.charges.propertyId.equals(propertyId)).get());
+
+  @override
   Stream<Charge?> watchById(String id) =>
       _select(_db.charges.id.equals(id))
           .watch()

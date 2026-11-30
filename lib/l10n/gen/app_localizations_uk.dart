@@ -1514,4 +1514,55 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get samplesDeleted => 'Зразки видалено';
+
+  @override
+  String chargeFromCatalog(String source, String date) {
+    return 'З довідника: $source, з $date. Змініть, якщо ваша ціна інша.';
+  }
+
+  @override
+  String chargeCatalogUpdate(String price, String date) {
+    return 'У довіднику нова ціна: $price з $date.';
+  }
+
+  @override
+  String get chargeCatalogApply => 'Застосувати';
+
+  @override
+  String get catalogUpdatesTitle => 'Нові ціни в довіднику';
+
+  @override
+  String catalogUpdatesBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Для $count нарахувань опубліковано нові ціни.',
+      few: 'Для $count нарахувань опубліковано нові ціни.',
+      one: 'Для $count нарахування опубліковано нову ціну.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogUpdateLine(String title, String price, String date) {
+    return '$title: $price з $date';
+  }
+
+  @override
+  String get catalogUpdatesApply => 'Оновити';
+
+  @override
+  String get catalogUpdatesDismiss => 'Не зараз';
+
+  @override
+  String catalogChargesAdded(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Додано $count тарифів з довідника',
+      few: 'Додано $count тарифи з довідника',
+      one: 'Тариф додано з довідника: $price',
+    );
+    return '$_temp0';
+  }
 }

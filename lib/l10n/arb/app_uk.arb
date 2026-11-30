@@ -379,5 +379,14 @@
   "samplesCount": "{count, plural, =0{Зразків поки немає} one{{count} зразок} few{{count} зразки} many{{count} зразків} other{{count} зразка}}",
   "samplesShare": "Надіслати зразки",
   "samplesDelete": "Видалити зразки",
-  "samplesDeleted": "Зразки видалено"
+  "samplesDeleted": "Зразки видалено",
+  "chargeFromCatalog": "З довідника: {source}, з {date}. Змініть, якщо ваша ціна інша.",
+  "chargeCatalogUpdate": "У довіднику нова ціна: {price} з {date}.",
+  "chargeCatalogApply": "Застосувати",
+  "catalogUpdatesTitle": "Нові ціни в довіднику",
+  "catalogUpdatesBody": "{count, plural, one{Для {count} нарахування опубліковано нову ціну.} few{Для {count} нарахувань опубліковано нові ціни.} other{Для {count} нарахувань опубліковано нові ціни.}}",
+  "catalogUpdateLine": "{title}: {price} з {date}",
+  "catalogUpdatesApply": "Оновити",
+  "catalogUpdatesDismiss": "Не зараз",
+  "catalogChargesAdded": "{count, plural, one{Тариф додано з довідника: {price}} few{Додано {count} тарифи з довідника} other{Додано {count} тарифів з довідника}}"
 }

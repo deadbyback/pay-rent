@@ -1489,4 +1489,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get samplesDeleted => 'Samples deleted';
+
+  @override
+  String chargeFromCatalog(String source, String date) {
+    return 'From the directory: $source, since $date. Change it if your price differs.';
+  }
+
+  @override
+  String chargeCatalogUpdate(String price, String date) {
+    return 'The directory has a new price: $price since $date.';
+  }
+
+  @override
+  String get chargeCatalogApply => 'Apply';
+
+  @override
+  String get catalogUpdatesTitle => 'New prices in the directory';
+
+  @override
+  String catalogUpdatesBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count charges have newer published prices.',
+      one: '$count charge has a newer published price.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogUpdateLine(String title, String price, String date) {
+    return '$title: $price since $date';
+  }
+
+  @override
+  String get catalogUpdatesApply => 'Update';
+
+  @override
+  String get catalogUpdatesDismiss => 'Not now';
+
+  @override
+  String catalogChargesAdded(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tariffs added from the directory',
+      one: 'Tariff added from the directory: $price',
+    );
+    return '$_temp0';
+  }
 }

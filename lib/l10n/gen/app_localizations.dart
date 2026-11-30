@@ -2493,6 +2493,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Samples deleted'**
   String get samplesDeleted;
+
+  /// Helper under a price prefilled from the tariff directory.
+  ///
+  /// In en, this message translates to:
+  /// **'From the directory: {source}, since {date}. Change it if your price differs.'**
+  String chargeFromCatalog(String source, String date);
+
+  /// A newer directory price for an existing charge.
+  ///
+  /// In en, this message translates to:
+  /// **'The directory has a new price: {price} since {date}.'**
+  String chargeCatalogUpdate(String price, String date);
+
+  /// No description provided for @chargeCatalogApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply'**
+  String get chargeCatalogApply;
+
+  /// No description provided for @catalogUpdatesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New prices in the directory'**
+  String get catalogUpdatesTitle;
+
+  /// No description provided for @catalogUpdatesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} charge has a newer published price.} other{{count} charges have newer published prices.}}'**
+  String catalogUpdatesBody(int count);
+
+  /// No description provided for @catalogUpdateLine.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}: {price} since {date}'**
+  String catalogUpdateLine(String title, String price, String date);
+
+  /// No description provided for @catalogUpdatesApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get catalogUpdatesApply;
+
+  /// No description provided for @catalogUpdatesDismiss.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get catalogUpdatesDismiss;
+
+  /// Snackbar after charges were created from the tariff directory.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Tariff added from the directory: {price}} other{{count} tariffs added from the directory}}'**
+  String catalogChargesAdded(int count, String price);
 }
 
 class _AppLocalizationsDelegate

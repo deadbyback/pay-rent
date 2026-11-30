@@ -174,3 +174,96 @@ final class SuggestedChargesProvider
 }
 
 String _$suggestedChargesHash() => r'da53734b388c3817e5af729466f3b423baa39e61';
+
+/// Fills charges in from the tariff directory.
+
+@ProviderFor(catalogCharges)
+final catalogChargesProvider = CatalogChargesProvider._();
+
+/// Fills charges in from the tariff directory.
+
+final class CatalogChargesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<CatalogCharges>,
+          CatalogCharges,
+          FutureOr<CatalogCharges>
+        >
+    with $FutureModifier<CatalogCharges>, $FutureProvider<CatalogCharges> {
+  /// Fills charges in from the tariff directory.
+  CatalogChargesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'catalogChargesProvider',
+        isAutoDispose: false,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$catalogChargesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<CatalogCharges> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<CatalogCharges> create(Ref ref) {
+    return catalogCharges(ref);
+  }
+}
+
+String _$catalogChargesHash() => r'cedee296a8c6758d4c1eb349c2e1055b44186a71';
+
+/// Directory prices newer than what each charge of the current property
+/// has, by charge id. Prices the user dismissed are left out.
+
+@ProviderFor(catalogUpdates)
+final catalogUpdatesProvider = CatalogUpdatesProvider._();
+
+/// Directory prices newer than what each charge of the current property
+/// has, by charge id. Prices the user dismissed are left out.
+
+final class CatalogUpdatesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<Map<String, List<CatalogRate>>>,
+          Map<String, List<CatalogRate>>,
+          FutureOr<Map<String, List<CatalogRate>>>
+        >
+    with
+        $FutureModifier<Map<String, List<CatalogRate>>>,
+        $FutureProvider<Map<String, List<CatalogRate>>> {
+  /// Directory prices newer than what each charge of the current property
+  /// has, by charge id. Prices the user dismissed are left out.
+  CatalogUpdatesProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'catalogUpdatesProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$catalogUpdatesHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<Map<String, List<CatalogRate>>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<Map<String, List<CatalogRate>>> create(Ref ref) {
+    return catalogUpdates(ref);
+  }
+}
+
+String _$catalogUpdatesHash() => r'7d81068867eb603fda8c7c0b955a022346992848';

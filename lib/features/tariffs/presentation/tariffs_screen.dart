@@ -10,6 +10,8 @@ import 'package:pay_rent/core/widgets/empty_state.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
+import 'package:pay_rent/features/tariffs/data/catalog_update_store.dart';
+import 'package:pay_rent/features/tariffs/domain/catalog_tariff.dart';
 import 'package:pay_rent/features/tariffs/domain/charge.dart';
 import 'package:pay_rent/features/tariffs/domain/charge_presets.dart';
 import 'package:pay_rent/features/tariffs/presentation/charge_labels.dart';
@@ -41,6 +43,9 @@ class TariffsScreen extends ConsumerWidget {
         m.id: m,
     };
     final hasProperty = property.value != null;
+    final updates =
+        ref.watch(catalogUpdatesProvider).value ??
+        const <String, List<CatalogRate>>{};
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tariffsTitle)),
@@ -79,6 +84,15 @@ class TariffsScreen extends ConsumerWidget {
                   body: l10n.tariffsEmptyBody,
                 ),
               ),
+            if (updates.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                child: _CatalogUpdatesCard(
+                  updates: updates,
+                  charges: list,
+                  meters: meters,
+                ),
+              ),
             for (final kind in _kindOrder)
               if (list.where((c) => c.kind == kind).toList() case final group
                   when group.isNotEmpty) ...[
@@ -101,6 +115,88 @@ class TariffsScreen extends ConsumerWidget {
         ),
         _ => const SizedBox.shrink(),
       },
+    );
+  }
+}
+
+/// Directory prices newer than what charges have, applied in one tap.
+class _CatalogUpdatesCard extends ConsumerWidget {
+  const new({
+    required this.updates,
+    required this.charges,
+    required this.meters,
+  });
+
+  /// New rates by charge id.
+  final Map<String, List<CatalogRate>> updates;
+  final List<Charge> charges;
+  final Map<String, Meter> meters;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final money = MoneyFormat(l10n.localeName);
+    final dates = DateFormat.yMMMd(l10n.localeName);
+    return Card.filled(
+      key: const Key('tariffs.catalogUpdates'),
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 8, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l10n.catalogUpdatesTitle, style: theme.textTheme.titleMedium),
+            const SizedBox(height: 4),
+            Text(l10n.catalogUpdatesBody(updates.length)),
+            const SizedBox(height: 8),
+            for (final charge in charges)
+              if (updates[charge.id]?.last case final rate?)
+                Text(
+                  l10n.catalogUpdateLine(
+                    charge.title,
+                    l10n.priceWithUnit(
+                      money.formatPrice(rate.price),
+                      charge.kind,
+                      meter: meters[charge.meterId],
+                    ),
+                    dates.format(rate.validFrom),
+                  ),
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  key: const Key('tariffs.catalogUpdates.dismiss'),
+                  onPressed: () async {
+                    final store = ref.read(catalogUpdateStoreProvider);
+                    for (final MapEntry(:key, :value) in updates.entries) {
+                      await store.dismiss(key, value);
+                    }
+                    ref.invalidate(catalogUpdatesProvider);
+                  },
+                  child: Text(l10n.catalogUpdatesDismiss),
+                ),
+                TextButton(
+                  key: const Key('tariffs.catalogUpdates.apply'),
+                  onPressed: () async {
+                    final catalogCharges = await ref.read(
+                      catalogChargesProvider.future,
+                    );
+                    for (final MapEntry(:key, :value) in updates.entries) {
+                      await catalogCharges.apply(key, value);
+                    }
+                  },
+                  child: Text(l10n.catalogUpdatesApply),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

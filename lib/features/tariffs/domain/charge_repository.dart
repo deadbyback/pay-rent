@@ -5,6 +5,9 @@ abstract interface class ChargeRepository {
   /// Live charges of a property with their rates, oldest first.
   Stream<List<Charge>> watchByProperty(String propertyId);
 
+  /// Live charges of a property with their rates, read once.
+  Future<List<Charge>> findByProperty(String propertyId);
+
   Stream<Charge?> watchById(String id);
 
   Future<Charge?> findById(String id);

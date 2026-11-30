@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,7 +10,10 @@ import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
+import 'package:pay_rent/features/suppliers/domain/meter_supplier.dart';
+import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
 import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
+import 'package:pay_rent/features/tariffs/data/tariff_catalog.dart';
 import 'package:pay_rent/features/tariffs/domain/charge.dart';
 
 import '../../../helpers/fakes.dart';
@@ -56,8 +61,15 @@ void main() {
     ];
   }
 
-  Future<void> openTariffs(WidgetTester tester) async {
-    await tester.pumpApp(database: db);
+  final bundled = TariffCatalog.parse(
+    File(TariffCatalog.assetPath).readAsStringSync(),
+  );
+
+  Future<void> openTariffs(
+    WidgetTester tester, {
+    TariffCatalog tariffs = TariffCatalog.empty,
+  }) async {
+    await tester.pumpApp(database: db, tariffs: tariffs);
     await tester.tapAndSettle(find.text('More'));
     await tester.tapKey('settings.tariffs');
   }
@@ -95,6 +107,117 @@ void main() {
       find.byKey(Key('tariffs.preset.meter:${meter.id}:any')),
       findsNothing,
     );
+  });
+
+  testWidgets('the price comes from the directory', (tester) async {
+    final meter = await addMeter(
+      MeterType.electricity,
+      scheme: MeterScheme.dayNight,
+    );
+    await openTariffs(tester, tariffs: bundled);
+
+    await tester.tapKey('tariffs.preset.meter:${meter.id}:night');
+    expect(find.text('2.16'), findsOneWidget);
+    expect(
+      find.text(
+        'From the directory: Household tariff, night, since Jun 1, 2024. '
+        'Change it if your price differs.',
+      ),
+      findsOneWidget,
+    );
+    // Another zone has its own price.
+    await tester.tapAndSettle(find.text('Day').last);
+    expect(find.text('4.32'), findsOneWidget);
+    await tester.tapKey('charge.save');
+
+    final charge = (await saved()).single;
+    expect(charge.zone, TariffZone.day);
+    expect(charge.rates.single.price, Decimal.parse('4.32'));
+    expect(charge.rates.single.validFrom, DateTime.utc(2024, 6));
+  });
+
+  testWidgets('a typed price is kept', (tester) async {
+    final meter = await addMeter(MeterType.electricity);
+    await openTariffs(tester, tariffs: bundled);
+
+    await tester.tapKey('tariffs.preset.meter:${meter.id}:any');
+    await tester.enterKey('charge.price', '2.64');
+    await tester.tapKey('charge.save');
+
+    final charge = (await saved()).single;
+    expect(charge.rates.single.price, Decimal.parse('2.64'));
+    expect(charge.rates.single.validFrom, DateTime.utc(2024, 6));
+  });
+
+  testWidgets('offers a newer directory price', (tester) async {
+    final repository = DriftMeterRepository(db, ids, clock);
+    final water = await addMeter(MeterType.coldWater);
+    await repository.update(
+      water.copyWith(
+        supplier: const MeterSupplier(
+          window: SubmissionWindow(fromDay: 1, toDay: 28),
+          supplierId: 'water.kyiv',
+        ),
+      ),
+    );
+    final charge = await charges().create(
+      ChargeDraft(
+        propertyId: property.id,
+        kind: ChargeKind.perUnit,
+        title: 'Cold water',
+        price: Decimal.parse('30.384'),
+        validFrom: DateTime.utc(2026),
+        meterId: water.id,
+      ),
+    );
+    await openTariffs(tester, tariffs: bundled);
+
+    expect(find.text('New prices in the directory'), findsOneWidget);
+    expect(
+      find.text('Cold water: ₴63.79/m³ since Sep 21, 2026'),
+      findsOneWidget,
+    );
+    await tester.tapKey('tariffs.catalogUpdates.apply');
+
+    expect(find.text('New prices in the directory'), findsNothing);
+    expect((await charges().findById(charge.id))!.rates.map((r) => r.price), [
+      Decimal.parse('30.384'),
+      Decimal.parse('63.79'),
+    ]);
+  });
+
+  testWidgets('a dismissed directory price is not offered again', (
+    tester,
+  ) async {
+    final repository = DriftMeterRepository(db, ids, clock);
+    final water = await addMeter(MeterType.coldWater);
+    await repository.update(
+      water.copyWith(
+        supplier: const MeterSupplier(
+          window: SubmissionWindow(fromDay: 1, toDay: 28),
+          supplierId: 'water.kyiv',
+        ),
+      ),
+    );
+    final charge = await charges().create(
+      ChargeDraft(
+        propertyId: property.id,
+        kind: ChargeKind.perUnit,
+        title: 'Cold water',
+        price: Decimal.parse('30.384'),
+        validFrom: DateTime.utc(2026),
+        meterId: water.id,
+      ),
+    );
+    await openTariffs(tester, tariffs: bundled);
+    await tester.tapKey('tariffs.charge.${charge.id}');
+    expect(find.byKey(const Key('charge.catalogUpdate')), findsOneWidget);
+    await tester.tapKey('charge.catalogUpdate.dismiss');
+    expect(find.byKey(const Key('charge.catalogUpdate')), findsNothing);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('New prices in the directory'), findsNothing);
+    expect((await charges().findById(charge.id))!.rates, hasLength(1));
   });
 
   testWidgets('a day/night meter is billed by zone', (tester) async {
