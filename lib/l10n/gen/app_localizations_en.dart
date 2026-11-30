@@ -1068,4 +1068,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupFailed => 'Something went wrong. Try again.';
+
+  @override
+  String get scanHint => 'Fit the meter digits into the frame';
+
+  @override
+  String get scanCameraFailed =>
+      'Can’t open the camera. Check the permission in system settings.';
+
+  @override
+  String get scanTorch => 'Flashlight';
+
+  @override
+  String get scanMeter => 'Scan the meter';
+
+  @override
+  String get scanMeterDay => 'Scan the day reading';
+
+  @override
+  String get scanMeterNight => 'Scan the night reading';
+
+  @override
+  String get scanRecognizing => 'Reading the digits…';
+
+  @override
+  String get scanNothingFound =>
+      'Couldn’t read the digits. Enter the reading by hand.';
+
+  @override
+  String get scanRecognized => 'Recognized:';
 }

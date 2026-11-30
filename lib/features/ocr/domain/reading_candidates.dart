@@ -1,0 +1,264 @@
+import 'dart:math' as math;
+
+import 'package:decimal/decimal.dart';
+import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
+
+/// A value the recognized text may hold, with how likely it is.
+class ReadingCandidate {
+  const new({required this.value, required this.text, required this.score});
+
+  final Decimal value;
+
+  /// The digits as read, before any correction.
+  final String text;
+  final double score;
+
+  /// Good enough to fill the field without asking.
+  bool get isConfident => score >= confidentScore;
+
+  /// Below it a candidate is only offered as a suggestion.
+  static const confidentScore = 5.0;
+
+  @override
+  String toString() => 'ReadingCandidate($value, "$text", $score)';
+}
+
+/// What a meter reading looks like, for judging candidates.
+class ReadingExpectation {
+  const new({
+    required this.digits,
+    required this.fractionDigits,
+    this.previous,
+    this.expectedUsage,
+  });
+
+  /// Whole-number drums of the meter.
+  final int digits;
+
+  /// Fraction drums (usually red).
+  final int fractionDigits;
+
+  /// The previous value: a reading is never below it.
+  final Decimal? previous;
+
+  /// Consumption expected since [previous], from the meter's history.
+  final Decimal? expectedUsage;
+}
+
+/// Letters that recognizers commonly read instead of digits on drums and
+/// seven-segment displays.
+const Map<String, String> _lookalikes = {
+  'O': '0', 'o': '0', 'Q': '0', 'D': '0', 'U': '0', //
+  'I': '1', 'l': '1', 'i': '1', '|': '1', '!': '1', 'L': '1', //
+  'Z': '2', 'z': '2', //
+  'E': '3', //
+  'A': '4', //
+  'S': '5', 's': '5', //
+  'b': '6', 'G': '6', //
+  'T': '7', //
+  'B': '8', //
+  'g': '9', 'q': '9',
+};
+
+const _ignored = {' ', '-', '_', "'", '"', '`', '‘', '’', '*', '°'};
+
+/// One element read as digits.
+class _Digits {
+  new(this.digits, this.separator, this.substitutions, this.box);
+
+  final String digits;
+
+  /// Position of a decimal point among [digits], if one was read.
+  final int? separator;
+  final int substitutions;
+  final OcrBox box;
+}
+
+_Digits? _readElement(OcrElement element) {
+  final out = StringBuffer();
+  int? separator;
+  var substitutions = 0;
+  var other = 0;
+  for (final char in element.text.split('')) {
+    if (RegExp(r'\d').hasMatch(char)) {
+      out.write(char);
+    } else if (char == '.' || char == ',') {
+      if (out.isNotEmpty) separator ??= out.length;
+    } else if (_lookalikes[char] case final digit?) {
+      out.write(digit);
+      substitutions++;
+    } else if (!_ignored.contains(char)) {
+      other++;
+    }
+  }
+  final digits = out.toString();
+  if (digits.isEmpty) return null;
+  // Mostly letters: a word, not a number.
+  if (substitutions + other > digits.length - substitutions && other > 0) {
+    return null;
+  }
+  if (substitutions > digits.length / 2) return null;
+  return _Digits(
+    digits,
+    separator == digits.length ? null : separator,
+    substitutions,
+    element.box,
+  );
+}
+
+/// Numbers in one picture: elements on a row next to each other are
+/// joined, since drums are often read one by one.
+List<_Digits> _runs(OcrResult result) {
+  final elements = [
+    for (final line in result.lines)
+      if (line.elements.isEmpty)
+        OcrElement(line.text, line.box)
+      else
+        ...line.elements,
+  ];
+  final read = [for (final e in elements) ?_readElement(e)];
+  final rows = <List<_Digits>>[];
+  for (final d in read) {
+    final row = rows.where((r) => r.first.box.sameRow(d.box)).firstOrNull;
+    if (row == null) {
+      rows.add([d]);
+    } else {
+      row.add(d);
+    }
+  }
+  final runs = <_Digits>[];
+  for (final row in rows) {
+    row.sort((a, b) => a.box.left.compareTo(b.box.left));
+    runs.addAll(row);
+    var current = row.first;
+    for (final next in row.skip(1)) {
+      final gap = next.box.left - current.box.right;
+      final height = math.max(current.box.height, next.box.height);
+      if (gap > 1.5 * height) {
+        current = next;
+        continue;
+      }
+      final joined = _Digits(
+        current.digits + next.digits,
+        current.separator ??
+            (next.separator == null
+                ? null
+                : current.digits.length + next.separator!),
+        current.substitutions + next.substitutions,
+        current.box.union(next.box),
+      );
+      runs.add(joined);
+      current = joined;
+    }
+  }
+  return runs;
+}
+
+/// Ways to read [run] as a value of a meter with [e]'s drums, with how
+/// well each fits the drum layout.
+Iterable<(Decimal, double)> _interpret(
+  _Digits run,
+  ReadingExpectation e,
+) sync* {
+  final d = run.digits;
+  final whole = e.digits;
+  final fraction = e.fractionDigits;
+  Decimal parse(String integer, String frac) =>
+      Decimal.parse(frac.isEmpty ? integer : '$integer.$frac');
+
+  if (run.separator case final sep?) {
+    final integer = d.substring(0, sep);
+    var frac = d.substring(sep);
+    if (frac.length > fraction) frac = frac.substring(0, fraction);
+    if (integer.isEmpty) return;
+    if (integer.length <= whole) {
+      yield (parse(integer, frac), integer.length == whole ? 3 : 2);
+    }
+    return;
+  }
+  if (d.length == whole + fraction) {
+    yield (parse(d.substring(0, whole), d.substring(whole)), 3);
+  } else if (d.length > whole && d.length < whole + fraction) {
+    yield (parse(d.substring(0, whole), d.substring(whole)), 2.5);
+  } else if (d.length == whole) {
+    yield (parse(d, ''), 2);
+  } else if (d.length < whole) {
+    yield (parse(d, ''), d.length >= whole - 2 ? 1 : 0);
+  } else {
+    // Too long: a stray mark at the end, or a serial number.
+    yield (
+      parse(d.substring(0, whole), d.substring(whole, whole + fraction)),
+      0,
+    );
+  }
+}
+
+double _plausibility(Decimal value, ReadingExpectation e) {
+  final previous = e.previous;
+  if (previous == null) return 0;
+  if (value < previous) return -4;
+  final usage = (value - previous).toDouble();
+  final expected = e.expectedUsage?.toDouble();
+  if (expected != null && expected > 0) {
+    final ratio = usage / expected;
+    return ratio <= 3 ? 3 - ratio / 2 : -1;
+  }
+  // No history yet: anything not far beyond the previous value.
+  return usage <= previous.toDouble() * 0.5 + 100 ? 1.5 : -1;
+}
+
+/// Ranks the numbers in [results] (the same meter, recognized in one or
+/// more versions of the picture) as readings, best first.
+List<ReadingCandidate> pickReadingCandidates(
+  List<OcrResult> results,
+  ReadingExpectation expectation, {
+  int limit = 5,
+}) {
+  final best = <Decimal, ReadingCandidate>{};
+  final votes = <Decimal, int>{};
+  for (final result in results) {
+    final runs = _runs(result);
+    if (runs.isEmpty) continue;
+    final tallest = runs.map((r) => r.box.height).reduce(math.max);
+    final seen = <Decimal>{};
+    for (final run in runs) {
+      for (final (value, layout) in _interpret(run, expectation)) {
+        final size = tallest <= 0 ? 0 : 2 * run.box.height / tallest;
+        final dx = result.width <= 0
+            ? 0
+            : (run.box.centerX - result.width / 2).abs() / (result.width / 2);
+        final dy = result.height <= 0
+            ? 0
+            : (run.box.centerY - result.height / 2).abs() / (result.height / 2);
+        final centrality = 1 - (dx + dy) / 2;
+        final score =
+            layout +
+            size +
+            centrality.clamp(0, 1) -
+            0.5 * run.substitutions +
+            _plausibility(value, expectation);
+        final candidate = ReadingCandidate(
+          value: value,
+          text: run.digits,
+          score: score,
+        );
+        if (best[value] case final old? when old.score >= score) {
+          // Keep the better reading of the same value.
+        } else {
+          best[value] = candidate;
+        }
+        if (seen.add(value)) votes[value] = (votes[value] ?? 0) + 1;
+      }
+    }
+  }
+  final ranked = [
+    for (final MapEntry(key: value, value: c) in best.entries)
+      ReadingCandidate(
+        value: c.value,
+        text: c.text,
+        // Read the same in several versions of the picture: more likely.
+        score: c.score + 0.75 * ((votes[value] ?? 1) - 1),
+      ),
+  ]..sort((a, b) => b.score.compareTo(a.score));
+  return ranked.take(limit).toList();
+}

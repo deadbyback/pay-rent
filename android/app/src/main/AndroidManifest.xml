@@ -1,7 +1,14 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
     <!-- Reminders are scheduled again after a reboot (FR-28). Inexact
          alarms are enough, so no exact-alarm permission is needed. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- The camera plugin asks for the microphone for video. The meter
+         scanner only takes photos, so the permission is dropped. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>
+    <!-- Scanning is optional: readings can be typed or picked from the
+         gallery, so phones without a camera can still install the app. -->
+    <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
     <application
         android:label="Pay Rent"
         android:name="${applicationName}"

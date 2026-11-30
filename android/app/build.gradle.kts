@@ -36,6 +36,10 @@ android {
             // Release signing (upload key) is set up before the first Play
             // upload. Debug keys keep `flutter run --release` working.
             signingConfig = signingConfigs.getByName("debug")
+            proguardFiles(
+                getDefaultProguardFile("proguard-android-optimize.txt"),
+                "proguard-rules.pro",
+            )
         }
     }
 }

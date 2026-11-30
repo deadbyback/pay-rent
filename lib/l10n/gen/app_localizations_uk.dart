@@ -1087,4 +1087,33 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get backupFailed => 'Щось пішло не так. Спробуйте ще раз.';
+
+  @override
+  String get scanHint => 'Наведіть рамку на цифри лічильника';
+
+  @override
+  String get scanCameraFailed =>
+      'Не вдалося відкрити камеру. Перевірте дозвіл у налаштуваннях системи.';
+
+  @override
+  String get scanTorch => 'Ліхтарик';
+
+  @override
+  String get scanMeter => 'Сфотографувати лічильник';
+
+  @override
+  String get scanMeterDay => 'Сфотографувати денне показання';
+
+  @override
+  String get scanMeterNight => 'Сфотографувати нічне показання';
+
+  @override
+  String get scanRecognizing => 'Розпізнаю цифри…';
+
+  @override
+  String get scanNothingFound =>
+      'Не вдалося розпізнати цифри. Введіть показання вручну.';
+
+  @override
+  String get scanRecognized => 'Розпізнано:';
 }
