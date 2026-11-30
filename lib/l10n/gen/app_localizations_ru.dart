@@ -52,70 +52,71 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsTheme => 'Тема';
 
   @override
-  String get settingsVersion => 'Version';
+  String get settingsVersion => 'Версия';
 
   @override
-  String get updateAvailableTitle => 'Update available';
+  String get updateAvailableTitle => 'Доступно обновление';
 
   @override
   String updateAvailableBody(String version) {
-    return 'Version $version is ready to install';
+    return 'Версия $version готова к установке';
   }
 
   @override
-  String get updateInstall => 'Update';
+  String get updateInstall => 'Обновить';
 
   @override
-  String get updateOpenFailed => 'Couldn\'t open the download link';
+  String get updateOpenFailed => 'Не удалось открыть ссылку для загрузки';
 
   @override
-  String get updateChecks => 'Check for updates';
+  String get updateChecks => 'Проверять обновления';
 
   @override
-  String get updateChecksSubtitle => 'Once a day, on the app\'s GitHub page';
+  String get updateChecksSubtitle =>
+      'Раз в день, на странице приложения в GitHub';
 
   @override
-  String get feedbackTitle => 'Send feedback';
+  String get feedbackTitle => 'Отправить отзыв';
 
   @override
-  String get feedbackSubtitle => 'Report a bug or suggest an idea';
+  String get feedbackSubtitle => 'Сообщить об ошибке или предложить идею';
 
   @override
   String get feedbackIntro =>
-      'Found a bug or have an idea? Write it here. If a reading wasn\'t recognized, attach a photo of the meter.';
+      'Нашли ошибку или есть идея? Напишите здесь. Если показание не распозналось, приложите фото счётчика.';
 
   @override
-  String get feedbackMessage => 'Your message';
+  String get feedbackMessage => 'Ваше сообщение';
 
   @override
-  String get feedbackContact => 'How to reach you (optional)';
+  String get feedbackContact => 'Как с вами связаться (необязательно)';
 
   @override
-  String get feedbackContactHint => 'Email or Telegram';
+  String get feedbackContactHint => 'Почта или Telegram';
 
   @override
   String get feedbackSentWith =>
-      'Sent with the app version and phone model, nothing else.';
+      'Вместе с отзывом уходят только версия приложения и модель телефона.';
 
   @override
   String get feedbackShareInstead =>
-      'Crash reports are off, so the share menu opens: pick email or a messenger.';
+      'Отчёты о сбоях выключены, поэтому откроется меню «Поделиться»: выберите почту или мессенджер.';
 
   @override
-  String get feedbackSend => 'Send';
+  String get feedbackSend => 'Отправить';
 
   @override
-  String get feedbackSent => 'Thanks! Your feedback is sent.';
+  String get feedbackSent => 'Спасибо! Отзыв отправлен.';
 
   @override
-  String get feedbackFailed => 'Couldn\'t send feedback. Try again later.';
+  String get feedbackFailed => 'Не удалось отправить отзыв. Попробуйте позже.';
 
   @override
-  String get crashReports => 'Send crash reports';
+  String get crashReports => 'Отправлять отчёты о сбоях';
 
   @override
   String get crashReportsSubtitle =>
-      'Error details and the app version, without your data';
+      'Описание ошибки и версия приложения, без ваших данных';
 
   @override
   String get themeSystem => 'Системная';

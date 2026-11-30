@@ -70,6 +70,9 @@ class SettingsScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: SegmentedButton<AppThemeMode>(
+              // Three segments share a phone-wide row: the check mark would
+              // push longer labels ("Системная") onto a second line.
+              showSelectedIcon: false,
               segments: [
                 ButtonSegment(
                   value: AppThemeMode.system,
