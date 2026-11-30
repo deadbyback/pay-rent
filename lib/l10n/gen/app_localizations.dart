@@ -1725,6 +1725,120 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Page {page} of {pages}'**
   String docPage(int page, int pages);
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Backup'**
+  String get backupTitle;
+
+  /// No description provided for @backupSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Save or restore all data'**
+  String get backupSubtitle;
+
+  /// No description provided for @backupCreateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a backup'**
+  String get backupCreateTitle;
+
+  /// No description provided for @backupCreateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'One zip file with everything: properties, meters, readings, photos, tariffs, bills and reminders. Keep it in Google Drive, Telegram Saved Messages or your email.'**
+  String get backupCreateBody;
+
+  /// No description provided for @backupCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create and share'**
+  String get backupCreate;
+
+  /// No description provided for @backupRestoreTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore from a backup'**
+  String get backupRestoreTitle;
+
+  /// No description provided for @backupRestoreBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on this phone is replaced with the data from the file.'**
+  String get backupRestoreBody;
+
+  /// No description provided for @backupRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get backupRestore;
+
+  /// No description provided for @backupConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the backup of {date}?'**
+  String backupConfirmTitle(String date);
+
+  /// No description provided for @backupConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'It holds {contents}. Everything now on this phone will be replaced.'**
+  String backupConfirmBody(String contents);
+
+  /// No description provided for @backupCountProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} property} other{{count} properties}}'**
+  String backupCountProperties(int count);
+
+  /// No description provided for @backupCountReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} reading} other{{count} readings}}'**
+  String backupCountReadings(int count);
+
+  /// No description provided for @backupCountPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} photo} other{{count} photos}}'**
+  String backupCountPhotos(int count);
+
+  /// No description provided for @backupRestoreAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get backupRestoreAction;
+
+  /// No description provided for @backupRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Data restored'**
+  String get backupRestored;
+
+  /// No description provided for @backupErrorNotABackup.
+  ///
+  /// In en, this message translates to:
+  /// **'This file isn’t a Pay Rent backup.'**
+  String get backupErrorNotABackup;
+
+  /// No description provided for @backupErrorTooNew.
+  ///
+  /// In en, this message translates to:
+  /// **'This backup was made by a newer version of Pay Rent. Update the app first.'**
+  String get backupErrorTooNew;
+
+  /// No description provided for @backupErrorDamaged.
+  ///
+  /// In en, this message translates to:
+  /// **'The backup is damaged and can’t be restored. Your data was not changed.'**
+  String get backupErrorDamaged;
+
+  /// No description provided for @backupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get backupFailed;
 }
 
 class _AppLocalizationsDelegate

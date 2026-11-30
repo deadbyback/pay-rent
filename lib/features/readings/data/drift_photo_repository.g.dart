@@ -49,4 +49,4 @@ final class PhotoRepositoryProvider
   }
 }
 
-String _$photoRepositoryHash() => r'324ce8e8d880fa3bf5f6742b572f2662b070fbbd';
+String _$photoRepositoryHash() => r'd5d730aaee8fdfa81dfa461bb9189d7384ffa454';

@@ -33,4 +33,6 @@ abstract final class AppRoutes {
   static String billExport(String periodKey) => '/bills/$periodKey/export';
 
   static const reminders = '/reminders';
+
+  static const backup = '/backup';
 }
