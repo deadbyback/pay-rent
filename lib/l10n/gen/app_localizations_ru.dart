@@ -1568,4 +1568,69 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get propertyFindAddress => 'Найти на карте';
+
+  @override
+  String get propertyRegion => 'Область';
+
+  @override
+  String get propertyRegionHelper =>
+      'Помогает подобрать поставщиков и тарифы. Необязательно';
+
+  @override
+  String get propertyRegionNone => 'Не указана';
+
+  @override
+  String get addressMapTitle => 'Жильё на карте';
+
+  @override
+  String get addressMapHint => 'Сдвиньте карту, чтобы метка встала на ваш дом.';
+
+  @override
+  String get addressMapMyLocation => 'Моё местоположение';
+
+  @override
+  String get addressMapConfirm => 'Выбрать это место';
+
+  @override
+  String get addressFound =>
+      'Адрес заполнен. Добавьте номер квартиры, если есть.';
+
+  @override
+  String get addressRegionOnly =>
+      'Здесь нашлась только область. Введите улицу и дом.';
+
+  @override
+  String get addressNotFound =>
+      'Не удалось найти адрес. Проверьте интернет или введите его вручную.';
+
+  @override
+  String get locateServiceOff =>
+      'Геолокация выключена. Включите её или сдвиньте карту вручную.';
+
+  @override
+  String get locateDenied =>
+      'Нет доступа к геолокации. Карту можно сдвинуть вручную.';
+
+  @override
+  String get locateDeniedForever =>
+      'Доступ к геолокации для Pay Rent выключен. Разрешите его в настройках или сдвиньте карту вручную.';
+
+  @override
+  String get locateUnavailable =>
+      'Не удалось определить местоположение. Сдвиньте карту вручную.';
+
+  @override
+  String get locateOpenSettings => 'Настройки';
+
+  @override
+  String supplierServesProperty(String regions) {
+    return 'Обслуживает ваш адрес · $regions';
+  }
+
+  @override
+  String get supplierAreaHint =>
+      'Укажите область в данных жилья, и ваши поставщики будут первыми в списке.';
 }

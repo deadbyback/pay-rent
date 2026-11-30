@@ -1,4 +1,5 @@
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
 import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
 
 /// How a supplier takes readings. Ordered from the quickest to use.
@@ -68,6 +69,7 @@ class Supplier {
     required this.channels,
     required this.regions,
     this.accountDigits,
+    this.coverage,
   });
 
   /// Stable id kept on meters, like `gas.grmu`.
@@ -88,6 +90,65 @@ class Supplier {
   /// Length of the account number, when the supplier has one format.
   final int? accountDigits;
 
+  /// Where it operates, for matching a property's region. `null` when the
+  /// directory does not say.
+  final SupplierCoverage? coverage;
+
+  /// Whether the supplier likely serves [area]. `false` when either is
+  /// unknown.
+  bool serves(PropertyArea area) => coverage?.serves(area) ?? false;
+
   String nameIn(String languageCode) =>
       names[languageCode] ?? names['en'] ?? names['uk']!;
+}
+
+/// Regions (ISO 3166-2:UA codes) and settlements a supplier serves.
+class SupplierCoverage {
+  const new({
+    this.allRegions = false,
+    this.regions = const {},
+    this.cities = const {},
+    this.exceptRegions = const {},
+    this.exceptCities = const {},
+  });
+
+  /// Reads the directory's `coverage` object.
+  factory fromJson(Map<String, dynamic> json) {
+    Set<String> strings(String key) => {
+      for (final v in json[key] as List<dynamic>? ?? const []) v as String,
+    };
+    return SupplierCoverage(
+      allRegions: json['allRegions'] as bool? ?? false,
+      regions: strings('regions'),
+      cities: {for (final c in strings('cities')) normalizeCity(c)},
+      exceptRegions: strings('exceptRegions'),
+      exceptCities: {for (final c in strings('exceptCities')) normalizeCity(c)},
+    );
+  }
+
+  /// Serves every region except [exceptRegions] and [exceptCities].
+  final bool allRegions;
+  final Set<String> regions;
+
+  /// Settlements served outside [regions], by Ukrainian name.
+  final Set<String> cities;
+  final Set<String> exceptRegions;
+  final Set<String> exceptCities;
+
+  bool serves(PropertyArea area) {
+    final region = area.region?.code;
+    final city = area.city == null ? null : normalizeCity(area.city!);
+    if (city != null && exceptCities.contains(city)) return false;
+    if (region != null && exceptRegions.contains(region)) return false;
+    if (city != null && cities.contains(city)) return true;
+    if (region == null) return false;
+    return allRegions || regions.contains(region);
+  }
+
+  /// `м. Київ`, `місто Київ` and `київ` are the same place.
+  static String normalizeCity(String name) => name
+      .trim()
+      .toLowerCase()
+      .replaceAll(RegExp("['’ʼ`]"), '')
+      .replaceFirst(RegExp(r'^(м\.|місто|г\.|город|смт\.?|с\.|село)\s*'), '');
 }

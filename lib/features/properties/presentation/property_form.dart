@@ -1,7 +1,13 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/core/numbers/decimal_input.dart';
+import 'package:pay_rent/features/properties/data/address_locator.dart';
+import 'package:pay_rent/features/properties/domain/found_address.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/properties/domain/property_validation.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
+import 'package:pay_rent/features/properties/presentation/address_map_screen.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Editable state of the property fields, shared by the first-run wizard
@@ -14,7 +20,9 @@ class PropertyFormController extends ChangeNotifier {
       residents = TextEditingController(
         text: (initial?.residents ?? 1).toString(),
       ),
-      _role = initial?.role ?? PropertyRole.own;
+      _role = initial?.role ?? PropertyRole.own,
+      _region = initial?.region,
+      _city = initial?.city;
 
   final TextEditingController name;
   final TextEditingController address;
@@ -29,6 +37,54 @@ class PropertyFormController extends ChangeNotifier {
     notifyListeners();
   }
 
+  UaRegion? _region;
+  UaRegion? get region => _region;
+
+  /// A region picked by hand drops the city found on the map, which may
+  /// lie elsewhere.
+  set region(UaRegion? value) {
+    if (value == _region) return;
+    _region = value;
+    _city = null;
+    notifyListeners();
+  }
+
+  String? _city;
+  String? get city => _city;
+
+  bool _finding = false;
+
+  /// An address lookup is running.
+  bool get finding => _finding;
+  set finding(bool value) {
+    if (value == _finding) return;
+    _finding = value;
+    notifyListeners();
+  }
+
+  /// Fills the fields from a lookup. The address line is replaced only
+  /// when something was found for it, and keeps at most
+  /// [PropertyLimits.maxAddressLength] characters.
+  void applyFound(FoundAddress found) {
+    final line = found.line;
+    if (line.isNotEmpty) {
+      final text = line.length > PropertyLimits.maxAddressLength
+          ? line.substring(0, PropertyLimits.maxAddressLength)
+          : line;
+      address.value = TextEditingValue(
+        text: text,
+        selection: TextSelection.collapsed(offset: text.length),
+      );
+    }
+    if (found.region != null) {
+      _region = found.region;
+      _city = found.city;
+    } else if (found.city != null) {
+      _city = found.city;
+    }
+    notifyListeners();
+  }
+
   String? get _address {
     final text = address.text.trim();
     return text.isEmpty ? null : text;
@@ -39,6 +95,8 @@ class PropertyFormController extends ChangeNotifier {
     name: name.text.trim(),
     role: role,
     address: _address,
+    region: region,
+    city: city,
     areaM2: parseDecimalInput(area.text),
     residents: int.parse(residents.text),
   );
@@ -50,6 +108,8 @@ class PropertyFormController extends ChangeNotifier {
       name: draft.name,
       role: draft.role,
       address: draft.address,
+      region: draft.region,
+      city: draft.city,
       areaM2: draft.areaM2,
       residents: draft.residents,
     );
@@ -65,14 +125,42 @@ class PropertyFormController extends ChangeNotifier {
   }
 }
 
-/// Name, address, area, residents and role. Place inside a [Form].
-class PropertyFormFields extends StatelessWidget {
+/// Name, address, region, area, residents and role. Place inside a
+/// [Form].
+class PropertyFormFields extends ConsumerWidget {
   const new({required this.controller, super.key});
 
   final PropertyFormController controller;
 
+  /// Lets the user put a pin on their home, then fills the address and
+  /// region from it.
+  Future<void> _findOnMap(BuildContext context, WidgetRef ref) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final point = await Navigator.of(context).push<GeoPoint>(
+      MaterialPageRoute(builder: (_) => const AddressMapScreen()),
+    );
+    if (point == null) return;
+    controller.finding = true;
+    final found = await ref.read(addressLocatorProvider).addressAt(point);
+    controller.finding = false;
+    messenger.hideCurrentSnackBar();
+    if (found == null || found.isEmpty) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.addressNotFound)));
+      return;
+    }
+    controller.applyFound(found);
+    messenger.showSnackBar(
+      SnackBar(
+        content: Text(
+          found.line.isEmpty ? l10n.addressRegionOnly : l10n.addressFound,
+        ),
+      ),
+    );
+  }
+
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
     return Column(
@@ -103,6 +191,55 @@ class PropertyFormFields extends StatelessWidget {
             labelText: l10n.propertyAddress,
             helperText: l10n.optional,
             counterText: '',
+          ),
+        ),
+        ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: TextButton.icon(
+              key: const Key('property.findAddress'),
+              onPressed: controller.finding
+                  ? null
+                  : () => _findOnMap(context, ref),
+              icon: controller.finding
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Symbols.location_on_rounded),
+              label: Text(l10n.propertyFindAddress),
+            ),
+          ),
+        ),
+        const SizedBox(height: 8),
+        ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) => KeyedSubtree(
+            key: const Key('property.region'),
+            child: DropdownButtonFormField<UaRegion?>(
+              // Rebuilt when a lookup sets the region.
+              key: ValueKey(('property.region', controller.region)),
+              initialValue: controller.region,
+              isExpanded: true,
+              decoration: InputDecoration(
+                labelText: l10n.propertyRegion,
+                helperText: l10n.propertyRegionHelper,
+                helperMaxLines: 2,
+              ),
+              items: [
+                DropdownMenuItem(child: Text(l10n.propertyRegionNone)),
+                for (final region in _sortedRegions(l10n.localeName))
+                  DropdownMenuItem(
+                    value: region,
+                    child: Text(
+                      region.nameIn(l10n.localeName),
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+              ],
+              onChanged: (region) => controller.region = region,
+            ),
           ),
         ),
         const SizedBox(height: 16),
@@ -177,6 +314,9 @@ class PropertyFormFields extends StatelessWidget {
       ],
     );
   }
+
+  static List<UaRegion> _sortedRegions(String language) => [...UaRegion.values]
+    ..sort((a, b) => compareCyrillic(a.nameIn(language), b.nameIn(language)));
 
   static String? _validateArea(AppLocalizations l10n, String text) {
     if (text.trim().isEmpty) return null;

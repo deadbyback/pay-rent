@@ -75,6 +75,26 @@ class $PropertiesTable extends Properties
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _regionCodeMeta = const VerificationMeta(
+    'regionCode',
+  );
+  @override
+  late final GeneratedColumn<String> regionCode = GeneratedColumn<String>(
+    'region_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cityMeta = const VerificationMeta('city');
+  @override
+  late final GeneratedColumn<String> city = GeneratedColumn<String>(
+    'city',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _areaM2Meta = const VerificationMeta('areaM2');
   @override
   late final GeneratedColumn<String> areaM2 = GeneratedColumn<String>(
@@ -125,6 +145,8 @@ class $PropertiesTable extends Properties
     deletedAt,
     name,
     address,
+    regionCode,
+    city,
     areaM2,
     residents,
     role,
@@ -181,6 +203,18 @@ class $PropertiesTable extends Properties
       context.handle(
         _addressMeta,
         address.isAcceptableOrUnknown(data['address']!, _addressMeta),
+      );
+    }
+    if (data.containsKey('region_code')) {
+      context.handle(
+        _regionCodeMeta,
+        regionCode.isAcceptableOrUnknown(data['region_code']!, _regionCodeMeta),
+      );
+    }
+    if (data.containsKey('city')) {
+      context.handle(
+        _cityMeta,
+        city.isAcceptableOrUnknown(data['city']!, _cityMeta),
       );
     }
     if (data.containsKey('area_m2')) {
@@ -242,6 +276,14 @@ class $PropertiesTable extends Properties
         DriftSqlType.string,
         data['${effectivePrefix}address'],
       ),
+      regionCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}region_code'],
+      ),
+      city: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}city'],
+      ),
       areaM2: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}area_m2'],
@@ -275,6 +317,12 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
   final String name;
   final String? address;
 
+  /// ISO 3166-2:UA code, like `UA-30`.
+  final String? regionCode;
+
+  /// Settlement name in Ukrainian, as the geocoder gave it.
+  final String? city;
+
   /// Area in square meters as a decimal string, for example `54.3`.
   final String? areaM2;
   final int residents;
@@ -291,6 +339,8 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
     this.deletedAt,
     required this.name,
     this.address,
+    this.regionCode,
+    this.city,
     this.areaM2,
     required this.residents,
     required this.role,
@@ -308,6 +358,12 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
     map['name'] = Variable<String>(name);
     if (!nullToAbsent || address != null) {
       map['address'] = Variable<String>(address);
+    }
+    if (!nullToAbsent || regionCode != null) {
+      map['region_code'] = Variable<String>(regionCode);
+    }
+    if (!nullToAbsent || city != null) {
+      map['city'] = Variable<String>(city);
     }
     if (!nullToAbsent || areaM2 != null) {
       map['area_m2'] = Variable<String>(areaM2);
@@ -330,6 +386,10 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
       address: address == null && nullToAbsent
           ? const Value.absent()
           : Value(address),
+      regionCode: regionCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(regionCode),
+      city: city == null && nullToAbsent ? const Value.absent() : Value(city),
       areaM2: areaM2 == null && nullToAbsent
           ? const Value.absent()
           : Value(areaM2),
@@ -351,6 +411,8 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
       deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
       name: serializer.fromJson<String>(json['name']),
       address: serializer.fromJson<String?>(json['address']),
+      regionCode: serializer.fromJson<String?>(json['regionCode']),
+      city: serializer.fromJson<String?>(json['city']),
       areaM2: serializer.fromJson<String?>(json['areaM2']),
       residents: serializer.fromJson<int>(json['residents']),
       role: serializer.fromJson<String>(json['role']),
@@ -367,6 +429,8 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
       'deletedAt': serializer.toJson<DateTime?>(deletedAt),
       'name': serializer.toJson<String>(name),
       'address': serializer.toJson<String?>(address),
+      'regionCode': serializer.toJson<String?>(regionCode),
+      'city': serializer.toJson<String?>(city),
       'areaM2': serializer.toJson<String?>(areaM2),
       'residents': serializer.toJson<int>(residents),
       'role': serializer.toJson<String>(role),
@@ -381,6 +445,8 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
     Value<DateTime?> deletedAt = const Value.absent(),
     String? name,
     Value<String?> address = const Value.absent(),
+    Value<String?> regionCode = const Value.absent(),
+    Value<String?> city = const Value.absent(),
     Value<String?> areaM2 = const Value.absent(),
     int? residents,
     String? role,
@@ -392,6 +458,8 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
     deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
     name: name ?? this.name,
     address: address.present ? address.value : this.address,
+    regionCode: regionCode.present ? regionCode.value : this.regionCode,
+    city: city.present ? city.value : this.city,
     areaM2: areaM2.present ? areaM2.value : this.areaM2,
     residents: residents ?? this.residents,
     role: role ?? this.role,
@@ -405,6 +473,10 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
       deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
       name: data.name.present ? data.name.value : this.name,
       address: data.address.present ? data.address.value : this.address,
+      regionCode: data.regionCode.present
+          ? data.regionCode.value
+          : this.regionCode,
+      city: data.city.present ? data.city.value : this.city,
       areaM2: data.areaM2.present ? data.areaM2.value : this.areaM2,
       residents: data.residents.present ? data.residents.value : this.residents,
       role: data.role.present ? data.role.value : this.role,
@@ -421,6 +493,8 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
           ..write('deletedAt: $deletedAt, ')
           ..write('name: $name, ')
           ..write('address: $address, ')
+          ..write('regionCode: $regionCode, ')
+          ..write('city: $city, ')
           ..write('areaM2: $areaM2, ')
           ..write('residents: $residents, ')
           ..write('role: $role, ')
@@ -437,6 +511,8 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
     deletedAt,
     name,
     address,
+    regionCode,
+    city,
     areaM2,
     residents,
     role,
@@ -452,6 +528,8 @@ class PropertyRow extends DataClass implements Insertable<PropertyRow> {
           other.deletedAt == this.deletedAt &&
           other.name == this.name &&
           other.address == this.address &&
+          other.regionCode == this.regionCode &&
+          other.city == this.city &&
           other.areaM2 == this.areaM2 &&
           other.residents == this.residents &&
           other.role == this.role &&
@@ -465,6 +543,8 @@ class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
   final Value<DateTime?> deletedAt;
   final Value<String> name;
   final Value<String?> address;
+  final Value<String?> regionCode;
+  final Value<String?> city;
   final Value<String?> areaM2;
   final Value<int> residents;
   final Value<String> role;
@@ -477,6 +557,8 @@ class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
     this.deletedAt = const Value.absent(),
     this.name = const Value.absent(),
     this.address = const Value.absent(),
+    this.regionCode = const Value.absent(),
+    this.city = const Value.absent(),
     this.areaM2 = const Value.absent(),
     this.residents = const Value.absent(),
     this.role = const Value.absent(),
@@ -490,6 +572,8 @@ class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
     this.deletedAt = const Value.absent(),
     required String name,
     this.address = const Value.absent(),
+    this.regionCode = const Value.absent(),
+    this.city = const Value.absent(),
     this.areaM2 = const Value.absent(),
     this.residents = const Value.absent(),
     required String role,
@@ -507,6 +591,8 @@ class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
     Expression<DateTime>? deletedAt,
     Expression<String>? name,
     Expression<String>? address,
+    Expression<String>? regionCode,
+    Expression<String>? city,
     Expression<String>? areaM2,
     Expression<int>? residents,
     Expression<String>? role,
@@ -520,6 +606,8 @@ class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
       if (deletedAt != null) 'deleted_at': deletedAt,
       if (name != null) 'name': name,
       if (address != null) 'address': address,
+      if (regionCode != null) 'region_code': regionCode,
+      if (city != null) 'city': city,
       if (areaM2 != null) 'area_m2': areaM2,
       if (residents != null) 'residents': residents,
       if (role != null) 'role': role,
@@ -535,6 +623,8 @@ class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
     Value<DateTime?>? deletedAt,
     Value<String>? name,
     Value<String?>? address,
+    Value<String?>? regionCode,
+    Value<String?>? city,
     Value<String?>? areaM2,
     Value<int>? residents,
     Value<String>? role,
@@ -548,6 +638,8 @@ class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
       deletedAt: deletedAt ?? this.deletedAt,
       name: name ?? this.name,
       address: address ?? this.address,
+      regionCode: regionCode ?? this.regionCode,
+      city: city ?? this.city,
       areaM2: areaM2 ?? this.areaM2,
       residents: residents ?? this.residents,
       role: role ?? this.role,
@@ -577,6 +669,12 @@ class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
     if (address.present) {
       map['address'] = Variable<String>(address.value);
     }
+    if (regionCode.present) {
+      map['region_code'] = Variable<String>(regionCode.value);
+    }
+    if (city.present) {
+      map['city'] = Variable<String>(city.value);
+    }
     if (areaM2.present) {
       map['area_m2'] = Variable<String>(areaM2.value);
     }
@@ -604,6 +702,8 @@ class PropertiesCompanion extends UpdateCompanion<PropertyRow> {
           ..write('deletedAt: $deletedAt, ')
           ..write('name: $name, ')
           ..write('address: $address, ')
+          ..write('regionCode: $regionCode, ')
+          ..write('city: $city, ')
           ..write('areaM2: $areaM2, ')
           ..write('residents: $residents, ')
           ..write('role: $role, ')
@@ -7608,6 +7708,8 @@ typedef $$PropertiesTableCreateCompanionBuilder = PropertiesCompanion Function({
   Value<DateTime?> deletedAt,
   required String name,
   Value<String?> address,
+  Value<String?> regionCode,
+  Value<String?> city,
   Value<String?> areaM2,
   Value<int> residents,
   required String role,
@@ -7621,6 +7723,8 @@ typedef $$PropertiesTableUpdateCompanionBuilder = PropertiesCompanion Function({
   Value<DateTime?> deletedAt,
   Value<String> name,
   Value<String?> address,
+  Value<String?> regionCode,
+  Value<String?> city,
   Value<String?> areaM2,
   Value<int> residents,
   Value<String> role,
@@ -7743,6 +7847,16 @@ class $$PropertiesTableFilterComposer
 
   ColumnFilters<String> get address => $composableBuilder(
     column: $table.address,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get regionCode => $composableBuilder(
+    column: $table.regionCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get city => $composableBuilder(
+    column: $table.city,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7906,6 +8020,16 @@ class $$PropertiesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get regionCode => $composableBuilder(
+    column: $table.regionCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get city => $composableBuilder(
+    column: $table.city,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<String> get areaM2 => $composableBuilder(
     column: $table.areaM2,
     builder: (column) => ColumnOrderings(column),
@@ -7953,6 +8077,14 @@ class $$PropertiesTableAnnotationComposer
 
   GeneratedColumn<String> get address =>
       $composableBuilder(column: $table.address, builder: (column) => column);
+
+  GeneratedColumn<String> get regionCode => $composableBuilder(
+    column: $table.regionCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get city =>
+      $composableBuilder(column: $table.city, builder: (column) => column);
 
   GeneratedColumn<String> get areaM2 =>
       $composableBuilder(column: $table.areaM2, builder: (column) => column);
@@ -8106,6 +8238,8 @@ class $$PropertiesTableTableManager
                 Value<DateTime?> deletedAt = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<String?> address = const Value.absent(),
+                Value<String?> regionCode = const Value.absent(),
+                Value<String?> city = const Value.absent(),
                 Value<String?> areaM2 = const Value.absent(),
                 Value<int> residents = const Value.absent(),
                 Value<String> role = const Value.absent(),
@@ -8118,6 +8252,8 @@ class $$PropertiesTableTableManager
                 deletedAt: deletedAt,
                 name: name,
                 address: address,
+                regionCode: regionCode,
+                city: city,
                 areaM2: areaM2,
                 residents: residents,
                 role: role,
@@ -8132,6 +8268,8 @@ class $$PropertiesTableTableManager
                 Value<DateTime?> deletedAt = const Value.absent(),
                 required String name,
                 Value<String?> address = const Value.absent(),
+                Value<String?> regionCode = const Value.absent(),
+                Value<String?> city = const Value.absent(),
                 Value<String?> areaM2 = const Value.absent(),
                 Value<int> residents = const Value.absent(),
                 required String role,
@@ -8144,6 +8282,8 @@ class $$PropertiesTableTableManager
                 deletedAt: deletedAt,
                 name: name,
                 address: address,
+                regionCode: regionCode,
+                city: city,
                 areaM2: areaM2,
                 residents: residents,
                 role: role,

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
 import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
 import 'package:pay_rent/features/suppliers/domain/supplier.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -43,6 +44,10 @@ class SupplierCatalog {
           ],
           regions: e['regions'] as String? ?? '',
           accountDigits: e['accountDigits'] as int?,
+          coverage: switch (e['coverage']) {
+            final Map<String, dynamic> c => SupplierCoverage.fromJson(c),
+            _ => null,
+          },
         );
         if (supplier.window.isValid && supplier.names.containsKey('uk')) {
           suppliers.add(supplier);
@@ -61,11 +66,19 @@ class SupplierCatalog {
   Supplier? byId(String? id) =>
       id == null ? null : suppliers.where((s) => s.id == id).firstOrNull;
 
-  /// Suppliers that take readings of [type].
-  List<Supplier> forType(MeterType type) => [
-    for (final s in suppliers)
-      if (s.meterTypes.contains(type)) s,
-  ];
+  /// Suppliers that take readings of [type]. With an [area], the ones
+  /// that serve it come first, otherwise the directory's order is kept.
+  List<Supplier> forType(MeterType type, {PropertyArea? area}) {
+    final all = [
+      for (final s in suppliers)
+        if (s.meterTypes.contains(type)) s,
+    ];
+    if (area == null || area.isEmpty) return all;
+    return [
+      ...all.where((s) => s.serves(area)),
+      ...all.where((s) => !s.serves(area)),
+    ];
+  }
 
   /// The usual window for [type] when the supplier is not in the
   /// directory.

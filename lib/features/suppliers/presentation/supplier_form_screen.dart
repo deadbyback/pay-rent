@@ -8,6 +8,9 @@ import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/meters/data/drift_meter_repository.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
+import 'package:pay_rent/features/properties/domain/property.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
+import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/suppliers/data/supplier_catalog.dart';
 import 'package:pay_rent/features/suppliers/domain/meter_supplier.dart';
 import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
@@ -29,9 +32,14 @@ class SupplierFormScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final meter = ref.watch(meterProvider(meterId));
     final catalog = ref.watch(supplierCatalogProvider);
+    final property = ref.watch(currentPropertyProvider).value;
     return switch ((meter, catalog)) {
       (AsyncData(value: final m?), AsyncData(value: final c)) =>
-        _SupplierEditor(meter: m, catalog: c),
+        _SupplierEditor(
+          meter: m,
+          catalog: c,
+          area: property?.id == m.propertyId ? property?.area : null,
+        ),
       (AsyncError(), _) || (_, AsyncError()) => Scaffold(
         appBar: AppBar(),
         body: Center(child: Text(context.l10n.errorGeneric)),
@@ -45,10 +53,13 @@ class SupplierFormScreen extends ConsumerWidget {
 const _otherId = '';
 
 class _SupplierEditor extends ConsumerStatefulWidget {
-  const new({required this.meter, required this.catalog});
+  const new({required this.meter, required this.catalog, this.area});
 
   final Meter meter;
   final SupplierCatalog catalog;
+
+  /// Where the property is; suppliers serving it are listed first.
+  final PropertyArea? area;
 
   @override
   ConsumerState<_SupplierEditor> createState() => _SupplierEditorState();
@@ -58,7 +69,10 @@ class _SupplierEditorState extends ConsumerState<_SupplierEditor> {
   final _formKey = GlobalKey<FormState>();
   late final List<Supplier> _suppliers = widget.catalog.forType(
     widget.meter.type,
+    area: widget.area,
   );
+
+  bool _servesHere(Supplier s) => widget.area != null && s.serves(widget.area!);
   late final MeterSupplier? _initial = widget.meter.supplier;
 
   late String _supplierId = switch (_initial) {
@@ -238,7 +252,13 @@ class _SupplierEditorState extends ConsumerState<_SupplierEditor> {
               key: const Key('supplier.id'),
               initialValue: _supplierId,
               isExpanded: true,
-              decoration: InputDecoration(labelText: l10n.supplierName),
+              decoration: InputDecoration(
+                labelText: l10n.supplierName,
+                helperText: widget.area == null || widget.area!.isEmpty
+                    ? l10n.supplierAreaHint
+                    : null,
+                helperMaxLines: 2,
+              ),
               selectedItemBuilder: (context) => [
                 for (final s in _suppliers)
                   Text(s.nameIn(language), overflow: TextOverflow.ellipsis),
@@ -251,7 +271,18 @@ class _SupplierEditorState extends ConsumerState<_SupplierEditor> {
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: Text(s.nameIn(language)),
-                      subtitle: Text(s.regions),
+                      subtitle: Text(
+                        _servesHere(s)
+                            ? l10n.supplierServesProperty(s.regions)
+                            : s.regions,
+                      ),
+                      trailing: _servesHere(s)
+                          ? Icon(
+                              Symbols.where_to_vote_rounded,
+                              key: Key('supplier.servesHere.${s.id}'),
+                              color: theme.colorScheme.primary,
+                            )
+                          : null,
                     ),
                   ),
                 DropdownMenuItem(

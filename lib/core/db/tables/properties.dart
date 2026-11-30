@@ -8,6 +8,12 @@ class Properties extends Table with SyncColumns {
 
   TextColumn get address => text().nullable()();
 
+  /// ISO 3166-2:UA code, like `UA-30`.
+  TextColumn get regionCode => text().named('region_code').nullable()();
+
+  /// Settlement name in Ukrainian, as the geocoder gave it.
+  TextColumn get city => text().nullable()();
+
   /// Area in square meters as a decimal string, for example `54.3`.
   TextColumn get areaM2 => text().named('area_m2').nullable()();
 
