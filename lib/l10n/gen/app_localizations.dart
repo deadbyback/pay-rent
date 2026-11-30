@@ -184,6 +184,48 @@ abstract class AppLocalizations {
   /// **'Theme'**
   String get settingsTheme;
 
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version'**
+  String get settingsVersion;
+
+  /// No description provided for @updateAvailableTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Update available'**
+  String get updateAvailableTitle;
+
+  /// No description provided for @updateAvailableBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} is ready to install'**
+  String updateAvailableBody(String version);
+
+  /// No description provided for @updateInstall.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get updateInstall;
+
+  /// No description provided for @updateOpenFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open the download link'**
+  String get updateOpenFailed;
+
+  /// No description provided for @updateChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Check for updates'**
+  String get updateChecks;
+
+  /// No description provided for @updateChecksSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a day, on the app\'s GitHub page'**
+  String get updateChecksSubtitle;
+
   /// Theme option that follows the device setting.
   ///
   /// In en, this message translates to:

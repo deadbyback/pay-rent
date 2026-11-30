@@ -28,6 +28,18 @@
   "@languageSystem": {"description": "Language option that follows the device language."},
   "settingsTheme": "Theme",
   "@settingsTheme": {"description": "Settings item for light or dark appearance."},
+  "settingsVersion": "Version",
+  "updateAvailableTitle": "Update available",
+  "updateAvailableBody": "Version {version} is ready to install",
+  "@updateAvailableBody": {
+    "placeholders": {
+      "version": {"type": "String", "example": "0.2.0"}
+    }
+  },
+  "updateInstall": "Update",
+  "updateOpenFailed": "Couldn't open the download link",
+  "updateChecks": "Check for updates",
+  "updateChecksSubtitle": "Once a day, on the app's GitHub page",
   "themeSystem": "System",
   "@themeSystem": {"description": "Theme option that follows the device setting."},
   "themeLight": "Light",

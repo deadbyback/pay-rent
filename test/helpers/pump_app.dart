@@ -9,6 +9,8 @@ import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/reminders/data/notification_service.dart';
+import 'package:pay_rent/features/updates/domain/app_version.dart';
+import 'package:pay_rent/features/updates/presentation/update_providers.dart';
 import 'package:pay_rent/features/welcome/data/welcome_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
@@ -57,6 +59,9 @@ extension PumpApp on WidgetTester {
           clockProvider.overrideWithValue(FakeClock(testNow)),
           notificationServiceProvider.overrideWithValue(
             notifications ?? FakeNotificationService(),
+          ),
+          installedVersionProvider.overrideWith(
+            (ref) async => const AppVersion(0, 1, 0),
           ),
           if (database != null)
             appDatabaseProvider.overrideWithValue(database)

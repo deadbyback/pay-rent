@@ -52,6 +52,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String get settingsTheme => 'Тема';
 
   @override
+  String get settingsVersion => 'Version';
+
+  @override
+  String get updateAvailableTitle => 'Update available';
+
+  @override
+  String updateAvailableBody(String version) {
+    return 'Version $version is ready to install';
+  }
+
+  @override
+  String get updateInstall => 'Update';
+
+  @override
+  String get updateOpenFailed => 'Couldn\'t open the download link';
+
+  @override
+  String get updateChecks => 'Check for updates';
+
+  @override
+  String get updateChecksSubtitle => 'Once a day, on the app\'s GitHub page';
+
+  @override
   String get themeSystem => 'Системная';
 
   @override
