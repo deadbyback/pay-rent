@@ -212,6 +212,11 @@ void main() {
 
     // The new meter's screen, linked to the old one.
     expect(find.text('No. NEW-7'), findsOneWidget);
+    // Below the supplier card: scroll the lazy list to build it.
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('meterDetail.previousMeter')),
+      200,
+    );
     await tester.tapKey('meterDetail.previousMeter');
     expect(find.byKey(const Key('meterDetail.replaced')), findsOneWidget);
     expect(find.byKey(const Key('meterDetail.addReading')), findsNothing);

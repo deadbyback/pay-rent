@@ -14,6 +14,7 @@ import 'package:pay_rent/core/db/tables/readings.dart';
 import 'package:pay_rent/core/db/tables/reminders.dart';
 import 'package:pay_rent/core/db/tables/statement_lines.dart';
 import 'package:pay_rent/core/db/tables/statements.dart';
+import 'package:pay_rent/core/db/tables/submissions.dart';
 import 'package:pay_rent/core/db/tables/tariff_rates.dart';
 import 'package:pay_rent/core/transactions/transaction_runner.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -36,6 +37,7 @@ part 'app_database.g.dart';
     Statements,
     StatementLines,
     Reminders,
+    Submissions,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -53,7 +55,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 6;
+  int get schemaVersion => 7;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -84,6 +86,21 @@ class AppDatabase extends _$AppDatabase {
       from5To6: (m, schema) async {
         await m.createTable(schema.reminders);
         await m.createIndex(schema.remindersPropertyId);
+      },
+      from6To7: (m, schema) async {
+        final meters = schema.meters;
+        for (final column in [
+          meters.supplierId,
+          meters.supplierName,
+          meters.supplierAccount,
+          meters.supplierLink,
+          meters.submitFromDay,
+          meters.submitToDay,
+        ]) {
+          await m.addColumn(meters, column);
+        }
+        await m.createTable(schema.submissions);
+        await m.createIndex(schema.submissionsMeterId);
       },
     ),
     beforeOpen: (details) async {

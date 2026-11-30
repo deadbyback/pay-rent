@@ -60,6 +60,7 @@ flutter:
 
   assets:
     - assets/fonts/export/
+    - assets/suppliers/
     - assets/images/
 
   fonts:

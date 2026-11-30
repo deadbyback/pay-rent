@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$Meter {
 
- String get id; String get propertyId; MeterType get type; String get unit; int get digits; int get fractionDigits; DateTime get installedAt; Decimal get initialValue; Decimal? get initialValueNight; String? get serial; String? get replacedById;/// Zone scheme history, oldest first. Empty for meters without zones.
+ String get id; String get propertyId; MeterType get type; String get unit; int get digits; int get fractionDigits; DateTime get installedAt; Decimal get initialValue; Decimal? get initialValueNight; String? get serial; String? get replacedById;/// Who takes this meter's readings, if the user set it up.
+ MeterSupplier? get supplier;/// Zone scheme history, oldest first. Empty for meters without zones.
  List<MeterSchemeChange> get schemes;
 /// Create a copy of Meter
 /// with the given fields replaced by the non-null parameter values.
@@ -28,20 +29,20 @@ $MeterCopyWith<Meter> get copyWith => _$MeterCopyWithImpl<Meter>(this as Meter, 
 @override
 bool operator ==(Object other) {
   final _this = this as Meter;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Meter&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.propertyId, _this.propertyId) || other.propertyId == _this.propertyId)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.digits, _this.digits) || other.digits == _this.digits)&&(identical(other.fractionDigits, _this.fractionDigits) || other.fractionDigits == _this.fractionDigits)&&(identical(other.installedAt, _this.installedAt) || other.installedAt == _this.installedAt)&&(identical(other.initialValue, _this.initialValue) || other.initialValue == _this.initialValue)&&(identical(other.initialValueNight, _this.initialValueNight) || other.initialValueNight == _this.initialValueNight)&&(identical(other.serial, _this.serial) || other.serial == _this.serial)&&(identical(other.replacedById, _this.replacedById) || other.replacedById == _this.replacedById)&&const DeepCollectionEquality().equals(other.schemes, _this.schemes));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Meter&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.propertyId, _this.propertyId) || other.propertyId == _this.propertyId)&&(identical(other.type, _this.type) || other.type == _this.type)&&(identical(other.unit, _this.unit) || other.unit == _this.unit)&&(identical(other.digits, _this.digits) || other.digits == _this.digits)&&(identical(other.fractionDigits, _this.fractionDigits) || other.fractionDigits == _this.fractionDigits)&&(identical(other.installedAt, _this.installedAt) || other.installedAt == _this.installedAt)&&(identical(other.initialValue, _this.initialValue) || other.initialValue == _this.initialValue)&&(identical(other.initialValueNight, _this.initialValueNight) || other.initialValueNight == _this.initialValueNight)&&(identical(other.serial, _this.serial) || other.serial == _this.serial)&&(identical(other.replacedById, _this.replacedById) || other.replacedById == _this.replacedById)&&(identical(other.supplier, _this.supplier) || other.supplier == _this.supplier)&&const DeepCollectionEquality().equals(other.schemes, _this.schemes));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Meter;
-  return Object.hash(runtimeType,_this.id,_this.propertyId,_this.type,_this.unit,_this.digits,_this.fractionDigits,_this.installedAt,_this.initialValue,_this.initialValueNight,_this.serial,_this.replacedById,const DeepCollectionEquality().hash(_this.schemes));
+  return Object.hash(runtimeType,_this.id,_this.propertyId,_this.type,_this.unit,_this.digits,_this.fractionDigits,_this.installedAt,_this.initialValue,_this.initialValueNight,_this.serial,_this.replacedById,_this.supplier,const DeepCollectionEquality().hash(_this.schemes));
 }
 
 @override
 String toString() {
   final _this = this as Meter;
-  return 'Meter(id: ${_this.id}, propertyId: ${_this.propertyId}, type: ${_this.type}, unit: ${_this.unit}, digits: ${_this.digits}, fractionDigits: ${_this.fractionDigits}, installedAt: ${_this.installedAt}, initialValue: ${_this.initialValue}, initialValueNight: ${_this.initialValueNight}, serial: ${_this.serial}, replacedById: ${_this.replacedById}, schemes: ${_this.schemes})';
+  return 'Meter(id: ${_this.id}, propertyId: ${_this.propertyId}, type: ${_this.type}, unit: ${_this.unit}, digits: ${_this.digits}, fractionDigits: ${_this.fractionDigits}, installedAt: ${_this.installedAt}, initialValue: ${_this.initialValue}, initialValueNight: ${_this.initialValueNight}, serial: ${_this.serial}, replacedById: ${_this.replacedById}, supplier: ${_this.supplier}, schemes: ${_this.schemes})';
 }
 
 
@@ -52,11 +53,11 @@ abstract mixin class $MeterCopyWith<$Res>  {
   factory $MeterCopyWith(Meter value, $Res Function(Meter) _then) = _$MeterCopyWithImpl;
 @useResult
 $Res call({
- String id, String propertyId, MeterType type, String unit, int digits, int fractionDigits, DateTime installedAt, Decimal initialValue, Decimal? initialValueNight, String? serial, String? replacedById, List<MeterSchemeChange> schemes
+ String id, String propertyId, MeterType type, String unit, int digits, int fractionDigits, DateTime installedAt, Decimal initialValue, Decimal? initialValueNight, String? serial, String? replacedById, MeterSupplier? supplier, List<MeterSchemeChange> schemes
 });
 
 
-
+$MeterSupplierCopyWith<$Res>? get supplier;
 
 }
 /// @nodoc
@@ -69,7 +70,7 @@ class _$MeterCopyWithImpl<$Res>
 
 /// Create a copy of Meter
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? propertyId = null,Object? type = null,Object? unit = null,Object? digits = null,Object? fractionDigits = null,Object? installedAt = null,Object? initialValue = null,Object? initialValueNight = freezed,Object? serial = freezed,Object? replacedById = freezed,Object? schemes = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? propertyId = null,Object? type = null,Object? unit = null,Object? digits = null,Object? fractionDigits = null,Object? installedAt = null,Object? initialValue = null,Object? initialValueNight = freezed,Object? serial = freezed,Object? replacedById = freezed,Object? supplier = freezed,Object? schemes = null,}) {
   return _then(Meter(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,propertyId: null == propertyId ? _self.propertyId : propertyId // ignore: cast_nullable_to_non_nullable
@@ -82,11 +83,24 @@ as DateTime,initialValue: null == initialValue ? _self.initialValue : initialVal
 as Decimal,initialValueNight: freezed == initialValueNight ? _self.initialValueNight : initialValueNight // ignore: cast_nullable_to_non_nullable
 as Decimal?,serial: freezed == serial ? _self.serial : serial // ignore: cast_nullable_to_non_nullable
 as String?,replacedById: freezed == replacedById ? _self.replacedById : replacedById // ignore: cast_nullable_to_non_nullable
-as String?,schemes: null == schemes ? _self.schemes : schemes // ignore: cast_nullable_to_non_nullable
+as String?,supplier: freezed == supplier ? _self.supplier : supplier // ignore: cast_nullable_to_non_nullable
+as MeterSupplier?,schemes: null == schemes ? _self.schemes : schemes // ignore: cast_nullable_to_non_nullable
 as List<MeterSchemeChange>,
   ));
 }
+/// Create a copy of Meter
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$MeterSupplierCopyWith<$Res>? get supplier {
+    if (_self.supplier == null) {
+    return null;
+  }
 
+  return $MeterSupplierCopyWith<$Res>(_self.supplier!, (value) {
+    return _then(_self.copyWith(supplier: value));
+  });
+}
 }
 
 
@@ -168,10 +182,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String propertyId,  MeterType type,  String unit,  int digits,  int fractionDigits,  DateTime installedAt,  Decimal initialValue,  Decimal? initialValueNight,  String? serial,  String? replacedById,  List<MeterSchemeChange> schemes)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String propertyId,  MeterType type,  String unit,  int digits,  int fractionDigits,  DateTime installedAt,  Decimal initialValue,  Decimal? initialValueNight,  String? serial,  String? replacedById,  MeterSupplier? supplier,  List<MeterSchemeChange> schemes)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Meter() when $default != null:
-return $default(_that.id,_that.propertyId,_that.type,_that.unit,_that.digits,_that.fractionDigits,_that.installedAt,_that.initialValue,_that.initialValueNight,_that.serial,_that.replacedById,_that.schemes);case _:
+return $default(_that.id,_that.propertyId,_that.type,_that.unit,_that.digits,_that.fractionDigits,_that.installedAt,_that.initialValue,_that.initialValueNight,_that.serial,_that.replacedById,_that.supplier,_that.schemes);case _:
   return orElse();
 
 }
@@ -189,10 +203,10 @@ return $default(_that.id,_that.propertyId,_that.type,_that.unit,_that.digits,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String propertyId,  MeterType type,  String unit,  int digits,  int fractionDigits,  DateTime installedAt,  Decimal initialValue,  Decimal? initialValueNight,  String? serial,  String? replacedById,  List<MeterSchemeChange> schemes)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String propertyId,  MeterType type,  String unit,  int digits,  int fractionDigits,  DateTime installedAt,  Decimal initialValue,  Decimal? initialValueNight,  String? serial,  String? replacedById,  MeterSupplier? supplier,  List<MeterSchemeChange> schemes)  $default,) {final _that = this;
 switch (_that) {
 case _Meter():
-return $default(_that.id,_that.propertyId,_that.type,_that.unit,_that.digits,_that.fractionDigits,_that.installedAt,_that.initialValue,_that.initialValueNight,_that.serial,_that.replacedById,_that.schemes);case _:
+return $default(_that.id,_that.propertyId,_that.type,_that.unit,_that.digits,_that.fractionDigits,_that.installedAt,_that.initialValue,_that.initialValueNight,_that.serial,_that.replacedById,_that.supplier,_that.schemes);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -209,10 +223,10 @@ return $default(_that.id,_that.propertyId,_that.type,_that.unit,_that.digits,_th
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String propertyId,  MeterType type,  String unit,  int digits,  int fractionDigits,  DateTime installedAt,  Decimal initialValue,  Decimal? initialValueNight,  String? serial,  String? replacedById,  List<MeterSchemeChange> schemes)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String propertyId,  MeterType type,  String unit,  int digits,  int fractionDigits,  DateTime installedAt,  Decimal initialValue,  Decimal? initialValueNight,  String? serial,  String? replacedById,  MeterSupplier? supplier,  List<MeterSchemeChange> schemes)?  $default,) {final _that = this;
 switch (_that) {
 case _Meter() when $default != null:
-return $default(_that.id,_that.propertyId,_that.type,_that.unit,_that.digits,_that.fractionDigits,_that.installedAt,_that.initialValue,_that.initialValueNight,_that.serial,_that.replacedById,_that.schemes);case _:
+return $default(_that.id,_that.propertyId,_that.type,_that.unit,_that.digits,_that.fractionDigits,_that.installedAt,_that.initialValue,_that.initialValueNight,_that.serial,_that.replacedById,_that.supplier,_that.schemes);case _:
   return null;
 
 }
@@ -224,7 +238,7 @@ return $default(_that.id,_that.propertyId,_that.type,_that.unit,_that.digits,_th
 
 
 class _Meter extends Meter {
-  const _Meter({required this.id, required this.propertyId, required this.type, required this.unit, required this.digits, required this.fractionDigits, required this.installedAt, required this.initialValue, this.initialValueNight, this.serial, this.replacedById,  List<MeterSchemeChange> schemes = const <MeterSchemeChange>[]}): _schemes = schemes,super._();
+  const _Meter({required this.id, required this.propertyId, required this.type, required this.unit, required this.digits, required this.fractionDigits, required this.installedAt, required this.initialValue, this.initialValueNight, this.serial, this.replacedById, this.supplier,  List<MeterSchemeChange> schemes = const <MeterSchemeChange>[]}): _schemes = schemes,super._();
   
 
 @override final  String id;
@@ -238,6 +252,8 @@ class _Meter extends Meter {
 @override final  Decimal? initialValueNight;
 @override final  String? serial;
 @override final  String? replacedById;
+/// Who takes this meter's readings, if the user set it up.
+@override final  MeterSupplier? supplier;
 /// Zone scheme history, oldest first. Empty for meters without zones.
  final  List<MeterSchemeChange> _schemes;
 /// Zone scheme history, oldest first. Empty for meters without zones.
@@ -258,18 +274,18 @@ _$MeterCopyWith<_Meter> get copyWith => __$MeterCopyWithImpl<_Meter>(this, _$ide
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Meter&&(identical(other.id, id) || other.id == id)&&(identical(other.propertyId, propertyId) || other.propertyId == propertyId)&&(identical(other.type, type) || other.type == type)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.digits, digits) || other.digits == digits)&&(identical(other.fractionDigits, fractionDigits) || other.fractionDigits == fractionDigits)&&(identical(other.installedAt, installedAt) || other.installedAt == installedAt)&&(identical(other.initialValue, initialValue) || other.initialValue == initialValue)&&(identical(other.initialValueNight, initialValueNight) || other.initialValueNight == initialValueNight)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.replacedById, replacedById) || other.replacedById == replacedById)&&const DeepCollectionEquality().equals(other.schemes, _schemes));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Meter&&(identical(other.id, id) || other.id == id)&&(identical(other.propertyId, propertyId) || other.propertyId == propertyId)&&(identical(other.type, type) || other.type == type)&&(identical(other.unit, unit) || other.unit == unit)&&(identical(other.digits, digits) || other.digits == digits)&&(identical(other.fractionDigits, fractionDigits) || other.fractionDigits == fractionDigits)&&(identical(other.installedAt, installedAt) || other.installedAt == installedAt)&&(identical(other.initialValue, initialValue) || other.initialValue == initialValue)&&(identical(other.initialValueNight, initialValueNight) || other.initialValueNight == initialValueNight)&&(identical(other.serial, serial) || other.serial == serial)&&(identical(other.replacedById, replacedById) || other.replacedById == replacedById)&&(identical(other.supplier, supplier) || other.supplier == supplier)&&const DeepCollectionEquality().equals(other.schemes, _schemes));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,propertyId,type,unit,digits,fractionDigits,installedAt,initialValue,initialValueNight,serial,replacedById,const DeepCollectionEquality().hash(_schemes));
+    return Object.hash(runtimeType,id,propertyId,type,unit,digits,fractionDigits,installedAt,initialValue,initialValueNight,serial,replacedById,supplier,const DeepCollectionEquality().hash(_schemes));
 }
 
 @override
 String toString() {
-    return 'Meter(id: $id, propertyId: $propertyId, type: $type, unit: $unit, digits: $digits, fractionDigits: $fractionDigits, installedAt: $installedAt, initialValue: $initialValue, initialValueNight: $initialValueNight, serial: $serial, replacedById: $replacedById, schemes: $schemes)';
+    return 'Meter(id: $id, propertyId: $propertyId, type: $type, unit: $unit, digits: $digits, fractionDigits: $fractionDigits, installedAt: $installedAt, initialValue: $initialValue, initialValueNight: $initialValueNight, serial: $serial, replacedById: $replacedById, supplier: $supplier, schemes: $schemes)';
 }
 
 
@@ -280,11 +296,11 @@ abstract mixin class _$MeterCopyWith<$Res> implements $MeterCopyWith<$Res> {
   factory _$MeterCopyWith(_Meter value, $Res Function(_Meter) _then) = __$MeterCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String propertyId, MeterType type, String unit, int digits, int fractionDigits, DateTime installedAt, Decimal initialValue, Decimal? initialValueNight, String? serial, String? replacedById, List<MeterSchemeChange> schemes
+ String id, String propertyId, MeterType type, String unit, int digits, int fractionDigits, DateTime installedAt, Decimal initialValue, Decimal? initialValueNight, String? serial, String? replacedById, MeterSupplier? supplier, List<MeterSchemeChange> schemes
 });
 
 
-
+@override $MeterSupplierCopyWith<$Res>? get supplier;
 
 }
 /// @nodoc
@@ -297,7 +313,7 @@ class __$MeterCopyWithImpl<$Res>
 
 /// Create a copy of Meter
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? propertyId = null,Object? type = null,Object? unit = null,Object? digits = null,Object? fractionDigits = null,Object? installedAt = null,Object? initialValue = null,Object? initialValueNight = freezed,Object? serial = freezed,Object? replacedById = freezed,Object? schemes = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? propertyId = null,Object? type = null,Object? unit = null,Object? digits = null,Object? fractionDigits = null,Object? installedAt = null,Object? initialValue = null,Object? initialValueNight = freezed,Object? serial = freezed,Object? replacedById = freezed,Object? supplier = freezed,Object? schemes = null,}) {
   return _then(_Meter(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,propertyId: null == propertyId ? _self.propertyId : propertyId // ignore: cast_nullable_to_non_nullable
@@ -310,12 +326,25 @@ as DateTime,initialValue: null == initialValue ? _self.initialValue : initialVal
 as Decimal,initialValueNight: freezed == initialValueNight ? _self.initialValueNight : initialValueNight // ignore: cast_nullable_to_non_nullable
 as Decimal?,serial: freezed == serial ? _self.serial : serial // ignore: cast_nullable_to_non_nullable
 as String?,replacedById: freezed == replacedById ? _self.replacedById : replacedById // ignore: cast_nullable_to_non_nullable
-as String?,schemes: null == schemes ? _self._schemes : schemes // ignore: cast_nullable_to_non_nullable
+as String?,supplier: freezed == supplier ? _self.supplier : supplier // ignore: cast_nullable_to_non_nullable
+as MeterSupplier?,schemes: null == schemes ? _self._schemes : schemes // ignore: cast_nullable_to_non_nullable
 as List<MeterSchemeChange>,
   ));
 }
 
+/// Create a copy of Meter
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$MeterSupplierCopyWith<$Res>? get supplier {
+    if (_self.supplier == null) {
+    return null;
+  }
 
+  return $MeterSupplierCopyWith<$Res>(_self.supplier!, (value) {
+    return _then(_self.copyWith(supplier: value));
+  });
+}
 }
 
 /// @nodoc

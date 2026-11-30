@@ -18,6 +18,9 @@ abstract final class AppRoutes {
   static String meterEdit(String id) => '/meters/$id/edit';
   static String meterReplace(String id) => '/meters/$id/replace';
 
+  /// Who takes the meter's readings and how.
+  static String meterSupplier(String id) => '/meters/$id/supplier';
+
   /// A new reading; with [scan], the camera opens right away.
   static String readingNew(String meterId, {bool scan = false}) =>
       '/meters/$meterId/readings/new${scan ? '?scan=1' : ''}';
