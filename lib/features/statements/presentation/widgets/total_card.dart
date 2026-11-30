@@ -1,7 +1,9 @@
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
+import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
+import 'package:pay_rent/core/motion/motion.dart';
 import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/presentation/widgets/status_chip.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -71,11 +73,19 @@ class TotalCard extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 8),
-              Text(
-                money.format(statement.total),
-                key: const Key('statement.totalAmount'),
-                style: context.appTextStyles.amountDisplay.copyWith(
-                  color: onContainer,
+              // Counts to the new total when it changes, for example after
+              // a new reading; the first total shows as is.
+              TweenAnimationBuilder<double>(
+                tween: Tween(end: statement.total.minor.toDouble()),
+                duration: Motion.of(context, Motion.extraLong),
+                curve: Motion.emphasizedDecelerate,
+                builder: (context, minor, _) => Text(
+                  money.format(Money.minor(minor.round())),
+                  key: const Key('statement.totalAmount'),
+                  style: context.appTextStyles.amountDisplay.copyWith(
+                    color: onContainer,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
               ),
               if (state != null) ...[

@@ -7,10 +7,12 @@ import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/money/money_input.dart';
+import 'package:pay_rent/core/motion/state_switcher.dart';
 import 'package:pay_rent/core/time/calendar_date.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/date_form_field.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
+import 'package:pay_rent/core/widgets/skeleton.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/statements/data/drift_statement_repository.dart';
@@ -35,62 +37,69 @@ class BillScreen extends ConsumerWidget {
       for (final m in ref.watch(allMetersProvider).value ?? const <Meter>[])
         m.id: m,
     };
-    return switch (statement) {
-      AsyncData(value: final s?) => Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.periodName(s.period)),
-          actions: [
-            if (s.lines.isNotEmpty)
-              IconButton(
-                key: const Key('bill.export'),
-                tooltip: l10n.exportTitle,
-                onPressed: () => context.push(AppRoutes.billExport(periodKey)),
-                icon: const Icon(Symbols.share_rounded),
-              ),
-          ],
-        ),
-        body: s.lines.isEmpty
-            ? EmptyState(
-                icon: Symbols.receipt_long_rounded,
-                title: l10n.statementNoCharges,
-                message: l10n.statementNoChargesBody,
-                action: FilledButton.icon(
-                  key: const Key('bill.setUpTariffs'),
-                  onPressed: () => context.push(AppRoutes.tariffs),
-                  icon: const Icon(Symbols.add_rounded),
-                  label: Text(l10n.tariffsTitle),
+    return StateSwitcher(
+      state: statement.hasValue,
+      child: switch (statement) {
+        AsyncData(value: final s?) => Scaffold(
+          appBar: AppBar(
+            title: Text(l10n.periodName(s.period)),
+            actions: [
+              if (s.lines.isNotEmpty)
+                IconButton(
+                  key: const Key('bill.export'),
+                  tooltip: l10n.exportTitle,
+                  onPressed: () =>
+                      context.push(AppRoutes.billExport(periodKey)),
+                  icon: const Icon(Symbols.share_rounded),
                 ),
-              )
-            : ListView(
-                padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-                children: [
-                  TotalCard(statement: s),
-                  const SizedBox(height: 16),
-                  for (final line in s.lines)
-                    _LineTile(
-                      statement: s,
-                      line: line,
-                      meter: meters[line.meterId],
-                    ),
-                  if (s.isDraft && s.lines.isNotEmpty) ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      l10n.statementAdjustHint,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ],
+          ),
+          body: s.lines.isEmpty
+              ? EmptyState(
+                  icon: Symbols.receipt_long_rounded,
+                  title: l10n.statementNoCharges,
+                  message: l10n.statementNoChargesBody,
+                  action: FilledButton.icon(
+                    key: const Key('bill.setUpTariffs'),
+                    onPressed: () => context.push(AppRoutes.tariffs),
+                    icon: const Icon(Symbols.add_rounded),
+                    label: Text(l10n.tariffsTitle),
+                  ),
+                )
+              : ListView(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+                  children: [
+                    TotalCard(statement: s),
+                    const SizedBox(height: 16),
+                    for (final line in s.lines)
+                      _LineTile(
+                        statement: s,
+                        line: line,
+                        meter: meters[line.meterId],
                       ),
-                    ),
+                    if (s.isDraft && s.lines.isNotEmpty) ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        l10n.statementAdjustHint,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
                   ],
-                ],
-              ),
-        bottomNavigationBar: s.lines.isEmpty ? null : _Actions(statement: s),
-      ),
-      AsyncError() => Scaffold(
-        appBar: AppBar(),
-        body: Center(child: Text(l10n.errorGeneric)),
-      ),
-      _ => const Scaffold(body: SizedBox.shrink()),
-    };
+                ),
+          bottomNavigationBar: s.lines.isEmpty ? null : _Actions(statement: s),
+        ),
+        AsyncError() => Scaffold(
+          appBar: AppBar(),
+          body: Center(child: Text(l10n.errorGeneric)),
+        ),
+        _ => Scaffold(
+          appBar: AppBar(),
+          body: const SkeletonList(header: true, itemCount: 4, itemHeight: 56),
+        ),
+      },
+    );
   }
 }
 

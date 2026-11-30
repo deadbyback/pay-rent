@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/core/motion/page_transitions.dart';
 import 'package:pay_rent/features/updates/presentation/update_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
@@ -17,7 +18,10 @@ class AppShell extends ConsumerWidget {
     // A new version is offered on the More tab.
     final hasUpdate = ref.watch(availableUpdateProvider).value != null;
     return Scaffold(
-      body: navigationShell,
+      body: FadeThroughOnChange(
+        index: navigationShell.currentIndex,
+        child: navigationShell,
+      ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: navigationShell.currentIndex,
         onDestinationSelected: (index) => navigationShell.goBranch(

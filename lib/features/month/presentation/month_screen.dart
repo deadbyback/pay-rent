@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
+import 'package:pay_rent/core/motion/state_switcher.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
+import 'package:pay_rent/core/widgets/skeleton.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
@@ -39,58 +41,60 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(property.value?.name ?? l10n.navMonth)),
-      body: switch ((property, statement)) {
-        (AsyncData(value: null), _) => EmptyState(
-          icon: Symbols.home_rounded,
-          title: l10n.monthEmptyTitle,
-          message: l10n.monthEmptyBody,
-          action: FilledButton.icon(
-            key: const Key('month.addProperty'),
-            onPressed: () => context.push(AppRoutes.onboarding),
-            icon: const Icon(Symbols.add_home_rounded),
-            label: Text(l10n.propertyAdd),
-          ),
-        ),
-        (AsyncError(), _) || (_, AsyncError()) => EmptyState(
-          icon: Symbols.error_rounded,
-          title: l10n.errorGeneric,
-        ),
-        (_, AsyncData(value: final s?)) => ListView(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
-          children: [
-            _PeriodSwitcher(
-              period: period,
-              onPrevious: periods.last.isBefore(period)
-                  ? () => setState(() => _selected = period.previous)
-                  : null,
-              onNext: period.isBefore(current)
-                  ? () => setState(() => _selected = period.next)
-                  : null,
+      body: StateSwitcher(
+        child: switch ((property, statement)) {
+          (AsyncData(value: null), _) => EmptyState(
+            icon: Symbols.home_rounded,
+            title: l10n.monthEmptyTitle,
+            message: l10n.monthEmptyBody,
+            action: FilledButton.icon(
+              key: const Key('month.addProperty'),
+              onPressed: () => context.push(AppRoutes.onboarding),
+              icon: const Icon(Symbols.add_home_rounded),
+              label: Text(l10n.propertyAdd),
             ),
-            const SizedBox(height: 8),
-            if (s.lines.isEmpty)
-              _NoCharges()
-            else ...[
-              TotalCard(
-                statement: s,
-                onTap: () => context.push(AppRoutes.bill(period.key)),
+          ),
+          (AsyncError(), _) || (_, AsyncError()) => EmptyState(
+            icon: Symbols.error_rounded,
+            title: l10n.errorGeneric,
+          ),
+          (_, AsyncData(value: final s?)) => ListView(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
+            children: [
+              _PeriodSwitcher(
+                period: period,
+                onPrevious: periods.last.isBefore(period)
+                    ? () => setState(() => _selected = period.previous)
+                    : null,
+                onNext: period.isBefore(current)
+                    ? () => setState(() => _selected = period.next)
+                    : null,
               ),
               const SizedBox(height: 8),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton.icon(
-                  key: const Key('month.openBill'),
-                  onPressed: () => context.push(AppRoutes.bill(period.key)),
-                  icon: const Icon(Symbols.receipt_long_rounded),
-                  label: Text(l10n.monthOpenBill),
+              if (s.lines.isEmpty)
+                _NoCharges()
+              else ...[
+                TotalCard(
+                  statement: s,
+                  onTap: () => context.push(AppRoutes.bill(period.key)),
                 ),
-              ),
-              _MissingReadings(statement: s),
+                const SizedBox(height: 8),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
+                    key: const Key('month.openBill'),
+                    onPressed: () => context.push(AppRoutes.bill(period.key)),
+                    icon: const Icon(Symbols.receipt_long_rounded),
+                    label: Text(l10n.monthOpenBill),
+                  ),
+                ),
+                _MissingReadings(statement: s),
+              ],
             ],
-          ],
-        ),
-        _ => const SizedBox.shrink(),
-      },
+          ),
+          _ => const SkeletonList(header: true, itemCount: 2, itemHeight: 64),
+        },
+      ),
     );
   }
 }

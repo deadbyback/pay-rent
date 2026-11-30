@@ -3,6 +3,7 @@ import 'package:pay_rent/app/theme/app_text_styles.dart';
 import 'package:pay_rent/app/theme/color_schemes.dart';
 import 'package:pay_rent/app/theme/drum_colors.dart';
 import 'package:pay_rent/app/theme/utility_colors.dart';
+import 'package:pay_rent/core/motion/page_transitions.dart';
 
 /// Light and dark themes from docs/DESIGN.md.
 abstract final class AppTheme {
@@ -20,6 +21,9 @@ abstract final class AppTheme {
     return base.copyWith(
       textTheme: _withVariableWeights(base.textTheme),
       scaffoldBackgroundColor: scheme.surface,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {TargetPlatform.android: AppPageTransitionsBuilder()},
+      ),
       extensions: [utilities, DrumColors.standard, AppTextStyles.standard],
       cardTheme: const CardThemeData(
         elevation: 0,

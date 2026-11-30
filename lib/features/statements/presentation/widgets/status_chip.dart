@@ -1,5 +1,6 @@
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/core/motion/motion.dart';
 import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/presentation/statement_labels.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -48,8 +49,11 @@ class StatusChip extends StatelessWidget {
         colors.onTertiaryContainer,
       ),
     };
-    return Container(
+    // The color eases over when a payment changes the state.
+    return AnimatedContainer(
       key: Key('statement.payment.${state.name}'),
+      duration: Motion.of(context, Motion.medium),
+      curve: Motion.standard,
       padding: const EdgeInsets.fromLTRB(6, 2, 8, 2),
       decoration: BoxDecoration(
         color: background,
@@ -87,12 +91,19 @@ class PaymentBar extends StatelessWidget {
       PaymentState.overpaid => colors.tertiary,
       _ => colors.primary,
     };
-    return LinearProgressIndicator(
-      value: statement.paidShare,
-      minHeight: height,
-      color: color,
-      backgroundColor: track ?? colors.surfaceContainerHighest,
-      borderRadius: BorderRadius.circular(height / 2),
+    // Fills from empty when it first appears, then glides to each new
+    // share as payments are added.
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: statement.paidShare),
+      duration: Motion.of(context, Motion.extraLong),
+      curve: Motion.emphasizedDecelerate,
+      builder: (context, share, _) => LinearProgressIndicator(
+        value: share,
+        minHeight: height,
+        color: color,
+        backgroundColor: track ?? colors.surfaceContainerHighest,
+        borderRadius: BorderRadius.circular(height / 2),
+      ),
     );
   }
 }
