@@ -52,70 +52,74 @@ class AppLocalizationsUk extends AppLocalizations {
   String get settingsTheme => 'Тема';
 
   @override
-  String get settingsVersion => 'Version';
+  String get settingsVersion => 'Версія';
 
   @override
-  String get updateAvailableTitle => 'Update available';
+  String get updateAvailableTitle => 'Доступне оновлення';
 
   @override
   String updateAvailableBody(String version) {
-    return 'Version $version is ready to install';
+    return 'Версія $version готова до встановлення';
   }
 
   @override
-  String get updateInstall => 'Update';
+  String get updateInstall => 'Оновити';
 
   @override
-  String get updateOpenFailed => 'Couldn\'t open the download link';
+  String get updateOpenFailed =>
+      'Не вдалося відкрити посилання для завантаження';
 
   @override
-  String get updateChecks => 'Check for updates';
+  String get updateChecks => 'Перевіряти оновлення';
 
   @override
-  String get updateChecksSubtitle => 'Once a day, on the app\'s GitHub page';
+  String get updateChecksSubtitle =>
+      'Раз на день, на сторінці застосунку в GitHub';
 
   @override
-  String get feedbackTitle => 'Send feedback';
+  String get feedbackTitle => 'Надіслати відгук';
 
   @override
-  String get feedbackSubtitle => 'Report a bug or suggest an idea';
+  String get feedbackSubtitle =>
+      'Повідомити про помилку або запропонувати ідею';
 
   @override
   String get feedbackIntro =>
-      'Found a bug or have an idea? Write it here. If a reading wasn\'t recognized, attach a photo of the meter.';
+      'Знайшли помилку чи маєте ідею? Напишіть тут. Якщо показання не розпізналося, додайте фото лічильника.';
 
   @override
-  String get feedbackMessage => 'Your message';
+  String get feedbackMessage => 'Ваше повідомлення';
 
   @override
-  String get feedbackContact => 'How to reach you (optional)';
+  String get feedbackContact => 'Як із вами зв’язатися (необов’язково)';
 
   @override
-  String get feedbackContactHint => 'Email or Telegram';
+  String get feedbackContactHint => 'Пошта або Telegram';
 
   @override
   String get feedbackSentWith =>
-      'Sent with the app version and phone model, nothing else.';
+      'Разом із відгуком надсилаються лише версія застосунку та модель телефона.';
 
   @override
   String get feedbackShareInstead =>
-      'Crash reports are off, so the share menu opens: pick email or a messenger.';
+      'Звіти про збої вимкнено, тому відкриється меню «Поділитися»: виберіть пошту або месенджер.';
 
   @override
-  String get feedbackSend => 'Send';
+  String get feedbackSend => 'Надіслати';
 
   @override
-  String get feedbackSent => 'Thanks! Your feedback is sent.';
+  String get feedbackSent => 'Дякуємо! Відгук надіслано.';
 
   @override
-  String get feedbackFailed => 'Couldn\'t send feedback. Try again later.';
+  String get feedbackFailed =>
+      'Не вдалося надіслати відгук. Спробуйте пізніше.';
 
   @override
-  String get crashReports => 'Send crash reports';
+  String get crashReports => 'Надсилати звіти про збої';
 
   @override
   String get crashReportsSubtitle =>
-      'Error details and the app version, without your data';
+      'Опис помилки та версія застосунку, без ваших даних';
 
   @override
   String get themeSystem => 'Системна';
