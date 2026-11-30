@@ -40,8 +40,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get billsEmptyTitle => 'Ще немає рахунків';
 
   @override
-  String get billsEmptyBody =>
-      'Рахунки з\'являться тут після перших показників.';
+  String get billsEmptyBody => 'Рахунки з\'являться тут після перших показань.';
 
   @override
   String get settingsLanguage => 'Мова';
@@ -102,7 +101,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get propertyAreaTooPrecise => 'Не більше двох знаків після коми';
 
   @override
-  String get propertyResidents => 'Мешканців';
+  String get propertyResidents => 'Кількість мешканців';
 
   @override
   String propertyResidentsInvalid(int min, int max) {
@@ -352,7 +351,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get readingDeleteBody =>
-      'Розхід буде перераховано за сусідніми показаннями.';
+      'Споживання буде перераховано за сусідніми показаннями.';
 
   @override
   String readingPrevious(String value, String date) {
@@ -361,12 +360,12 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String readingUsage(String usage) {
-    return 'Розхід: $usage';
+    return 'Спожито: $usage';
   }
 
   @override
   String readingAnomaly(int factor) {
-    return 'Це більш ніж у $factor рази більше за звичайний розхід. Перевірте цифри перед збереженням.';
+    return 'Це перевищує звичайне споживання більш ніж у $factor рази. Перевірте цифри перед збереженням.';
   }
 
   @override
@@ -412,7 +411,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get meterReplace => 'Замінити лічильник';
 
   @override
-  String get meterUsageTitle => 'Розхід';
+  String get meterUsageTitle => 'Споживання';
 
   @override
   String get meterHistoryTitle => 'Історія';
@@ -441,7 +440,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get meterReplaceBody =>
-      'Старий лічильник зберігає історію. Новий починає з власного показання, тож заміна не дасть від\'ємного розходу.';
+      'Старий лічильник зберігає історію. Новий починає з власного показання, тож заміна не дасть від\'ємного споживання.';
 
   @override
   String get meterReplaceDate => 'Дата заміни';
@@ -1123,7 +1122,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get scanTypeFraction =>
-      'Червоні цифри не розпізнались. Допишіть цифри після крапки.';
+      'Червоні цифри не розпізналися. Допишіть цифри після крапки.';
 
   @override
   String get welcomeTagline =>
@@ -1134,7 +1133,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'Pay Rent може зберігати на цьому телефоні фото цифр із кожного сканування разом зі збереженим значенням. Нічого не надсилається само: зразки можна надіслати або видалити в розділі «Резервна копія».';
+      'Pay Rent може зберігати на цьому телефоні фото цифр із кожного сканування разом зі збереженим значенням. Автоматично нічого не надсилається: зразки можна надіслати або видалити в розділі «Резервна копія».';
 
   @override
   String get samplesConsentDecline => 'Ні, дякую';
