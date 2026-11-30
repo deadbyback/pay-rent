@@ -10,11 +10,11 @@
 
 ## 1. Создать ключ загрузки (один раз)
 
-В PowerShell на своей машине. `keytool` идёт вместе с Android Studio:
+В PowerShell на своей машине. `keytool` идёт вместе с Android Studio, в папке `jbr\bin` (на машине ChezZ это `D:\Android Studio\jbr\bin`):
 
 ```powershell
 mkdir E:\keys
-& "C:\Program Files\Android\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
+& "D:\Android Studio\jbr\bin\keytool.exe" -genkeypair -v `
   -keystore E:\keys\pay-rent-upload.jks -storetype PKCS12 `
   -keyalg RSA -keysize 4096 -validity 10000 -alias upload
 ```
