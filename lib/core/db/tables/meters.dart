@@ -32,4 +32,23 @@ class Meters extends Table with SyncColumns {
 
   /// The meter that replaced this one, if any.
   TextColumn get replacedById => text().nullable().references(Meters, #id)();
+
+  /// Directory id of the supplier that takes readings, like `gas.grmu`.
+  TextColumn get supplierId => text().nullable()();
+
+  /// The user's name for a supplier not in the directory.
+  TextColumn get supplierName => text().nullable()();
+
+  /// Personal account number at the supplier.
+  TextColumn get supplierAccount => text().nullable()();
+
+  /// The user's own link or phone number to send readings to.
+  TextColumn get supplierLink => text().nullable()();
+
+  /// First day readings are accepted: 1–28, or counted back from the
+  /// month's end (-1 is the last day). Set only when a supplier is set.
+  IntColumn get submitFromDay => integer().nullable()();
+
+  /// Last day readings are accepted, in the same terms.
+  IntColumn get submitToDay => integer().nullable()();
 }

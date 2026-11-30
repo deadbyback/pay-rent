@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "checkedAt": "2026-11-30",
+  "note": "Channels for submitting meter readings in Ukraine. Only channels confirmed by the operator or by at least two news sources are listed; each entry names its sources. Users can add their own link to any meter.",
+  "suppliers": [
+    {
+      "id": "gas.grmu",
+      "names": {"uk": "Газмережі", "ru": "Газсети", "en": "Gas Networks of Ukraine"},
+      "meterTypes": ["gas"],
+      "regions": "22 області (крім Києва, Одеси, Полтавщини та ін.)",
+      "window": {"from": 1, "to": 5},
+      "accountDigits": 10,
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/mygrmu_bot"},
+        {"kind": "cabinet", "uri": "https://my.grmu.com.ua/"},
+        {"kind": "app", "uri": "https://play.google.com/store/search?q=%D0%9A%D1%83%D0%B1%20%D0%9D%D0%B0%D1%84%D1%82%D0%BE%D0%B3%D0%B0%D0%B7&c=apps"},
+        {"kind": "phone", "uri": "tel:0800303104"}
+      ],
+      "sources": [
+        "https://napensii.ua/uk/news/511725-z-28-lystopada-zminyuyetsya-peredacha-pokazan-gazu-vidpovidi-na-9-golovnyh-zapytan/",
+        "https://uapress.info/2026/11/28/pokazannya-gazu-yak-peredaty/",
+        "https://dovidky-gid.com.ua/yak-peredaty-pokaznyky-gazu-zastosunok-kub/"
+      ]
+    },
+    {
+      "id": "power.yasno",
+      "names": {"uk": "YASNO", "ru": "YASNO", "en": "YASNO"},
+      "meterTypes": ["electricity"],
+      "regions": "Київ, Дніпро та область",
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "viber", "uri": "https://www.yasno.com.ua/chatbot"}
+      ],
+      "sources": ["https://vikna.tv/dlia-tebe/ekonomiya/yak-peredaty-pokazannya-za-svitlo-instrukcziya/"]
+    },
+    {
+      "id": "power.dtek_kem",
+      "names": {"uk": "ДТЕК Київські електромережі", "ru": "ДТЭК Киевские электросети", "en": "DTEK Kyiv Grids"},
+      "meterTypes": ["electricity"],
+      "regions": "Київ",
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "cabinet", "uri": "https://www.dtek-kem.com.ua/"},
+        {"kind": "phone", "uri": "tel:+380442021588"}
+      ],
+      "sources": [
+        "https://news.finance.ua/ua/top-4-zruchnyh-onlayn-servisiv-shhob-peredaty-pokaznyky-za-bud-yakyh-umov-dtek",
+        "https://vikna.tv/dlia-tebe/ekonomiya/yak-peredaty-pokazannya-za-svitlo-instrukcziya/"
+      ]
+    },
+    {
+      "id": "power.dtek_krem",
+      "names": {"uk": "ДТЕК Київські регіональні електромережі", "ru": "ДТЭК Киевские региональные электросети", "en": "DTEK Kyiv Regional Grids"},
+      "meterTypes": ["electricity"],
+      "regions": "Київська область",
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/DTEKKyivRegionElektromerezhiBot"},
+        {"kind": "viber", "uri": "https://www.viber.com/dtekkyivregionelektromerezhi"},
+        {"kind": "webForm", "uri": "https://www.dtek-krem.com.ua/ua/meter"},
+        {"kind": "cabinet", "uri": "https://www.my.dtek-krem.com.ua/"},
+        {"kind": "phone", "uri": "tel:+380444590740"}
+      ],
+      "sources": ["https://grids.dtek.com/en/media-center/press/yak-peredati-pokazi-u-dtek-5-nayzruchnishikh-onlayn-sposobiv/"]
+    },
+    {
+      "id": "power.dtek_oem",
+      "names": {"uk": "ДТЕК Одеські електромережі", "ru": "ДТЭК Одесские электросети", "en": "DTEK Odesa Grids"},
+      "meterTypes": ["electricity"],
+      "regions": "Одеса та область",
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "webForm", "uri": "https://www.dtek-oem.com.ua/ua/meter"}
+      ],
+      "sources": ["https://www.dtek-oem.com.ua/ua/meter"]
+    },
+    {
+      "id": "power.dtek_dnem",
+      "names": {"uk": "ДТЕК Дніпровські електромережі", "ru": "ДТЭК Днепровские электросети", "en": "DTEK Dnipro Grids"},
+      "meterTypes": ["electricity"],
+      "regions": "Дніпропетровська область",
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "cabinet", "uri": "https://www.dtek-dnem.com.ua/"}
+      ],
+      "sources": ["https://www.dtek-dnem.com.ua/ua/news/dtek-dniprovski-elektromerezhi-pidgotuvav-videoinstrukciyu-yak-shvidko-peredati-pokazi-lichilnikiv-cherez-chat-bot-u-viber-ta-telegram-video"]
+    },
+    {
+      "id": "water.kyiv",
+      "names": {"uk": "Київводоканал", "ru": "Киевводоканал", "en": "Kyivvodokanal"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Київ",
+      "window": {"from": 1, "to": 28},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/vodokanalkiev_bot"},
+        {"kind": "webForm", "uri": "https://vodokanal.kiev.ua/"},
+        {"kind": "phone", "uri": "tel:0442020202"}
+      ],
+      "sources": [
+        "https://fakty.com.ua/ua/ukraine/20260218-yak-peredaty-pokaznyky-za-vodu-prosti-sposoby/",
+        "https://kyivcity.gov.ua/news/kivvodokanal_zaprovadiv_suchasni_sposobi_peredachi_pokazan_lichilnikiv_cherez_Viber_ta_Telegram-boti.html"
+      ]
+    },
+    {
+      "id": "water.dnipro",
+      "names": {"uk": "Дніпроводоканал", "ru": "Днепроводоканал", "en": "Dniprovodokanal"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Дніпро",
+      "window": {"from": 1, "to": 28},
+      "channels": [
+        {"kind": "cabinet", "uri": "https://vodokanal.dp.ua/"},
+        {"kind": "phone", "uri": "tel:0567199386"}
+      ],
+      "sources": ["https://fakty.com.ua/ua/ukraine/20260218-yak-peredaty-pokaznyky-za-vodu-prosti-sposoby/"]
+    }
+  ]
+}

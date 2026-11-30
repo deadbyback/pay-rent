@@ -2,6 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
+import 'package:pay_rent/features/suppliers/domain/meter_supplier.dart';
 
 part 'meter.freezed.dart';
 
@@ -20,6 +21,9 @@ abstract class Meter with _$Meter {
     Decimal? initialValueNight,
     String? serial,
     String? replacedById,
+
+    /// Who takes this meter's readings, if the user set it up.
+    MeterSupplier? supplier,
 
     /// Zone scheme history, oldest first. Empty for meters without zones.
     @Default(<MeterSchemeChange>[]) List<MeterSchemeChange> schemes,

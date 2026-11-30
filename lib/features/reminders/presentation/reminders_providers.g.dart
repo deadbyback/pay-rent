@@ -135,14 +135,14 @@ final class RemindersProvider
 
 String _$remindersHash() => r'11a323a83ac49e3ec8571c431d4d2a4fcfa4dff9';
 
-/// Notifications to schedule, rebuilt whenever reminders, readings or
-/// bills change.
+/// Notifications to schedule, rebuilt whenever reminders, readings,
+/// submissions or bills change.
 
 @ProviderFor(reminderPlan)
 final reminderPlanProvider = ReminderPlanProvider._();
 
-/// Notifications to schedule, rebuilt whenever reminders, readings or
-/// bills change.
+/// Notifications to schedule, rebuilt whenever reminders, readings,
+/// submissions or bills change.
 
 final class ReminderPlanProvider
     extends
@@ -154,8 +154,8 @@ final class ReminderPlanProvider
     with
         $FutureModifier<List<PlannedNotification>>,
         $FutureProvider<List<PlannedNotification>> {
-  /// Notifications to schedule, rebuilt whenever reminders, readings or
-  /// bills change.
+  /// Notifications to schedule, rebuilt whenever reminders, readings,
+  /// submissions or bills change.
   ReminderPlanProvider._()
     : super(
         from: null,
@@ -182,4 +182,4 @@ final class ReminderPlanProvider
   }
 }
 
-String _$reminderPlanHash() => r'18dce0632a63190215a0923027d60b6129e87b38';
+String _$reminderPlanHash() => r'eb8ff7543ae6c35a8251339bc85b5ddd4387b3d8';

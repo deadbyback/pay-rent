@@ -16,25 +16,34 @@ extension on AppLocalizations {
     return localeName == 'en' ? name : name.toLowerCase();
   }
 
-  String _title(PlannedReminder r, Map<String, Meter> meters) =>
-      switch (r.kind) {
-        ReminderKind.readingsDue => notifyReadingsDueTitle,
-        ReminderKind.readingsMissing when r.meterIds.length == 1 =>
-          notifyReadingMissingTitle(switch (meters[r.meterIds.single]) {
-            final m? => meterTypeName(m.type),
-            null => '',
-          }),
-        ReminderKind.readingsMissing => notifyReadingsMissingTitle(
-          r.meterIds.length,
-        ),
-        ReminderKind.paymentDue => notifyPaymentTitle(
-          inlinePeriod(r.period),
-          MoneyFormat(localeName).format(r.amount!),
-        ),
-        ReminderKind.paymentOverdue => notifyOverdueTitle(
-          inlinePeriod(r.period),
-        ),
-      };
+  String _title(
+    PlannedReminder r,
+    Map<String, Meter> meters,
+    Map<String, String> suppliers,
+  ) => switch (r.kind) {
+    ReminderKind.submissionOpen when r.meterIds.length == 1 =>
+      notifySubmitTitle(suppliers[r.meterIds.single] ?? ''),
+    ReminderKind.submissionOpen => notifySubmitManyTitle(r.meterIds.length),
+    ReminderKind.submissionClosing when r.meterIds.length == 1 =>
+      notifySubmitLastDayTitle(suppliers[r.meterIds.single] ?? ''),
+    ReminderKind.submissionClosing => notifySubmitLastDayManyTitle(
+      r.meterIds.length,
+    ),
+    ReminderKind.readingsDue => notifyReadingsDueTitle,
+    ReminderKind.readingsMissing when r.meterIds.length == 1 =>
+      notifyReadingMissingTitle(switch (meters[r.meterIds.single]) {
+        final m? => meterTypeName(m.type),
+        null => '',
+      }),
+    ReminderKind.readingsMissing => notifyReadingsMissingTitle(
+      r.meterIds.length,
+    ),
+    ReminderKind.paymentDue => notifyPaymentTitle(
+      inlinePeriod(r.period),
+      MoneyFormat(localeName).format(r.amount!),
+    ),
+    ReminderKind.paymentOverdue => notifyOverdueTitle(inlinePeriod(r.period)),
+  };
 
   String _body(PlannedReminder r, DateTime day) {
     final dates = DateFormat.MMMd(localeName);
@@ -44,6 +53,8 @@ extension on AppLocalizations {
         r.meterIds.length,
       ),
       ReminderKind.readingsMissing => notifyReadingsMissingBody,
+      ReminderKind.submissionOpen => notifySubmitBody(dates.format(r.dueDate!)),
+      ReminderKind.submissionClosing => notifySubmitLastDayBody,
       ReminderKind.paymentDue
           when DateTime(r.dueDate!.year, r.dueDate!.month, r.dueDate!.day) ==
               day =>
@@ -61,16 +72,23 @@ String _route(PlannedReminder r) => switch (r.kind) {
   ReminderKind.readingsMissing when r.meterIds.length == 1 =>
     AppRoutes.readingNew(r.meterIds.single),
   ReminderKind.readingsDue || ReminderKind.readingsMissing => AppRoutes.month,
+  ReminderKind.submissionOpen || ReminderKind.submissionClosing
+      when r.meterIds.length == 1 =>
+    AppRoutes.meterDetail(r.meterIds.single),
+  ReminderKind.submissionOpen ||
+  ReminderKind.submissionClosing => AppRoutes.meters,
   ReminderKind.paymentDue ||
   ReminderKind.paymentOverdue => AppRoutes.bill(r.period.key),
 };
 
-/// Turns planned notifications into localized requests.
+/// Turns planned notifications into localized requests. [suppliers]
+/// holds supplier names by meter id.
 List<NotificationRequest> notificationRequests(
   List<PlannedNotification> plan,
   AppLocalizations l10n,
-  Map<String, Meter> meters,
-) => [
+  Map<String, Meter> meters, {
+  Map<String, String> suppliers = const {},
+}) => [
   for (final (i, n) in plan.indexed)
     () {
       final day = DateTime(n.at.year, n.at.month, n.at.day);
@@ -80,11 +98,11 @@ List<NotificationRequest> notificationRequests(
         // unique within it.
         id: i + 1,
         at: n.at,
-        title: l10n._title(n.main, meters),
+        title: l10n._title(n.main, meters, suppliers),
         body: [
           l10n._body(n.main, day),
           for (final other in n.also)
-            l10n.notifyAlso(l10n._title(other, meters)),
+            l10n.notifyAlso(l10n._title(other, meters, suppliers)),
         ].join('\n'),
         channel: payment
             ? NotificationChannel.payments

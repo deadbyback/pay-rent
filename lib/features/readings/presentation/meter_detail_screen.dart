@@ -16,6 +16,7 @@ import 'package:pay_rent/features/readings/domain/reading_rules.dart';
 import 'package:pay_rent/features/readings/presentation/reading_labels.dart';
 import 'package:pay_rent/features/readings/presentation/readings_providers.dart';
 import 'package:pay_rent/features/readings/presentation/widgets/usage_chart.dart';
+import 'package:pay_rent/features/suppliers/presentation/widgets/supplier_card.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 enum _MenuAction { edit, replace }
@@ -74,6 +75,8 @@ class MeterDetailScreen extends ConsumerWidget {
                 icon: const Icon(Symbols.add_rounded),
                 label: Text(l10n.readingAdd),
               ),
+            const SizedBox(height: 16),
+            SupplierCard(meter: m),
             if (history.length >= 2) ...[
               const SizedBox(height: 24),
               _SectionTitle(l10n.meterUsageTitle),

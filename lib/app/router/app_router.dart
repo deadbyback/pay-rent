@@ -16,6 +16,7 @@ import 'package:pay_rent/features/reminders/presentation/reminders_screen.dart';
 import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
 import 'package:pay_rent/features/statements/presentation/bill_screen.dart';
 import 'package:pay_rent/features/statements/presentation/bills_screen.dart';
+import 'package:pay_rent/features/suppliers/presentation/supplier_form_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/charge_form_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/tariffs_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -72,6 +73,13 @@ GoRouter appRouter(Ref ref) {
                         path: 'replace',
                         parentNavigatorKey: rootKey,
                         builder: (context, state) => ReplaceMeterScreen(
+                          meterId: state.pathParameters['id']!,
+                        ),
+                      ),
+                      GoRoute(
+                        path: 'supplier',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => SupplierFormScreen(
                           meterId: state.pathParameters['id']!,
                         ),
                       ),

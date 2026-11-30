@@ -21,6 +21,9 @@ class RemindersScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final readings = ref.watch(reminderProvider(ReminderType.readings));
     final payment = ref.watch(reminderProvider(ReminderType.payment));
+    final submission = ref
+        .watch(reminderProvider(ReminderType.submission))
+        .value;
     final theme = Theme.of(context);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.remindersTitle)),
@@ -41,6 +44,14 @@ class RemindersScreen extends ConsumerWidget {
               body: l10n.reminderPaymentBody,
               dayLabel: l10n.reminderDueDay,
             ),
+            if (submission != null) ...[
+              const Divider(height: 32),
+              _ReminderSection(
+                reminder: submission,
+                title: l10n.reminderSubmission,
+                body: l10n.reminderSubmissionBody,
+              ),
+            ],
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
               child: Text(
@@ -77,13 +88,15 @@ class _ReminderSection extends ConsumerWidget {
     required this.reminder,
     required this.title,
     required this.body,
-    required this.dayLabel,
+    this.dayLabel,
   });
 
   final Reminder reminder;
   final String title;
   final String body;
-  final String dayLabel;
+
+  /// `null` when the days come from elsewhere, as for submissions.
+  final String? dayLabel;
 
   String get _key => 'reminders.${reminder.type.dbName}';
 
@@ -135,23 +148,24 @@ class _ReminderSection extends ConsumerWidget {
           onChanged: (on) => _toggle(context, ref, on),
         ),
         if (reminder.enabled) ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            child: DropdownButtonFormField<int>(
-              key: Key('$_key.day'),
-              initialValue: reminder.dayOfMonth,
-              decoration: InputDecoration(labelText: dayLabel),
-              items: [
-                for (var day = 1; day <= Reminder.maxDay; day++)
-                  DropdownMenuItem(value: day, child: Text('$day')),
-              ],
-              onChanged: (day) {
-                if (day != null) {
-                  unawaited(_save(ref, reminder.copyWith(dayOfMonth: day)));
-                }
-              },
+          if (dayLabel case final dayLabel?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+              child: DropdownButtonFormField<int>(
+                key: Key('$_key.day'),
+                initialValue: reminder.dayOfMonth,
+                decoration: InputDecoration(labelText: dayLabel),
+                items: [
+                  for (var day = 1; day <= Reminder.maxDay; day++)
+                    DropdownMenuItem(value: day, child: Text('$day')),
+                ],
+                onChanged: (day) {
+                  if (day != null) {
+                    unawaited(_save(ref, reminder.copyWith(dayOfMonth: day)));
+                  }
+                },
+              ),
             ),
-          ),
           ListTile(
             key: Key('$_key.time'),
             leading: const Icon(Symbols.schedule_rounded),
