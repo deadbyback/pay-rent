@@ -6,6 +6,8 @@ import 'package:pay_rent/app/preference_keys.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/core/preferences/shared_preferences_provider.dart';
 import 'package:pay_rent/core/time/clock.dart';
+import 'package:pay_rent/features/feedback/domain/feedback.dart';
+import 'package:pay_rent/features/feedback/presentation/feedback_providers.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/reminders/data/notification_service.dart';
@@ -47,6 +49,7 @@ extension PumpApp on WidgetTester {
     AppDatabase? database,
     List<Override> overrides = const [],
     NotificationService? notifications,
+    CrashReporter? crashReporter,
   }) async {
     final prefs = await createTestPreferences({
       if (welcomed) WelcomeStore.key: '1',
@@ -59,6 +62,9 @@ extension PumpApp on WidgetTester {
           clockProvider.overrideWithValue(FakeClock(testNow)),
           notificationServiceProvider.overrideWithValue(
             notifications ?? FakeNotificationService(),
+          ),
+          crashReporterProvider.overrideWithValue(
+            crashReporter ?? FakeCrashReporter(),
           ),
           installedVersionProvider.overrideWith(
             (ref) async => const AppVersion(0, 1, 0),
