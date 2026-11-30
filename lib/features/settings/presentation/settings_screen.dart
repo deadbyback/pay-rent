@@ -6,6 +6,7 @@ import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
+import 'package:pay_rent/features/updates/presentation/update_section.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// The More tab. Backup joins it later in stage 1.
@@ -88,6 +89,9 @@ class SettingsScreen extends ConsumerWidget {
                   .select(selection.single),
             ),
           ),
+
+          const Divider(),
+          const UpdateSection(),
         ],
       ),
     );

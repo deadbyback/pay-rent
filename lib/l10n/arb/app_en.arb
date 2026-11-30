@@ -494,5 +494,17 @@
   "scanRecognized": "Recognized:",
   "@scanRecognized": {"description": "Label before the recognized values chips"},
   "scanRotate": "Turn the frame",
-  "scanTypeFraction": "The red digits didn’t read. Type the digits after the point."
+  "scanTypeFraction": "The red digits didn’t read. Type the digits after the point.",
+  "settingsVersion": "Version",
+  "updateAvailableTitle": "Update available",
+  "updateAvailableBody": "Version {version} is ready to install",
+  "@updateAvailableBody": {
+    "placeholders": {
+      "version": {"type": "String", "example": "0.2.0"}
+    }
+  },
+  "updateInstall": "Update",
+  "updateOpenFailed": "Couldn't open the download link",
+  "updateChecks": "Check for updates",
+  "updateChecksSubtitle": "Once a day, on the app's GitHub page"
 }

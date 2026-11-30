@@ -1105,4 +1105,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get scanTypeFraction =>
       'The red digits didn’t read. Type the digits after the point.';
+
+  @override
+  String get settingsVersion => 'Version';
+
+  @override
+  String get updateAvailableTitle => 'Update available';
+
+  @override
+  String updateAvailableBody(String version) {
+    return 'Version $version is ready to install';
+  }
+
+  @override
+  String get updateInstall => 'Update';
+
+  @override
+  String get updateOpenFailed => 'Couldn\'t open the download link';
+
+  @override
+  String get updateChecks => 'Check for updates';
+
+  @override
+  String get updateChecksSubtitle => 'Once a day, on the app\'s GitHub page';
 }
