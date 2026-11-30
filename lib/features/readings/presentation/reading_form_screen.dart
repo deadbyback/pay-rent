@@ -19,6 +19,7 @@ import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/meter_drum.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
+import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
 import 'package:pay_rent/features/ocr/data/scan_frame_store.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
@@ -35,10 +36,18 @@ import 'package:pay_rent/l10n/l10n.dart';
 
 /// Adds a reading to [meterId], or edits [readingId].
 class ReadingFormScreen extends ConsumerWidget {
-  const new({required this.meterId, this.readingId, super.key});
+  const new({
+    required this.meterId,
+    this.readingId,
+    this.scan = false,
+    super.key,
+  });
 
   final String meterId;
   final String? readingId;
+
+  /// Opens the camera as soon as the form shows.
+  final bool scan;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -52,6 +61,7 @@ class ReadingFormScreen extends ConsumerWidget {
           meter: m,
           readings: list,
           reading: list.where((r) => r.id == readingId).firstOrNull,
+          scanFirst: scan,
         ),
       (AsyncError(), _) || (_, AsyncError()) => Scaffold(
         appBar: AppBar(),
@@ -67,8 +77,11 @@ class _ReadingEditor extends ConsumerStatefulWidget {
     required this.meter,
     required this.readings,
     this.reading,
+    this.scanFirst = false,
     super.key,
   });
+
+  final bool scanFirst;
 
   final Meter meter;
 
@@ -81,6 +94,16 @@ class _ReadingEditor extends ConsumerStatefulWidget {
 }
 
 class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
+  @override
+  void initState() {
+    super.initState();
+    if (widget.scanFirst) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_scan(night: false));
+      });
+    }
+  }
+
   late final DateTime _today = ref.read(clockProvider).now().toCalendarDate();
   late DateTime _takenAt = widget.reading?.takenAt ?? _today;
   late final _value = TextEditingController(
@@ -114,6 +137,11 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
   /// A recognition ran for the zone and found nothing usable.
   var _ocrMissed = false;
   var _ocrNightMissed = false;
+
+  /// The camera shots behind each zone's value, kept as recognition
+  /// samples if the user agrees.
+  ScanCapture? _dayScan;
+  ScanCapture? _nightScan;
 
   /// Only the whole part was recognized; the user types the fraction.
   var _ocrPartial = false;
@@ -167,7 +195,14 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     if (capture.frame case final frame?) {
       unawaited(frames.save(widget.meter.id, frame.fraction));
     }
-    setState(() => _pendingPhoto = capture.photoPath);
+    setState(() {
+      _pendingPhoto = capture.photoPath;
+      if (night) {
+        _nightScan = capture;
+      } else {
+        _dayScan = capture;
+      }
+    });
     await _recognize(capture.originalPath, night: night, frame: capture.frame);
   }
 
@@ -331,6 +366,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
           );
         }
       });
+      await _keepSamples(value: value, night: night);
       if (mounted) context.pop();
     } on Exception {
       if (!mounted) return;
@@ -338,6 +374,70 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.l10n.saveFailed)));
     }
+  }
+
+  /// Keeps the scanned digits with the saved values as recognition
+  /// samples, asking the user the first time (stage 2 dataset).
+  Future<void> _keepSamples({required Decimal value, Decimal? night}) async {
+    final scans = [
+      if (_dayScan case final scan? when _ocrText != null)
+        (scan, value, _value.text == _ocrText, _candidates),
+      if (_nightScan case final scan?
+          when _ocrNightText != null && night != null)
+        (scan, night, _night.text == _ocrNightText, _nightCandidates),
+    ].where((s) => s.$1.frame != null).toList();
+    if (scans.isEmpty || !mounted) return;
+    final samples = ref.read(recognitionSamplesProvider);
+    if (samples.consent == SampleConsent.notAsked) {
+      final granted = await _askSampleConsent();
+      await samples.setConsent(granted: granted);
+    }
+    if (samples.consent != SampleConsent.granted) return;
+    for (final (scan, saved, kept, candidates) in scans) {
+      unawaited(
+        samples
+            .add(
+              photoPath: scan.originalPath,
+              frame: scan.frame!,
+              sample: RecognitionSample(
+                meterType: widget.meter.type.dbName,
+                digits: widget.meter.digits,
+                fractionDigits: widget.meter.fractionDigits,
+                confirmed: saved.toString(),
+                source: kept ? 'ocr' : 'ocr_edited',
+                candidates: candidates,
+              ),
+            )
+            // A sample is a bonus: never let it get in the way.
+            .catchError((Object _) {}),
+      );
+    }
+  }
+
+  Future<bool> _askSampleConsent() async {
+    final l10n = context.l10n;
+    final granted = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        icon: const Icon(Symbols.document_scanner_rounded),
+        title: Text(l10n.samplesConsentTitle),
+        content: Text(l10n.samplesConsentBody),
+        actions: [
+          TextButton(
+            key: const Key('reading.samples.decline'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(l10n.samplesConsentDecline),
+          ),
+          FilledButton(
+            key: const Key('reading.samples.accept'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l10n.samplesConsentAccept),
+          ),
+        ],
+      ),
+    );
+    return granted ?? false;
   }
 
   Future<void> _delete() async {

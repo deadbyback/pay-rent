@@ -5,6 +5,9 @@ abstract final class AppRoutes {
   static const bills = '/bills';
   static const more = '/more';
 
+  /// First screen of a fresh install: language, then the first place.
+  static const welcome = '/welcome';
+
   /// First-run wizard: the place and its meters.
   static const onboarding = '/onboarding';
 
@@ -17,7 +20,10 @@ abstract final class AppRoutes {
 
   /// Who takes the meter's readings and how.
   static String meterSupplier(String id) => '/meters/$id/supplier';
-  static String readingNew(String meterId) => '/meters/$meterId/readings/new';
+
+  /// A new reading; with [scan], the camera opens right away.
+  static String readingNew(String meterId, {bool scan = false}) =>
+      '/meters/$meterId/readings/new${scan ? '?scan=1' : ''}';
   static String readingEdit(String meterId, String readingId) =>
       '/meters/$meterId/readings/$readingId';
 
