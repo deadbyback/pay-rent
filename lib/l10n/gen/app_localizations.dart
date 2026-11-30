@@ -1843,7 +1843,7 @@ abstract class AppLocalizations {
   /// No description provided for @scanHint.
   ///
   /// In en, this message translates to:
-  /// **'Fit the meter digits into the frame'**
+  /// **'Fit the digits into the frame. Drag it, pull a corner or turn it to match the meter.'**
   String get scanHint;
 
   /// No description provided for @scanCameraFailed.
@@ -1893,6 +1893,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Recognized:'**
   String get scanRecognized;
+
+  /// No description provided for @scanRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn the frame'**
+  String get scanRotate;
+
+  /// No description provided for @scanTypeFraction.
+  ///
+  /// In en, this message translates to:
+  /// **'The red digits didn’t read. Type the digits after the point.'**
+  String get scanTypeFraction;
 }
 
 class _AppLocalizationsDelegate

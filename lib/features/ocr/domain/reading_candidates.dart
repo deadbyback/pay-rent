@@ -5,7 +5,12 @@ import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 
 /// A value the recognized text may hold, with how likely it is.
 class ReadingCandidate {
-  const new({required this.value, required this.text, required this.score});
+  const new({
+    required this.value,
+    required this.text,
+    required this.score,
+    this.sure = true,
+  });
 
   final Decimal value;
 
@@ -13,8 +18,16 @@ class ReadingCandidate {
   final String text;
   final double score;
 
+  /// False when some digits were letters taken for digits in the fraction
+  /// (half-turned red drums): then the value is only suggested.
+  final bool sure;
+
   /// Good enough to fill the field without asking.
-  bool get isConfident => score >= confidentScore;
+  bool get isConfident => sure && score >= confidentScore;
+
+  /// The whole part is good enough to fill in, but the fraction was
+  /// guessed: the user types the red digits.
+  bool get isWholeConfident => !sure && score >= confidentScore;
 
   /// Below it a candidate is only offered as a suggestion.
   static const confidentScore = 5.0;
@@ -60,11 +73,26 @@ const Map<String, String> _lookalikes = {
   'g': '9', 'q': '9',
 };
 
-const _ignored = {' ', '-', '_', "'", '"', '`', '‘', '’', '*', '°'};
+/// Marks between drums, glare and dirt that come out as punctuation.
+const _ignored = {
+  ' ', '-', '_', "'", '"', '`', '‘', '’', '*', '°', ':', ';', '(', ')', //
+};
+
+/// Share of red pixels above which a character counts as a red (fraction)
+/// drum: red digits on white cover about a fifth of their box, white
+/// digits on red most of it, black digits none.
+const redShare = 0.12;
 
 /// One element read as digits.
 class _Digits {
-  new(this.digits, this.separator, this.substitutions, this.box);
+  new(
+    this.digits,
+    this.separator,
+    this.substitutions,
+    this.box,
+    this.reds,
+    this.guessed,
+  );
 
   final String digits;
 
@@ -72,20 +100,66 @@ class _Digits {
   final int? separator;
   final int substitutions;
   final OcrBox box;
+
+  /// For each digit, whether it is red; `null` where unknown.
+  final List<bool?> reds;
+
+  /// For each digit, whether it was a letter taken for a digit.
+  final List<bool> guessed;
+
+  /// This run, and the same with a zero for its first digit: the leading
+  /// drum of a young meter often stands between 9 and 0 and is read as
+  /// 9, 2 or 1. The guess costs a substitution.
+  List<_Digits> withLeadingZero(int whole) => [
+    this,
+    if (digits.length >= whole && digits[0] != '0')
+      _Digits(
+        '0${digits.substring(1)}',
+        separator,
+        substitutions + 2,
+        box,
+        reds,
+        guessed,
+      ),
+  ];
+
+  /// Where black digits turn red, if the colors are known and split
+  /// cleanly into black then red.
+  int? get colorSplit {
+    if (reds.any((r) => r == null)) return null;
+    final first = reds.indexOf(true);
+    if (first <= 0) return null;
+    if (reds.skip(first).any((r) => r == false)) return null;
+    return first;
+  }
 }
 
 _Digits? _readElement(OcrElement element) {
+  // Characters with their color, when the recognizer gave them one by one.
+  final chars = element.symbols.isNotEmpty
+      ? [
+          for (final s in element.symbols)
+            for (final c in s.text.split(''))
+              (c, s.redness == null ? null : s.redness! >= redShare),
+        ]
+      : [for (final c in element.text.split('')) (c, null)];
   final out = StringBuffer();
+  final reds = <bool?>[];
+  final guessed = <bool>[];
   int? separator;
   var substitutions = 0;
   var other = 0;
-  for (final char in element.text.split('')) {
+  for (final (char, red) in chars) {
     if (RegExp(r'\d').hasMatch(char)) {
       out.write(char);
+      reds.add(red);
+      guessed.add(false);
     } else if (char == '.' || char == ',') {
       if (out.isNotEmpty) separator ??= out.length;
     } else if (_lookalikes[char] case final digit?) {
       out.write(digit);
+      reds.add(red);
+      guessed.add(true);
       substitutions++;
     } else if (!_ignored.contains(char)) {
       other++;
@@ -103,6 +177,8 @@ _Digits? _readElement(OcrElement element) {
     separator == digits.length ? null : separator,
     substitutions,
     element.box,
+    reds,
+    guessed,
   );
 }
 
@@ -146,6 +222,8 @@ List<_Digits> _runs(OcrResult result) {
                 : current.digits.length + next.separator!),
         current.substitutions + next.substitutions,
         current.box.union(next.box),
+        [...current.reds, ...next.reds],
+        [...current.guessed, ...next.guessed],
       );
       runs.add(joined);
       current = joined;
@@ -155,8 +233,9 @@ List<_Digits> _runs(OcrResult result) {
 }
 
 /// Ways to read [run] as a value of a meter with [e]'s drums, with how
-/// well each fits the drum layout.
-Iterable<(Decimal, double)> _interpret(
+/// well each fits the drum layout and where among the run's digits the
+/// fraction starts.
+Iterable<(Decimal, double, int)> _interpret(
   _Digits run,
   ReadingExpectation e,
 ) sync* {
@@ -166,29 +245,43 @@ Iterable<(Decimal, double)> _interpret(
   Decimal parse(String integer, String frac) =>
       Decimal.parse(frac.isEmpty ? integer : '$integer.$frac');
 
-  if (run.separator case final sep?) {
+  // Black drums then red ones: the colors tell where the fraction starts,
+  // even when a leading zero was lost to glare.
+  if (run.colorSplit case final split?) {
+    final integer = d.substring(0, split);
+    final frac = d.substring(split);
+    if (integer.length <= whole && frac.length <= fraction) {
+      yield (parse(integer, frac), frac.length == fraction ? 3.5 : 2.5, split);
+      return;
+    }
+  }
+  // A point read early in the number is glare or a drum edge, not the
+  // decimal point: read the digits by the drum layout instead.
+  if (run.separator case final sep? when sep >= whole - 2) {
     final integer = d.substring(0, sep);
     var frac = d.substring(sep);
     if (frac.length > fraction) frac = frac.substring(0, fraction);
-    if (integer.isEmpty) return;
     if (integer.length <= whole) {
-      yield (parse(integer, frac), integer.length == whole ? 3 : 2);
+      yield (parse(integer, frac), integer.length == whole ? 3 : 2, sep);
     }
     return;
   }
   if (d.length == whole + fraction) {
-    yield (parse(d.substring(0, whole), d.substring(whole)), 3);
+    yield (parse(d.substring(0, whole), d.substring(whole)), 3, whole);
   } else if (d.length > whole && d.length < whole + fraction) {
-    yield (parse(d.substring(0, whole), d.substring(whole)), 2.5);
+    yield (parse(d.substring(0, whole), d.substring(whole)), 2.5, whole);
   } else if (d.length == whole) {
-    yield (parse(d, ''), 2);
+    yield (parse(d, ''), 2, d.length);
   } else if (d.length < whole) {
-    yield (parse(d, ''), d.length >= whole - 2 ? 1 : 0);
+    // Short numbers are labels (Qn 1,5, 10 bar), not readings.
+    yield (parse(d, ''), d.length >= whole - 1 ? 1 : -3, d.length);
   } else {
-    // Too long: a stray mark at the end, or a serial number.
+    // Too long: red drums the meter doesn't count, a stray mark at the
+    // end, or a serial number.
     yield (
       parse(d.substring(0, whole), d.substring(whole, whole + fraction)),
-      0,
+      fraction == 0 && d.length - whole <= 3 ? 2 : 0,
+      whole,
     );
   }
 }
@@ -221,8 +314,14 @@ List<ReadingCandidate> pickReadingCandidates(
     if (runs.isEmpty) continue;
     final tallest = runs.map((r) => r.box.height).reduce(math.max);
     final seen = <Decimal>{};
-    for (final run in runs) {
-      for (final (value, layout) in _interpret(run, expectation)) {
+    for (final run in [
+      for (final r in runs) ...r.withLeadingZero(expectation.digits),
+    ]) {
+      for (final (value, layout, fracStart) in _interpret(run, expectation)) {
+        final fractionGuessed = run.guessed
+            .skip(fracStart)
+            .take(expectation.fractionDigits)
+            .any((g) => g);
         final size = tallest <= 0 ? 0 : 2 * run.box.height / tallest;
         final dx = result.width <= 0
             ? 0
@@ -241,6 +340,7 @@ List<ReadingCandidate> pickReadingCandidates(
           value: value,
           text: run.digits,
           score: score,
+          sure: !fractionGuessed,
         );
         if (best[value] case final old? when old.score >= score) {
           // Keep the better reading of the same value.
@@ -257,7 +357,8 @@ List<ReadingCandidate> pickReadingCandidates(
         value: c.value,
         text: c.text,
         // Read the same in several versions of the picture: more likely.
-        score: c.score + 0.75 * ((votes[value] ?? 1) - 1),
+        score: c.score + 0.75 * math.min((votes[value] ?? 1) - 1, 2),
+        sure: c.sure,
       ),
   ]..sort((a, b) => b.score.compareTo(a.score));
   return ranked.take(limit).toList();

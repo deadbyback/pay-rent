@@ -121,4 +121,190 @@ void main() {
     );
     expect(pickReadingCandidates([picture([])], water), isEmpty);
   });
+
+  OcrElement colored(String text, double left, String colors) {
+    const width = 50.0;
+    return OcrElement(
+      text,
+      OcrBox(left, 110, width * text.length, 80),
+      symbols: [
+        for (final (i, c) in text.split('').indexed)
+          OcrSymbol(
+            c,
+            OcrBox(left + i * width, 110, width, 80),
+            redness: colors[i] == 'r' ? 0.3 : 0.0,
+          ),
+      ],
+    );
+  }
+
+  OcrResult coloredPicture(List<OcrElement> elements) => OcrResult(
+    width: 1000,
+    height: 300,
+    lines: [
+      for (final e in elements) OcrLine(e.text, e.box, elements: [e]),
+    ],
+  );
+
+  test('colors split the fraction when glare hides a leading zero', () {
+    // 0 1124 465: the first zero lost, so the length alone misleads.
+    final result = pickReadingCandidates([
+      coloredPicture([colored('1124465', 200, 'bbbbrrr')]),
+    ], water);
+    expect(result.first.value, d('1124.465'));
+    expect(result.first.isConfident, isTrue);
+  });
+
+  test('without colors the same digits fill the drums from the left', () {
+    final result = pickReadingCandidates([
+      picture([('1124465', 200, 110, 350, 80)]),
+    ], water);
+    expect(result.first.value, d('11244.65'));
+  });
+
+  test('a colored reading close to the usual usage is confident', () {
+    final result = pickReadingCandidates(
+      [
+        coloredPicture([colored('1124465', 200, 'bbbbrrr')]),
+      ],
+      ReadingExpectation(
+        digits: 5,
+        fractionDigits: 3,
+        previous: d('1124.102'),
+        expectedUsage: d('0.4'),
+      ),
+    );
+    expect(result.first.value, d('1124.465'));
+    expect(result.first.score, greaterThan(8));
+  });
+
+  test('mixed colors that don’t split cleanly are ignored', () {
+    final result = pickReadingCandidates([
+      coloredPicture([colored('01124465', 200, 'brbbbrrr')]),
+    ], water);
+    expect(result.first.value, d('1124.465'));
+  });
+
+  group('real ML Kit output on a Gross water meter (01124.465)', () {
+    /// Lines as ML Kit read them; words split on spaces, side by side.
+    OcrResult read(List<String> lines) {
+      var top = 40.0;
+      return OcrResult(
+        width: 1000,
+        height: 60.0 + 100 * lines.length,
+        lines: [
+          for (final line in lines)
+            () {
+              var left = 150.0;
+              final elements = <OcrElement>[];
+              for (final word in line.split(' ')) {
+                final w = 60.0 * word.length;
+                elements.add(OcrElement(word, OcrBox(left, top, w, 90)));
+                left += w + 30;
+              }
+              top += 100;
+              return OcrLine(
+                line,
+                elements.first.box.union(elements.last.box),
+                elements: elements,
+              );
+            }(),
+        ],
+      );
+    }
+
+    final history = ReadingExpectation(
+      digits: 5,
+      fractionDigits: 3,
+      previous: d('1124.102'),
+      expectedUsage: d('0.4'),
+    );
+
+    void expectCubicMeters(List<ReadingCandidate> result) {
+      expect(result, isNotEmpty);
+      final best = result.first.value;
+      expect(best.floor(), d('1124'), reason: '$result');
+    }
+
+    test('upright with glare', () {
+      expectCubicMeters(
+        pickReadingCandidates([
+          read(['1.1:244EE']),
+          read(['1. 1:2445B']),
+          read(['2 1 1:244B 5']),
+        ], history),
+      );
+    });
+
+    test('upside down, read in the turned crop', () {
+      expectCubicMeters(
+        pickReadingCandidates([
+          read(['21.1249E']),
+          read(['1.1:24EB']),
+          read(['1.1245B']),
+          read(['1124EE']),
+        ], history),
+      );
+    });
+
+    test('on its side, the leading drum read as 9', () {
+      final result = pickReadingCandidates([
+        read(['911249E']),
+        read(['911249E']),
+      ], history);
+      expectCubicMeters(result);
+      // The red drums came out as letters: suggested, not filled in.
+      expect(result.first.isConfident, isFalse);
+    });
+
+    test('a meter counted in whole cubic meters ignores the red drums', () {
+      final result = pickReadingCandidates(
+        [
+          read(['911249E']),
+          read(['21.1249E']),
+        ],
+        ReadingExpectation(
+          digits: 5,
+          fractionDigits: 0,
+          previous: d('1121'),
+          expectedUsage: d('3'),
+        ),
+      );
+      expect(result.first.value, d('1124'));
+      expect(result.first.isConfident, isTrue);
+    });
+
+    test('a whole gas meter photo with all its labels', () {
+      final result = pickReadingCandidates(
+        [
+          read([
+            'TSK 143/05-033',
+            'Qmax 4mh',
+            'Qmin 0,016 mh',
+            'No 7562672-025-13-1',
+            '0635 7,0 0 0 m3',
+            'Pmax 50 kPa',
+            'EN 1359:1998 /A1:2006',
+          ]),
+          read(['V 1.2 dm', '063 5 7.0 0 0 m3', 'KOBTeHb2029p']),
+        ],
+        ReadingExpectation(
+          digits: 5,
+          fractionDigits: 3,
+          previous: d('6330'),
+          expectedUsage: d('25'),
+        ),
+      );
+      expect(result.first.value, d('6357'), reason: '$result');
+    });
+
+    test('labels on the dial never fill the field', () {
+      final result = pickReadingCandidates([
+        read(['Qn 1,5 m/h', '10 bar', '30°C', 'X0,0001']),
+        read(['Q, 1,5 mh', '10 bar']),
+        read(['a. 1,5 m h', '10 bar']),
+      ], water);
+      expect(result.where((c) => c.isConfident), isEmpty, reason: '$result');
+    });
+  });
 }

@@ -33,10 +33,12 @@ const _frame = ViewFrame(
 
 class _FakeCamera implements MeterCamera {
   int shots = 0;
+  final frames = <FrameRect?>[];
 
   @override
-  Future<ScanCapture?> capture(BuildContext context) async {
+  Future<ScanCapture?> capture(BuildContext context, {FrameRect? frame}) async {
     shots++;
+    frames.add(frame);
     return const ScanCapture(
       photoPath: '/tmp/meter-small.jpg',
       originalPath: '/tmp/meter-full.jpg',
@@ -234,5 +236,40 @@ void main() {
     final saved = (await readings.listByMeter(meter.id)).single;
     expect(saved.value.toString(), second);
     expect(saved.source, ReadingSource.ocr);
+  });
+
+  testWidgets('the frame is remembered for the meter', (tester) async {
+    final meter = await addMeter();
+    recognizer.words = [('00104234', 250, 110, 450, 80)];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    expect(camera.frames.single, isNull);
+    await tester.enterKey('reading.value', '');
+    await tester.tapKey('reading.scan');
+    final remembered = camera.frames.last!;
+    expect(remembered.left, closeTo(28 / 400, 1e-4));
+    expect(remembered.top, closeTo(270 / 800, 1e-4));
+    expect(remembered.width, closeTo(344 / 400, 1e-4));
+    expect(remembered.height, closeTo(115 / 800, 1e-4));
+  });
+
+  testWidgets('unread red digits leave the whole part to complete', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    // The red drums came out as letters.
+    recognizer.words = [('00104EE', 250, 110, 420, 80)];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    expect(fieldText(tester, 'reading.value'), '104.');
+    expect(find.byKey(const Key('reading.ocr.partial')), findsOneWidget);
+
+    await tester.enterKey('reading.value', '104.465');
+    await tester.tapKey('reading.save');
+    final saved = (await readings.listByMeter(meter.id)).single;
+    expect(saved.value, Decimal.parse('104.465'));
+    expect(saved.source, ReadingSource.ocrEdited);
   });
 }

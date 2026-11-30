@@ -69,6 +69,14 @@ class ViewFrame {
   final double width;
   final double height;
 
+  /// The frame as fractions of the view, to remember it.
+  FrameRect get fraction => FrameRect(
+    left / viewWidth,
+    top / viewHeight,
+    width / viewWidth,
+    height / viewHeight,
+  );
+
   /// Where the frame falls on a photo of the given size.
   FrameRect onPicture(double pictureWidth, double pictureHeight) =>
       frameOnPicture(

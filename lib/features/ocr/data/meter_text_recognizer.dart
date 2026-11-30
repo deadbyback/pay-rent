@@ -44,9 +44,14 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
       final recognizer = _recognizer ??= TextRecognizer();
       return [
         for (final image in images)
-          _convert(
-            await recognizer.processImage(InputImage.fromFilePath(image.path)),
-            image,
+          await _withRedness(
+            _convert(
+              await recognizer.processImage(
+                InputImage.fromFilePath(image.path),
+              ),
+              image,
+            ),
+            image.colorPath,
           ),
       ];
     } finally {
@@ -67,11 +72,55 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
             _box(line.boundingBox),
             elements: [
               for (final e in line.elements)
-                OcrElement(e.text, _box(e.boundingBox)),
+                OcrElement(
+                  e.text,
+                  _box(e.boundingBox),
+                  symbols: [
+                    for (final s in e.symbols)
+                      OcrSymbol(s.text, _box(s.boundingBox)),
+                  ],
+                ),
             ],
           ),
     ],
   );
+
+  /// Measures how red each character is on the color picture.
+  static Future<OcrResult> _withRedness(
+    OcrResult result,
+    String colorPath,
+  ) async {
+    final symbols = [
+      for (final line in result.lines)
+        for (final e in line.elements) ...e.symbols,
+    ];
+    if (symbols.isEmpty) return result;
+    final redness = await measureRedness(colorPath, [
+      for (final s in symbols) s.box,
+    ]);
+    var i = 0;
+    return OcrResult(
+      width: result.width,
+      height: result.height,
+      lines: [
+        for (final line in result.lines)
+          OcrLine(
+            line.text,
+            line.box,
+            elements: [
+              for (final e in line.elements)
+                OcrElement(
+                  e.text,
+                  e.box,
+                  symbols: [
+                    for (final s in e.symbols) s.withRedness(redness[i++]),
+                  ],
+                ),
+            ],
+          ),
+      ],
+    );
+  }
 
   Future<void> close() async => await _recognizer?.close();
 }

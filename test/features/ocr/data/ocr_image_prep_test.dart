@@ -1,0 +1,106 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
+import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
+import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
+import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
+
+void main() {
+  late Directory dir;
+
+  setUp(() => dir = Directory.systemTemp.createTempSync('ocr-prep'));
+  tearDown(() => dir.deleteSync(recursive: true));
+
+  String writePhoto(int width, int height) {
+    final picture = img.Image(width: width, height: height)
+      ..clear(img.ColorRgb8(255, 255, 255));
+    final path = '${dir.path}/photo.jpg';
+    File(path).writeAsBytesSync(img.encodeJpg(picture));
+    return path;
+  }
+
+  test('a tall frame is turned so the digits run across', () async {
+    final photo = writePhoto(1200, 1600);
+    // A view the photo's shape (3:4) with a tall frame in it.
+    const frame = ViewFrame(
+      viewWidth: 300,
+      viewHeight: 400,
+      left: 120,
+      top: 50,
+      width: 60,
+      height: 300,
+    );
+    final images = await prepareForOcr(
+      photo,
+      outDir: '${dir.path}/out',
+      frame: frame,
+    );
+    expect(images, hasLength(4));
+    for (final image in images) {
+      expect(image.width, greaterThan(image.height));
+      expect(File(image.path).existsSync(), isTrue);
+    }
+    // Upright and upside down, each in color and enhanced.
+    expect(images.map((i) => i.path.split('/').last), [
+      'color-0.jpg',
+      'enhanced-0.jpg',
+      'color-180.jpg',
+      'enhanced-180.jpg',
+    ]);
+    expect(images[1].colorPath, images[0].path);
+  });
+
+  test('a photo without a frame is read in all four turns', () async {
+    final photo = writePhoto(800, 600);
+    final images = await prepareForOcr(photo, outDir: '${dir.path}/out');
+    expect(images, hasLength(8));
+    expect(images[2].width, 600);
+    expect(images[2].height, 800);
+  });
+
+  test('redness tells red digits from black ones', () {
+    final picture = img.Image(width: 300, height: 100)
+      ..clear(img.ColorRgb8(245, 245, 240));
+    // A black stroke, a red stroke, and a white digit on a red drum.
+    img.fillRect(
+      picture,
+      x1: 40,
+      y1: 20,
+      x2: 55,
+      y2: 80,
+      color: img.ColorRgb8(30, 30, 30),
+    );
+    img.fillRect(
+      picture,
+      x1: 140,
+      y1: 20,
+      x2: 155,
+      y2: 80,
+      color: img.ColorRgb8(210, 40, 40),
+    );
+    img.fillRect(
+      picture,
+      x1: 200,
+      y1: 0,
+      x2: 299,
+      y2: 99,
+      color: img.ColorRgb8(200, 30, 35),
+    );
+    img.fillRect(
+      picture,
+      x1: 240,
+      y1: 20,
+      x2: 255,
+      y2: 80,
+      color: img.ColorRgb8(250, 250, 250),
+    );
+
+    final black = rednessOf(picture, const OcrBox(20, 10, 60, 80));
+    final red = rednessOf(picture, const OcrBox(120, 10, 60, 80));
+    final onRed = rednessOf(picture, const OcrBox(220, 10, 60, 80));
+    expect(black, lessThan(0.05));
+    expect(red, greaterThan(0.2));
+    expect(onRed, greaterThan(0.5));
+  });
+}

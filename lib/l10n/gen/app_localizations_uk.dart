@@ -1089,7 +1089,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get backupFailed => 'Щось пішло не так. Спробуйте ще раз.';
 
   @override
-  String get scanHint => 'Наведіть рамку на цифри лічильника';
+  String get scanHint =>
+      'Наведіть рамку на цифри. Її можна перетягнути, розтягнути за кут або повернути під лічильник.';
 
   @override
   String get scanCameraFailed =>
@@ -1116,4 +1117,11 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get scanRecognized => 'Розпізнано:';
+
+  @override
+  String get scanRotate => 'Повернути рамку';
+
+  @override
+  String get scanTypeFraction =>
+      'Червоні цифри не розпізнались. Допишіть цифри після крапки.';
 }
