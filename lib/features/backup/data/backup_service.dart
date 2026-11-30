@@ -90,6 +90,12 @@ class BackupService {
     return zipPath;
   }
 
+  /// A path named [name] in the scratch folder, for files to share.
+  Future<String> scratchFile(String name) async {
+    final dir = await (await _work()).create(recursive: true);
+    return p.join(dir.path, name);
+  }
+
   /// Reads the manifest of the backup at [zipPath], checking that it can
   /// be restored. Throws [BackupException] otherwise.
   Future<BackupManifest> inspect(String zipPath) async {

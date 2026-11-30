@@ -189,9 +189,21 @@ class _MissingReadings extends ConsumerWidget {
             contentPadding: EdgeInsets.zero,
             leading: UtilityIcon(meter.type),
             title: Text(l10n.meterTypeName(meter.type)),
-            trailing: FilledButton.tonal(
-              onPressed: () => context.push(AppRoutes.readingNew(meter.id)),
-              child: Text(l10n.statementEnterReading),
+            trailing: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                IconButton(
+                  key: Key('month.scan.${meter.id}'),
+                  tooltip: l10n.scanMeter,
+                  onPressed: () =>
+                      context.push(AppRoutes.readingNew(meter.id, scan: true)),
+                  icon: const Icon(Symbols.document_scanner_rounded),
+                ),
+                FilledButton.tonal(
+                  onPressed: () => context.push(AppRoutes.readingNew(meter.id)),
+                  child: Text(l10n.statementEnterReading),
+                ),
+              ],
             ),
           ),
       ],

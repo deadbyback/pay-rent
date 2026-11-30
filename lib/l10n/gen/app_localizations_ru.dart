@@ -1123,4 +1123,54 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get scanTypeFraction =>
       'Красные цифры не распознались. Допишите цифры после точки.';
+
+  @override
+  String get welcomeTagline =>
+      'Показания счётчиков, счета и аренда в одном месте. Сфотографируйте счётчик — и месяц посчитается сам.';
+
+  @override
+  String get samplesConsentTitle => 'Помочь улучшить распознавание?';
+
+  @override
+  String get samplesConsentBody =>
+      'Pay Rent может хранить на этом телефоне фото цифр с каждого сканирования вместе с сохранённым значением. Ничего не отправляется само: образцы можно отправить или удалить в разделе «Резервная копия».';
+
+  @override
+  String get samplesConsentDecline => 'Нет, спасибо';
+
+  @override
+  String get samplesConsentAccept => 'Сохранять';
+
+  @override
+  String get samplesTitle => 'Образцы для распознавания';
+
+  @override
+  String get samplesBody =>
+      'Фото цифр счётчиков со значениями, которые вы подтвердили. Они остаются на телефоне, пока вы не отправите их, чтобы помочь улучшить распознавание.';
+
+  @override
+  String get samplesKeep => 'Сохранять отсканированные цифры';
+
+  @override
+  String samplesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count образца',
+      many: '$count образцов',
+      few: '$count образца',
+      one: '$count образец',
+      zero: 'Образцов пока нет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get samplesShare => 'Отправить образцы';
+
+  @override
+  String get samplesDelete => 'Удалить образцы';
+
+  @override
+  String get samplesDeleted => 'Образцы удалены';
 }

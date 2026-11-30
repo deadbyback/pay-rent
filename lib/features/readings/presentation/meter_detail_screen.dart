@@ -67,13 +67,22 @@ class MeterDetailScreen extends ConsumerWidget {
           children: [
             _CurrentReadingCard(meter: m, history: history),
             const SizedBox(height: 16),
-            if (!m.isReplaced)
+            if (!m.isReplaced) ...[
               FilledButton.icon(
+                key: const Key('meterDetail.scan'),
+                onPressed: () =>
+                    context.push(AppRoutes.readingNew(m.id, scan: true)),
+                icon: const Icon(Symbols.document_scanner_rounded),
+                label: Text(l10n.scanMeter),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
                 key: const Key('meterDetail.addReading'),
                 onPressed: () => context.push(AppRoutes.readingNew(m.id)),
-                icon: const Icon(Symbols.add_rounded),
+                icon: const Icon(Symbols.edit_rounded),
                 label: Text(l10n.readingAdd),
               ),
+            ],
             if (history.length >= 2) ...[
               const SizedBox(height: 24),
               _SectionTitle(l10n.meterUsageTitle),

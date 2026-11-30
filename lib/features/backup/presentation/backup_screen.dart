@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_symbols_icons/symbols.dart';
@@ -6,6 +8,7 @@ import 'package:pay_rent/features/backup/data/backup_file_picker.dart';
 import 'package:pay_rent/features/backup/data/backup_service.dart';
 import 'package:pay_rent/features/backup/domain/backup_manifest.dart';
 import 'package:pay_rent/features/export/data/share_service.dart';
+import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Create a backup and share it, or restore one (FR-29).
@@ -18,6 +21,13 @@ class BackupScreen extends ConsumerStatefulWidget {
 
 class _BackupScreenState extends ConsumerState<BackupScreen> {
   var _busy = false;
+  int? _sampleCount;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_countSamples());
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,9 +64,81 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             icon: const Icon(Symbols.unarchive_rounded),
             label: Text(l10n.backupRestore),
           ),
+          const Divider(height: 48),
+          Text(l10n.samplesTitle, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(l10n.samplesBody, style: muted),
+          SwitchListTile(
+            key: const Key('samples.keep'),
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.samplesKeep),
+            value: _samples.consent == SampleConsent.granted,
+            onChanged: _busy
+                ? null
+                : (on) async {
+                    await _samples.setConsent(granted: on);
+                    setState(() {});
+                  },
+          ),
+          Text(
+            l10n.samplesCount(_sampleCount ?? 0),
+            key: const Key('samples.count'),
+            style: muted,
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              OutlinedButton.icon(
+                key: const Key('samples.share'),
+                onPressed: _busy || (_sampleCount ?? 0) == 0
+                    ? null
+                    : _shareSamples,
+                icon: const Icon(Symbols.share_rounded),
+                label: Text(l10n.samplesShare),
+              ),
+              TextButton.icon(
+                key: const Key('samples.delete'),
+                onPressed: _busy || (_sampleCount ?? 0) == 0
+                    ? null
+                    : _deleteSamples,
+                icon: const Icon(Symbols.delete_rounded),
+                label: Text(l10n.samplesDelete),
+              ),
+            ],
+          ),
         ],
       ),
     );
+  }
+
+  RecognitionSamples get _samples => ref.read(recognitionSamplesProvider);
+
+  Future<void> _countSamples() async {
+    final count = await _samples.count();
+    if (mounted) setState(() => _sampleCount = count);
+  }
+
+  Future<void> _shareSamples() => _run<bool>(() async {
+    final path = await ref
+        .read(backupServiceProvider)
+        .scratchFile('pay-rent-samples.zip');
+    await _samples.export(path);
+    await ref
+        .read(shareServiceProvider)
+        .shareFile(path, mimeType: 'application/zip', subject: 'Pay Rent');
+    return true;
+  });
+
+  Future<void> _deleteSamples() async {
+    final l10n = context.l10n;
+    final done = await _run<bool>(() async {
+      await _samples.clear();
+      return true;
+    });
+    await _countSamples();
+    if (done ?? false) _show(l10n.samplesDeleted);
   }
 
   Future<void> _create() => _run<bool>(() async {

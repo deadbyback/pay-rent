@@ -141,6 +141,33 @@ double rednessOf(img.Image picture, OcrBox box) {
   return all == 0 ? 0 : red / all;
 }
 
+/// Writes the part of [photoPath] inside the camera [frame] (with a
+/// margin, turned so the digits run across, at most 1200 px wide) to
+/// [outPath]: a sample of meter digits for training a recognizer.
+Future<void> cropToFrame(String photoPath, ViewFrame frame, String outPath) =>
+    Isolate.run(() {
+      final decoded = img.decodeImage(File(photoPath).readAsBytesSync());
+      if (decoded == null) throw const FormatException('Not a picture');
+      var picture = img.bakeOrientation(decoded);
+      final area = frame
+          .onPicture(picture.width.toDouble(), picture.height.toDouble())
+          .inflate(0.08);
+      picture = img.copyCrop(
+        picture,
+        x: (area.left * picture.width).round(),
+        y: (area.top * picture.height).round(),
+        width: (area.width * picture.width).round().clamp(1, picture.width),
+        height: (area.height * picture.height).round().clamp(1, picture.height),
+      );
+      if (picture.height > picture.width) {
+        picture = img.copyRotate(picture, angle: 90);
+      }
+      if (picture.width > 1200) picture = img.copyResize(picture, width: 1200);
+      File(outPath)
+        ..parent.createSync(recursive: true)
+        ..writeAsBytesSync(img.encodeJpg(picture, quality: 90));
+    });
+
 /// Longest side of a stored meter photo: enough to read every digit, small
 /// enough for backups and PDF exports.
 const storedPhotoSize = 2048;

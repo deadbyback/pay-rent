@@ -1124,4 +1124,54 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get scanTypeFraction =>
       'Червоні цифри не розпізнались. Допишіть цифри після крапки.';
+
+  @override
+  String get welcomeTagline =>
+      'Показання лічильників, рахунки й оренда в одному місці. Сфотографуйте лічильник — і місяць порахується сам.';
+
+  @override
+  String get samplesConsentTitle => 'Допомогти покращити розпізнавання?';
+
+  @override
+  String get samplesConsentBody =>
+      'Pay Rent може зберігати на цьому телефоні фото цифр із кожного сканування разом зі збереженим значенням. Нічого не надсилається само: зразки можна надіслати або видалити в розділі «Резервна копія».';
+
+  @override
+  String get samplesConsentDecline => 'Ні, дякую';
+
+  @override
+  String get samplesConsentAccept => 'Зберігати';
+
+  @override
+  String get samplesTitle => 'Зразки для розпізнавання';
+
+  @override
+  String get samplesBody =>
+      'Фото цифр лічильників зі значеннями, які ви підтвердили. Вони лишаються на телефоні, доки ви не надішлете їх, щоб допомогти покращити розпізнавання.';
+
+  @override
+  String get samplesKeep => 'Зберігати відскановані цифри';
+
+  @override
+  String samplesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count зразка',
+      many: '$count зразків',
+      few: '$count зразки',
+      one: '$count зразок',
+      zero: 'Зразків поки немає',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get samplesShare => 'Надіслати зразки';
+
+  @override
+  String get samplesDelete => 'Видалити зразки';
+
+  @override
+  String get samplesDeleted => 'Зразки видалено';
 }
