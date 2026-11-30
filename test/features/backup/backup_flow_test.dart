@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:archive/archive_io.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
@@ -7,6 +8,7 @@ import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/features/backup/data/backup_file_picker.dart';
 import 'package:pay_rent/features/backup/data/backup_service.dart';
 import 'package:pay_rent/features/export/data/share_service.dart';
+import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 
@@ -29,6 +31,7 @@ void main() {
   late FakeShareService share;
   late _FakePicker picker;
   late DriftPropertyRepository properties;
+  late RecognitionSamples samples;
 
   setUp(() async {
     db = createTestDatabase();
@@ -40,6 +43,11 @@ void main() {
       work: () async => Directory(p.join(root.path, 'work')),
     );
     share = FakeShareService();
+    samples = RecognitionSamples(
+      await createTestPreferences(),
+      () async => Directory(p.join(root.path, 'recognition')),
+      FakeClock(testNow),
+    );
     picker = _FakePicker();
     properties = DriftPropertyRepository(
       db,
@@ -74,6 +82,7 @@ void main() {
       database: db,
       overrides: [
         backupServiceProvider.overrideWithValue(backups),
+        recognitionSamplesProvider.overrideWithValue(samples),
         shareServiceProvider.overrideWithValue(share),
         backupFilePickerProvider.overrideWithValue(picker),
       ],
@@ -127,6 +136,7 @@ void main() {
       database: db,
       overrides: [
         backupServiceProvider.overrideWithValue(backups),
+        recognitionSamplesProvider.overrideWithValue(samples),
         backupFilePickerProvider.overrideWithValue(picker),
       ],
     );
@@ -137,5 +147,62 @@ void main() {
     await tester.pump();
     await settleIo(tester, () => find.byType(SnackBar).evaluate().isNotEmpty);
     expect(find.text('This file isn’t a Pay Rent backup.'), findsOneWidget);
+  });
+
+  testWidgets('recognition samples can be kept, shared and deleted', (
+    tester,
+  ) async {
+    for (final id in ['1', '2']) {
+      Directory(p.join(root.path, 'recognition', id))
+          .createSync(recursive: true);
+      File(p.join(root.path, 'recognition', id, 'sample.json'))
+          .writeAsStringSync('{}');
+    }
+    await tester.pumpApp(
+      database: db,
+      overrides: [
+        backupServiceProvider.overrideWithValue(backups),
+        recognitionSamplesProvider.overrideWithValue(samples),
+        shareServiceProvider.overrideWithValue(share),
+      ],
+    );
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.tapKey('settings.backup');
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('samples.delete')),
+      100,
+    );
+    await settleIo(tester, () => find.text('2 samples').evaluate().isNotEmpty);
+    expect(find.text('2 samples'), findsOneWidget);
+
+    await tester.tap(find.byKey(const Key('samples.keep')));
+    await tester.pumpAndSettle();
+    expect(samples.consent, SampleConsent.granted);
+
+    await tester.tap(find.byKey(const Key('samples.share')));
+    await tester.pump();
+    await settleIo(tester, () => share.shared.isNotEmpty);
+    final zip = share.shared.single.path;
+    expect(zip, endsWith('pay-rent-samples.zip'));
+    final names = await tester.runAsync(() async {
+      final input = InputFileStream(zip);
+      try {
+        return [for (final f in ZipDecoder().decodeStream(input).files) f.name]
+          ..sort();
+      } finally {
+        await input.close();
+      }
+    });
+    expect(names, ['1/sample.json', '2/sample.json']);
+
+    await tester.tap(find.byKey(const Key('samples.delete')));
+    await tester.pump();
+    await settleIo(
+      tester,
+      () => find.text('No samples yet').evaluate().isNotEmpty,
+    );
+    expect(find.text('Samples deleted'), findsOneWidget);
+    expect(Directory(p.join(root.path, 'recognition')).existsSync(), isFalse);
   });
 }

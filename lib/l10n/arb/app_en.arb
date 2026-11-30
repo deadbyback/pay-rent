@@ -506,5 +506,18 @@
   "updateInstall": "Update",
   "updateOpenFailed": "Couldn't open the download link",
   "updateChecks": "Check for updates",
-  "updateChecksSubtitle": "Once a day, on the app's GitHub page"
+  "updateChecksSubtitle": "Once a day, on the app's GitHub page",
+  "welcomeTagline": "Meter readings, bills and rent in one place. Snap the meter, and the month adds itself up.",
+  "samplesConsentTitle": "Help improve recognition?",
+  "samplesConsentBody": "Pay Rent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.",
+  "samplesConsentDecline": "No, thanks",
+  "samplesConsentAccept": "Keep",
+  "samplesTitle": "Recognition samples",
+  "samplesBody": "Photos of meter digits with the values you confirmed. They stay on this phone until you share them to help improve recognition.",
+  "samplesKeep": "Keep scanned digits",
+  "samplesCount": "{count, plural, =0{No samples yet} one{{count} sample} other{{count} samples}}",
+  "@samplesCount": {"placeholders": {"count": {"type": "int"}}},
+  "samplesShare": "Share samples",
+  "samplesDelete": "Delete samples",
+  "samplesDeleted": "Samples deleted"
 }

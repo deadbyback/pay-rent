@@ -11,6 +11,7 @@ import 'package:pay_rent/features/properties/presentation/properties_providers.d
 import 'package:pay_rent/features/reminders/data/notification_service.dart';
 import 'package:pay_rent/features/updates/domain/app_version.dart';
 import 'package:pay_rent/features/updates/presentation/update_providers.dart';
+import 'package:pay_rent/features/welcome/data/welcome_store.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -41,12 +42,16 @@ extension PumpApp on WidgetTester {
   /// the current property is fixed to [property].
   Future<ProviderContainer> pumpApp({
     Map<String, String> preferences = const {},
+    bool welcomed = true,
     Property? property,
     AppDatabase? database,
     List<Override> overrides = const [],
     NotificationService? notifications,
   }) async {
-    final prefs = await createTestPreferences(preferences);
+    final prefs = await createTestPreferences({
+      if (welcomed) WelcomeStore.key: '1',
+      ...preferences,
+    });
     await pumpWidget(
       ProviderScope(
         overrides: [

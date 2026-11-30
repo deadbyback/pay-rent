@@ -35,16 +35,49 @@ class BillsScreen extends ConsumerWidget {
           icon: Symbols.error_rounded,
           title: l10n.errorGeneric,
         ),
-        (_, AsyncData(value: final list)) => ListView.builder(
-          padding: const EdgeInsets.symmetric(vertical: 8),
-          itemCount: list.length + 1,
-          itemBuilder: (context, index) =>
-              index == 0 ? _Summary(list) : _BillTile(list[index - 1]),
-        ),
+        (_, AsyncData(value: final all)) => switch ([
+          for (final period in all)
+            (period, ref.watch(statementProvider(period.key)).value),
+        ]) {
+          final loaded when loaded.any((e) => e.$2 == null) =>
+            const SizedBox.shrink(),
+          // A draft with nothing on it (no tariffs yet) is not a bill.
+          final loaded
+              when loaded.every((e) => e.$2!.isDraft && e.$2!.lines.isEmpty) =>
+            EmptyState(
+              icon: Symbols.receipt_long_rounded,
+              title: l10n.statementNoCharges,
+              message: l10n.statementNoChargesBody,
+              action: FilledButton.icon(
+                key: const Key('bills.setUpTariffs'),
+                onPressed: () => context.push(AppRoutes.tariffs),
+                icon: const Icon(Symbols.add_rounded),
+                label: Text(l10n.tariffsTitle),
+              ),
+            ),
+          final loaded => _BillList([
+            for (final (period, s) in loaded)
+              if (!s!.isDraft || s.lines.isNotEmpty) period,
+          ]),
+        },
         _ => const SizedBox.shrink(),
       },
     );
   }
+}
+
+class _BillList extends StatelessWidget {
+  const new(this.list);
+
+  final List<BillingPeriod> list;
+
+  @override
+  Widget build(BuildContext context) => ListView.builder(
+    padding: const EdgeInsets.symmetric(vertical: 8),
+    itemCount: list.length + 1,
+    itemBuilder: (context, index) =>
+        index == 0 ? _Summary(list) : _BillTile(list[index - 1]),
+  );
 }
 
 /// Paid against billed over the closed months, and how many still need

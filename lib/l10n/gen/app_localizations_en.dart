@@ -1128,4 +1128,52 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateChecksSubtitle => 'Once a day, on the app\'s GitHub page';
+
+  @override
+  String get welcomeTagline =>
+      'Meter readings, bills and rent in one place. Snap the meter, and the month adds itself up.';
+
+  @override
+  String get samplesConsentTitle => 'Help improve recognition?';
+
+  @override
+  String get samplesConsentBody =>
+      'Pay Rent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.';
+
+  @override
+  String get samplesConsentDecline => 'No, thanks';
+
+  @override
+  String get samplesConsentAccept => 'Keep';
+
+  @override
+  String get samplesTitle => 'Recognition samples';
+
+  @override
+  String get samplesBody =>
+      'Photos of meter digits with the values you confirmed. They stay on this phone until you share them to help improve recognition.';
+
+  @override
+  String get samplesKeep => 'Keep scanned digits';
+
+  @override
+  String samplesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count samples',
+      one: '$count sample',
+      zero: 'No samples yet',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get samplesShare => 'Share samples';
+
+  @override
+  String get samplesDelete => 'Delete samples';
+
+  @override
+  String get samplesDeleted => 'Samples deleted';
 }

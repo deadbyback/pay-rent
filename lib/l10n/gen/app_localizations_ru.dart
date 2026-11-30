@@ -102,7 +102,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get propertyAreaTooPrecise => 'Не больше двух знаков после запятой';
 
   @override
-  String get propertyResidents => 'Жильцов';
+  String get propertyResidents => 'Число жильцов';
 
   @override
   String propertyResidentsInvalid(int min, int max) {
@@ -365,7 +365,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String readingAnomaly(int factor) {
-    return 'Это больше чем в $factor раза выше обычного расхода. Проверьте цифры перед сохранением.';
+    return 'Расход больше обычного более чем в $factor раза. Проверьте цифры перед сохранением.';
   }
 
   @override
@@ -557,7 +557,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get chargeSeasonHelper =>
-      'Выключите, чтобы начислять только в некоторые месяцы, как отопление.';
+      'Выключите, чтобы начислять только в некоторые месяцы, как, например, отопление.';
 
   @override
   String get chargeMonthsRequired => 'Выберите хотя бы один месяц';
@@ -1074,7 +1074,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupRestored => 'Данные восстановлены';
 
   @override
-  String get backupErrorNotABackup => 'Этот файл не резервная копия Pay Rent.';
+  String get backupErrorNotABackup =>
+      'Этот файл не является резервной копией Pay Rent.';
 
   @override
   String get backupErrorTooNew =>
@@ -1146,4 +1147,54 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get updateChecksSubtitle => 'Once a day, on the app\'s GitHub page';
+
+  @override
+  String get welcomeTagline =>
+      'Показания счётчиков, счета и аренда в одном месте. Сфотографируйте счётчик — и месяц посчитается сам.';
+
+  @override
+  String get samplesConsentTitle => 'Помочь улучшить распознавание?';
+
+  @override
+  String get samplesConsentBody =>
+      'Pay Rent может хранить на этом телефоне фото цифр с каждого сканирования вместе с сохранённым значением. Автоматически ничего не отправляется: образцы можно отправить или удалить в разделе «Резервная копия».';
+
+  @override
+  String get samplesConsentDecline => 'Нет, спасибо';
+
+  @override
+  String get samplesConsentAccept => 'Сохранять';
+
+  @override
+  String get samplesTitle => 'Образцы для распознавания';
+
+  @override
+  String get samplesBody =>
+      'Фото цифр счётчиков со значениями, которые вы подтвердили. Они остаются на телефоне, пока вы не отправите их, чтобы помочь улучшить распознавание.';
+
+  @override
+  String get samplesKeep => 'Сохранять отсканированные цифры';
+
+  @override
+  String samplesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count образца',
+      many: '$count образцов',
+      few: '$count образца',
+      one: '$count образец',
+      zero: 'Образцов пока нет',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get samplesShare => 'Отправить образцы';
+
+  @override
+  String get samplesDelete => 'Удалить образцы';
+
+  @override
+  String get samplesDeleted => 'Образцы удалены';
 }
