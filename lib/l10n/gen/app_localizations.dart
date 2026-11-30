@@ -1839,6 +1839,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Try again.'**
   String get backupFailed;
+
+  /// No description provided for @scanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Fit the meter digits into the frame'**
+  String get scanHint;
+
+  /// No description provided for @scanCameraFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t open the camera. Check the permission in system settings.'**
+  String get scanCameraFailed;
+
+  /// No description provided for @scanTorch.
+  ///
+  /// In en, this message translates to:
+  /// **'Flashlight'**
+  String get scanTorch;
+
+  /// No description provided for @scanMeter.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the meter'**
+  String get scanMeter;
+
+  /// No description provided for @scanMeterDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the day reading'**
+  String get scanMeterDay;
+
+  /// No description provided for @scanMeterNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the night reading'**
+  String get scanMeterNight;
+
+  /// No description provided for @scanRecognizing.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the digits…'**
+  String get scanRecognizing;
+
+  /// No description provided for @scanNothingFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t read the digits. Enter the reading by hand.'**
+  String get scanNothingFound;
+
+  /// Label before the recognized values chips
+  ///
+  /// In en, this message translates to:
+  /// **'Recognized:'**
+  String get scanRecognized;
 }
 
 class _AppLocalizationsDelegate

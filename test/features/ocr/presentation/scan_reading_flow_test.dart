@@ -1,0 +1,238 @@
+import 'package:decimal/decimal.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/core/db/app_database.dart';
+import 'package:pay_rent/features/meters/data/drift_meter_repository.dart';
+import 'package:pay_rent/features/meters/domain/meter.dart';
+import 'package:pay_rent/features/meters/domain/meter_type.dart';
+import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
+import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
+import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
+import 'package:pay_rent/features/ocr/presentation/scan_screen.dart';
+import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
+import 'package:pay_rent/features/properties/domain/property.dart';
+import 'package:pay_rent/features/readings/data/drift_photo_repository.dart';
+import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
+import 'package:pay_rent/features/readings/data/photo_picker.dart';
+import 'package:pay_rent/features/readings/domain/reading.dart';
+
+import '../../../helpers/fake_photos.dart';
+import '../../../helpers/fakes.dart';
+import '../../../helpers/interactions.dart';
+import '../../../helpers/pump_app.dart';
+import '../../../helpers/test_database.dart';
+
+const _frame = ViewFrame(
+  viewWidth: 400,
+  viewHeight: 800,
+  left: 28,
+  top: 270,
+  width: 344,
+  height: 115,
+);
+
+class _FakeCamera implements MeterCamera {
+  int shots = 0;
+
+  @override
+  Future<ScanCapture?> capture(BuildContext context) async {
+    shots++;
+    return const ScanCapture(
+      photoPath: '/tmp/meter-small.jpg',
+      originalPath: '/tmp/meter-full.jpg',
+      frame: _frame,
+    );
+  }
+}
+
+/// Answers with the words it was given, as if read from the photo.
+class _FakeRecognizer implements MeterTextRecognizer {
+  /// Each word is (text, left, top, width, height) on a 1000 × 300 crop.
+  List<(String, double, double, double, double)> words = [];
+  final paths = <String>[];
+  final frames = <ViewFrame?>[];
+
+  @override
+  Future<List<OcrResult>> read(String photoPath, {ViewFrame? frame}) async {
+    paths.add(photoPath);
+    frames.add(frame);
+    return [
+      OcrResult(
+        width: 1000,
+        height: 300,
+        lines: [
+          for (final (text, l, t, w, h) in words)
+            OcrLine(
+              text,
+              OcrBox(l, t, w, h),
+              elements: [OcrElement(text, OcrBox(l, t, w, h))],
+            ),
+        ],
+      ),
+    ];
+  }
+}
+
+void main() {
+  late AppDatabase db;
+  late DriftMeterRepository meters;
+  late DriftReadingRepository readings;
+  late Property property;
+  late FakePhotoPicker picker;
+  late _FakeCamera camera;
+  late _FakeRecognizer recognizer;
+
+  setUp(() async {
+    db = createTestDatabase();
+    final ids = SequentialIdGenerator();
+    final clock = FakeClock(testNow);
+    property = await DriftPropertyRepository(
+      db,
+      ids,
+      clock,
+    ).create(const PropertyDraft(name: 'Flat', role: PropertyRole.tenant));
+    meters = DriftMeterRepository(db, ids, clock);
+    readings = DriftReadingRepository(db, ids, clock);
+    picker = FakePhotoPicker();
+    camera = _FakeCamera();
+    recognizer = _FakeRecognizer();
+  });
+
+  tearDown(() => db.close());
+
+  Future<Meter> addMeter() => meters.create(
+    MeterDraft.defaultsFor(
+      propertyId: property.id,
+      type: MeterType.coldWater,
+      installedAt: DateTime.utc(2026, 8),
+      initialValue: Decimal.parse('100'),
+    ),
+  );
+
+  Future<void> openForm(WidgetTester tester, Meter meter) async {
+    await tester.pumpApp(
+      database: db,
+      overrides: [
+        photoPickerProvider.overrideWithValue(picker),
+        photoRepositoryProvider.overrideWithValue(FakePhotoRepository(db)),
+        meterCameraProvider.overrideWithValue(camera),
+        meterTextRecognizerProvider.overrideWithValue(recognizer),
+      ],
+    );
+    await tester.tapAndSettle(find.text('Meters'));
+    await tester.tapKey('meters.tile.${meter.id}');
+    await tester.tapKey('meterDetail.addReading');
+  }
+
+  String fieldText(WidgetTester tester, String key) => tester
+      .widget<TextField>(
+        find.descendant(
+          of: find.byKey(Key(key)),
+          matching: find.byType(TextField),
+        ),
+      )
+      .controller!
+      .text;
+
+  testWidgets('a scan fills the reading and saves it as scanned', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    recognizer.words = [
+      ('No 2019123456', 20, 10, 260, 20),
+      ('00104', 250, 110, 300, 80),
+      ('234', 570, 120, 150, 60),
+    ];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    expect(camera.shots, 1);
+    expect(recognizer.paths, ['/tmp/meter-full.jpg']);
+    expect(recognizer.frames.single, same(_frame));
+    expect(fieldText(tester, 'reading.value'), '104.234');
+    expect(find.byKey(const Key('reading.ocr.0')), findsOneWidget);
+    expect(find.byKey(const Key('reading.photo.attached')), findsOneWidget);
+
+    await tester.tapKey('reading.save');
+    final saved = (await readings.listByMeter(meter.id)).single;
+    expect(saved.value, Decimal.parse('104.234'));
+    expect(saved.source, ReadingSource.ocr);
+    expect(saved.photoId, isNotNull);
+    expect(find.textContaining('Scanned'), findsOneWidget);
+  });
+
+  testWidgets('a corrected scan is saved as corrected', (tester) async {
+    final meter = await addMeter();
+    recognizer.words = [
+      ('00104', 250, 110, 300, 80),
+      ('234', 570, 120, 150, 60),
+    ];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    await tester.enterKey('reading.value', '104,284');
+    await tester.tapKey('reading.save');
+
+    final saved = (await readings.listByMeter(meter.id)).single;
+    expect(saved.value, Decimal.parse('104.284'));
+    expect(saved.source, ReadingSource.ocrEdited);
+  });
+
+  testWidgets('says so when no digits are found and keeps the field empty', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    recognizer.words = [('WATER', 250, 110, 300, 80)];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    expect(find.byKey(const Key('reading.ocr.missed')), findsOneWidget);
+    expect(fieldText(tester, 'reading.value'), isEmpty);
+
+    await tester.enterKey('reading.value', '104');
+    await tester.tapKey('reading.save');
+    final saved = (await readings.listByMeter(meter.id)).single;
+    expect(saved.source, ReadingSource.manual);
+  });
+
+  testWidgets('a gallery photo is read only while the field is empty', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    recognizer.words = [('00104234', 250, 110, 450, 80)];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.photo.gallery');
+    expect(picker.lastSource, PhotoSource.gallery);
+    expect(recognizer.paths, ['/tmp/meter.jpg']);
+    expect(recognizer.frames.single, isNull);
+    expect(fieldText(tester, 'reading.value'), '104.234');
+
+    await tester.tapKey('reading.photo.remove');
+    await tester.tapKey('reading.photo.gallery');
+    expect(recognizer.paths, hasLength(1));
+  });
+
+  testWidgets('a chip swaps in another recognized value', (tester) async {
+    final meter = await addMeter();
+    // Two equally plausible numbers of the same size.
+    recognizer.words = [
+      ('00104234', 250, 60, 450, 70),
+      ('00105111', 250, 170, 450, 70),
+    ];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    expect(find.byKey(const Key('reading.ocr.1')), findsOneWidget);
+    final first = fieldText(tester, 'reading.value');
+    await tester.tapKey('reading.ocr.1');
+    final second = fieldText(tester, 'reading.value');
+    expect(second, isNot(first));
+    expect(['104.234', '105.111'], contains(second));
+
+    await tester.tapKey('reading.save');
+    final saved = (await readings.listByMeter(meter.id)).single;
+    expect(saved.value.toString(), second);
+    expect(saved.source, ReadingSource.ocr);
+  });
+}

@@ -1086,4 +1086,33 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupFailed => 'Что-то пошло не так. Попробуйте ещё раз.';
+
+  @override
+  String get scanHint => 'Наведите рамку на цифры счётчика';
+
+  @override
+  String get scanCameraFailed =>
+      'Не удалось открыть камеру. Проверьте разрешение в настройках системы.';
+
+  @override
+  String get scanTorch => 'Фонарик';
+
+  @override
+  String get scanMeter => 'Сфотографировать счётчик';
+
+  @override
+  String get scanMeterDay => 'Сфотографировать дневное показание';
+
+  @override
+  String get scanMeterNight => 'Сфотографировать ночное показание';
+
+  @override
+  String get scanRecognizing => 'Распознаю цифры…';
+
+  @override
+  String get scanNothingFound =>
+      'Не удалось распознать цифры. Введите показание вручную.';
+
+  @override
+  String get scanRecognized => 'Распознано:';
 }

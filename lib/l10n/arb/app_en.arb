@@ -482,5 +482,15 @@
   "backupErrorNotABackup": "This file isn’t a Pay Rent backup.",
   "backupErrorTooNew": "This backup was made by a newer version of Pay Rent. Update the app first.",
   "backupErrorDamaged": "The backup is damaged and can’t be restored. Your data was not changed.",
-  "backupFailed": "Something went wrong. Try again."
+  "backupFailed": "Something went wrong. Try again.",
+  "scanHint": "Fit the meter digits into the frame",
+  "scanCameraFailed": "Can’t open the camera. Check the permission in system settings.",
+  "scanTorch": "Flashlight",
+  "scanMeter": "Scan the meter",
+  "scanMeterDay": "Scan the day reading",
+  "scanMeterNight": "Scan the night reading",
+  "scanRecognizing": "Reading the digits…",
+  "scanNothingFound": "Couldn’t read the digits. Enter the reading by hand.",
+  "scanRecognized": "Recognized:",
+  "@scanRecognized": {"description": "Label before the recognized values chips"}
 }

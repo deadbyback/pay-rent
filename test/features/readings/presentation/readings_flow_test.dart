@@ -11,62 +11,13 @@ import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/readings/data/drift_photo_repository.dart';
 import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
 import 'package:pay_rent/features/readings/data/photo_picker.dart';
-import 'package:pay_rent/features/readings/domain/photo.dart';
-import 'package:pay_rent/features/readings/domain/photo_repository.dart';
 import 'package:pay_rent/features/readings/domain/reading.dart';
 
+import '../../../helpers/fake_photos.dart';
 import '../../../helpers/fakes.dart';
 import '../../../helpers/interactions.dart';
 import '../../../helpers/pump_app.dart';
 import '../../../helpers/test_database.dart';
-
-class _FakePicker implements PhotoPicker {
-  PhotoSource? lastSource;
-
-  @override
-  Future<String?> pick(PhotoSource source) async {
-    lastSource = source;
-    return '/tmp/meter.jpg';
-  }
-}
-
-/// Records photos without touching files, which widget tests cannot wait
-/// for.
-class _FakePhotos implements PhotoRepository {
-  new(this._db);
-
-  final AppDatabase _db;
-  var _next = 1;
-
-  @override
-  Future<Photo> import(String sourcePath, {required DateTime takenAt}) async {
-    final photo = Photo(
-      id: 'photo-${_next++}',
-      path: sourcePath,
-      sha256: 'abc',
-      takenAt: takenAt,
-    );
-    await _db
-        .into(_db.photos)
-        .insert(
-          PhotosCompanion.insert(
-            id: photo.id,
-            path: photo.path,
-            sha256: photo.sha256,
-            takenAt: takenAt,
-            createdAt: takenAt,
-            updatedAt: takenAt,
-          ),
-        );
-    return photo;
-  }
-
-  @override
-  Future<Photo?> findById(String id) async => null;
-
-  @override
-  Future<String> absolutePath(Photo photo) async => photo.path;
-}
 
 void main() {
   late AppDatabase db;
@@ -74,7 +25,7 @@ void main() {
   late DriftMeterRepository meters;
   late DriftReadingRepository readings;
   late Property property;
-  late _FakePicker picker;
+  late FakePhotoPicker picker;
 
   setUp(() async {
     db = createTestDatabase();
@@ -87,7 +38,7 @@ void main() {
     ).create(const PropertyDraft(name: 'Flat', role: PropertyRole.tenant));
     meters = DriftMeterRepository(db, ids, clock);
     readings = DriftReadingRepository(db, ids, clock);
-    picker = _FakePicker();
+    picker = FakePhotoPicker();
   });
 
   tearDown(() => db.close());
@@ -123,7 +74,7 @@ void main() {
       database: db,
       overrides: [
         photoPickerProvider.overrideWithValue(picker),
-        photoRepositoryProvider.overrideWithValue(_FakePhotos(db)),
+        photoRepositoryProvider.overrideWithValue(FakePhotoRepository(db)),
       ],
     );
     await tester.tapAndSettle(find.text('Meters'));

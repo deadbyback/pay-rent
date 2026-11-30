@@ -17,6 +17,11 @@ import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/meter_drum.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
+import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
+import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
+import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
+import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
+import 'package:pay_rent/features/ocr/presentation/scan_screen.dart';
 import 'package:pay_rent/features/readings/data/drift_photo_repository.dart';
 import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
 import 'package:pay_rent/features/readings/data/photo_picker.dart';
@@ -90,6 +95,22 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
   /// A picked picture not saved yet.
   String? _pendingPhoto;
 
+  /// Recognized values offered for each zone (FR-12).
+  var _candidates = const <ReadingCandidate>[];
+  var _nightCandidates = const <ReadingCandidate>[];
+
+  /// The text a recognized value put in each field; editing it afterwards
+  /// makes the reading "recognized, then corrected" (FR-13).
+  String? _ocrText;
+  String? _ocrNightText;
+
+  /// Which zone is being recognized; `null` when idle.
+  bool? _recognizingNight;
+
+  /// A recognition ran for the zone and found nothing usable.
+  var _ocrMissed = false;
+  var _ocrNightMissed = false;
+
   /// Errors show only after the first save attempt.
   var _submitted = false;
   var _saving = false;
@@ -120,7 +141,103 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
 
   Future<void> _pickPhoto(PhotoSource source) async {
     final path = await ref.read(photoPickerProvider).pick(source);
-    if (path != null && mounted) setState(() => _pendingPhoto = path);
+    if (path == null || !mounted) return;
+    setState(() => _pendingPhoto = path);
+    // A photo of an empty reading: try to read the digits from it.
+    if (_value.text.trim().isEmpty) await _recognize(path, night: false);
+  }
+
+  Future<void> _scan({required bool night}) async {
+    final capture = await ref.read(meterCameraProvider).capture(context);
+    if (capture == null || !mounted) return;
+    setState(() => _pendingPhoto = capture.photoPath);
+    await _recognize(capture.originalPath, night: night, frame: capture.frame);
+  }
+
+  /// Consumption expected since the previous reading, from the meter's
+  /// recent average.
+  Decimal? _expectedUsage(ReadingCheck check, {required bool night}) {
+    final history = usageHistory(widget.meter, _others).reversed.take(6);
+    final rates = [
+      for (final h in history)
+        if (night ? h.usageNight : h.usage case final u?) u.toDouble() / h.days,
+    ];
+    if (rates.isEmpty) return null;
+    final average = rates.reduce((a, b) => a + b) / rates.length;
+    final days = _takenAt.difference(check.previous.takenAt).inDays;
+    return Decimal.parse((average * (days < 1 ? 1 : days)).toStringAsFixed(3));
+  }
+
+  Future<void> _recognize(
+    String path, {
+    required bool night,
+    ViewFrame? frame,
+  }) async {
+    setState(() => _recognizingNight = night);
+    List<OcrResult> results;
+    try {
+      results = await ref
+          .read(meterTextRecognizerProvider)
+          .read(path, frame: frame);
+    } on Object {
+      results = const [];
+    }
+    if (!mounted) return;
+    final check = _check;
+    final candidates = pickReadingCandidates(
+      results,
+      ReadingExpectation(
+        digits: widget.meter.digits,
+        fractionDigits: widget.meter.fractionDigits,
+        previous: night ? check.previous.valueNight : check.previous.value,
+        expectedUsage: _expectedUsage(check, night: night),
+      ),
+      limit: 3,
+    );
+    setState(() {
+      _recognizingNight = null;
+      final best = candidates.firstOrNull;
+      final confident = best != null && best.isConfident;
+      if (night) {
+        _nightCandidates = candidates;
+        _ocrNightMissed = candidates.isEmpty;
+        if (confident) _useCandidate(best, night: true);
+      } else {
+        _candidates = candidates;
+        _ocrMissed = candidates.isEmpty;
+        if (confident) _useCandidate(best, night: false);
+      }
+    });
+  }
+
+  void _useCandidate(ReadingCandidate candidate, {required bool night}) {
+    final text = candidate.value.toString();
+    if (night) {
+      _night.text = text;
+      _ocrNightText = text;
+    } else {
+      _value.text = text;
+      _ocrText = text;
+    }
+  }
+
+  /// Where the value came from: recognized as is, recognized and then
+  /// corrected, or typed (FR-13).
+  ReadingSource _source({required bool needsNight}) {
+    if (_ocrText != null || (_ocrNightText != null && needsNight)) {
+      final dayKept = _ocrText == null || _value.text == _ocrText;
+      final nightKept =
+          _ocrNightText == null || !needsNight || _night.text == _ocrNightText;
+      return dayKept && nightKept ? ReadingSource.ocr : ReadingSource.ocrEdited;
+    }
+    final original = widget.reading;
+    if (original == null) return ReadingSource.manual;
+    final changed =
+        parseDecimalInput(_value.text) != original.value ||
+        (needsNight && parseDecimalInput(_night.text) != original.valueNight);
+    return original.source == ReadingSource.ocr && changed
+        ? ReadingSource.ocrEdited
+        : original.source;
   }
 
   void _removePhoto() => setState(() {
@@ -138,6 +255,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     final night = check.needsNight ? parseDecimalInput(_night.text) : null;
     final noteText = _note.text.trim();
     final note = noteText.isEmpty ? null : noteText;
+    final source = _source(needsNight: check.needsNight);
     final readings = ref.read(readingRepositoryProvider);
     try {
       await ref.read(transactionRunnerProvider).run(() async {
@@ -156,6 +274,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
               valueNight: night,
               photoId: photoId,
               note: note,
+              source: source,
             ),
           );
         } else {
@@ -167,6 +286,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
               valueNight: night,
               photoId: photoId,
               note: note,
+              source: source,
             ),
           );
         }
@@ -305,7 +425,16 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
             const SizedBox(height: 12),
             _AnomalyBanner(text: l10n.readingAnomaly(anomalyFactor)),
           ],
-          const SizedBox(height: 24),
+          const SizedBox(height: 16),
+          FilledButton.tonalIcon(
+            key: const Key('reading.scan'),
+            onPressed: _recognizingNight != null
+                ? null
+                : () => _scan(night: false),
+            icon: const Icon(Symbols.document_scanner_rounded),
+            label: Text(check.needsNight ? l10n.scanMeterDay : l10n.scanMeter),
+          ),
+          const SizedBox(height: 16),
           TextFormField(
             key: const Key('reading.value'),
             controller: _value,
@@ -322,6 +451,14 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
             ),
             onChanged: (_) => setState(() {}),
           ),
+          _Recognized(
+            keyPrefix: 'reading.ocr',
+            busy: _recognizingNight == false,
+            missed: _ocrMissed,
+            candidates: _candidates,
+            selected: _value.text,
+            onPick: (c) => setState(() => _useCandidate(c, night: false)),
+          ),
           if (check.needsNight) ...[
             const SizedBox(height: 16),
             TextFormField(
@@ -336,8 +473,24 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
                 suffixText: unit,
                 errorText: valueError(check.nightError, night: true),
                 errorMaxLines: 2,
+                suffixIcon: IconButton(
+                  key: const Key('reading.scan.night'),
+                  tooltip: l10n.scanMeterNight,
+                  onPressed: _recognizingNight != null
+                      ? null
+                      : () => _scan(night: true),
+                  icon: const Icon(Symbols.document_scanner_rounded),
+                ),
               ),
               onChanged: (_) => setState(() {}),
+            ),
+            _Recognized(
+              keyPrefix: 'reading.ocr.night',
+              busy: _recognizingNight ?? false,
+              missed: _ocrNightMissed,
+              candidates: _nightCandidates,
+              selected: _night.text,
+              onPick: (c) => setState(() => _useCandidate(c, night: true)),
             ),
           ],
           const SizedBox(height: 16),
@@ -373,6 +526,82 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
               counterText: '',
             ),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Progress while recognizing, then the values found to choose from.
+class _Recognized extends StatelessWidget {
+  const new({
+    required this.keyPrefix,
+    required this.busy,
+    required this.missed,
+    required this.candidates,
+    required this.selected,
+    required this.onPick,
+  });
+
+  final String keyPrefix;
+  final bool busy;
+  final bool missed;
+  final List<ReadingCandidate> candidates;
+
+  /// The field's text: its chip shows as chosen.
+  final String selected;
+  final ValueChanged<ReadingCandidate> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    if (busy) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Row(
+          key: Key('$keyPrefix.busy'),
+          children: [
+            const SizedBox.square(
+              dimension: 16,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            const SizedBox(width: 8),
+            Text(l10n.scanRecognizing, style: muted),
+          ],
+        ),
+      );
+    }
+    if (missed) {
+      return Padding(
+        padding: const EdgeInsets.only(top: 8),
+        child: Text(
+          l10n.scanNothingFound,
+          key: Key('$keyPrefix.missed'),
+          style: muted,
+        ),
+      );
+    }
+    if (candidates.isEmpty) return const SizedBox.shrink();
+    final locale = l10n.localeName;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          Text(l10n.scanRecognized, style: muted),
+          for (final (i, c) in candidates.indexed)
+            ChoiceChip(
+              key: Key('$keyPrefix.$i'),
+              label: Text(formatDecimal(c.value, locale)),
+              selected: c.value.toString() == selected,
+              onSelected: (_) => onPick(c),
+            ),
         ],
       ),
     );
