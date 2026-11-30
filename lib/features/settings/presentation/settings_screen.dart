@@ -123,7 +123,7 @@ class SettingsScreen extends ConsumerWidget {
   }
 }
 
-extension on AppLanguage {
+extension AppLanguageNames on AppLanguage {
   /// Each language is shown in its own name, as is conventional.
   String get nativeName => switch (this) {
     AppLanguage.en => 'English',

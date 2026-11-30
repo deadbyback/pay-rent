@@ -1569,6 +1569,162 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{Everything is paid} one{{count} bill needs payment} other{{count} bills need payment}}'**
   String billsSummaryAttention(int count);
+
+  /// Export preview screen title and bill screen action.
+  ///
+  /// In en, this message translates to:
+  /// **'Send bill'**
+  String get exportTitle;
+
+  /// No description provided for @exportFormatPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF'**
+  String get exportFormatPdf;
+
+  /// Export format: a PNG picture for messengers.
+  ///
+  /// In en, this message translates to:
+  /// **'Image'**
+  String get exportFormatImage;
+
+  /// No description provided for @exportLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Document language'**
+  String get exportLanguage;
+
+  /// No description provided for @exportPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter photos'**
+  String get exportPhotos;
+
+  /// No description provided for @exportPhotosCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No photos this month} one{{count} photo} other{{count} photos}}'**
+  String exportPhotosCount(int count);
+
+  /// No description provided for @exportPdfHint.
+  ///
+  /// In en, this message translates to:
+  /// **'The PDF holds the same, with full-size photos on their own pages.'**
+  String get exportPdfHint;
+
+  /// No description provided for @exportImageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A compact picture for messengers, with photo thumbnails.'**
+  String get exportImageHint;
+
+  /// No description provided for @exportShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share'**
+  String get exportShare;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the file. Try again.'**
+  String get exportFailed;
+
+  /// Exported document subtitle under the month.
+  ///
+  /// In en, this message translates to:
+  /// **'Utility bill'**
+  String get docSubtitle;
+
+  /// No description provided for @docCharges.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges'**
+  String get docCharges;
+
+  /// No description provided for @docService.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get docService;
+
+  /// No description provided for @docCalculation.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculation'**
+  String get docCalculation;
+
+  /// No description provided for @docAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Amount'**
+  String get docAmount;
+
+  /// No description provided for @docReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter readings'**
+  String get docReadings;
+
+  /// No description provided for @docMeter.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter'**
+  String get docMeter;
+
+  /// Previous meter reading column.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get docPrevious;
+
+  /// Current meter reading column.
+  ///
+  /// In en, this message translates to:
+  /// **'Current'**
+  String get docCurrent;
+
+  /// No description provided for @docUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get docUsage;
+
+  /// Day tariff zone, after a value.
+  ///
+  /// In en, this message translates to:
+  /// **'day'**
+  String get docDay;
+
+  /// Night tariff zone, after a value.
+  ///
+  /// In en, this message translates to:
+  /// **'night'**
+  String get docNight;
+
+  /// No description provided for @docPhotoTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken {date}'**
+  String docPhotoTaken(String date);
+
+  /// No description provided for @docDraft.
+  ///
+  /// In en, this message translates to:
+  /// **'Preliminary: the month is not closed yet.'**
+  String get docDraft;
+
+  /// No description provided for @docMadeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Made with Pay Rent on {date}'**
+  String docMadeWith(String date);
+
+  /// No description provided for @docPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {pages}'**
+  String docPage(int page, int pages);
 }
 
 class _AppLocalizationsDelegate

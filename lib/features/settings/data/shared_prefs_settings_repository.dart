@@ -11,9 +11,14 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
 
   static const themeModeKey = 'settings.theme_mode';
   static const languageKey = 'settings.language';
+  static const exportLanguageKey = 'settings.export_language';
 
   /// Keys this repository owns; pass them to the preferences cache.
-  static const Set<String> keys = {themeModeKey, languageKey};
+  static const Set<String> keys = {
+    themeModeKey,
+    languageKey,
+    exportLanguageKey,
+  };
 
   final SharedPreferencesWithCache _prefs;
 
@@ -35,6 +40,14 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
   Future<void> setLanguage(AppLanguage? language) => language == null
       ? _prefs.remove(languageKey)
       : _prefs.setString(languageKey, language.code);
+
+  @override
+  AppLanguage? get exportLanguage =>
+      AppLanguage.fromCode(_prefs.getString(exportLanguageKey));
+
+  @override
+  Future<void> setExportLanguage(AppLanguage language) =>
+      _prefs.setString(exportLanguageKey, language.code);
 }
 
 @Riverpod(keepAlive: true)

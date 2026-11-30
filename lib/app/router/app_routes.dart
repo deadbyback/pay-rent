@@ -29,5 +29,8 @@ abstract final class AppRoutes {
   /// The bill of a month, by its `YYYY-MM` key.
   static String bill(String periodKey) => '/bills/$periodKey';
 
+  /// Export preview of a month's bill: PDF or image, then share.
+  static String billExport(String periodKey) => '/bills/$periodKey/export';
+
   static const reminders = '/reminders';
 }

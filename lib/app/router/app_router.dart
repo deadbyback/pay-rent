@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/shell/app_shell.dart';
+import 'package:pay_rent/features/export/presentation/export_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meter_form_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meters_screen.dart';
 import 'package:pay_rent/features/month/presentation/month_screen.dart';
@@ -105,6 +106,15 @@ GoRouter appRouter(Ref ref) {
                     parentNavigatorKey: rootKey,
                     builder: (context, state) =>
                         BillScreen(periodKey: state.pathParameters['period']!),
+                    routes: [
+                      GoRoute(
+                        path: 'export',
+                        parentNavigatorKey: rootKey,
+                        builder: (context, state) => ExportScreen(
+                          periodKey: state.pathParameters['period']!,
+                        ),
+                      ),
+                    ],
                   ),
                 ],
               ),
