@@ -10,7 +10,11 @@ enum ReminderType {
   readings(dbName: 'readings'),
 
   /// The month's bill is due (FR-27).
-  payment(dbName: 'payment');
+  payment(dbName: 'payment'),
+
+  /// A supplier takes readings now (FR-33). Days come from each meter's
+  /// supplier window, so [Reminder.dayOfMonth] is not used.
+  submission(dbName: 'submission');
 
   new({required this.dbName});
 
@@ -44,6 +48,7 @@ abstract class Reminder with _$Reminder {
     dayOfMonth: switch (type) {
       ReminderType.readings => 25,
       ReminderType.payment => 10,
+      ReminderType.submission => 1,
     },
     timeMinutes: 9 * 60,
     enabled: false,

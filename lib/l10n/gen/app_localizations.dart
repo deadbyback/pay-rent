@@ -1906,6 +1906,402 @@ abstract class AppLocalizations {
   /// **'The red digits didn’t read. Type the digits after the point.'**
   String get scanTypeFraction;
 
+  /// Notification title: a supplier's window for readings opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Send readings to {supplier}'**
+  String notifySubmitTitle(String supplier);
+
+  /// Notification title: several suppliers take readings now.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Send {count} reading to suppliers} other{Send {count} readings to suppliers}}'**
+  String notifySubmitManyTitle(int count);
+
+  /// Notification title on the last day of a supplier's window.
+  ///
+  /// In en, this message translates to:
+  /// **'Last day to send readings to {supplier}'**
+  String notifySubmitLastDayTitle(String supplier);
+
+  /// Notification title: last day for several meters.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{Last day to send {count} reading} other{Last day to send {count} readings}}'**
+  String notifySubmitLastDayManyTitle(int count);
+
+  /// Notification body: the window's last day, like Dec 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted until {date}. Tap to send.'**
+  String notifySubmitBody(String date);
+
+  /// Notification body on the last day of a window.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings sent later may be billed by average use.'**
+  String get notifySubmitLastDayBody;
+
+  /// A day of the month inside a window phrase.
+  ///
+  /// In en, this message translates to:
+  /// **'day {day}'**
+  String supplierDayOfMonth(int day);
+
+  /// A day counted from the month's end inside a window phrase.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{the last day} =2{the day before last} other{day {count} from the end}}'**
+  String supplierDayFromEnd(int count);
+
+  /// Submission window inside one month, like: from day 1 to day 5.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted from {from} to {to}'**
+  String supplierWindowSameMonth(String from, String to);
+
+  /// Submission window that runs into the next month.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted from {from} of the month to {to} of the next'**
+  String supplierWindowNextMonth(String from, String to);
+
+  /// A day in the window day picker, counted from the month's end.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Last day} =2{Day before last} other{Day {count} from the end}}'**
+  String supplierDayFromEndOption(int count);
+
+  /// Channel: the supplier's mobile app.
+  ///
+  /// In en, this message translates to:
+  /// **'App'**
+  String get channelApp;
+
+  /// Channel: a form on the supplier's site.
+  ///
+  /// In en, this message translates to:
+  /// **'Web form'**
+  String get channelWebForm;
+
+  /// Channel: the supplier's online personal account.
+  ///
+  /// In en, this message translates to:
+  /// **'Personal account'**
+  String get channelCabinet;
+
+  /// Channel: a phone line.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get channelPhone;
+
+  /// Channel: a link the user added.
+  ///
+  /// In en, this message translates to:
+  /// **'Link'**
+  String get channelLink;
+
+  /// Action that clears the meter's supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove supplier'**
+  String get supplierRemove;
+
+  /// Intro on the supplier settings screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick who takes this meter\'s readings. The app reminds you when they accept them and opens their bot or form with your account number copied.'**
+  String get supplierIntro;
+
+  /// Field: the supplier from the directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier'**
+  String get supplierName;
+
+  /// Supplier option for one not in the directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Other…'**
+  String get supplierOther;
+
+  /// Field: name of a supplier not in the directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier name'**
+  String get supplierOtherName;
+
+  /// Validation error for an empty supplier name.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the supplier\'s name'**
+  String get supplierOtherNameRequired;
+
+  /// Field: personal account number at the supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get supplierAccount;
+
+  /// Helper under the account number field.
+  ///
+  /// In en, this message translates to:
+  /// **'As on the bill. Optional'**
+  String get supplierAccountHelper;
+
+  /// Helper when the supplier has one account format.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} digits, as on the bill. Optional'**
+  String supplierAccountDigits(int count);
+
+  /// Field: the user's own channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your link or phone'**
+  String get supplierLink;
+
+  /// Helper for the user's link with a custom supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'A bot, a form or a phone number from the bill. Optional'**
+  String get supplierLinkHelper;
+
+  /// Helper for the user's link with a directory supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Added to the supplier\'s own channels, if yours is missing. Optional'**
+  String get supplierLinkHelperKnown;
+
+  /// Validation error for the user's link.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a link like t.me/bot or a phone number'**
+  String get supplierLinkInvalid;
+
+  /// Section title: the submission window.
+  ///
+  /// In en, this message translates to:
+  /// **'When readings are accepted'**
+  String get supplierWindow;
+
+  /// Window start picker.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get supplierWindowFrom;
+
+  /// Window end picker.
+  ///
+  /// In en, this message translates to:
+  /// **'To'**
+  String get supplierWindowTo;
+
+  /// Note about the bundled supplier directory.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier channels were checked on Nov 30, 2026 and can change. If one stops working, add your own link above.'**
+  String get supplierDirectoryNote;
+
+  /// Snackbar after copying.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied: {text}'**
+  String supplierCopied(String text);
+
+  /// Snackbar when a channel can't be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open it. Is the app installed?'**
+  String get supplierOpenFailed;
+
+  /// Tooltip of the copy button.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get supplierCopy;
+
+  /// Title of the send sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Send to {supplier}'**
+  String supplierSubmitTitle(String supplier);
+
+  /// Hint on the send sheet with an account number.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a channel: we copy your account number and open it. Paste it there, then send the reading.'**
+  String get supplierSubmitHint;
+
+  /// Hint on the send sheet without an account number.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a channel: we copy the reading and open it. Paste it there and send.'**
+  String get supplierSubmitHintNoAccount;
+
+  /// Send sheet without channels.
+  ///
+  /// In en, this message translates to:
+  /// **'No channels for this supplier yet. Add a link or phone in its settings.'**
+  String get supplierNoChannels;
+
+  /// Title of the mark-as-sent sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as sent'**
+  String get supplierMarkTitle;
+
+  /// Hint on the mark-as-sent sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep proof in case of a dispute: the request number or a screenshot of the reply.'**
+  String get supplierMarkHint;
+
+  /// Field: channel used.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent via'**
+  String get supplierMarkChannel;
+
+  /// Channel option: not specified.
+  ///
+  /// In en, this message translates to:
+  /// **'Not specified'**
+  String get supplierMarkChannelNone;
+
+  /// Field: confirmation text.
+  ///
+  /// In en, this message translates to:
+  /// **'Request number or reply'**
+  String get supplierMarkConfirmation;
+
+  /// Row after a screenshot is attached.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot attached'**
+  String get supplierMarkScreenshotAdded;
+
+  /// Button that picks a screenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Attach screenshot'**
+  String get supplierMarkScreenshot;
+
+  /// Save button of the mark-as-sent sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as sent'**
+  String get supplierMarkSave;
+
+  /// Card title on a meter without a supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Send readings to the supplier'**
+  String get supplierSetUpTitle;
+
+  /// Card body on a meter without a supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the supplier and account number to get a reminder when they accept readings and send them in a tap.'**
+  String get supplierSetUpBody;
+
+  /// Button that opens supplier settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up'**
+  String get supplierSetUp;
+
+  /// Snackbar after opening a channel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent it? Mark it to keep proof.'**
+  String get supplierSentQuestion;
+
+  /// Button: mark the reading as sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as sent'**
+  String get supplierMark;
+
+  /// Confirmation dialog title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove the sent mark?'**
+  String get supplierUnmarkTitle;
+
+  /// Button: remove the sent mark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove mark'**
+  String get supplierUnmark;
+
+  /// Status: no reading to send.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a reading first'**
+  String get supplierStatusNoReading;
+
+  /// Status: window open.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Accepted now, until {date}'**
+  String supplierStatusDue(String date);
+
+  /// Status: window closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sent. Next window opens {date}'**
+  String supplierStatusNotSent(String date);
+
+  /// Status: latest reading sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent {date}'**
+  String supplierStatusSent(String date);
+
+  /// Account number under the supplier name.
+  ///
+  /// In en, this message translates to:
+  /// **'Account {account}'**
+  String supplierAccountShort(String account);
+
+  /// Tooltip of the edit button.
+  ///
+  /// In en, this message translates to:
+  /// **'Supplier settings'**
+  String get supplierEdit;
+
+  /// Button: open the send sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get supplierSend;
+
+  /// Button: send an already sent reading again.
+  ///
+  /// In en, this message translates to:
+  /// **'Send again'**
+  String get supplierSendAgain;
+
+  /// Tooltip: view the screenshot.
+  ///
+  /// In en, this message translates to:
+  /// **'Screenshot'**
+  String get supplierScreenshot;
+
+  /// Reminder section title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending to suppliers'**
+  String get reminderSubmission;
+
+  /// Reminder section body.
+  ///
+  /// In en, this message translates to:
+  /// **'When a meter\'s supplier starts and stops accepting readings'**
+  String get reminderSubmissionBody;
+
   /// No description provided for @welcomeTagline.
   ///
   /// In en, this message translates to:

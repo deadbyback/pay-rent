@@ -22,6 +22,12 @@ enum ReminderKind {
   /// "`Meter` reading is still missing", on the last day of the month.
   readingsMissing,
 
+  /// "Send readings to `supplier`", the day its window opens.
+  submissionOpen,
+
+  /// "Last day to send readings to `supplier`", the day its window closes.
+  submissionClosing,
+
   /// "`Month` bill: `amount`", two days before the due day and on it.
   paymentDue,
 
@@ -53,7 +59,8 @@ class PlannedReminder {
   /// The bill's total, for payment reminders.
   final Money? amount;
 
-  /// The day the bill is due, for payment reminders.
+  /// The day the bill is due, for payment reminders; the last day the
+  /// supplier takes readings, for submission reminders.
   final DateTime? dueDate;
 }
 
@@ -94,13 +101,15 @@ List<String> metersToRead(
 /// [planHorizonDays] days.
 ///
 /// [bills] holds the bills that have something to pay, by month; a month
-/// missing from it gets no payment reminder.
+/// missing from it gets no payment reminder. [lastSubmitted] holds when
+/// each meter's reading was last sent to its supplier.
 List<PlannedNotification> planReminders({
   required DateTime now,
   required List<Reminder> reminders,
   required List<Meter> meters,
   required Map<String, List<Reading>> readings,
   required Map<BillingPeriod, BillInfo> bills,
+  Map<String, DateTime> lastSubmitted = const {},
 }) {
   final until = now.add(const Duration(days: planHorizonDays));
   final today = BillingPeriod.of(now.year, now.month);
@@ -111,6 +120,10 @@ List<PlannedNotification> planReminders({
 
   for (final reminder in reminders.where((r) => r.enabled)) {
     final minutes = _clampTime(reminder.timeMinutes);
+    if (reminder.type == ReminderType.submission) {
+      _planSubmissions(now, minutes, meters, lastSubmitted, add);
+      continue;
+    }
     // The previous month too: its bill is due in this one.
     for (var i = -1; i <= 2; i++) {
       var period = today;
@@ -140,6 +153,8 @@ List<PlannedNotification> planReminders({
               ),
             );
           }
+        case ReminderType.submission:
+          continue;
         case ReminderType.payment:
           final bill = bills[period];
           if (bill == null || bill.paid) continue;
@@ -165,8 +180,9 @@ List<PlannedNotification> planReminders({
   }
 
   // One notification a day: the most important reminder leads.
+  // Submission reminders of several meters on one day merge first.
   final byDay = <DateTime, List<(DateTime, PlannedReminder)>>{};
-  for (final entry in planned) {
+  for (final entry in _mergeSubmissions(planned)) {
     final day = DateTime(entry.$1.year, entry.$1.month, entry.$1.day);
     byDay.putIfAbsent(day, () => []).add(entry);
   }
@@ -184,4 +200,75 @@ List<PlannedNotification> planReminders({
         );
       }(),
   ];
+}
+
+/// Reminders for meters with a supplier: when its window opens and on its
+/// last day, unless the meter's reading was sent inside that window.
+void _planSubmissions(
+  DateTime now,
+  int minutes,
+  List<Meter> meters,
+  Map<String, DateTime> lastSubmitted,
+  void Function(DateTime, PlannedReminder) add,
+) {
+  final today = DateTime(now.year, now.month, now.day);
+  for (final meter in meters) {
+    final window = meter.supplier?.window;
+    if (meter.isReplaced || window == null) continue;
+    for (var i = -1; i <= 2; i++) {
+      final w = window.opening(now.year, now.month + i);
+      if (w.end.isBefore(today)) continue;
+      final sent = lastSubmitted[meter.id];
+      if (sent != null && !sent.isBefore(w.start)) continue;
+      final period = BillingPeriod.of(w.start.year, w.start.month);
+      for (final (day, kind) in [
+        (w.start, ReminderKind.submissionOpen),
+        if (w.end != w.start) (w.end, ReminderKind.submissionClosing),
+      ]) {
+        add(
+          _at(day.year, day.month, day.day, minutes),
+          PlannedReminder(
+            kind: kind,
+            period: period,
+            meterIds: [meter.id],
+            dueDate: w.end,
+          ),
+        );
+      }
+    }
+  }
+}
+
+/// Joins submission reminders of the same kind on the same day into one
+/// listing all their meters.
+List<(DateTime, PlannedReminder)> _mergeSubmissions(
+  List<(DateTime, PlannedReminder)> planned,
+) {
+  final result = <(DateTime, PlannedReminder)>[];
+  final merged = <(DateTime, ReminderKind), int>{};
+  for (final (at, reminder) in planned) {
+    final isSubmission =
+        reminder.kind == ReminderKind.submissionOpen ||
+        reminder.kind == ReminderKind.submissionClosing;
+    final key = (DateTime(at.year, at.month, at.day), reminder.kind);
+    final index = isSubmission ? merged[key] : null;
+    if (index == null) {
+      if (isSubmission) merged[key] = result.length;
+      result.add((at, reminder));
+      continue;
+    }
+    final (keptAt, kept) = result[index];
+    result[index] = (
+      keptAt,
+      PlannedReminder(
+        kind: kept.kind,
+        period: kept.period,
+        meterIds: [...kept.meterIds, ...reminder.meterIds],
+        dueDate: kept.dueDate!.isBefore(reminder.dueDate!)
+            ? kept.dueDate
+            : reminder.dueDate,
+      ),
+    );
+  }
+  return result;
 }

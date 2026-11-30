@@ -1107,6 +1107,276 @@ class AppLocalizationsEn extends AppLocalizations {
       'The red digits didn’t read. Type the digits after the point.';
 
   @override
+  String notifySubmitTitle(String supplier) {
+    return 'Send readings to $supplier';
+  }
+
+  @override
+  String notifySubmitManyTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Send $count readings to suppliers',
+      one: 'Send $count reading to suppliers',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifySubmitLastDayTitle(String supplier) {
+    return 'Last day to send readings to $supplier';
+  }
+
+  @override
+  String notifySubmitLastDayManyTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Last day to send $count readings',
+      one: 'Last day to send $count reading',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifySubmitBody(String date) {
+    return 'Accepted until $date. Tap to send.';
+  }
+
+  @override
+  String get notifySubmitLastDayBody =>
+      'Readings sent later may be billed by average use.';
+
+  @override
+  String supplierDayOfMonth(int day) {
+    return 'day $day';
+  }
+
+  @override
+  String supplierDayFromEnd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'day $count from the end',
+      two: 'the day before last',
+      one: 'the last day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supplierWindowSameMonth(String from, String to) {
+    return 'Accepted from $from to $to';
+  }
+
+  @override
+  String supplierWindowNextMonth(String from, String to) {
+    return 'Accepted from $from of the month to $to of the next';
+  }
+
+  @override
+  String supplierDayFromEndOption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Day $count from the end',
+      two: 'Day before last',
+      one: 'Last day',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get channelApp => 'App';
+
+  @override
+  String get channelWebForm => 'Web form';
+
+  @override
+  String get channelCabinet => 'Personal account';
+
+  @override
+  String get channelPhone => 'Phone';
+
+  @override
+  String get channelLink => 'Link';
+
+  @override
+  String get supplierRemove => 'Remove supplier';
+
+  @override
+  String get supplierIntro =>
+      'Pick who takes this meter\'s readings. The app reminds you when they accept them and opens their bot or form with your account number copied.';
+
+  @override
+  String get supplierName => 'Supplier';
+
+  @override
+  String get supplierOther => 'Other…';
+
+  @override
+  String get supplierOtherName => 'Supplier name';
+
+  @override
+  String get supplierOtherNameRequired => 'Enter the supplier\'s name';
+
+  @override
+  String get supplierAccount => 'Account number';
+
+  @override
+  String get supplierAccountHelper => 'As on the bill. Optional';
+
+  @override
+  String supplierAccountDigits(int count) {
+    return '$count digits, as on the bill. Optional';
+  }
+
+  @override
+  String get supplierLink => 'Your link or phone';
+
+  @override
+  String get supplierLinkHelper =>
+      'A bot, a form or a phone number from the bill. Optional';
+
+  @override
+  String get supplierLinkHelperKnown =>
+      'Added to the supplier\'s own channels, if yours is missing. Optional';
+
+  @override
+  String get supplierLinkInvalid =>
+      'Enter a link like t.me/bot or a phone number';
+
+  @override
+  String get supplierWindow => 'When readings are accepted';
+
+  @override
+  String get supplierWindowFrom => 'From';
+
+  @override
+  String get supplierWindowTo => 'To';
+
+  @override
+  String get supplierDirectoryNote =>
+      'Supplier channels were checked on Nov 30, 2026 and can change. If one stops working, add your own link above.';
+
+  @override
+  String supplierCopied(String text) {
+    return 'Copied: $text';
+  }
+
+  @override
+  String get supplierOpenFailed => 'Couldn\'t open it. Is the app installed?';
+
+  @override
+  String get supplierCopy => 'Copy';
+
+  @override
+  String supplierSubmitTitle(String supplier) {
+    return 'Send to $supplier';
+  }
+
+  @override
+  String get supplierSubmitHint =>
+      'Pick a channel: we copy your account number and open it. Paste it there, then send the reading.';
+
+  @override
+  String get supplierSubmitHintNoAccount =>
+      'Pick a channel: we copy the reading and open it. Paste it there and send.';
+
+  @override
+  String get supplierNoChannels =>
+      'No channels for this supplier yet. Add a link or phone in its settings.';
+
+  @override
+  String get supplierMarkTitle => 'Mark as sent';
+
+  @override
+  String get supplierMarkHint =>
+      'Keep proof in case of a dispute: the request number or a screenshot of the reply.';
+
+  @override
+  String get supplierMarkChannel => 'Sent via';
+
+  @override
+  String get supplierMarkChannelNone => 'Not specified';
+
+  @override
+  String get supplierMarkConfirmation => 'Request number or reply';
+
+  @override
+  String get supplierMarkScreenshotAdded => 'Screenshot attached';
+
+  @override
+  String get supplierMarkScreenshot => 'Attach screenshot';
+
+  @override
+  String get supplierMarkSave => 'Mark as sent';
+
+  @override
+  String get supplierSetUpTitle => 'Send readings to the supplier';
+
+  @override
+  String get supplierSetUpBody =>
+      'Add the supplier and account number to get a reminder when they accept readings and send them in a tap.';
+
+  @override
+  String get supplierSetUp => 'Set up';
+
+  @override
+  String get supplierSentQuestion => 'Sent it? Mark it to keep proof.';
+
+  @override
+  String get supplierMark => 'Mark as sent';
+
+  @override
+  String get supplierUnmarkTitle => 'Remove the sent mark?';
+
+  @override
+  String get supplierUnmark => 'Remove mark';
+
+  @override
+  String get supplierStatusNoReading => 'Take a reading first';
+
+  @override
+  String supplierStatusDue(String date) {
+    return 'Not sent. Accepted now, until $date';
+  }
+
+  @override
+  String supplierStatusNotSent(String date) {
+    return 'Not sent. Next window opens $date';
+  }
+
+  @override
+  String supplierStatusSent(String date) {
+    return 'Sent $date';
+  }
+
+  @override
+  String supplierAccountShort(String account) {
+    return 'Account $account';
+  }
+
+  @override
+  String get supplierEdit => 'Supplier settings';
+
+  @override
+  String get supplierSend => 'Send';
+
+  @override
+  String get supplierSendAgain => 'Send again';
+
+  @override
+  String get supplierScreenshot => 'Screenshot';
+
+  @override
+  String get reminderSubmission => 'Sending to suppliers';
+
+  @override
+  String get reminderSubmissionBody =>
+      'When a meter\'s supplier starts and stops accepting readings';
+
+  @override
   String get welcomeTagline =>
       'Meter readings, bills and rent in one place. Snap the meter, and the month adds itself up.';
 

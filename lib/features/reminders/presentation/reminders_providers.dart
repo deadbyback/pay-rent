@@ -6,6 +6,7 @@ import 'package:pay_rent/features/reminders/domain/reminder.dart';
 import 'package:pay_rent/features/reminders/domain/reminder_planner.dart';
 import 'package:pay_rent/features/statements/domain/billing_period.dart';
 import 'package:pay_rent/features/statements/presentation/statements_providers.dart';
+import 'package:pay_rent/features/suppliers/presentation/suppliers_providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'reminders_providers.g.dart';
@@ -31,8 +32,8 @@ Stream<List<Reminder>> reminders(Ref ref) async* {
   yield* ref.watch(reminderRepositoryProvider).watchByProperty(property.id);
 }
 
-/// Notifications to schedule, rebuilt whenever reminders, readings or
-/// bills change.
+/// Notifications to schedule, rebuilt whenever reminders, readings,
+/// submissions or bills change.
 @riverpod
 Future<List<PlannedNotification>> reminderPlan(Ref ref) async {
   final reminders = await ref.watch(remindersProvider.future);
@@ -55,5 +56,6 @@ Future<List<PlannedNotification>> reminderPlan(Ref ref) async {
     meters: await ref.watch(currentMetersProvider.future),
     readings: await ref.watch(propertyReadingsProvider.future),
     bills: bills,
+    lastSubmitted: await ref.watch(lastSubmittedProvider.future),
   );
 }

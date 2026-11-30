@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_router.dart';
@@ -9,6 +10,7 @@ import 'package:pay_rent/features/reminders/data/notification_service.dart';
 import 'package:pay_rent/features/reminders/domain/reminder_planner.dart';
 import 'package:pay_rent/features/reminders/presentation/reminder_messages.dart';
 import 'package:pay_rent/features/reminders/presentation/reminders_providers.dart';
+import 'package:pay_rent/features/suppliers/presentation/suppliers_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Keeps scheduled notifications in step with the data, in the app's
@@ -25,6 +27,7 @@ class ReminderSync extends ConsumerStatefulWidget {
 class _ReminderSyncState extends ConsumerState<ReminderSync> {
   late final Future<void> _ready = _init();
   List<PlannedNotification>? _scheduled;
+  Map<String, String>? _suppliers;
   String? _locale;
 
   @override
@@ -48,13 +51,21 @@ class _ReminderSyncState extends ConsumerState<ReminderSync> {
     }
   }
 
-  Future<void> _schedule(List<PlannedNotification> plan) async {
+  Future<void> _schedule(
+    List<PlannedNotification> plan,
+    Map<String, String> suppliers,
+  ) async {
     final l10n = context.l10n;
     final meters = {
       for (final m in ref.read(allMetersProvider).value ?? const <Meter>[])
         m.id: m,
     };
-    final requests = notificationRequests(plan, l10n, meters);
+    final requests = notificationRequests(
+      plan,
+      l10n,
+      meters,
+      suppliers: suppliers,
+    );
     await _ready;
     await ref.read(notificationServiceProvider).replaceAll(requests);
   }
@@ -63,11 +74,17 @@ class _ReminderSyncState extends ConsumerState<ReminderSync> {
   Widget build(BuildContext context) {
     final plan = ref.watch(reminderPlanProvider).value;
     final locale = context.l10n.localeName;
-    if (plan != null && (plan != _scheduled || locale != _locale)) {
+    final suppliers =
+        ref.watch(meterSupplierNamesProvider(locale)).value ?? const {};
+    if (plan != null &&
+        (plan != _scheduled ||
+            locale != _locale ||
+            !mapEquals(suppliers, _suppliers))) {
       _scheduled = plan;
       _locale = locale;
+      _suppliers = suppliers;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(_schedule(plan));
+        if (mounted) unawaited(_schedule(plan, suppliers));
       });
     }
     return widget.child;

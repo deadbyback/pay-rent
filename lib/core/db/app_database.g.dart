@@ -771,6 +771,72 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
       'REFERENCES meters (id)',
     ),
   );
+  static const VerificationMeta _supplierIdMeta = const VerificationMeta(
+    'supplierId',
+  );
+  @override
+  late final GeneratedColumn<String> supplierId = GeneratedColumn<String>(
+    'supplier_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _supplierNameMeta = const VerificationMeta(
+    'supplierName',
+  );
+  @override
+  late final GeneratedColumn<String> supplierName = GeneratedColumn<String>(
+    'supplier_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _supplierAccountMeta = const VerificationMeta(
+    'supplierAccount',
+  );
+  @override
+  late final GeneratedColumn<String> supplierAccount = GeneratedColumn<String>(
+    'supplier_account',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _supplierLinkMeta = const VerificationMeta(
+    'supplierLink',
+  );
+  @override
+  late final GeneratedColumn<String> supplierLink = GeneratedColumn<String>(
+    'supplier_link',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _submitFromDayMeta = const VerificationMeta(
+    'submitFromDay',
+  );
+  @override
+  late final GeneratedColumn<int> submitFromDay = GeneratedColumn<int>(
+    'submit_from_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _submitToDayMeta = const VerificationMeta(
+    'submitToDay',
+  );
+  @override
+  late final GeneratedColumn<int> submitToDay = GeneratedColumn<int>(
+    'submit_to_day',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -787,6 +853,12 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
     initialValue,
     initialValueNight,
     replacedById,
+    supplierId,
+    supplierName,
+    supplierAccount,
+    supplierLink,
+    submitFromDay,
+    submitToDay,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -914,6 +986,57 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
         ),
       );
     }
+    if (data.containsKey('supplier_id')) {
+      context.handle(
+        _supplierIdMeta,
+        supplierId.isAcceptableOrUnknown(data['supplier_id']!, _supplierIdMeta),
+      );
+    }
+    if (data.containsKey('supplier_name')) {
+      context.handle(
+        _supplierNameMeta,
+        supplierName.isAcceptableOrUnknown(
+          data['supplier_name']!,
+          _supplierNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('supplier_account')) {
+      context.handle(
+        _supplierAccountMeta,
+        supplierAccount.isAcceptableOrUnknown(
+          data['supplier_account']!,
+          _supplierAccountMeta,
+        ),
+      );
+    }
+    if (data.containsKey('supplier_link')) {
+      context.handle(
+        _supplierLinkMeta,
+        supplierLink.isAcceptableOrUnknown(
+          data['supplier_link']!,
+          _supplierLinkMeta,
+        ),
+      );
+    }
+    if (data.containsKey('submit_from_day')) {
+      context.handle(
+        _submitFromDayMeta,
+        submitFromDay.isAcceptableOrUnknown(
+          data['submit_from_day']!,
+          _submitFromDayMeta,
+        ),
+      );
+    }
+    if (data.containsKey('submit_to_day')) {
+      context.handle(
+        _submitToDayMeta,
+        submitToDay.isAcceptableOrUnknown(
+          data['submit_to_day']!,
+          _submitToDayMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -979,6 +1102,30 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
         DriftSqlType.string,
         data['${effectivePrefix}replaced_by_id'],
       ),
+      supplierId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplier_id'],
+      ),
+      supplierName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplier_name'],
+      ),
+      supplierAccount: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplier_account'],
+      ),
+      supplierLink: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supplier_link'],
+      ),
+      submitFromDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}submit_from_day'],
+      ),
+      submitToDay: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}submit_to_day'],
+      ),
     );
   }
 
@@ -1017,6 +1164,25 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
 
   /// The meter that replaced this one, if any.
   final String? replacedById;
+
+  /// Directory id of the supplier that takes readings, like `gas.grmu`.
+  final String? supplierId;
+
+  /// The user's name for a supplier not in the directory.
+  final String? supplierName;
+
+  /// Personal account number at the supplier.
+  final String? supplierAccount;
+
+  /// The user's own link or phone number to send readings to.
+  final String? supplierLink;
+
+  /// First day readings are accepted: 1–28, or counted back from the
+  /// month's end (-1 is the last day). Set only when a supplier is set.
+  final int? submitFromDay;
+
+  /// Last day readings are accepted, in the same terms.
+  final int? submitToDay;
   const MeterRow({
     required this.id,
     required this.createdAt,
@@ -1032,6 +1198,12 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     required this.initialValue,
     this.initialValueNight,
     this.replacedById,
+    this.supplierId,
+    this.supplierName,
+    this.supplierAccount,
+    this.supplierLink,
+    this.submitFromDay,
+    this.submitToDay,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -1057,6 +1229,24 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     }
     if (!nullToAbsent || replacedById != null) {
       map['replaced_by_id'] = Variable<String>(replacedById);
+    }
+    if (!nullToAbsent || supplierId != null) {
+      map['supplier_id'] = Variable<String>(supplierId);
+    }
+    if (!nullToAbsent || supplierName != null) {
+      map['supplier_name'] = Variable<String>(supplierName);
+    }
+    if (!nullToAbsent || supplierAccount != null) {
+      map['supplier_account'] = Variable<String>(supplierAccount);
+    }
+    if (!nullToAbsent || supplierLink != null) {
+      map['supplier_link'] = Variable<String>(supplierLink);
+    }
+    if (!nullToAbsent || submitFromDay != null) {
+      map['submit_from_day'] = Variable<int>(submitFromDay);
+    }
+    if (!nullToAbsent || submitToDay != null) {
+      map['submit_to_day'] = Variable<int>(submitToDay);
     }
     return map;
   }
@@ -1085,6 +1275,24 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       replacedById: replacedById == null && nullToAbsent
           ? const Value.absent()
           : Value(replacedById),
+      supplierId: supplierId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supplierId),
+      supplierName: supplierName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supplierName),
+      supplierAccount: supplierAccount == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supplierAccount),
+      supplierLink: supplierLink == null && nullToAbsent
+          ? const Value.absent()
+          : Value(supplierLink),
+      submitFromDay: submitFromDay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(submitFromDay),
+      submitToDay: submitToDay == null && nullToAbsent
+          ? const Value.absent()
+          : Value(submitToDay),
     );
   }
 
@@ -1110,6 +1318,12 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
         json['initialValueNight'],
       ),
       replacedById: serializer.fromJson<String?>(json['replacedById']),
+      supplierId: serializer.fromJson<String?>(json['supplierId']),
+      supplierName: serializer.fromJson<String?>(json['supplierName']),
+      supplierAccount: serializer.fromJson<String?>(json['supplierAccount']),
+      supplierLink: serializer.fromJson<String?>(json['supplierLink']),
+      submitFromDay: serializer.fromJson<int?>(json['submitFromDay']),
+      submitToDay: serializer.fromJson<int?>(json['submitToDay']),
     );
   }
   @override
@@ -1130,6 +1344,12 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       'initialValue': serializer.toJson<String>(initialValue),
       'initialValueNight': serializer.toJson<String?>(initialValueNight),
       'replacedById': serializer.toJson<String?>(replacedById),
+      'supplierId': serializer.toJson<String?>(supplierId),
+      'supplierName': serializer.toJson<String?>(supplierName),
+      'supplierAccount': serializer.toJson<String?>(supplierAccount),
+      'supplierLink': serializer.toJson<String?>(supplierLink),
+      'submitFromDay': serializer.toJson<int?>(submitFromDay),
+      'submitToDay': serializer.toJson<int?>(submitToDay),
     };
   }
 
@@ -1148,6 +1368,12 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     String? initialValue,
     Value<String?> initialValueNight = const Value.absent(),
     Value<String?> replacedById = const Value.absent(),
+    Value<String?> supplierId = const Value.absent(),
+    Value<String?> supplierName = const Value.absent(),
+    Value<String?> supplierAccount = const Value.absent(),
+    Value<String?> supplierLink = const Value.absent(),
+    Value<int?> submitFromDay = const Value.absent(),
+    Value<int?> submitToDay = const Value.absent(),
   }) => MeterRow(
     id: id ?? this.id,
     createdAt: createdAt ?? this.createdAt,
@@ -1165,6 +1391,16 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
         ? initialValueNight.value
         : this.initialValueNight,
     replacedById: replacedById.present ? replacedById.value : this.replacedById,
+    supplierId: supplierId.present ? supplierId.value : this.supplierId,
+    supplierName: supplierName.present ? supplierName.value : this.supplierName,
+    supplierAccount: supplierAccount.present
+        ? supplierAccount.value
+        : this.supplierAccount,
+    supplierLink: supplierLink.present ? supplierLink.value : this.supplierLink,
+    submitFromDay: submitFromDay.present
+        ? submitFromDay.value
+        : this.submitFromDay,
+    submitToDay: submitToDay.present ? submitToDay.value : this.submitToDay,
   );
   MeterRow copyWithCompanion(MetersCompanion data) {
     return MeterRow(
@@ -1194,6 +1430,24 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       replacedById: data.replacedById.present
           ? data.replacedById.value
           : this.replacedById,
+      supplierId: data.supplierId.present
+          ? data.supplierId.value
+          : this.supplierId,
+      supplierName: data.supplierName.present
+          ? data.supplierName.value
+          : this.supplierName,
+      supplierAccount: data.supplierAccount.present
+          ? data.supplierAccount.value
+          : this.supplierAccount,
+      supplierLink: data.supplierLink.present
+          ? data.supplierLink.value
+          : this.supplierLink,
+      submitFromDay: data.submitFromDay.present
+          ? data.submitFromDay.value
+          : this.submitFromDay,
+      submitToDay: data.submitToDay.present
+          ? data.submitToDay.value
+          : this.submitToDay,
     );
   }
 
@@ -1213,7 +1467,13 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
           ..write('installedAt: $installedAt, ')
           ..write('initialValue: $initialValue, ')
           ..write('initialValueNight: $initialValueNight, ')
-          ..write('replacedById: $replacedById')
+          ..write('replacedById: $replacedById, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('supplierName: $supplierName, ')
+          ..write('supplierAccount: $supplierAccount, ')
+          ..write('supplierLink: $supplierLink, ')
+          ..write('submitFromDay: $submitFromDay, ')
+          ..write('submitToDay: $submitToDay')
           ..write(')'))
         .toString();
   }
@@ -1234,6 +1494,12 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     initialValue,
     initialValueNight,
     replacedById,
+    supplierId,
+    supplierName,
+    supplierAccount,
+    supplierLink,
+    submitFromDay,
+    submitToDay,
   );
   @override
   bool operator ==(Object other) =>
@@ -1252,7 +1518,13 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
           other.installedAt == this.installedAt &&
           other.initialValue == this.initialValue &&
           other.initialValueNight == this.initialValueNight &&
-          other.replacedById == this.replacedById);
+          other.replacedById == this.replacedById &&
+          other.supplierId == this.supplierId &&
+          other.supplierName == this.supplierName &&
+          other.supplierAccount == this.supplierAccount &&
+          other.supplierLink == this.supplierLink &&
+          other.submitFromDay == this.submitFromDay &&
+          other.submitToDay == this.submitToDay);
 }
 
 class MetersCompanion extends UpdateCompanion<MeterRow> {
@@ -1270,6 +1542,12 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
   final Value<String> initialValue;
   final Value<String?> initialValueNight;
   final Value<String?> replacedById;
+  final Value<String?> supplierId;
+  final Value<String?> supplierName;
+  final Value<String?> supplierAccount;
+  final Value<String?> supplierLink;
+  final Value<int?> submitFromDay;
+  final Value<int?> submitToDay;
   final Value<int> rowid;
   const MetersCompanion({
     this.id = const Value.absent(),
@@ -1286,6 +1564,12 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     this.initialValue = const Value.absent(),
     this.initialValueNight = const Value.absent(),
     this.replacedById = const Value.absent(),
+    this.supplierId = const Value.absent(),
+    this.supplierName = const Value.absent(),
+    this.supplierAccount = const Value.absent(),
+    this.supplierLink = const Value.absent(),
+    this.submitFromDay = const Value.absent(),
+    this.submitToDay = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   MetersCompanion.insert({
@@ -1303,6 +1587,12 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     required String initialValue,
     this.initialValueNight = const Value.absent(),
     this.replacedById = const Value.absent(),
+    this.supplierId = const Value.absent(),
+    this.supplierName = const Value.absent(),
+    this.supplierAccount = const Value.absent(),
+    this.supplierLink = const Value.absent(),
+    this.submitFromDay = const Value.absent(),
+    this.submitToDay = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        createdAt = Value(createdAt),
@@ -1328,6 +1618,12 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     Expression<String>? initialValue,
     Expression<String>? initialValueNight,
     Expression<String>? replacedById,
+    Expression<String>? supplierId,
+    Expression<String>? supplierName,
+    Expression<String>? supplierAccount,
+    Expression<String>? supplierLink,
+    Expression<int>? submitFromDay,
+    Expression<int>? submitToDay,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -1345,6 +1641,12 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
       if (initialValue != null) 'initial_value': initialValue,
       if (initialValueNight != null) 'initial_value_night': initialValueNight,
       if (replacedById != null) 'replaced_by_id': replacedById,
+      if (supplierId != null) 'supplier_id': supplierId,
+      if (supplierName != null) 'supplier_name': supplierName,
+      if (supplierAccount != null) 'supplier_account': supplierAccount,
+      if (supplierLink != null) 'supplier_link': supplierLink,
+      if (submitFromDay != null) 'submit_from_day': submitFromDay,
+      if (submitToDay != null) 'submit_to_day': submitToDay,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -1364,6 +1666,12 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     Value<String>? initialValue,
     Value<String?>? initialValueNight,
     Value<String?>? replacedById,
+    Value<String?>? supplierId,
+    Value<String?>? supplierName,
+    Value<String?>? supplierAccount,
+    Value<String?>? supplierLink,
+    Value<int?>? submitFromDay,
+    Value<int?>? submitToDay,
     Value<int>? rowid,
   }) {
     return MetersCompanion(
@@ -1381,6 +1689,12 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
       initialValue: initialValue ?? this.initialValue,
       initialValueNight: initialValueNight ?? this.initialValueNight,
       replacedById: replacedById ?? this.replacedById,
+      supplierId: supplierId ?? this.supplierId,
+      supplierName: supplierName ?? this.supplierName,
+      supplierAccount: supplierAccount ?? this.supplierAccount,
+      supplierLink: supplierLink ?? this.supplierLink,
+      submitFromDay: submitFromDay ?? this.submitFromDay,
+      submitToDay: submitToDay ?? this.submitToDay,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -1430,6 +1744,24 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     if (replacedById.present) {
       map['replaced_by_id'] = Variable<String>(replacedById.value);
     }
+    if (supplierId.present) {
+      map['supplier_id'] = Variable<String>(supplierId.value);
+    }
+    if (supplierName.present) {
+      map['supplier_name'] = Variable<String>(supplierName.value);
+    }
+    if (supplierAccount.present) {
+      map['supplier_account'] = Variable<String>(supplierAccount.value);
+    }
+    if (supplierLink.present) {
+      map['supplier_link'] = Variable<String>(supplierLink.value);
+    }
+    if (submitFromDay.present) {
+      map['submit_from_day'] = Variable<int>(submitFromDay.value);
+    }
+    if (submitToDay.present) {
+      map['submit_to_day'] = Variable<int>(submitToDay.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -1453,6 +1785,12 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
           ..write('initialValue: $initialValue, ')
           ..write('initialValueNight: $initialValueNight, ')
           ..write('replacedById: $replacedById, ')
+          ..write('supplierId: $supplierId, ')
+          ..write('supplierName: $supplierName, ')
+          ..write('supplierAccount: $supplierAccount, ')
+          ..write('supplierLink: $supplierLink, ')
+          ..write('submitFromDay: $submitFromDay, ')
+          ..write('submitToDay: $submitToDay, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -6542,6 +6880,646 @@ class RemindersCompanion extends UpdateCompanion<ReminderRow> {
   }
 }
 
+class $SubmissionsTable extends Submissions
+    with TableInfo<$SubmissionsTable, SubmissionRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SubmissionsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _meterIdMeta = const VerificationMeta(
+    'meterId',
+  );
+  @override
+  late final GeneratedColumn<String> meterId = GeneratedColumn<String>(
+    'meter_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES meters (id)',
+    ),
+  );
+  static const VerificationMeta _readingIdMeta = const VerificationMeta(
+    'readingId',
+  );
+  @override
+  late final GeneratedColumn<String> readingId = GeneratedColumn<String>(
+    'reading_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES readings (id)',
+    ),
+  );
+  static const VerificationMeta _submittedAtMeta = const VerificationMeta(
+    'submittedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> submittedAt = GeneratedColumn<DateTime>(
+    'submitted_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _channelMeta = const VerificationMeta(
+    'channel',
+  );
+  @override
+  late final GeneratedColumn<String> channel = GeneratedColumn<String>(
+    'channel',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _confirmationMeta = const VerificationMeta(
+    'confirmation',
+  );
+  @override
+  late final GeneratedColumn<String> confirmation = GeneratedColumn<String>(
+    'confirmation',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _photoIdMeta = const VerificationMeta(
+    'photoId',
+  );
+  @override
+  late final GeneratedColumn<String> photoId = GeneratedColumn<String>(
+    'photo_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES photos (id)',
+    ),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    meterId,
+    readingId,
+    submittedAt,
+    channel,
+    confirmation,
+    photoId,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'submissions';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SubmissionRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('meter_id')) {
+      context.handle(
+        _meterIdMeta,
+        meterId.isAcceptableOrUnknown(data['meter_id']!, _meterIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_meterIdMeta);
+    }
+    if (data.containsKey('reading_id')) {
+      context.handle(
+        _readingIdMeta,
+        readingId.isAcceptableOrUnknown(data['reading_id']!, _readingIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_readingIdMeta);
+    }
+    if (data.containsKey('submitted_at')) {
+      context.handle(
+        _submittedAtMeta,
+        submittedAt.isAcceptableOrUnknown(
+          data['submitted_at']!,
+          _submittedAtMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_submittedAtMeta);
+    }
+    if (data.containsKey('channel')) {
+      context.handle(
+        _channelMeta,
+        channel.isAcceptableOrUnknown(data['channel']!, _channelMeta),
+      );
+    }
+    if (data.containsKey('confirmation')) {
+      context.handle(
+        _confirmationMeta,
+        confirmation.isAcceptableOrUnknown(
+          data['confirmation']!,
+          _confirmationMeta,
+        ),
+      );
+    }
+    if (data.containsKey('photo_id')) {
+      context.handle(
+        _photoIdMeta,
+        photoId.isAcceptableOrUnknown(data['photo_id']!, _photoIdMeta),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SubmissionRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SubmissionRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      meterId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}meter_id'],
+      )!,
+      readingId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reading_id'],
+      )!,
+      submittedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}submitted_at'],
+      )!,
+      channel: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}channel'],
+      ),
+      confirmation: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}confirmation'],
+      ),
+      photoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}photo_id'],
+      ),
+    );
+  }
+
+  @override
+  $SubmissionsTable createAlias(String alias) {
+    return $SubmissionsTable(attachedDatabase, alias);
+  }
+}
+
+class SubmissionRow extends DataClass implements Insertable<SubmissionRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+  final String meterId;
+  final String readingId;
+
+  /// When the user sent it.
+  final DateTime submittedAt;
+
+  /// How: `telegram`, `viber`, `app`, `webForm`, `cabinet`, `phone` or
+  /// `other`.
+  final String? channel;
+
+  /// Request number or the bot's reply, as proof.
+  final String? confirmation;
+
+  /// Screenshot of the reply, as proof.
+  final String? photoId;
+  const SubmissionRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.meterId,
+    required this.readingId,
+    required this.submittedAt,
+    this.channel,
+    this.confirmation,
+    this.photoId,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['meter_id'] = Variable<String>(meterId);
+    map['reading_id'] = Variable<String>(readingId);
+    map['submitted_at'] = Variable<DateTime>(submittedAt);
+    if (!nullToAbsent || channel != null) {
+      map['channel'] = Variable<String>(channel);
+    }
+    if (!nullToAbsent || confirmation != null) {
+      map['confirmation'] = Variable<String>(confirmation);
+    }
+    if (!nullToAbsent || photoId != null) {
+      map['photo_id'] = Variable<String>(photoId);
+    }
+    return map;
+  }
+
+  SubmissionsCompanion toCompanion(bool nullToAbsent) {
+    return SubmissionsCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      meterId: Value(meterId),
+      readingId: Value(readingId),
+      submittedAt: Value(submittedAt),
+      channel: channel == null && nullToAbsent
+          ? const Value.absent()
+          : Value(channel),
+      confirmation: confirmation == null && nullToAbsent
+          ? const Value.absent()
+          : Value(confirmation),
+      photoId: photoId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(photoId),
+    );
+  }
+
+  factory SubmissionRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SubmissionRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      meterId: serializer.fromJson<String>(json['meterId']),
+      readingId: serializer.fromJson<String>(json['readingId']),
+      submittedAt: serializer.fromJson<DateTime>(json['submittedAt']),
+      channel: serializer.fromJson<String?>(json['channel']),
+      confirmation: serializer.fromJson<String?>(json['confirmation']),
+      photoId: serializer.fromJson<String?>(json['photoId']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'meterId': serializer.toJson<String>(meterId),
+      'readingId': serializer.toJson<String>(readingId),
+      'submittedAt': serializer.toJson<DateTime>(submittedAt),
+      'channel': serializer.toJson<String?>(channel),
+      'confirmation': serializer.toJson<String?>(confirmation),
+      'photoId': serializer.toJson<String?>(photoId),
+    };
+  }
+
+  SubmissionRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? meterId,
+    String? readingId,
+    DateTime? submittedAt,
+    Value<String?> channel = const Value.absent(),
+    Value<String?> confirmation = const Value.absent(),
+    Value<String?> photoId = const Value.absent(),
+  }) => SubmissionRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    meterId: meterId ?? this.meterId,
+    readingId: readingId ?? this.readingId,
+    submittedAt: submittedAt ?? this.submittedAt,
+    channel: channel.present ? channel.value : this.channel,
+    confirmation: confirmation.present ? confirmation.value : this.confirmation,
+    photoId: photoId.present ? photoId.value : this.photoId,
+  );
+  SubmissionRow copyWithCompanion(SubmissionsCompanion data) {
+    return SubmissionRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      meterId: data.meterId.present ? data.meterId.value : this.meterId,
+      readingId: data.readingId.present ? data.readingId.value : this.readingId,
+      submittedAt: data.submittedAt.present
+          ? data.submittedAt.value
+          : this.submittedAt,
+      channel: data.channel.present ? data.channel.value : this.channel,
+      confirmation: data.confirmation.present
+          ? data.confirmation.value
+          : this.confirmation,
+      photoId: data.photoId.present ? data.photoId.value : this.photoId,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SubmissionRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('meterId: $meterId, ')
+          ..write('readingId: $readingId, ')
+          ..write('submittedAt: $submittedAt, ')
+          ..write('channel: $channel, ')
+          ..write('confirmation: $confirmation, ')
+          ..write('photoId: $photoId')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    meterId,
+    readingId,
+    submittedAt,
+    channel,
+    confirmation,
+    photoId,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SubmissionRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.meterId == this.meterId &&
+          other.readingId == this.readingId &&
+          other.submittedAt == this.submittedAt &&
+          other.channel == this.channel &&
+          other.confirmation == this.confirmation &&
+          other.photoId == this.photoId);
+}
+
+class SubmissionsCompanion extends UpdateCompanion<SubmissionRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> meterId;
+  final Value<String> readingId;
+  final Value<DateTime> submittedAt;
+  final Value<String?> channel;
+  final Value<String?> confirmation;
+  final Value<String?> photoId;
+  final Value<int> rowid;
+  const SubmissionsCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.meterId = const Value.absent(),
+    this.readingId = const Value.absent(),
+    this.submittedAt = const Value.absent(),
+    this.channel = const Value.absent(),
+    this.confirmation = const Value.absent(),
+    this.photoId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SubmissionsCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String meterId,
+    required String readingId,
+    required DateTime submittedAt,
+    this.channel = const Value.absent(),
+    this.confirmation = const Value.absent(),
+    this.photoId = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       meterId = Value(meterId),
+       readingId = Value(readingId),
+       submittedAt = Value(submittedAt);
+  static Insertable<SubmissionRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? meterId,
+    Expression<String>? readingId,
+    Expression<DateTime>? submittedAt,
+    Expression<String>? channel,
+    Expression<String>? confirmation,
+    Expression<String>? photoId,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (meterId != null) 'meter_id': meterId,
+      if (readingId != null) 'reading_id': readingId,
+      if (submittedAt != null) 'submitted_at': submittedAt,
+      if (channel != null) 'channel': channel,
+      if (confirmation != null) 'confirmation': confirmation,
+      if (photoId != null) 'photo_id': photoId,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SubmissionsCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? meterId,
+    Value<String>? readingId,
+    Value<DateTime>? submittedAt,
+    Value<String?>? channel,
+    Value<String?>? confirmation,
+    Value<String?>? photoId,
+    Value<int>? rowid,
+  }) {
+    return SubmissionsCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      meterId: meterId ?? this.meterId,
+      readingId: readingId ?? this.readingId,
+      submittedAt: submittedAt ?? this.submittedAt,
+      channel: channel ?? this.channel,
+      confirmation: confirmation ?? this.confirmation,
+      photoId: photoId ?? this.photoId,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (meterId.present) {
+      map['meter_id'] = Variable<String>(meterId.value);
+    }
+    if (readingId.present) {
+      map['reading_id'] = Variable<String>(readingId.value);
+    }
+    if (submittedAt.present) {
+      map['submitted_at'] = Variable<DateTime>(submittedAt.value);
+    }
+    if (channel.present) {
+      map['channel'] = Variable<String>(channel.value);
+    }
+    if (confirmation.present) {
+      map['confirmation'] = Variable<String>(confirmation.value);
+    }
+    if (photoId.present) {
+      map['photo_id'] = Variable<String>(photoId.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SubmissionsCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('meterId: $meterId, ')
+          ..write('readingId: $readingId, ')
+          ..write('submittedAt: $submittedAt, ')
+          ..write('channel: $channel, ')
+          ..write('confirmation: $confirmation, ')
+          ..write('photoId: $photoId, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -6555,6 +7533,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $StatementsTable statements = $StatementsTable(this);
   late final $StatementLinesTable statementLines = $StatementLinesTable(this);
   late final $RemindersTable reminders = $RemindersTable(this);
+  late final $SubmissionsTable submissions = $SubmissionsTable(this);
   late final Index metersPropertyId = Index(
     'meters_property_id',
     'CREATE INDEX meters_property_id ON meters (property_id)',
@@ -6587,6 +7566,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'reminders_property_id',
     'CREATE INDEX reminders_property_id ON reminders (property_id)',
   );
+  late final Index submissionsMeterId = Index(
+    'submissions_meter_id',
+    'CREATE INDEX submissions_meter_id ON submissions (meter_id)',
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -6602,6 +7585,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     statements,
     statementLines,
     reminders,
+    submissions,
     metersPropertyId,
     meterSchemesMeterId,
     readingsMeterId,
@@ -6610,6 +7594,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     statementsPropertyId,
     statementLinesStatementId,
     remindersPropertyId,
+    submissionsMeterId,
   ];
   @override
   DriftDatabaseOptions get options =>
@@ -7313,6 +8298,12 @@ typedef $$MetersTableCreateCompanionBuilder = MetersCompanion Function({
   required String initialValue,
   Value<String?> initialValueNight,
   Value<String?> replacedById,
+  Value<String?> supplierId,
+  Value<String?> supplierName,
+  Value<String?> supplierAccount,
+  Value<String?> supplierLink,
+  Value<int?> submitFromDay,
+  Value<int?> submitToDay,
   Value<int> rowid,
 });
 typedef $$MetersTableUpdateCompanionBuilder = MetersCompanion Function({
@@ -7330,6 +8321,12 @@ typedef $$MetersTableUpdateCompanionBuilder = MetersCompanion Function({
   Value<String> initialValue,
   Value<String?> initialValueNight,
   Value<String?> replacedById,
+  Value<String?> supplierId,
+  Value<String?> supplierName,
+  Value<String?> supplierAccount,
+  Value<String?> supplierLink,
+  Value<int?> submitFromDay,
+  Value<int?> submitToDay,
   Value<int> rowid,
 });
 
@@ -7425,6 +8422,24 @@ final class $$MetersTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$SubmissionsTable, List<SubmissionRow>>
+  _submissionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.submissions,
+    aliasName: 'meters__id__submissions__meter_id',
+  );
+
+  $$SubmissionsTableProcessedTableManager get submissionsRefs {
+    final manager = $$SubmissionsTableTableManager(
+      $_db,
+      $_db.submissions,
+    ).filter((f) => f.meterId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_submissionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$MetersTableFilterComposer
@@ -7493,6 +8508,36 @@ class $$MetersTableFilterComposer
 
   ColumnFilters<String> get initialValueNight => $composableBuilder(
     column: $table.initialValueNight,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get supplierId => $composableBuilder(
+    column: $table.supplierId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get supplierName => $composableBuilder(
+    column: $table.supplierName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get supplierAccount => $composableBuilder(
+    column: $table.supplierAccount,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get supplierLink => $composableBuilder(
+    column: $table.supplierLink,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get submitFromDay => $composableBuilder(
+    column: $table.submitFromDay,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get submitToDay => $composableBuilder(
+    column: $table.submitToDay,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -7616,6 +8661,31 @@ class $$MetersTableFilterComposer
     );
     return f(composer);
   }
+
+  Expression<bool> submissionsRefs(
+    Expression<bool> Function($$SubmissionsTableFilterComposer f) f,
+  ) {
+    final $$SubmissionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.submissions,
+      getReferencedColumn: (t) => t.meterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SubmissionsTableFilterComposer(
+            $db: $db,
+            $table: $db.submissions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$MetersTableOrderingComposer
@@ -7684,6 +8754,36 @@ class $$MetersTableOrderingComposer
 
   ColumnOrderings<String> get initialValueNight => $composableBuilder(
     column: $table.initialValueNight,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get supplierId => $composableBuilder(
+    column: $table.supplierId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get supplierName => $composableBuilder(
+    column: $table.supplierName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get supplierAccount => $composableBuilder(
+    column: $table.supplierAccount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get supplierLink => $composableBuilder(
+    column: $table.supplierLink,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get submitFromDay => $composableBuilder(
+    column: $table.submitFromDay,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get submitToDay => $composableBuilder(
+    column: $table.submitToDay,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -7784,6 +8884,36 @@ class $$MetersTableAnnotationComposer
 
   GeneratedColumn<String> get initialValueNight => $composableBuilder(
     column: $table.initialValueNight,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get supplierId => $composableBuilder(
+    column: $table.supplierId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get supplierName => $composableBuilder(
+    column: $table.supplierName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get supplierAccount => $composableBuilder(
+    column: $table.supplierAccount,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get supplierLink => $composableBuilder(
+    column: $table.supplierLink,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get submitFromDay => $composableBuilder(
+    column: $table.submitFromDay,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get submitToDay => $composableBuilder(
+    column: $table.submitToDay,
     builder: (column) => column,
   );
 
@@ -7907,6 +9037,31 @@ class $$MetersTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> submissionsRefs<T extends Object>(
+    Expression<T> Function($$SubmissionsTableAnnotationComposer a) f,
+  ) {
+    final $$SubmissionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.submissions,
+      getReferencedColumn: (t) => t.meterId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SubmissionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.submissions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$MetersTableTableManager
@@ -7928,6 +9083,7 @@ class $$MetersTableTableManager
             bool meterSchemesRefs,
             bool readingsRefs,
             bool chargesRefs,
+            bool submissionsRefs,
           })
         > {
   $$MetersTableTableManager(_$AppDatabase db, $MetersTable table)
@@ -7957,6 +9113,12 @@ class $$MetersTableTableManager
                 Value<String> initialValue = const Value.absent(),
                 Value<String?> initialValueNight = const Value.absent(),
                 Value<String?> replacedById = const Value.absent(),
+                Value<String?> supplierId = const Value.absent(),
+                Value<String?> supplierName = const Value.absent(),
+                Value<String?> supplierAccount = const Value.absent(),
+                Value<String?> supplierLink = const Value.absent(),
+                Value<int?> submitFromDay = const Value.absent(),
+                Value<int?> submitToDay = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MetersCompanion(
                 id: id,
@@ -7973,6 +9135,12 @@ class $$MetersTableTableManager
                 initialValue: initialValue,
                 initialValueNight: initialValueNight,
                 replacedById: replacedById,
+                supplierId: supplierId,
+                supplierName: supplierName,
+                supplierAccount: supplierAccount,
+                supplierLink: supplierLink,
+                submitFromDay: submitFromDay,
+                submitToDay: submitToDay,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -7991,6 +9159,12 @@ class $$MetersTableTableManager
                 required String initialValue,
                 Value<String?> initialValueNight = const Value.absent(),
                 Value<String?> replacedById = const Value.absent(),
+                Value<String?> supplierId = const Value.absent(),
+                Value<String?> supplierName = const Value.absent(),
+                Value<String?> supplierAccount = const Value.absent(),
+                Value<String?> supplierLink = const Value.absent(),
+                Value<int?> submitFromDay = const Value.absent(),
+                Value<int?> submitToDay = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => MetersCompanion.insert(
                 id: id,
@@ -8007,6 +9181,12 @@ class $$MetersTableTableManager
                 initialValue: initialValue,
                 initialValueNight: initialValueNight,
                 replacedById: replacedById,
+                supplierId: supplierId,
+                supplierName: supplierName,
+                supplierAccount: supplierAccount,
+                supplierLink: supplierLink,
+                submitFromDay: submitFromDay,
+                submitToDay: submitToDay,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
@@ -8024,6 +9204,7 @@ class $$MetersTableTableManager
                 meterSchemesRefs = false,
                 readingsRefs = false,
                 chargesRefs = false,
+                submissionsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -8031,6 +9212,7 @@ class $$MetersTableTableManager
                     if (meterSchemesRefs) db.meterSchemes,
                     if (readingsRefs) db.readings,
                     if (chargesRefs) db.charges,
+                    if (submissionsRefs) db.submissions,
                   ],
                   addJoins:
                       <
@@ -8135,6 +9317,26 @@ class $$MetersTableTableManager
                           referencedColumn: 'meter_id',
                           typedResults: items,
                         ),
+                      if (submissionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          MeterRow,
+                          $MetersTable,
+                          SubmissionRow,
+                          $SubmissionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$MetersTableReferences
+                              ._submissionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$MetersTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).submissionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'meter_id',
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -8161,6 +9363,7 @@ typedef $$MetersTableProcessedTableManager =
         bool meterSchemesRefs,
         bool readingsRefs,
         bool chargesRefs,
+        bool submissionsRefs,
       })
     >;
 typedef $$MeterSchemesTableCreateCompanionBuilder =
@@ -8558,6 +9761,24 @@ final class $$PhotosTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$SubmissionsTable, List<SubmissionRow>>
+  _submissionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.submissions,
+    aliasName: 'photos__id__submissions__photo_id',
+  );
+
+  $$SubmissionsTableProcessedTableManager get submissionsRefs {
+    final manager = $$SubmissionsTableTableManager(
+      $_db,
+      $_db.submissions,
+    ).filter((f) => f.photoId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_submissionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$PhotosTableFilterComposer
@@ -8620,6 +9841,31 @@ class $$PhotosTableFilterComposer
           }) => $$ReadingsTableFilterComposer(
             $db: $db,
             $table: $db.readings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> submissionsRefs(
+    Expression<bool> Function($$SubmissionsTableFilterComposer f) f,
+  ) {
+    final $$SubmissionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.submissions,
+      getReferencedColumn: (t) => t.photoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SubmissionsTableFilterComposer(
+            $db: $db,
+            $table: $db.submissions,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -8729,6 +9975,31 @@ class $$PhotosTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> submissionsRefs<T extends Object>(
+    Expression<T> Function($$SubmissionsTableAnnotationComposer a) f,
+  ) {
+    final $$SubmissionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.submissions,
+      getReferencedColumn: (t) => t.photoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SubmissionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.submissions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$PhotosTableTableManager
@@ -8744,7 +10015,7 @@ class $$PhotosTableTableManager
           $$PhotosTableUpdateCompanionBuilder,
           (PhotoRow, $$PhotosTableReferences),
           PhotoRow,
-          PrefetchHooks Function({bool readingsRefs})
+          PrefetchHooks Function({bool readingsRefs, bool submissionsRefs})
         > {
   $$PhotosTableTableManager(_$AppDatabase db, $PhotosTable table)
     : super(
@@ -8805,33 +10076,61 @@ class $$PhotosTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({readingsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [if (readingsRefs) db.readings],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (readingsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      PhotoRow,
-                      $PhotosTable,
-                      ReadingRow,
-                      $ReadingsTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$PhotosTableReferences
-                          ._readingsRefsTable(db),
-                      managerFromTypedResult: (p0) =>
-                          $$PhotosTableReferences(db, table, p0).readingsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'photo_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({readingsRefs = false, submissionsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (readingsRefs) db.readings,
+                    if (submissionsRefs) db.submissions,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (readingsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PhotoRow,
+                          $PhotosTable,
+                          ReadingRow,
+                          $ReadingsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PhotosTableReferences
+                              ._readingsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PhotosTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).readingsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'photo_id',
+                          typedResults: items,
+                        ),
+                      if (submissionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PhotoRow,
+                          $PhotosTable,
+                          SubmissionRow,
+                          $SubmissionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PhotosTableReferences
+                              ._submissionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PhotosTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).submissionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'photo_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -8848,7 +10147,7 @@ typedef $$PhotosTableProcessedTableManager =
       $$PhotosTableUpdateCompanionBuilder,
       (PhotoRow, $$PhotosTableReferences),
       PhotoRow,
-      PrefetchHooks Function({bool readingsRefs})
+      PrefetchHooks Function({bool readingsRefs, bool submissionsRefs})
     >;
 typedef $$ReadingsTableCreateCompanionBuilder = ReadingsCompanion Function({
   required String id,
@@ -8914,6 +10213,24 @@ final class $$ReadingsTableReferences
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$SubmissionsTable, List<SubmissionRow>>
+  _submissionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.submissions,
+    aliasName: 'readings__id__submissions__reading_id',
+  );
+
+  $$SubmissionsTableProcessedTableManager get submissionsRefs {
+    final manager = $$SubmissionsTableTableManager(
+      $_db,
+      $_db.submissions,
+    ).filter((f) => f.readingId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_submissionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
     );
   }
 }
@@ -9016,6 +10333,31 @@ class $$ReadingsTableFilterComposer
           ),
     );
     return composer;
+  }
+
+  Expression<bool> submissionsRefs(
+    Expression<bool> Function($$SubmissionsTableFilterComposer f) f,
+  ) {
+    final $$SubmissionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.submissions,
+      getReferencedColumn: (t) => t.readingId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SubmissionsTableFilterComposer(
+            $db: $db,
+            $table: $db.submissions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
   }
 }
 
@@ -9203,6 +10545,31 @@ class $$ReadingsTableAnnotationComposer
     );
     return composer;
   }
+
+  Expression<T> submissionsRefs<T extends Object>(
+    Expression<T> Function($$SubmissionsTableAnnotationComposer a) f,
+  ) {
+    final $$SubmissionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.submissions,
+      getReferencedColumn: (t) => t.readingId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SubmissionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.submissions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ReadingsTableTableManager
@@ -9218,7 +10585,11 @@ class $$ReadingsTableTableManager
           $$ReadingsTableUpdateCompanionBuilder,
           (ReadingRow, $$ReadingsTableReferences),
           ReadingRow,
-          PrefetchHooks Function({bool meterId, bool photoId})
+          PrefetchHooks Function({
+            bool meterId,
+            bool photoId,
+            bool submissionsRefs,
+          })
         > {
   $$ReadingsTableTableManager(_$AppDatabase db, $ReadingsTable table)
     : super(
@@ -9295,56 +10666,80 @@ class $$ReadingsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({meterId = false, photoId = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [],
-              addJoins:
-                  <
-                    T extends TableManagerState<
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic,
-                      dynamic
-                    >
-                  >(state) {
-                    if (meterId) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.meterId,
-                        referencedTable: $$ReadingsTableReferences
-                            ._meterIdTable(db),
-                        referencedColumn: $$ReadingsTableReferences
-                            ._meterIdTable(db)
-                            .id,
-                      ) as T;
-                    }
-                    if (photoId) {
-                      state = state.withJoin(
-                        currentTable: table,
-                        currentColumn: table.photoId,
-                        referencedTable: $$ReadingsTableReferences
-                            ._photoIdTable(db),
-                        referencedColumn: $$ReadingsTableReferences
-                            ._photoIdTable(db)
-                            .id,
-                      ) as T;
-                    }
+          prefetchHooksCallback:
+              ({meterId = false, photoId = false, submissionsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (submissionsRefs) db.submissions,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (meterId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.meterId,
+                            referencedTable: $$ReadingsTableReferences
+                                ._meterIdTable(db),
+                            referencedColumn: $$ReadingsTableReferences
+                                ._meterIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (photoId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.photoId,
+                            referencedTable: $$ReadingsTableReferences
+                                ._photoIdTable(db),
+                            referencedColumn: $$ReadingsTableReferences
+                                ._photoIdTable(db)
+                                .id,
+                          ) as T;
+                        }
 
-                    return state;
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (submissionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          ReadingRow,
+                          $ReadingsTable,
+                          SubmissionRow,
+                          $SubmissionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ReadingsTableReferences
+                              ._submissionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ReadingsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).submissionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'reading_id',
+                          typedResults: items,
+                        ),
+                    ];
                   },
-              getPrefetchedDataCallback: (items) async {
-                return [];
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -9361,7 +10756,7 @@ typedef $$ReadingsTableProcessedTableManager =
       $$ReadingsTableUpdateCompanionBuilder,
       (ReadingRow, $$ReadingsTableReferences),
       ReadingRow,
-      PrefetchHooks Function({bool meterId, bool photoId})
+      PrefetchHooks Function({bool meterId, bool photoId, bool submissionsRefs})
     >;
 typedef $$ChargesTableCreateCompanionBuilder = ChargesCompanion Function({
   required String id,
@@ -12019,6 +13414,589 @@ typedef $$RemindersTableProcessedTableManager =
       ReminderRow,
       PrefetchHooks Function({bool propertyId})
     >;
+typedef $$SubmissionsTableCreateCompanionBuilder =
+    SubmissionsCompanion Function({
+      required String id,
+      required DateTime createdAt,
+      required DateTime updatedAt,
+      Value<DateTime?> deletedAt,
+      required String meterId,
+      required String readingId,
+      required DateTime submittedAt,
+      Value<String?> channel,
+      Value<String?> confirmation,
+      Value<String?> photoId,
+      Value<int> rowid,
+    });
+typedef $$SubmissionsTableUpdateCompanionBuilder =
+    SubmissionsCompanion Function({
+      Value<String> id,
+      Value<DateTime> createdAt,
+      Value<DateTime> updatedAt,
+      Value<DateTime?> deletedAt,
+      Value<String> meterId,
+      Value<String> readingId,
+      Value<DateTime> submittedAt,
+      Value<String?> channel,
+      Value<String?> confirmation,
+      Value<String?> photoId,
+      Value<int> rowid,
+    });
+
+final class $$SubmissionsTableReferences
+    extends BaseReferences<_$AppDatabase, $SubmissionsTable, SubmissionRow> {
+  $$SubmissionsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $MetersTable _meterIdTable(_$AppDatabase db) =>
+      db.meters.createAlias('submissions__meter_id__meters__id');
+
+  $$MetersTableProcessedTableManager get meterId {
+    final $_column = $_itemColumn<String>('meter_id')!;
+
+    final manager = $$MetersTableTableManager(
+      $_db,
+      $_db.meters,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_meterIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ReadingsTable _readingIdTable(_$AppDatabase db) =>
+      db.readings.createAlias('submissions__reading_id__readings__id');
+
+  $$ReadingsTableProcessedTableManager get readingId {
+    final $_column = $_itemColumn<String>('reading_id')!;
+
+    final manager = $$ReadingsTableTableManager(
+      $_db,
+      $_db.readings,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_readingIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $PhotosTable _photoIdTable(_$AppDatabase db) =>
+      db.photos.createAlias('submissions__photo_id__photos__id');
+
+  $$PhotosTableProcessedTableManager? get photoId {
+    final $_column = $_itemColumn<String>('photo_id');
+    if ($_column == null) return null;
+    final manager = $$PhotosTableTableManager(
+      $_db,
+      $_db.photos,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_photoIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SubmissionsTableFilterComposer
+    extends Composer<_$AppDatabase, $SubmissionsTable> {
+  $$SubmissionsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get submittedAt => $composableBuilder(
+    column: $table.submittedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get channel => $composableBuilder(
+    column: $table.channel,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get confirmation => $composableBuilder(
+    column: $table.confirmation,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$MetersTableFilterComposer get meterId {
+    final $$MetersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableFilterComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ReadingsTableFilterComposer get readingId {
+    final $$ReadingsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.readingId,
+      referencedTable: $db.readings,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReadingsTableFilterComposer(
+            $db: $db,
+            $table: $db.readings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PhotosTableFilterComposer get photoId {
+    final $$PhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.photoId,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SubmissionsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SubmissionsTable> {
+  $$SubmissionsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get submittedAt => $composableBuilder(
+    column: $table.submittedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get channel => $composableBuilder(
+    column: $table.channel,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get confirmation => $composableBuilder(
+    column: $table.confirmation,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$MetersTableOrderingComposer get meterId {
+    final $$MetersTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableOrderingComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ReadingsTableOrderingComposer get readingId {
+    final $$ReadingsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.readingId,
+      referencedTable: $db.readings,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReadingsTableOrderingComposer(
+            $db: $db,
+            $table: $db.readings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PhotosTableOrderingComposer get photoId {
+    final $$PhotosTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.photoId,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableOrderingComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SubmissionsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SubmissionsTable> {
+  $$SubmissionsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get submittedAt => $composableBuilder(
+    column: $table.submittedAt,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get channel =>
+      $composableBuilder(column: $table.channel, builder: (column) => column);
+
+  GeneratedColumn<String> get confirmation => $composableBuilder(
+    column: $table.confirmation,
+    builder: (column) => column,
+  );
+
+  $$MetersTableAnnotationComposer get meterId {
+    final $$MetersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.meterId,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ReadingsTableAnnotationComposer get readingId {
+    final $$ReadingsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.readingId,
+      referencedTable: $db.readings,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReadingsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.readings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PhotosTableAnnotationComposer get photoId {
+    final $$PhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.photoId,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SubmissionsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SubmissionsTable,
+          SubmissionRow,
+          $$SubmissionsTableFilterComposer,
+          $$SubmissionsTableOrderingComposer,
+          $$SubmissionsTableAnnotationComposer,
+          $$SubmissionsTableCreateCompanionBuilder,
+          $$SubmissionsTableUpdateCompanionBuilder,
+          (SubmissionRow, $$SubmissionsTableReferences),
+          SubmissionRow,
+          PrefetchHooks Function({bool meterId, bool readingId, bool photoId})
+        > {
+  $$SubmissionsTableTableManager(_$AppDatabase db, $SubmissionsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SubmissionsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SubmissionsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SubmissionsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> meterId = const Value.absent(),
+                Value<String> readingId = const Value.absent(),
+                Value<DateTime> submittedAt = const Value.absent(),
+                Value<String?> channel = const Value.absent(),
+                Value<String?> confirmation = const Value.absent(),
+                Value<String?> photoId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SubmissionsCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                meterId: meterId,
+                readingId: readingId,
+                submittedAt: submittedAt,
+                channel: channel,
+                confirmation: confirmation,
+                photoId: photoId,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String meterId,
+                required String readingId,
+                required DateTime submittedAt,
+                Value<String?> channel = const Value.absent(),
+                Value<String?> confirmation = const Value.absent(),
+                Value<String?> photoId = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SubmissionsCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                meterId: meterId,
+                readingId: readingId,
+                submittedAt: submittedAt,
+                channel: channel,
+                confirmation: confirmation,
+                photoId: photoId,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$SubmissionsTable, SubmissionRow>(table),
+                  $$SubmissionsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({meterId = false, readingId = false, photoId = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (meterId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.meterId,
+                            referencedTable: $$SubmissionsTableReferences
+                                ._meterIdTable(db),
+                            referencedColumn: $$SubmissionsTableReferences
+                                ._meterIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (readingId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.readingId,
+                            referencedTable: $$SubmissionsTableReferences
+                                ._readingIdTable(db),
+                            referencedColumn: $$SubmissionsTableReferences
+                                ._readingIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (photoId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.photoId,
+                            referencedTable: $$SubmissionsTableReferences
+                                ._photoIdTable(db),
+                            referencedColumn: $$SubmissionsTableReferences
+                                ._photoIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$SubmissionsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SubmissionsTable,
+      SubmissionRow,
+      $$SubmissionsTableFilterComposer,
+      $$SubmissionsTableOrderingComposer,
+      $$SubmissionsTableAnnotationComposer,
+      $$SubmissionsTableCreateCompanionBuilder,
+      $$SubmissionsTableUpdateCompanionBuilder,
+      (SubmissionRow, $$SubmissionsTableReferences),
+      SubmissionRow,
+      PrefetchHooks Function({bool meterId, bool readingId, bool photoId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -12043,6 +14021,8 @@ class $AppDatabaseManager {
       $$StatementLinesTableTableManager(_db, _db.statementLines);
   $$RemindersTableTableManager get reminders =>
       $$RemindersTableTableManager(_db, _db.reminders);
+  $$SubmissionsTableTableManager get submissions =>
+      $$SubmissionsTableTableManager(_db, _db.submissions);
 }
 
 // **************************************************************************

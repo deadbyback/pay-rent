@@ -4,6 +4,8 @@ import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
+import 'package:pay_rent/features/suppliers/domain/meter_supplier.dart';
+import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
 
 extension MeterRowMapper on MeterRow {
   Meter toDomain({List<MeterSchemeChange> schemes = const []}) => Meter(
@@ -20,6 +22,16 @@ extension MeterRowMapper on MeterRow {
         : Decimal.parse(initialValueNight!),
     serial: serial,
     replacedById: replacedById,
+    supplier: switch ((submitFromDay, submitToDay)) {
+      (final from?, final to?) => MeterSupplier(
+        window: SubmissionWindow(fromDay: from, toDay: to),
+        supplierId: supplierId,
+        name: supplierName,
+        account: supplierAccount,
+        link: supplierLink,
+      ),
+      _ => null,
+    },
     schemes: schemes,
   );
 }
@@ -44,5 +56,11 @@ extension MeterCompanionMapper on Meter {
     initialValueNight: Value(initialValueNight?.toString()),
     serial: Value(serial),
     replacedById: Value(replacedById),
+    supplierId: Value(supplier?.supplierId),
+    supplierName: Value(supplier?.name),
+    supplierAccount: Value(supplier?.account),
+    supplierLink: Value(supplier?.link),
+    submitFromDay: Value(supplier?.window.fromDay),
+    submitToDay: Value(supplier?.window.toDay),
   );
 }

@@ -1125,6 +1125,281 @@ class AppLocalizationsUk extends AppLocalizations {
       'Червоні цифри не розпізналися. Допишіть цифри після крапки.';
 
   @override
+  String notifySubmitTitle(String supplier) {
+    return 'Передайте показання: $supplier';
+  }
+
+  @override
+  String notifySubmitManyTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Передайте $count показання постачальникам',
+      many: 'Передайте $count показань постачальникам',
+      few: 'Передайте $count показання постачальникам',
+      one: 'Передайте $count показання постачальникам',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifySubmitLastDayTitle(String supplier) {
+    return 'Останній день подачі показань: $supplier';
+  }
+
+  @override
+  String notifySubmitLastDayManyTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Останній день, щоб передати $count показання',
+      many: 'Останній день, щоб передати $count показань',
+      few: 'Останній день, щоб передати $count показання',
+      one: 'Останній день, щоб передати $count показання',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String notifySubmitBody(String date) {
+    return 'Приймають до $date. Торкніться, щоб передати.';
+  }
+
+  @override
+  String get notifySubmitLastDayBody =>
+      'Пізніше можуть нарахувати за середнім споживанням.';
+
+  @override
+  String supplierDayOfMonth(int day) {
+    return '$day числа';
+  }
+
+  @override
+  String supplierDayFromEnd(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-го дня з кінця',
+      two: 'передостаннього дня',
+      one: 'останнього дня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String supplierWindowSameMonth(String from, String to) {
+    return 'Приймають з $from до $to';
+  }
+
+  @override
+  String supplierWindowNextMonth(String from, String to) {
+    return 'Приймають з $from місяця до $to наступного';
+  }
+
+  @override
+  String supplierDayFromEndOption(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count-й день з кінця',
+      two: 'Передостанній день',
+      one: 'Останній день',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get channelApp => 'Застосунок';
+
+  @override
+  String get channelWebForm => 'Форма на сайті';
+
+  @override
+  String get channelCabinet => 'Особистий кабінет';
+
+  @override
+  String get channelPhone => 'Телефон';
+
+  @override
+  String get channelLink => 'Посилання';
+
+  @override
+  String get supplierRemove => 'Прибрати постачальника';
+
+  @override
+  String get supplierIntro =>
+      'Оберіть, хто приймає показання цього лічильника. Застосунок нагадає, коли їх приймають, і відкриє бот чи форму з уже скопійованим особовим рахунком.';
+
+  @override
+  String get supplierName => 'Постачальник';
+
+  @override
+  String get supplierOther => 'Інший…';
+
+  @override
+  String get supplierOtherName => 'Назва постачальника';
+
+  @override
+  String get supplierOtherNameRequired => 'Вкажіть назву постачальника';
+
+  @override
+  String get supplierAccount => 'Особовий рахунок';
+
+  @override
+  String get supplierAccountHelper => 'Як у квитанції. Необов\'язково';
+
+  @override
+  String supplierAccountDigits(int count) {
+    return '$count цифр, як у квитанції. Необов\'язково';
+  }
+
+  @override
+  String get supplierLink => 'Ваше посилання або телефон';
+
+  @override
+  String get supplierLinkHelper =>
+      'Бот, форма чи телефон із квитанції. Необов\'язково';
+
+  @override
+  String get supplierLinkHelperKnown =>
+      'Додасться до каналів постачальника, якщо вашого там немає. Необов\'язково';
+
+  @override
+  String get supplierLinkInvalid =>
+      'Вкажіть посилання на кшталт t.me/bot або номер телефону';
+
+  @override
+  String get supplierWindow => 'Коли приймають показання';
+
+  @override
+  String get supplierWindowFrom => 'З';
+
+  @override
+  String get supplierWindowTo => 'До';
+
+  @override
+  String get supplierDirectoryNote =>
+      'Канали постачальників перевірено 30.11.2026, вони можуть змінюватися. Якщо якийсь перестав працювати, додайте власне посилання вище.';
+
+  @override
+  String supplierCopied(String text) {
+    return 'Скопійовано: $text';
+  }
+
+  @override
+  String get supplierOpenFailed =>
+      'Не вдалося відкрити. Застосунок встановлено?';
+
+  @override
+  String get supplierCopy => 'Копіювати';
+
+  @override
+  String supplierSubmitTitle(String supplier) {
+    return 'Передати: $supplier';
+  }
+
+  @override
+  String get supplierSubmitHint =>
+      'Оберіть канал: ми скопіюємо особовий рахунок і відкриємо його. Вставте рахунок, потім надішліть показання.';
+
+  @override
+  String get supplierSubmitHintNoAccount =>
+      'Оберіть канал: ми скопіюємо показання і відкриємо його. Вставте та надішліть.';
+
+  @override
+  String get supplierNoChannels =>
+      'Для цього постачальника ще немає каналів. Додайте посилання або телефон у налаштуваннях.';
+
+  @override
+  String get supplierMarkTitle => 'Позначити переданим';
+
+  @override
+  String get supplierMarkHint =>
+      'Збережіть доказ на випадок суперечки: номер звернення або знімок відповіді.';
+
+  @override
+  String get supplierMarkChannel => 'Як передано';
+
+  @override
+  String get supplierMarkChannelNone => 'Не вказано';
+
+  @override
+  String get supplierMarkConfirmation => 'Номер звернення або відповідь';
+
+  @override
+  String get supplierMarkScreenshotAdded => 'Знімок додано';
+
+  @override
+  String get supplierMarkScreenshot => 'Додати знімок екрана';
+
+  @override
+  String get supplierMarkSave => 'Позначити переданим';
+
+  @override
+  String get supplierSetUpTitle => 'Передавати показання постачальнику';
+
+  @override
+  String get supplierSetUpBody =>
+      'Додайте постачальника й особовий рахунок, щоб отримати нагадування, коли приймають показання, і передавати їх в один дотик.';
+
+  @override
+  String get supplierSetUp => 'Налаштувати';
+
+  @override
+  String get supplierSentQuestion => 'Передали? Позначте, щоб зберегти доказ.';
+
+  @override
+  String get supplierMark => 'Позначити';
+
+  @override
+  String get supplierUnmarkTitle => 'Прибрати позначку про передачу?';
+
+  @override
+  String get supplierUnmark => 'Прибрати позначку';
+
+  @override
+  String get supplierStatusNoReading => 'Спершу внесіть показання';
+
+  @override
+  String supplierStatusDue(String date) {
+    return 'Не передано. Приймають зараз, до $date';
+  }
+
+  @override
+  String supplierStatusNotSent(String date) {
+    return 'Не передано. Наступне вікно з $date';
+  }
+
+  @override
+  String supplierStatusSent(String date) {
+    return 'Передано $date';
+  }
+
+  @override
+  String supplierAccountShort(String account) {
+    return 'Особовий рахунок $account';
+  }
+
+  @override
+  String get supplierEdit => 'Налаштування постачальника';
+
+  @override
+  String get supplierSend => 'Передати';
+
+  @override
+  String get supplierSendAgain => 'Передати ще раз';
+
+  @override
+  String get supplierScreenshot => 'Знімок екрана';
+
+  @override
+  String get reminderSubmission => 'Передача постачальникам';
+
+  @override
+  String get reminderSubmissionBody =>
+      'Коли постачальник лічильника починає й закінчує приймати показання';
+
+  @override
   String get welcomeTagline =>
       'Показання лічильників, рахунки й оренда в одному місці. Сфотографуйте лічильник — і місяць порахується сам.';
 
