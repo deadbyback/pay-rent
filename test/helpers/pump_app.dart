@@ -2,13 +2,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pay_rent/app/app.dart';
+import 'package:pay_rent/app/preference_keys.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/core/preferences/shared_preferences_provider.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/reminders/data/notification_service.dart';
-import 'package:pay_rent/features/settings/data/shared_prefs_settings_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/in_memory_shared_preferences_async.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_async_platform_interface.dart';
@@ -23,7 +23,7 @@ Future<SharedPreferencesWithCache> createTestPreferences([
       InMemorySharedPreferencesAsync.empty();
   final prefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(
-      allowList: SharedPrefsSettingsRepository.keys,
+      allowList: preferenceKeys,
     ),
   );
   for (final MapEntry(:key, :value) in values.entries) {

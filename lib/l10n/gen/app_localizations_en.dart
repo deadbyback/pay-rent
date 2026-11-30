@@ -1070,7 +1070,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupFailed => 'Something went wrong. Try again.';
 
   @override
-  String get scanHint => 'Fit the meter digits into the frame';
+  String get scanHint =>
+      'Fit the digits into the frame. Drag it, pull a corner or turn it to match the meter.';
 
   @override
   String get scanCameraFailed =>
@@ -1097,4 +1098,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanRecognized => 'Recognized:';
+
+  @override
+  String get scanRotate => 'Turn the frame';
 }

@@ -1088,7 +1088,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupFailed => 'Что-то пошло не так. Попробуйте ещё раз.';
 
   @override
-  String get scanHint => 'Наведите рамку на цифры счётчика';
+  String get scanHint =>
+      'Наведите рамку на цифры. Её можно перетащить, растянуть за угол или повернуть под счётчик.';
 
   @override
   String get scanCameraFailed =>
@@ -1115,4 +1116,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scanRecognized => 'Распознано:';
+
+  @override
+  String get scanRotate => 'Повернуть рамку';
 }

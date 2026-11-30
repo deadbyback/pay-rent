@@ -121,4 +121,67 @@ void main() {
     );
     expect(pickReadingCandidates([picture([])], water), isEmpty);
   });
+
+  OcrElement colored(String text, double left, String colors) {
+    const width = 50.0;
+    return OcrElement(
+      text,
+      OcrBox(left, 110, width * text.length, 80),
+      symbols: [
+        for (final (i, c) in text.split('').indexed)
+          OcrSymbol(
+            c,
+            OcrBox(left + i * width, 110, width, 80),
+            redness: colors[i] == 'r' ? 0.3 : 0.0,
+          ),
+      ],
+    );
+  }
+
+  OcrResult coloredPicture(List<OcrElement> elements) => OcrResult(
+    width: 1000,
+    height: 300,
+    lines: [
+      for (final e in elements) OcrLine(e.text, e.box, elements: [e]),
+    ],
+  );
+
+  test('colors split the fraction when glare hides a leading zero', () {
+    // 0 1124 465: the first zero lost, so the length alone misleads.
+    final result = pickReadingCandidates([
+      coloredPicture([colored('1124465', 200, 'bbbbrrr')]),
+    ], water);
+    expect(result.first.value, d('1124.465'));
+    expect(result.first.isConfident, isTrue);
+  });
+
+  test('without colors the same digits fill the drums from the left', () {
+    final result = pickReadingCandidates([
+      picture([('1124465', 200, 110, 350, 80)]),
+    ], water);
+    expect(result.first.value, d('11244.65'));
+  });
+
+  test('a colored reading close to the usual usage is confident', () {
+    final result = pickReadingCandidates(
+      [
+        coloredPicture([colored('1124465', 200, 'bbbbrrr')]),
+      ],
+      ReadingExpectation(
+        digits: 5,
+        fractionDigits: 3,
+        previous: d('1124.102'),
+        expectedUsage: d('0.4'),
+      ),
+    );
+    expect(result.first.value, d('1124.465'));
+    expect(result.first.score, greaterThan(8));
+  });
+
+  test('mixed colors that don’t split cleanly are ignored', () {
+    final result = pickReadingCandidates([
+      coloredPicture([colored('01124465', 200, 'brbbbrrr')]),
+    ], water);
+    expect(result.first.value, d('1124.465'));
+  });
 }

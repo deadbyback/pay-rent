@@ -62,9 +62,14 @@ const Map<String, String> _lookalikes = {
 
 const _ignored = {' ', '-', '_', "'", '"', '`', '‘', '’', '*', '°'};
 
+/// Share of red pixels above which a character counts as a red (fraction)
+/// drum: red digits on white cover about a fifth of their box, white
+/// digits on red most of it, black digits none.
+const redShare = 0.12;
+
 /// One element read as digits.
 class _Digits {
-  new(this.digits, this.separator, this.substitutions, this.box);
+  new(this.digits, this.separator, this.substitutions, this.box, this.reds);
 
   final String digits;
 
@@ -72,20 +77,44 @@ class _Digits {
   final int? separator;
   final int substitutions;
   final OcrBox box;
+
+  /// For each digit, whether it is red; `null` where unknown.
+  final List<bool?> reds;
+
+  /// Where black digits turn red, if the colors are known and split
+  /// cleanly into black then red.
+  int? get colorSplit {
+    if (reds.any((r) => r == null)) return null;
+    final first = reds.indexOf(true);
+    if (first <= 0) return null;
+    if (reds.skip(first).any((r) => r == false)) return null;
+    return first;
+  }
 }
 
 _Digits? _readElement(OcrElement element) {
+  // Characters with their color, when the recognizer gave them one by one.
+  final chars = element.symbols.isNotEmpty
+      ? [
+          for (final s in element.symbols)
+            for (final c in s.text.split(''))
+              (c, s.redness == null ? null : s.redness! >= redShare),
+        ]
+      : [for (final c in element.text.split('')) (c, null)];
   final out = StringBuffer();
+  final reds = <bool?>[];
   int? separator;
   var substitutions = 0;
   var other = 0;
-  for (final char in element.text.split('')) {
+  for (final (char, red) in chars) {
     if (RegExp(r'\d').hasMatch(char)) {
       out.write(char);
+      reds.add(red);
     } else if (char == '.' || char == ',') {
       if (out.isNotEmpty) separator ??= out.length;
     } else if (_lookalikes[char] case final digit?) {
       out.write(digit);
+      reds.add(red);
       substitutions++;
     } else if (!_ignored.contains(char)) {
       other++;
@@ -103,6 +132,7 @@ _Digits? _readElement(OcrElement element) {
     separator == digits.length ? null : separator,
     substitutions,
     element.box,
+    reds,
   );
 }
 
@@ -146,6 +176,7 @@ List<_Digits> _runs(OcrResult result) {
                 : current.digits.length + next.separator!),
         current.substitutions + next.substitutions,
         current.box.union(next.box),
+        [...current.reds, ...next.reds],
       );
       runs.add(joined);
       current = joined;
@@ -166,6 +197,16 @@ Iterable<(Decimal, double)> _interpret(
   Decimal parse(String integer, String frac) =>
       Decimal.parse(frac.isEmpty ? integer : '$integer.$frac');
 
+  // Black drums then red ones: the colors tell where the fraction starts,
+  // even when a leading zero was lost to glare.
+  if (run.colorSplit case final split?) {
+    final integer = d.substring(0, split);
+    final frac = d.substring(split);
+    if (integer.length <= whole && frac.length <= fraction) {
+      yield (parse(integer, frac), frac.length == fraction ? 3.5 : 2.5);
+      return;
+    }
+  }
   if (run.separator case final sep?) {
     final integer = d.substring(0, sep);
     var frac = d.substring(sep);

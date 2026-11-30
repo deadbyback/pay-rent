@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:decimal/decimal.dart';
@@ -18,6 +19,7 @@ import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/meter_drum.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
+import 'package:pay_rent/features/ocr/data/scan_frame_store.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
@@ -148,8 +150,15 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
   }
 
   Future<void> _scan({required bool night}) async {
-    final capture = await ref.read(meterCameraProvider).capture(context);
+    final frames = ref.read(scanFrameStoreProvider);
+    final capture = await ref
+        .read(meterCameraProvider)
+        .capture(context, frame: frames.frameFor(widget.meter.id));
     if (capture == null || !mounted) return;
+    // Next month the frame is already where this meter needs it.
+    if (capture.frame case final frame?) {
+      unawaited(frames.save(widget.meter.id, frame.fraction));
+    }
     setState(() => _pendingPhoto = capture.photoPath);
     await _recognize(capture.originalPath, night: night, frame: capture.frame);
   }
