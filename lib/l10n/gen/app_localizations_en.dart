@@ -1538,4 +1538,69 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get propertyFindAddress => 'Find on the map';
+
+  @override
+  String get propertyRegion => 'Region';
+
+  @override
+  String get propertyRegionHelper =>
+      'Helps suggest your suppliers and tariffs. Optional';
+
+  @override
+  String get propertyRegionNone => 'Not set';
+
+  @override
+  String get addressMapTitle => 'Your home on the map';
+
+  @override
+  String get addressMapHint => 'Move the map so the pin is on your building.';
+
+  @override
+  String get addressMapMyLocation => 'My location';
+
+  @override
+  String get addressMapConfirm => 'Use this place';
+
+  @override
+  String get addressFound =>
+      'Address filled in. Add the apartment number if there is one.';
+
+  @override
+  String get addressRegionOnly =>
+      'Only the region was found here. Type the street and house.';
+
+  @override
+  String get addressNotFound =>
+      'Couldn\'t find an address here. Check the internet or type it in.';
+
+  @override
+  String get locateServiceOff =>
+      'Location is off. Turn it on or move the map by hand.';
+
+  @override
+  String get locateDenied =>
+      'No access to location. You can still move the map by hand.';
+
+  @override
+  String get locateDeniedForever =>
+      'Location access is off for Pay Rent. Allow it in settings or move the map by hand.';
+
+  @override
+  String get locateUnavailable =>
+      'Couldn\'t find your position. Move the map by hand.';
+
+  @override
+  String get locateOpenSettings => 'Settings';
+
+  @override
+  String supplierServesProperty(String regions) {
+    return 'Serves your address · $regions';
+  }
+
+  @override
+  String get supplierAreaHint =>
+      'Set the region in your home\'s details to see your suppliers first.';
 }

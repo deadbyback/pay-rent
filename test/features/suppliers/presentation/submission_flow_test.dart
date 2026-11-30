@@ -10,6 +10,7 @@ import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
 import 'package:pay_rent/features/readings/data/drift_photo_repository.dart';
 import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
 import 'package:pay_rent/features/readings/data/photo_picker.dart';
@@ -164,6 +165,48 @@ void main() {
     await tester.tapKey('supplier.unmark.confirm');
     expect(await liveSubmissions(), isEmpty);
     expect(find.text('Not sent. Next window opens Dec 1'), findsOneWidget);
+  });
+
+  testWidgets('suppliers serving the address come first', (tester) async {
+    await DriftPropertyRepository(db, ids, clock).update(
+      property.copyWith(region: UaRegion.dnipropetrovsk, city: 'Дніпро'),
+    );
+    final meter = await meters.create(
+      MeterDraft.defaultsFor(
+        propertyId: property.id,
+        type: MeterType.coldWater,
+        installedAt: DateTime.utc(2026, 8),
+        initialValue: Decimal.parse('100'),
+      ),
+    );
+    await openMeter(tester, meter);
+
+    await tester.tapKey('supplier.setUp');
+    // Kyiv's water utility is first in the directory; Dnipro's is chosen.
+    expect(find.text('Dniprovodokanal'), findsOneWidget);
+    await tester.tapKey('supplier.id');
+    expect(
+      find.byKey(const Key('supplier.servesHere.water.dnipro')),
+      findsWidgets,
+    );
+    expect(
+      find.byKey(const Key('supplier.servesHere.water.kyiv')),
+      findsNothing,
+    );
+  });
+
+  testWidgets('without a region the form says how to get suggestions', (
+    tester,
+  ) async {
+    final meter = await addGasMeter();
+    await openMeter(tester, meter);
+    await tester.tapKey('supplier.setUp');
+    expect(
+      find.text(
+        "Set the region in your home's details to see your suppliers first.",
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('the tariff comes with the supplier', (tester) async {

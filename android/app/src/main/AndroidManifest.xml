@@ -5,6 +5,12 @@
     <!-- Reminders are scheduled again after a reboot (FR-28). Inexact
          alarms are enough, so no exact-alarm permission is needed. -->
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <!-- "Find on the map" in the home form: asked only when the user taps
+         it, for one fix while the app is open. Fine location is needed to
+         tell one house from the next. No background location. -->
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-feature android:name="android.hardware.location.gps" android:required="false"/>
     <!-- The camera plugin asks for the microphone for video. The meter
          scanner only takes photos, so the permission is dropped. -->
     <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove"/>

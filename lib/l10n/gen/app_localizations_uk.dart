@@ -1569,4 +1569,70 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get propertyFindAddress => 'Знайти на мапі';
+
+  @override
+  String get propertyRegion => 'Область';
+
+  @override
+  String get propertyRegionHelper =>
+      'Допомагає підібрати постачальників і тарифи. Необов\'язково';
+
+  @override
+  String get propertyRegionNone => 'Не вказано';
+
+  @override
+  String get addressMapTitle => 'Житло на мапі';
+
+  @override
+  String get addressMapHint =>
+      'Посуньте мапу, щоб позначка стала на ваш будинок.';
+
+  @override
+  String get addressMapMyLocation => 'Моє місцезнаходження';
+
+  @override
+  String get addressMapConfirm => 'Обрати це місце';
+
+  @override
+  String get addressFound =>
+      'Адресу заповнено. Додайте номер квартири, якщо є.';
+
+  @override
+  String get addressRegionOnly =>
+      'Тут знайшлася лише область. Введіть вулицю й будинок.';
+
+  @override
+  String get addressNotFound =>
+      'Не вдалося знайти адресу. Перевірте інтернет або введіть її вручну.';
+
+  @override
+  String get locateServiceOff =>
+      'Геолокацію вимкнено. Увімкніть її або посуньте мапу вручну.';
+
+  @override
+  String get locateDenied =>
+      'Немає доступу до геолокації. Мапу можна посунути вручну.';
+
+  @override
+  String get locateDeniedForever =>
+      'Доступ до геолокації для Pay Rent вимкнено. Дозвольте його в налаштуваннях або посуньте мапу вручну.';
+
+  @override
+  String get locateUnavailable =>
+      'Не вдалося визначити місцезнаходження. Посуньте мапу вручну.';
+
+  @override
+  String get locateOpenSettings => 'Налаштування';
+
+  @override
+  String supplierServesProperty(String regions) {
+    return 'Обслуговує вашу адресу · $regions';
+  }
+
+  @override
+  String get supplierAreaHint =>
+      'Вкажіть область у даних житла, і ваші постачальники стануть першими у списку.';
 }

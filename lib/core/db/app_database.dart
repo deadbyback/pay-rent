@@ -55,7 +55,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 7;
+  int get schemaVersion => 8;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -101,6 +101,10 @@ class AppDatabase extends _$AppDatabase {
         }
         await m.createTable(schema.submissions);
         await m.createIndex(schema.submissionsMeterId);
+      },
+      from7To8: (m, schema) async {
+        await m.addColumn(schema.properties, schema.properties.regionCode);
+        await m.addColumn(schema.properties, schema.properties.city);
       },
     ),
     beforeOpen: (details) async {

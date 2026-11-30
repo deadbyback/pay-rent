@@ -42,6 +42,8 @@ class DriftPropertyRepository implements PropertyRepository {
       name: draft.name,
       role: draft.role,
       address: draft.address,
+      region: draft.region,
+      city: draft.city,
       areaM2: draft.areaM2,
       residents: draft.residents,
       currency: draft.currency,

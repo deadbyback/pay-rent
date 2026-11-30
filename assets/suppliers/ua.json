@@ -1,13 +1,14 @@
 {
   "version": 1,
   "checkedAt": "2026-11-30",
-  "note": "Channels for submitting meter readings in Ukraine. Only channels confirmed by the operator or by at least two news sources are listed; each entry names its sources. Users can add their own link to any meter.",
+  "note": "coverage: ISO 3166-2:UA region codes and settlement names (uk) used to suggest suppliers for a property; a suggestion only, the user confirms. Channels for submitting meter readings in Ukraine. Only channels confirmed by the operator or by at least two news sources are listed; each entry names its sources. Users can add their own link to any meter.",
   "suppliers": [
     {
       "id": "gas.grmu",
       "names": {"uk": "Газмережі", "ru": "Газсети", "en": "Gas Networks of Ukraine"},
       "meterTypes": ["gas"],
       "regions": "22 області (крім Києва, Одеси, Полтавщини та ін.)",
+      "coverage": {"allRegions": true, "exceptRegions": ["UA-30", "UA-53", "UA-40", "UA-43"], "exceptCities": ["Одеса"]},
       "window": {"from": 1, "to": 5},
       "accountDigits": 10,
       "channels": [
@@ -27,6 +28,7 @@
       "names": {"uk": "YASNO", "ru": "YASNO", "en": "YASNO"},
       "meterTypes": ["electricity"],
       "regions": "Київ, Дніпро та область",
+      "coverage": {"regions": ["UA-30", "UA-12"]},
       "window": {"from": -2, "to": 3},
       "channels": [
         {"kind": "viber", "uri": "https://www.yasno.com.ua/chatbot"}
@@ -38,6 +40,7 @@
       "names": {"uk": "ДТЕК Київські електромережі", "ru": "ДТЭК Киевские электросети", "en": "DTEK Kyiv Grids"},
       "meterTypes": ["electricity"],
       "regions": "Київ",
+      "coverage": {"regions": ["UA-30"]},
       "window": {"from": -2, "to": 3},
       "channels": [
         {"kind": "cabinet", "uri": "https://www.dtek-kem.com.ua/"},
@@ -53,6 +56,7 @@
       "names": {"uk": "ДТЕК Київські регіональні електромережі", "ru": "ДТЭК Киевские региональные электросети", "en": "DTEK Kyiv Regional Grids"},
       "meterTypes": ["electricity"],
       "regions": "Київська область",
+      "coverage": {"regions": ["UA-32"]},
       "window": {"from": -2, "to": 3},
       "channels": [
         {"kind": "telegram", "uri": "https://t.me/DTEKKyivRegionElektromerezhiBot"},
@@ -68,6 +72,7 @@
       "names": {"uk": "ДТЕК Одеські електромережі", "ru": "ДТЭК Одесские электросети", "en": "DTEK Odesa Grids"},
       "meterTypes": ["electricity"],
       "regions": "Одеса та область",
+      "coverage": {"regions": ["UA-51"]},
       "window": {"from": -2, "to": 3},
       "channels": [
         {"kind": "webForm", "uri": "https://www.dtek-oem.com.ua/ua/meter"}
@@ -79,6 +84,7 @@
       "names": {"uk": "ДТЕК Дніпровські електромережі", "ru": "ДТЭК Днепровские электросети", "en": "DTEK Dnipro Grids"},
       "meterTypes": ["electricity"],
       "regions": "Дніпропетровська область",
+      "coverage": {"regions": ["UA-12"]},
       "window": {"from": -2, "to": 3},
       "channels": [
         {"kind": "cabinet", "uri": "https://www.dtek-dnem.com.ua/"}
@@ -90,6 +96,7 @@
       "names": {"uk": "Київводоканал", "ru": "Киевводоканал", "en": "Kyivvodokanal"},
       "meterTypes": ["cold_water", "hot_water"],
       "regions": "Київ",
+      "coverage": {"regions": ["UA-30"]},
       "window": {"from": 1, "to": 28},
       "channels": [
         {"kind": "telegram", "uri": "https://t.me/vodokanalkiev_bot"},
@@ -106,6 +113,7 @@
       "names": {"uk": "Дніпроводоканал", "ru": "Днепроводоканал", "en": "Dniprovodokanal"},
       "meterTypes": ["cold_water", "hot_water"],
       "regions": "Дніпро",
+      "coverage": {"cities": ["Дніпро"]},
       "window": {"from": 1, "to": 28},
       "channels": [
         {"kind": "cabinet", "uri": "https://vodokanal.dp.ua/"},

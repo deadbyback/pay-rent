@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
 
 part 'property.freezed.dart';
 
@@ -23,6 +24,11 @@ abstract class Property with _$Property {
     required String name,
     required PropertyRole role,
     String? address,
+
+    /// Region and settlement, set when the address is found on the map or
+    /// the region is picked; used to suggest suppliers.
+    UaRegion? region,
+    String? city,
     Decimal? areaM2,
     @Default(1) int residents,
     @Default('UAH') String currency,
@@ -36,8 +42,17 @@ abstract class PropertyDraft with _$PropertyDraft {
     required String name,
     required PropertyRole role,
     String? address,
+
+    /// Region and settlement, set when the address is found on the map or
+    /// the region is picked; used to suggest suppliers.
+    UaRegion? region,
+    String? city,
     Decimal? areaM2,
     @Default(1) int residents,
     @Default('UAH') String currency,
   }) = _PropertyDraft;
+}
+
+extension PropertyAreaX on Property {
+  PropertyArea get area => PropertyArea(region: region, city: city);
 }

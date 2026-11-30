@@ -1,12 +1,14 @@
 # Pay Rent — Privacy Policy
 
-Effective: 2026-11-30
+Effective: 2026-12-01
 
 Pay Rent is a personal app for tracking utility meter readings and monthly bills. It is local-first: there are no accounts, and your data stays on your phone.
 
 ## Data that stays on your phone
 
 Properties, meters, readings, meter photos, tariffs, bills, payments and reminders are stored only on your device. The app never uploads them. They leave the phone only when you choose to: when you share an exported bill (PDF or image) or a backup file through the system share menu, they go to the app and recipient you pick.
+
+**Finding your address on the map.** This happens only when you tap **Find on the map** in your home's details. The map is OpenStreetMap: map tiles for the area on screen are downloaded from the OpenStreetMap Foundation's tile server (`tile.openstreetmap.org`), which sees which part of the map you view and your IP address. If you allow location access, the app reads your position once to open the map there; it never tracks location in the background. When you confirm the pin, its coordinates are sent to your phone's built-in geocoder (on most Android phones it is provided by Google) to look up the street, house, city and region. The coordinates are not stored or sent anywhere else; only the address and region you keep are saved on the phone, like the rest of your data.
 
 Meter photos are recognized on the device (Google ML Kit on-device text recognition). Photos are not sent to Google or anyone else for recognition.
 
@@ -26,7 +28,8 @@ Crash reports and feedback are kept for up to 90 days, used only to fix bugs and
 
 - **Camera** — to photograph meters. Optional: readings can be typed in.
 - **Notifications** — reminders to submit readings and pay bills.
-- **Internet** — crash reports, feedback and update checks described above.
+- **Location** (optional) — asked only when you tap **Find on the map**, to open the map at your position. Without it you move the map by hand or type the address.
+- **Internet** — crash reports, feedback, update checks and the map described above.
 
 ## Deleting your data
 
@@ -58,5 +61,7 @@ Pay Rent зберігає житло, лічильники, показники, 
 - **звіти про збої** до Sentry (сервери в ЄС): помилка, версія застосунку, модель телефону та версія Android, без ваших показників, фото й сум. Вимикається в **Ще → Надсилати звіти про збої**;
 - **відгуки**, які ви надсилаєте самі: текст, контакт і фото за бажанням;
 - **перевірка оновлень** у збірках із GitHub: раз на добу, без жодних даних про вас.
+
+**Пошук адреси на мапі** працює лише після натискання «Знайти на мапі»: мапа завантажується з OpenStreetMap, місцезнаходження зчитується один раз (якщо ви дозволили), а координати обраної точки йдуть лише до вбудованого геокодера телефона (зазвичай Google), щоб визначити адресу. Координати не зберігаються, на телефоні лишаються тільки адреса й область.
 
 Реклами й аналітики немає. Щоб видалити надіслані звіти чи відгуки, створіть issue на <https://github.com/deadbyback/pay-rent/issues>.

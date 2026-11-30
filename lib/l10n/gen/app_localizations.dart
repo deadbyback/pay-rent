@@ -2547,6 +2547,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, one{Tariff added from the directory: {price}} other{{count} tariffs added from the directory}}'**
   String catalogChargesAdded(int count, String price);
+
+  /// Button under the address field: opens the map to find the address.
+  ///
+  /// In en, this message translates to:
+  /// **'Find on the map'**
+  String get propertyFindAddress;
+
+  /// Property region (oblast) field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Region'**
+  String get propertyRegion;
+
+  /// Helper under the region field.
+  ///
+  /// In en, this message translates to:
+  /// **'Helps suggest your suppliers and tariffs. Optional'**
+  String get propertyRegionHelper;
+
+  /// Region dropdown option: no region.
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get propertyRegionNone;
+
+  /// Title of the map screen for finding the address.
+  ///
+  /// In en, this message translates to:
+  /// **'Your home on the map'**
+  String get addressMapTitle;
+
+  /// Hint at the top of the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map so the pin is on your building.'**
+  String get addressMapHint;
+
+  /// Map button: move to the phone's position.
+  ///
+  /// In en, this message translates to:
+  /// **'My location'**
+  String get addressMapMyLocation;
+
+  /// Map button: confirm the pin.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this place'**
+  String get addressMapConfirm;
+
+  /// Snackbar after the address was found.
+  ///
+  /// In en, this message translates to:
+  /// **'Address filled in. Add the apartment number if there is one.'**
+  String get addressFound;
+
+  /// Snackbar when only the region was found.
+  ///
+  /// In en, this message translates to:
+  /// **'Only the region was found here. Type the street and house.'**
+  String get addressRegionOnly;
+
+  /// Snackbar when reverse geocoding found nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find an address here. Check the internet or type it in.'**
+  String get addressNotFound;
+
+  /// Snackbar: system location is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is off. Turn it on or move the map by hand.'**
+  String get locateServiceOff;
+
+  /// Snackbar: location permission denied.
+  ///
+  /// In en, this message translates to:
+  /// **'No access to location. You can still move the map by hand.'**
+  String get locateDenied;
+
+  /// Snackbar: location permission denied permanently.
+  ///
+  /// In en, this message translates to:
+  /// **'Location access is off for Pay Rent. Allow it in settings or move the map by hand.'**
+  String get locateDeniedForever;
+
+  /// Snackbar: no location fix.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t find your position. Move the map by hand.'**
+  String get locateUnavailable;
+
+  /// Snackbar action: open system settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get locateOpenSettings;
+
+  /// Supplier list subtitle when it serves the property's region.
+  ///
+  /// In en, this message translates to:
+  /// **'Serves your address · {regions}'**
+  String supplierServesProperty(String regions);
+
+  /// Helper under the supplier list when the property has no region.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the region in your home\'s details to see your suppliers first.'**
+  String get supplierAreaHint;
 }
 
 class _AppLocalizationsDelegate
