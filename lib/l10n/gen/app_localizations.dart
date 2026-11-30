@@ -226,6 +226,84 @@ abstract class AppLocalizations {
   /// **'Once a day, on the app\'s GitHub page'**
   String get updateChecksSubtitle;
 
+  /// No description provided for @feedbackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get feedbackTitle;
+
+  /// No description provided for @feedbackSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Report a bug or suggest an idea'**
+  String get feedbackSubtitle;
+
+  /// No description provided for @feedbackIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Found a bug or have an idea? Write it here. If a reading wasn\'t recognized, attach a photo of the meter.'**
+  String get feedbackIntro;
+
+  /// No description provided for @feedbackMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get feedbackMessage;
+
+  /// No description provided for @feedbackContact.
+  ///
+  /// In en, this message translates to:
+  /// **'How to reach you (optional)'**
+  String get feedbackContact;
+
+  /// No description provided for @feedbackContactHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or Telegram'**
+  String get feedbackContactHint;
+
+  /// No description provided for @feedbackSentWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent with the app version and phone model, nothing else.'**
+  String get feedbackSentWith;
+
+  /// No description provided for @feedbackShareInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports are off, so the share menu opens: pick email or a messenger.'**
+  String get feedbackShareInstead;
+
+  /// No description provided for @feedbackSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get feedbackSend;
+
+  /// No description provided for @feedbackSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! Your feedback is sent.'**
+  String get feedbackSent;
+
+  /// No description provided for @feedbackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t send feedback. Try again later.'**
+  String get feedbackFailed;
+
+  /// No description provided for @crashReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get crashReports;
+
+  /// No description provided for @crashReportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Error details and the app version, without your data'**
+  String get crashReportsSubtitle;
+
   /// Theme option that follows the device setting.
   ///
   /// In en, this message translates to:

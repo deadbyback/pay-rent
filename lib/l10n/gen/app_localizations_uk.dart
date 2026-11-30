@@ -75,6 +75,49 @@ class AppLocalizationsUk extends AppLocalizations {
   String get updateChecksSubtitle => 'Once a day, on the app\'s GitHub page';
 
   @override
+  String get feedbackTitle => 'Send feedback';
+
+  @override
+  String get feedbackSubtitle => 'Report a bug or suggest an idea';
+
+  @override
+  String get feedbackIntro =>
+      'Found a bug or have an idea? Write it here. If a reading wasn\'t recognized, attach a photo of the meter.';
+
+  @override
+  String get feedbackMessage => 'Your message';
+
+  @override
+  String get feedbackContact => 'How to reach you (optional)';
+
+  @override
+  String get feedbackContactHint => 'Email or Telegram';
+
+  @override
+  String get feedbackSentWith =>
+      'Sent with the app version and phone model, nothing else.';
+
+  @override
+  String get feedbackShareInstead =>
+      'Crash reports are off, so the share menu opens: pick email or a messenger.';
+
+  @override
+  String get feedbackSend => 'Send';
+
+  @override
+  String get feedbackSent => 'Thanks! Your feedback is sent.';
+
+  @override
+  String get feedbackFailed => 'Couldn\'t send feedback. Try again later.';
+
+  @override
+  String get crashReports => 'Send crash reports';
+
+  @override
+  String get crashReportsSubtitle =>
+      'Error details and the app version, without your data';
+
+  @override
   String get themeSystem => 'Системна';
 
   @override

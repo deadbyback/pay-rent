@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
+import 'package:pay_rent/features/feedback/presentation/diagnostics_section.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
@@ -91,6 +92,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
 
           const Divider(),
+          const DiagnosticsSection(),
           const UpdateSection(),
         ],
       ),

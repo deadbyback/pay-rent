@@ -44,4 +44,6 @@ abstract final class AppRoutes {
   static const reminders = '/reminders';
 
   static const backup = '/backup';
+
+  static const feedback = '/feedback';
 }

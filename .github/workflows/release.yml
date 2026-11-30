@@ -30,6 +30,8 @@ jobs:
       PAYRENT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
       PAYRENT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
       PAYRENT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      # Crash reports and feedback; without it the build sends nothing.
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
     steps:
       - uses: actions/checkout@v7
 
@@ -72,7 +74,10 @@ jobs:
       # number only grows, so it serves as one; the version name stays the
       # one in pubspec.yaml.
       - name: Build App Bundle
-        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+        run: >-
+          flutter build appbundle --release
+          --build-number=${{ github.run_number }}
+          --dart-define=SENTRY_DSN=$SENTRY_DSN
 
       # Only the APK checks GitHub Releases for updates: Google Play updates
       # the bundle itself and forbids other update channels.
@@ -81,6 +86,7 @@ jobs:
           flutter build apk --release
           --build-number=${{ github.run_number }}
           --dart-define=PAYRENT_GITHUB_UPDATES=true
+          --dart-define=SENTRY_DSN=$SENTRY_DSN
 
       - name: Check the build is signed with the upload key
         run: |
