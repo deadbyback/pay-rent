@@ -46,6 +46,13 @@ class SettingsScreen extends ConsumerWidget {
             subtitle: Text(l10n.remindersSubtitle),
             onTap: () => context.push(AppRoutes.reminders),
           ),
+          ListTile(
+            key: const Key('settings.backup'),
+            leading: const Icon(Symbols.backup_rounded),
+            title: Text(l10n.backupTitle),
+            subtitle: Text(l10n.backupSubtitle),
+            onTap: () => context.push(AppRoutes.backup),
+          ),
           const Divider(),
           ListTile(
             key: const Key('settings.language'),

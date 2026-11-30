@@ -1,0 +1,141 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as p;
+import 'package:pay_rent/core/db/app_database.dart';
+import 'package:pay_rent/features/backup/data/backup_file_picker.dart';
+import 'package:pay_rent/features/backup/data/backup_service.dart';
+import 'package:pay_rent/features/export/data/share_service.dart';
+import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
+import 'package:pay_rent/features/properties/domain/property.dart';
+
+import '../../helpers/fakes.dart';
+import '../../helpers/interactions.dart';
+import '../../helpers/pump_app.dart';
+import '../../helpers/test_database.dart';
+
+class _FakePicker implements BackupFilePicker {
+  String? path;
+
+  @override
+  Future<String?> pick() async => path;
+}
+
+void main() {
+  late AppDatabase db;
+  late Directory root;
+  late BackupService backups;
+  late FakeShareService share;
+  late _FakePicker picker;
+  late DriftPropertyRepository properties;
+
+  setUp(() async {
+    db = createTestDatabase();
+    root = Directory.systemTemp.createTempSync('backup_flow');
+    backups = BackupService(
+      db,
+      FakeClock(testNow),
+      photos: () async => Directory(p.join(root.path, 'photos')),
+      work: () async => Directory(p.join(root.path, 'work')),
+    );
+    share = FakeShareService();
+    picker = _FakePicker();
+    properties = DriftPropertyRepository(
+      db,
+      SequentialIdGenerator(),
+      FakeClock(testNow),
+    );
+    await properties.create(
+      const PropertyDraft(name: 'Flat', role: PropertyRole.tenant),
+    );
+  });
+
+  tearDown(() async {
+    await db.close();
+    root.deleteSync(recursive: true);
+  });
+
+  /// Lets real file work run between frames.
+  Future<void> settleIo(WidgetTester tester, bool Function() done) async {
+    for (var i = 0; i < 50 && !done(); i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+  }
+
+  testWidgets('creates a backup, then restores it after a change', (
+    tester,
+  ) async {
+    await tester.pumpApp(
+      database: db,
+      overrides: [
+        backupServiceProvider.overrideWithValue(backups),
+        shareServiceProvider.overrideWithValue(share),
+        backupFilePickerProvider.overrideWithValue(picker),
+      ],
+    );
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.tapKey('settings.backup');
+
+    await tester.tap(find.byKey(const Key('backup.create')));
+    await tester.pump();
+    await settleIo(tester, () => share.shared.isNotEmpty);
+    final backup = share.shared.single;
+    expect(backup.mimeType, 'application/zip');
+    expect(backup.path, endsWith('pay-rent-backup-2026-11-29.zip'));
+
+    // The flat is renamed after the backup.
+    final flat = (await tester.runAsync(() => properties.watchAll().first))!
+        .single;
+    await tester.runAsync(
+      () => properties.update(flat.copyWith(name: 'Renamed')),
+    );
+
+    picker.path = backup.path;
+    await tester.tap(find.byKey(const Key('backup.restore')));
+    await tester.pump();
+    await settleIo(
+      tester,
+      () => find.byKey(const Key('backup.confirm')).evaluate().isNotEmpty,
+    );
+    expect(find.text('Restore the backup of Nov 29, 2026 10:00?'), findsOne);
+    expect(
+      find.textContaining('1 property, 0 readings, 0 photos'),
+      findsOneWidget,
+    );
+    await tester.tap(find.byKey(const Key('backup.confirm')));
+    await tester.pump();
+    await settleIo(
+      tester,
+      () => find.text('Data restored').evaluate().isNotEmpty,
+    );
+    expect(find.text('Data restored'), findsOneWidget);
+    final names = await tester.runAsync(() => properties.watchAll().first);
+    expect([for (final p in names!) p.name], ['Flat']);
+  });
+
+  testWidgets('explains why a file cannot be restored', (tester) async {
+    final notes = File(p.join(root.path, 'notes.txt'))
+      ..writeAsStringSync('hello');
+    picker.path = notes.path;
+    await tester.pumpApp(
+      database: db,
+      overrides: [
+        backupServiceProvider.overrideWithValue(backups),
+        backupFilePickerProvider.overrideWithValue(picker),
+      ],
+    );
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.tapKey('settings.backup');
+    await tester.tap(find.byKey(const Key('backup.restore')));
+    await tester.pump();
+    await settleIo(tester, () => find.byType(SnackBar).evaluate().isNotEmpty);
+    expect(find.text('This file isn’t a Pay Rent backup.'), findsOneWidget);
+  });
+}

@@ -991,4 +991,99 @@ class AppLocalizationsRu extends AppLocalizations {
   String docPage(int page, int pages) {
     return 'Страница $page из $pages';
   }
+
+  @override
+  String get backupTitle => 'Резервная копия';
+
+  @override
+  String get backupSubtitle => 'Сохранить или восстановить все данные';
+
+  @override
+  String get backupCreateTitle => 'Создать копию';
+
+  @override
+  String get backupCreateBody =>
+      'Один zip-файл со всем: жильё, счётчики, показания, фото, тарифы, счета и напоминания. Сохраните его в Google Drive, «Избранном» Telegram или на почте.';
+
+  @override
+  String get backupCreate => 'Создать и поделиться';
+
+  @override
+  String get backupRestoreTitle => 'Восстановить из копии';
+
+  @override
+  String get backupRestoreBody =>
+      'Все данные на этом телефоне будут заменены данными из файла.';
+
+  @override
+  String get backupRestore => 'Выбрать файл';
+
+  @override
+  String backupConfirmTitle(String date) {
+    return 'Восстановить копию от $date?';
+  }
+
+  @override
+  String backupConfirmBody(String contents) {
+    return 'В ней $contents. Всё, что сейчас есть на телефоне, будет заменено.';
+  }
+
+  @override
+  String backupCountProperties(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count жилья',
+      many: '$count жилищ',
+      few: '$count жилья',
+      one: '$count жильё',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupCountReadings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count показания',
+      many: '$count показаний',
+      few: '$count показания',
+      one: '$count показание',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupCountPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count фото',
+      many: '$count фото',
+      few: '$count фото',
+      one: '$count фото',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoreAction => 'Восстановить';
+
+  @override
+  String get backupRestored => 'Данные восстановлены';
+
+  @override
+  String get backupErrorNotABackup => 'Этот файл не резервная копия Pay Rent.';
+
+  @override
+  String get backupErrorTooNew =>
+      'Эта копия создана более новой версией Pay Rent. Сначала обновите приложение.';
+
+  @override
+  String get backupErrorDamaged =>
+      'Копия повреждена, её нельзя восстановить. Ваши данные не изменены.';
+
+  @override
+  String get backupFailed => 'Что-то пошло не так. Попробуйте ещё раз.';
 }

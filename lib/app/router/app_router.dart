@@ -2,6 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/shell/app_shell.dart';
+import 'package:pay_rent/features/backup/presentation/backup_screen.dart';
 import 'package:pay_rent/features/export/presentation/export_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meter_form_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meters_screen.dart';
@@ -141,6 +142,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.reminders,
         builder: (context, state) => const RemindersScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.backup,
+        builder: (context, state) => const BackupScreen(),
       ),
       GoRoute(
         path: AppRoutes.tariffs,

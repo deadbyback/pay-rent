@@ -7,6 +7,7 @@ import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 
 import '../helpers/fakes.dart';
+import '../helpers/interactions.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/test_database.dart';
 
@@ -84,8 +85,7 @@ void main() {
     await tester.tap(find.text('More'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Dark'));
-    await tester.pumpAndSettle();
+    await tester.tapAndSettle(find.text('Dark'));
 
     final context = tester.element(find.text('Language'));
     expect(Theme.of(context).brightness, Brightness.dark);

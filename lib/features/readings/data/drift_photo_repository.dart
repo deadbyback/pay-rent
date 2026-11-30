@@ -77,7 +77,8 @@ class DriftPhotoRepository implements PhotoRepository {
       p.join((await _directory()).path, photo.path);
 }
 
-Future<Directory> _appPhotoDirectory() async =>
+/// Where meter photos are stored on the device.
+Future<Directory> appPhotoDirectory() async =>
     Directory(p.join((await getApplicationSupportDirectory()).path, 'photos'));
 
 @Riverpod(keepAlive: true)
@@ -85,5 +86,5 @@ PhotoRepository photoRepository(Ref ref) => DriftPhotoRepository(
   ref.watch(appDatabaseProvider),
   ref.watch(idGeneratorProvider),
   ref.watch(clockProvider),
-  _appPhotoDirectory,
+  appPhotoDirectory,
 );

@@ -979,4 +979,93 @@ class AppLocalizationsEn extends AppLocalizations {
   String docPage(int page, int pages) {
     return 'Page $page of $pages';
   }
+
+  @override
+  String get backupTitle => 'Backup';
+
+  @override
+  String get backupSubtitle => 'Save or restore all data';
+
+  @override
+  String get backupCreateTitle => 'Create a backup';
+
+  @override
+  String get backupCreateBody =>
+      'One zip file with everything: properties, meters, readings, photos, tariffs, bills and reminders. Keep it in Google Drive, Telegram Saved Messages or your email.';
+
+  @override
+  String get backupCreate => 'Create and share';
+
+  @override
+  String get backupRestoreTitle => 'Restore from a backup';
+
+  @override
+  String get backupRestoreBody =>
+      'Everything on this phone is replaced with the data from the file.';
+
+  @override
+  String get backupRestore => 'Choose file';
+
+  @override
+  String backupConfirmTitle(String date) {
+    return 'Restore the backup of $date?';
+  }
+
+  @override
+  String backupConfirmBody(String contents) {
+    return 'It holds $contents. Everything now on this phone will be replaced.';
+  }
+
+  @override
+  String backupCountProperties(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count properties',
+      one: '$count property',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupCountReadings(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count readings',
+      one: '$count reading',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String backupCountPhotos(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '$count photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get backupRestoreAction => 'Restore';
+
+  @override
+  String get backupRestored => 'Data restored';
+
+  @override
+  String get backupErrorNotABackup => 'This file isn’t a Pay Rent backup.';
+
+  @override
+  String get backupErrorTooNew =>
+      'This backup was made by a newer version of Pay Rent. Update the app first.';
+
+  @override
+  String get backupErrorDamaged =>
+      'The backup is damaged and can’t be restored. Your data was not changed.';
+
+  @override
+  String get backupFailed => 'Something went wrong. Try again.';
 }
