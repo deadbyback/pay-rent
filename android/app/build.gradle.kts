@@ -1,8 +1,26 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Upload key for Google Play. CI passes it through environment variables
+// (see .github/workflows/release.yml); locally it can live in
+// android/key.properties, which is git-ignored. See docs/RELEASE.md.
+val keyProperties =
+    Properties().apply {
+        val file = rootProject.file("key.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+
+fun signingValue(
+    property: String,
+    env: String,
+): String? = keyProperties.getProperty(property) ?: System.getenv(env)
+
+val uploadStoreFile = signingValue("storeFile", "PAYRENT_KEYSTORE_PATH")
 
 android {
     namespace = "app.payrent"
@@ -31,11 +49,23 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (uploadStoreFile != null) {
+            create("upload") {
+                storeFile = file(uploadStoreFile)
+                storePassword = signingValue("storePassword", "PAYRENT_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "PAYRENT_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "PAYRENT_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // Release signing (upload key) is set up before the first Play
-            // upload. Debug keys keep `flutter run --release` working.
-            signingConfig = signingConfigs.getByName("debug")
+            // Without an upload key, debug keys keep `flutter run --release`
+            // working; such a build can't go to Google Play.
+            signingConfig =
+                signingConfigs.findByName("upload") ?: signingConfigs.getByName("debug")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

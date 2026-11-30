@@ -1,0 +1,87 @@
+name: Release
+
+# Builds a signed App Bundle for Google Play and a signed APK for testers
+# who install it by hand. Run it from the Actions tab or push a v* tag.
+# Needs the upload-key secrets described in docs/RELEASE.md.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.50.1
+
+jobs:
+  android:
+    name: Build signed release
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PAYRENT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      PAYRENT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      PAYRENT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Restore upload key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          for name in KEYSTORE_BASE64 PAYRENT_KEYSTORE_PASSWORD PAYRENT_KEY_ALIAS PAYRENT_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Upload-key secrets are missing, see docs/RELEASE.md"
+              exit 1
+            fi
+          done
+          keystore="$RUNNER_TEMP/upload-keystore.jks"
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          echo "PAYRENT_KEYSTORE_PATH=$keystore" >> "$GITHUB_ENV"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      # Google Play needs a new version code for every upload. The run
+      # number only grows, so it serves as one; the version name stays the
+      # one in pubspec.yaml.
+      - name: Build App Bundle
+        run: flutter build appbundle --release --build-number=${{ github.run_number }}
+
+      - name: Build APK
+        run: flutter build apk --release --build-number=${{ github.run_number }}
+
+      - name: Check the build is signed with the upload key
+        run: |
+          keytool -printcert -jarfile build/app/outputs/bundle/release/app-release.aab | tee cert.txt
+          if grep -q "CN=Android Debug" cert.txt; then
+            echo "::error::The bundle is signed with the debug key"
+            exit 1
+          fi
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pay-rent-release-${{ github.run_number }}
+          path: |
+            build/app/outputs/bundle/release/app-release.aab
+            build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
+
+      - name: Remove upload key
+        if: always()
+        run: rm -f "$PAYRENT_KEYSTORE_PATH"
