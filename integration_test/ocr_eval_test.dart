@@ -14,6 +14,10 @@
 // adb exec-out run-as app.payrent tar -cf - app_flutter/ocr-eval-out > out.tar
 // ```
 //
+// On Windows, put `flutter\bin` and the SDK's `platform-tools` on PATH,
+// and run the last command through `cmd /c "..."`: PowerShell 5.1's `>`
+// re-encodes binary output and breaks the tar.
+//
 // A photo's name starts with the meter type (water, gas, electricity) and
 // holds the true value, e.g. `water-gross-01124.465-a.png`. An optional
 // `<name>.frame` file next to it holds `left,top,width,height` (fractions
@@ -69,10 +73,11 @@ void main() {
     )..createSync(recursive: true);
     final work = Directory(p.join((await getTemporaryDirectory()).path, 'ev'));
     final recognizer = MlKitMeterTextRecognizer(() async => work);
-    // Per mode: photos, right first, filled right, filled wrong.
+    // Per mode: photos, right first, filled right, filled wrong, whole
+    // part right first.
     final totals = {
-      'fresh': [0, 0, 0, 0],
-      'history': [0, 0, 0, 0],
+      'fresh': [0, 0, 0, 0, 0],
+      'history': [0, 0, 0, 0, 0],
     };
     final report = StringBuffer();
     for (final photo in photos) {
@@ -130,6 +135,11 @@ void main() {
         final tally = totals[mode]!;
         tally[0]++;
         if (ok) tally[1]++;
+        if (best != null &&
+            expected != null &&
+            best.value.truncate() == expected.truncate()) {
+          tally[4]++;
+        }
         if (best != null && best.isConfident) ok ? tally[2]++ : tally[3]++;
         final how = best == null
             ? ''
@@ -156,7 +166,8 @@ void main() {
     for (final MapEntry(key: mode, value: t) in totals.entries) {
       report.writeln(
         'OCR-EVAL total $mode: ${t[1]} of ${t[0]} right first; '
-        'filled without asking: ${t[2]} right, ${t[3]} wrong',
+        'filled without asking: ${t[2]} right, ${t[3]} wrong; '
+        'whole part right first: ${t[4]}',
       );
     }
     File(p.join(out.path, 'report.txt')).writeAsStringSync('$report');

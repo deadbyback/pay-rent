@@ -493,5 +493,6 @@
   "scanNothingFound": "Couldn’t read the digits. Enter the reading by hand.",
   "scanRecognized": "Recognized:",
   "@scanRecognized": {"description": "Label before the recognized values chips"},
-  "scanRotate": "Turn the frame"
+  "scanRotate": "Turn the frame",
+  "scanTypeFraction": "The red digits didn’t read. Type the digits after the point."
 }

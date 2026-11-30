@@ -1119,4 +1119,8 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get scanRotate => 'Повернуть рамку';
+
+  @override
+  String get scanTypeFraction =>
+      'Красные цифры не распознались. Допишите цифры после точки.';
 }

@@ -1120,4 +1120,8 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get scanRotate => 'Повернути рамку';
+
+  @override
+  String get scanTypeFraction =>
+      'Червоні цифри не розпізнались. Допишіть цифри після крапки.';
 }

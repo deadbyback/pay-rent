@@ -90,6 +90,8 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     text: widget.reading?.valueNight?.toString() ?? '',
   );
   late final _note = TextEditingController(text: widget.reading?.note);
+  final _valueFocus = FocusNode();
+  final _nightFocus = FocusNode();
 
   /// The saved photo, until the user removes or replaces it.
   late String? _photoId = widget.reading?.photoId;
@@ -112,6 +114,10 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
   /// A recognition ran for the zone and found nothing usable.
   var _ocrMissed = false;
   var _ocrNightMissed = false;
+
+  /// Only the whole part was recognized; the user types the fraction.
+  var _ocrPartial = false;
+  var _ocrNightPartial = false;
 
   /// Errors show only after the first save attempt.
   var _submitted = false;
@@ -138,6 +144,8 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     _value.dispose();
     _night.dispose();
     _note.dispose();
+    _valueFocus.dispose();
+    _nightFocus.dispose();
     super.dispose();
   }
 
@@ -203,20 +211,41 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
       ),
       limit: 3,
     );
+    final best = candidates.firstOrNull;
     setState(() {
       _recognizingNight = null;
-      final best = candidates.firstOrNull;
-      final confident = best != null && best.isConfident;
       if (night) {
         _nightCandidates = candidates;
         _ocrNightMissed = candidates.isEmpty;
-        if (confident) _useCandidate(best, night: true);
       } else {
         _candidates = candidates;
         _ocrMissed = candidates.isEmpty;
-        if (confident) _useCandidate(best, night: false);
+      }
+      if (best == null) return;
+      if (best.isConfident) {
+        _useCandidate(best, night: night);
+      } else if (best.isWholeConfident) {
+        _useWholePart(best, night: night);
       }
     });
+  }
+
+  /// Fills in the whole part and leaves the cursor after the point, for
+  /// the user to type the red digits the recognizer couldn't read.
+  void _useWholePart(ReadingCandidate candidate, {required bool night}) {
+    final text = '${candidate.value.truncate()}.';
+    (night ? _night : _value).value = TextEditingValue(
+      text: text,
+      selection: TextSelection.collapsed(offset: text.length),
+    );
+    if (night) {
+      _ocrNightText = text;
+      _ocrNightPartial = true;
+    } else {
+      _ocrText = text;
+      _ocrPartial = true;
+    }
+    (night ? _nightFocus : _valueFocus).requestFocus();
   }
 
   void _useCandidate(ReadingCandidate candidate, {required bool night}) {
@@ -224,9 +253,11 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     if (night) {
       _night.text = text;
       _ocrNightText = text;
+      _ocrNightPartial = false;
     } else {
       _value.text = text;
       _ocrText = text;
+      _ocrPartial = false;
     }
   }
 
@@ -447,6 +478,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
           TextFormField(
             key: const Key('reading.value'),
             controller: _value,
+            focusNode: _valueFocus,
             autofocus: _isNew,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
             inputFormatters: [decimalInputFormatter],
@@ -464,6 +496,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
             keyPrefix: 'reading.ocr',
             busy: _recognizingNight == false,
             missed: _ocrMissed,
+            partial: _ocrPartial,
             candidates: _candidates,
             selected: _value.text,
             onPick: (c) => setState(() => _useCandidate(c, night: false)),
@@ -473,6 +506,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
             TextFormField(
               key: const Key('reading.night'),
               controller: _night,
+              focusNode: _nightFocus,
               keyboardType: const TextInputType.numberWithOptions(
                 decimal: true,
               ),
@@ -497,6 +531,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
               keyPrefix: 'reading.ocr.night',
               busy: _recognizingNight ?? false,
               missed: _ocrNightMissed,
+              partial: _ocrNightPartial,
               candidates: _nightCandidates,
               selected: _night.text,
               onPick: (c) => setState(() => _useCandidate(c, night: true)),
@@ -547,6 +582,7 @@ class _Recognized extends StatelessWidget {
     required this.keyPrefix,
     required this.busy,
     required this.missed,
+    required this.partial,
     required this.candidates,
     required this.selected,
     required this.onPick,
@@ -555,6 +591,9 @@ class _Recognized extends StatelessWidget {
   final String keyPrefix;
   final bool busy;
   final bool missed;
+
+  /// Only the whole part was filled in.
+  final bool partial;
   final List<ReadingCandidate> candidates;
 
   /// The field's text: its chip shows as chosen.
@@ -596,7 +635,7 @@ class _Recognized extends StatelessWidget {
     }
     if (candidates.isEmpty) return const SizedBox.shrink();
     final locale = l10n.localeName;
-    return Padding(
+    final chips = Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Wrap(
         spacing: 8,
@@ -613,6 +652,23 @@ class _Recognized extends StatelessWidget {
             ),
         ],
       ),
+    );
+    if (!partial) return chips;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 8),
+          child: Text(
+            l10n.scanTypeFraction,
+            key: Key('$keyPrefix.partial'),
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.primary,
+            ),
+          ),
+        ),
+        chips,
+      ],
     );
   }
 }

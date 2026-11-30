@@ -1101,4 +1101,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanRotate => 'Turn the frame';
+
+  @override
+  String get scanTypeFraction =>
+      'The red digits didn’t read. Type the digits after the point.';
 }

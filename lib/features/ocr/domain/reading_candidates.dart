@@ -25,6 +25,10 @@ class ReadingCandidate {
   /// Good enough to fill the field without asking.
   bool get isConfident => sure && score >= confidentScore;
 
+  /// The whole part is good enough to fill in, but the fraction was
+  /// guessed: the user types the red digits.
+  bool get isWholeConfident => !sure && score >= confidentScore;
+
   /// Below it a candidate is only offered as a suggestion.
   static const confidentScore = 5.0;
 

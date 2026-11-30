@@ -1899,6 +1899,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Turn the frame'**
   String get scanRotate;
+
+  /// No description provided for @scanTypeFraction.
+  ///
+  /// In en, this message translates to:
+  /// **'The red digits didn’t read. Type the digits after the point.'**
+  String get scanTypeFraction;
 }
 
 class _AppLocalizationsDelegate
