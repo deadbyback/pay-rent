@@ -6,6 +6,8 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/theme/utility_colors.dart';
+import 'package:pay_rent/core/motion/state_switcher.dart';
+import 'package:pay_rent/core/widgets/skeleton.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meter_type_style.dart';
@@ -34,99 +36,106 @@ class MeterDetailScreen extends ConsumerWidget {
     final usage = ref.watch(meterUsageProvider(meterId));
     final previousMeter = ref.watch(replacedMeterProvider(meterId)).value;
 
-    return switch ((meter, usage)) {
-      (AsyncData(value: final m?), AsyncData(value: final history)) => Scaffold(
-        appBar: AppBar(
-          title: Text(l10n.meterTypeName(m.type)),
-          actions: [
-            PopupMenuButton<_MenuAction>(
-              key: const Key('meterDetail.menu'),
-              onSelected: (action) => switch (action) {
-                _MenuAction.edit => context.push(AppRoutes.meterEdit(m.id)),
-                _MenuAction.replace => context.push(
-                  AppRoutes.meterReplace(m.id),
+    return StateSwitcher(
+      state: meter.hasValue && usage.hasValue,
+      child: switch ((meter, usage)) {
+        (AsyncData(value: final m?), AsyncData(value: final history)) =>
+          Scaffold(
+            appBar: AppBar(
+              title: Text(l10n.meterTypeName(m.type)),
+              actions: [
+                PopupMenuButton<_MenuAction>(
+                  key: const Key('meterDetail.menu'),
+                  onSelected: (action) => switch (action) {
+                    _MenuAction.edit => context.push(AppRoutes.meterEdit(m.id)),
+                    _MenuAction.replace => context.push(
+                      AppRoutes.meterReplace(m.id),
+                    ),
+                  },
+                  itemBuilder: (context) => [
+                    PopupMenuItem(
+                      key: const Key('meterDetail.edit'),
+                      value: _MenuAction.edit,
+                      child: Text(l10n.meterEditTitle),
+                    ),
+                    if (!m.isReplaced)
+                      PopupMenuItem(
+                        key: const Key('meterDetail.replace'),
+                        value: _MenuAction.replace,
+                        child: Text(l10n.meterReplace),
+                      ),
+                  ],
                 ),
-              },
-              itemBuilder: (context) => [
-                PopupMenuItem(
-                  key: const Key('meterDetail.edit'),
-                  value: _MenuAction.edit,
-                  child: Text(l10n.meterEditTitle),
-                ),
-                if (!m.isReplaced)
-                  PopupMenuItem(
-                    key: const Key('meterDetail.replace'),
-                    value: _MenuAction.replace,
-                    child: Text(l10n.meterReplace),
-                  ),
               ],
             ),
-          ],
+            body: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
+              children: [
+                _CurrentReadingCard(meter: m, history: history),
+                const SizedBox(height: 16),
+                if (!m.isReplaced) ...[
+                  FilledButton.icon(
+                    key: const Key('meterDetail.scan'),
+                    onPressed: () =>
+                        context.push(AppRoutes.readingNew(m.id, scan: true)),
+                    icon: const Icon(Symbols.document_scanner_rounded),
+                    label: Text(l10n.scanMeter),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    key: const Key('meterDetail.addReading'),
+                    onPressed: () => context.push(AppRoutes.readingNew(m.id)),
+                    icon: const Icon(Symbols.edit_rounded),
+                    label: Text(l10n.readingAdd),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                SupplierCard(meter: m),
+                if (history.length >= 2) ...[
+                  const SizedBox(height: 24),
+                  _SectionTitle(l10n.meterUsageTitle),
+                  const SizedBox(height: 8),
+                  UsageChart(
+                    history: history,
+                    color: m.type
+                        .palette(Theme.of(context).extension<UtilityColors>()!)
+                        .accent,
+                  ),
+                ],
+                const SizedBox(height: 24),
+                _SectionTitle(l10n.meterHistoryTitle),
+                const SizedBox(height: 8),
+                for (final item in history.reversed)
+                  _ReadingRow(meter: m, usage: item),
+                _StartRow(meter: m),
+                if (previousMeter != null) ...[
+                  const SizedBox(height: 16),
+                  ListTile(
+                    key: const Key('meterDetail.previousMeter'),
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Symbols.history_rounded),
+                    title: Text(l10n.meterPrevious),
+                    subtitle: previousMeter.serial == null
+                        ? null
+                        : Text(l10n.meterSerialShort(previousMeter.serial!)),
+                    trailing: const Icon(Symbols.chevron_right_rounded),
+                    onTap: () =>
+                        context.push(AppRoutes.meterDetail(previousMeter.id)),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        (AsyncError(), _) || (_, AsyncError()) => Scaffold(
+          appBar: AppBar(),
+          body: Center(child: Text(l10n.errorGeneric)),
         ),
-        body: ListView(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 32),
-          children: [
-            _CurrentReadingCard(meter: m, history: history),
-            const SizedBox(height: 16),
-            if (!m.isReplaced) ...[
-              FilledButton.icon(
-                key: const Key('meterDetail.scan'),
-                onPressed: () =>
-                    context.push(AppRoutes.readingNew(m.id, scan: true)),
-                icon: const Icon(Symbols.document_scanner_rounded),
-                label: Text(l10n.scanMeter),
-              ),
-              const SizedBox(height: 8),
-              OutlinedButton.icon(
-                key: const Key('meterDetail.addReading'),
-                onPressed: () => context.push(AppRoutes.readingNew(m.id)),
-                icon: const Icon(Symbols.edit_rounded),
-                label: Text(l10n.readingAdd),
-              ),
-            ],
-            const SizedBox(height: 16),
-            SupplierCard(meter: m),
-            if (history.length >= 2) ...[
-              const SizedBox(height: 24),
-              _SectionTitle(l10n.meterUsageTitle),
-              const SizedBox(height: 8),
-              UsageChart(
-                history: history,
-                color: m.type
-                    .palette(Theme.of(context).extension<UtilityColors>()!)
-                    .accent,
-              ),
-            ],
-            const SizedBox(height: 24),
-            _SectionTitle(l10n.meterHistoryTitle),
-            const SizedBox(height: 8),
-            for (final item in history.reversed)
-              _ReadingRow(meter: m, usage: item),
-            _StartRow(meter: m),
-            if (previousMeter != null) ...[
-              const SizedBox(height: 16),
-              ListTile(
-                key: const Key('meterDetail.previousMeter'),
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Symbols.history_rounded),
-                title: Text(l10n.meterPrevious),
-                subtitle: previousMeter.serial == null
-                    ? null
-                    : Text(l10n.meterSerialShort(previousMeter.serial!)),
-                trailing: const Icon(Symbols.chevron_right_rounded),
-                onTap: () =>
-                    context.push(AppRoutes.meterDetail(previousMeter.id)),
-              ),
-            ],
-          ],
+        _ => Scaffold(
+          appBar: AppBar(),
+          body: const SkeletonList(header: true, itemCount: 4, itemHeight: 56),
         ),
-      ),
-      (AsyncError(), _) || (_, AsyncError()) => Scaffold(
-        appBar: AppBar(),
-        body: Center(child: Text(l10n.errorGeneric)),
-      ),
-      _ => const Scaffold(body: SizedBox.shrink()),
-    };
+      },
+    );
   }
 }
 
@@ -162,14 +171,17 @@ class _CurrentReadingCard extends StatelessWidget {
       if (meter.serial case final serial?) l10n.meterSerialShort(serial),
     ].join(' · ');
 
-    Widget drum(Decimal v, String label) => Row(
+    Widget drum(Decimal v, String label, {bool hero = false}) => Row(
       children: [
         Expanded(child: Text(label, style: theme.textTheme.labelMedium)),
-        MeterDrum(
-          value: v,
-          digits: meter.digits,
-          fractionDigits: meter.fractionDigits,
-          semanticLabel: '$label: $v $unit',
+        MeterHero(
+          tag: hero ? MeterHero.drumTag(meter.id) : null,
+          child: MeterDrum(
+            value: v,
+            digits: meter.digits,
+            fractionDigits: meter.fractionDigits,
+            semanticLabel: '$label: $v $unit',
+          ),
         ),
         const SizedBox(width: 8),
         Text(unit, style: theme.textTheme.labelMedium),
@@ -185,7 +197,10 @@ class _CurrentReadingCard extends StatelessWidget {
           children: [
             Row(
               children: [
-                UtilityIcon(meter.type),
+                MeterHero(
+                  tag: MeterHero.iconTag(meter.id),
+                  child: UtilityIcon(meter.type),
+                ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
@@ -211,9 +226,9 @@ class _CurrentReadingCard extends StatelessWidget {
             ),
             const SizedBox(height: 16),
             if (night == null)
-              drum(value, l10n.readingValue)
+              drum(value, l10n.readingValue, hero: true)
             else ...[
-              drum(value, l10n.readingValueDay),
+              drum(value, l10n.readingValueDay, hero: true),
               const SizedBox(height: 8),
               drum(night, l10n.readingValueNight),
             ],

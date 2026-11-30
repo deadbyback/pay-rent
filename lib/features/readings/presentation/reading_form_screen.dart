@@ -1,7 +1,7 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:decimal/decimal.dart';
+import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
@@ -13,6 +13,7 @@ import 'package:pay_rent/core/numbers/decimal_input.dart';
 import 'package:pay_rent/core/time/calendar_date.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/date_form_field.dart';
+import 'package:pay_rent/core/widgets/photo_viewer.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
@@ -367,6 +368,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
         }
       });
       await _keepSamples(value: value, night: night);
+      unawaited(HapticFeedback.lightImpact());
       if (mounted) context.pop();
     } on Exception {
       if (!mounted) return;
@@ -847,21 +849,20 @@ class _PhotoSection extends ConsumerWidget {
     return Row(
       key: const Key('reading.photo.attached'),
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(12),
-          child: SizedBox(
-            width: 96,
-            height: 96,
-            child: path == null
-                ? const ColoredBox(color: Colors.black12)
-                : Image.file(
-                    File(path),
-                    fit: BoxFit.cover,
-                    errorBuilder: (_, _, _) =>
-                        const Icon(Symbols.broken_image_rounded),
-                  ),
+        if (path == null)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: const SizedBox.square(
+              dimension: 96,
+              child: ColoredBox(color: Colors.black12),
+            ),
+          )
+        else
+          PhotoThumbnail(
+            path: path,
+            size: 96,
+            semanticLabel: l10n.readingPhoto,
           ),
-        ),
         const SizedBox(width: 16),
         TextButton.icon(
           key: const Key('reading.photo.remove'),

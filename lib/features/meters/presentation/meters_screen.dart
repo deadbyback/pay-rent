@@ -5,7 +5,11 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
+import 'package:pay_rent/core/motion/entrance.dart';
+import 'package:pay_rent/core/motion/state_switcher.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
+import 'package:pay_rent/core/widgets/shrinking_fab.dart';
+import 'package:pay_rent/core/widgets/skeleton.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
@@ -15,11 +19,24 @@ import 'package:pay_rent/features/properties/presentation/properties_providers.d
 import 'package:pay_rent/features/readings/presentation/readings_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
-class MetersScreen extends ConsumerWidget {
+class MetersScreen extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MetersScreen> createState() => _MetersScreenState();
+}
+
+class _MetersScreenState extends ConsumerState<MetersScreen> {
+  final _fabExtended = ValueNotifier<bool>(true);
+
+  @override
+  void dispose() {
+    _fabExtended.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final property = ref.watch(currentPropertyProvider);
     final meters = ref.watch(currentMetersProvider);
@@ -29,49 +46,59 @@ class MetersScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navMeters)),
       floatingActionButton: hasMeters
-          ? FloatingActionButton.extended(
+          ? ShrinkingFab(
               key: const Key('meters.add'),
+              extended: _fabExtended,
               onPressed: () => context.push(AppRoutes.meterNew),
               icon: const Icon(Symbols.add_rounded),
-              label: Text(l10n.meterAdd),
+              label: l10n.meterAdd,
             )
           : null,
-      body: switch ((property, meters)) {
-        (AsyncError(), _) || (_, AsyncError()) => EmptyState(
-          icon: Symbols.error_rounded,
-          title: l10n.errorGeneric,
-        ),
-        (AsyncData(value: null), _) => EmptyState(
-          icon: Symbols.home_rounded,
-          title: l10n.monthEmptyTitle,
-          message: l10n.metersNoPlaceBody,
-          action: FilledButton.icon(
-            onPressed: () => context.push(AppRoutes.onboarding),
-            icon: const Icon(Symbols.add_home_rounded),
-            label: Text(l10n.propertyAdd),
-          ),
-        ),
-        (_, AsyncData(value: final list)) when hasProperty && list.isEmpty =>
-          EmptyState(
-            icon: Symbols.speed_rounded,
-            title: l10n.metersEmptyTitle,
-            message: l10n.metersEmptyBody,
-            action: FilledButton.icon(
-              key: const Key('meters.addFirst'),
-              onPressed: () => context.push(AppRoutes.meterNew),
-              icon: const Icon(Symbols.add_rounded),
-              label: Text(l10n.meterAdd),
+      body: ShrinkingFab.scope(
+        extended: _fabExtended,
+        child: StateSwitcher(
+          child: switch ((property, meters)) {
+            (AsyncError(), _) || (_, AsyncError()) => EmptyState(
+              icon: Symbols.error_rounded,
+              title: l10n.errorGeneric,
             ),
-          ),
-        (_, AsyncData(value: final list)) => ListView.separated(
-          // Leaves room for the FAB under the last card.
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
-          itemCount: list.length,
-          separatorBuilder: (_, _) => const SizedBox(height: 12),
-          itemBuilder: (context, index) => MeterTile(meter: list[index]),
+            (AsyncData(value: null), _) => EmptyState(
+              icon: Symbols.home_rounded,
+              title: l10n.monthEmptyTitle,
+              message: l10n.metersNoPlaceBody,
+              action: FilledButton.icon(
+                onPressed: () => context.push(AppRoutes.onboarding),
+                icon: const Icon(Symbols.add_home_rounded),
+                label: Text(l10n.propertyAdd),
+              ),
+            ),
+            (_, AsyncData(value: final list))
+                when hasProperty && list.isEmpty =>
+              EmptyState(
+                icon: Symbols.speed_rounded,
+                title: l10n.metersEmptyTitle,
+                message: l10n.metersEmptyBody,
+                action: FilledButton.icon(
+                  key: const Key('meters.addFirst'),
+                  onPressed: () => context.push(AppRoutes.meterNew),
+                  icon: const Icon(Symbols.add_rounded),
+                  label: Text(l10n.meterAdd),
+                ),
+              ),
+            (_, AsyncData(value: final list)) => ListView.separated(
+              // Leaves room for the FAB under the last card.
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 96),
+              itemCount: list.length,
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
+              itemBuilder: (context, index) => Entrance(
+                index: index,
+                child: MeterTile(meter: list[index]),
+              ),
+            ),
+            _ => const SkeletonList(itemHeight: 136),
+          },
         ),
-        _ => const SizedBox.shrink(),
-      },
+      ),
     );
   }
 }
@@ -94,7 +121,7 @@ class MeterTile extends ConsumerWidget {
       if (meter.serial case final serial?) l10n.meterSerialShort(serial),
     ].join(' · ');
 
-    Widget drum(String label, Decimal value) => Row(
+    Widget drum(String label, Decimal value, {bool hero = false}) => Row(
       children: [
         Expanded(
           child: Text(
@@ -104,12 +131,15 @@ class MeterTile extends ConsumerWidget {
             ),
           ),
         ),
-        MeterDrum(
-          value: value,
-          digits: meter.digits,
-          fractionDigits: meter.fractionDigits,
-          size: MeterDrumSize.sm,
-          semanticLabel: '$label: $value $unit',
+        MeterHero(
+          tag: hero ? MeterHero.drumTag(meter.id) : null,
+          child: MeterDrum(
+            value: value,
+            digits: meter.digits,
+            fractionDigits: meter.fractionDigits,
+            size: MeterDrumSize.sm,
+            semanticLabel: '$label: $value $unit',
+          ),
         ),
         const SizedBox(width: 8),
         SizedBox(
@@ -140,7 +170,10 @@ class MeterTile extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  UtilityIcon(meter.type),
+                  MeterHero(
+                    tag: MeterHero.iconTag(meter.id),
+                    child: UtilityIcon(meter.type),
+                  ),
                   const SizedBox(width: 16),
                   Expanded(
                     child: Column(
@@ -167,7 +200,7 @@ class MeterTile extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              drum(dayLabel, value),
+              drum(dayLabel, value, hero: true),
               if (night != null) ...[
                 const SizedBox(height: 8),
                 drum(

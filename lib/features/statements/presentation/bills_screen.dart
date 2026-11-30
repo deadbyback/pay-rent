@@ -6,7 +6,10 @@ import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
+import 'package:pay_rent/core/motion/entrance.dart';
+import 'package:pay_rent/core/motion/state_switcher.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
+import 'package:pay_rent/core/widgets/skeleton.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/statements/domain/billing_period.dart';
 import 'package:pay_rent/features/statements/presentation/statement_labels.dart';
@@ -25,43 +28,47 @@ class BillsScreen extends ConsumerWidget {
     final periods = ref.watch(billingPeriodsProvider);
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navBills)),
-      body: switch ((property, periods)) {
-        (AsyncData(value: null), _) => EmptyState(
-          icon: Symbols.receipt_long_rounded,
-          title: l10n.billsEmptyTitle,
-          message: l10n.billsEmptyBody,
-        ),
-        (AsyncError(), _) || (_, AsyncError()) => EmptyState(
-          icon: Symbols.error_rounded,
-          title: l10n.errorGeneric,
-        ),
-        (_, AsyncData(value: final all)) => switch ([
-          for (final period in all)
-            (period, ref.watch(statementProvider(period.key)).value),
-        ]) {
-          final loaded when loaded.any((e) => e.$2 == null) =>
-            const SizedBox.shrink(),
-          // A draft with nothing on it (no tariffs yet) is not a bill.
-          final loaded
-              when loaded.every((e) => e.$2!.isDraft && e.$2!.lines.isEmpty) =>
-            EmptyState(
-              icon: Symbols.receipt_long_rounded,
-              title: l10n.statementNoCharges,
-              message: l10n.statementNoChargesBody,
-              action: FilledButton.icon(
-                key: const Key('bills.setUpTariffs'),
-                onPressed: () => context.push(AppRoutes.tariffs),
-                icon: const Icon(Symbols.add_rounded),
-                label: Text(l10n.tariffsTitle),
+      body: StateSwitcher(
+        child: switch ((property, periods)) {
+          (AsyncData(value: null), _) => EmptyState(
+            icon: Symbols.receipt_long_rounded,
+            title: l10n.billsEmptyTitle,
+            message: l10n.billsEmptyBody,
+          ),
+          (AsyncError(), _) || (_, AsyncError()) => EmptyState(
+            icon: Symbols.error_rounded,
+            title: l10n.errorGeneric,
+          ),
+          (_, AsyncData(value: final all)) => switch ([
+            for (final period in all)
+              (period, ref.watch(statementProvider(period.key)).value),
+          ]) {
+            final loaded when loaded.any((e) => e.$2 == null) =>
+              const SkeletonList(itemCount: 4, itemHeight: 72),
+            // A draft with nothing on it (no tariffs yet) is not a bill.
+            final loaded
+                when loaded.every(
+                  (e) => e.$2!.isDraft && e.$2!.lines.isEmpty,
+                ) =>
+              EmptyState(
+                icon: Symbols.receipt_long_rounded,
+                title: l10n.statementNoCharges,
+                message: l10n.statementNoChargesBody,
+                action: FilledButton.icon(
+                  key: const Key('bills.setUpTariffs'),
+                  onPressed: () => context.push(AppRoutes.tariffs),
+                  icon: const Icon(Symbols.add_rounded),
+                  label: Text(l10n.tariffsTitle),
+                ),
               ),
-            ),
-          final loaded => _BillList([
-            for (final (period, s) in loaded)
-              if (!s!.isDraft || s.lines.isNotEmpty) period,
-          ]),
+            final loaded => _BillList([
+              for (final (period, s) in loaded)
+                if (!s!.isDraft || s.lines.isNotEmpty) period,
+            ]),
+          },
+          _ => const SkeletonList(itemCount: 4, itemHeight: 72),
         },
-        _ => const SizedBox.shrink(),
-      },
+      ),
     );
   }
 }
@@ -75,8 +82,10 @@ class _BillList extends StatelessWidget {
   Widget build(BuildContext context) => ListView.builder(
     padding: const EdgeInsets.symmetric(vertical: 8),
     itemCount: list.length + 1,
-    itemBuilder: (context, index) =>
-        index == 0 ? _Summary(list) : _BillTile(list[index - 1]),
+    itemBuilder: (context, index) => Entrance(
+      index: index,
+      child: index == 0 ? _Summary(list) : _BillTile(list[index - 1]),
+    ),
   );
 }
 
