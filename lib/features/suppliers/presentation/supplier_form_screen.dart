@@ -2,6 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/core/money/money_format.dart';
+import 'package:pay_rent/core/time/calendar_date.dart';
+import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/meters/data/drift_meter_repository.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
@@ -10,6 +13,9 @@ import 'package:pay_rent/features/suppliers/domain/meter_supplier.dart';
 import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
 import 'package:pay_rent/features/suppliers/domain/supplier.dart';
 import 'package:pay_rent/features/suppliers/presentation/supplier_labels.dart';
+import 'package:pay_rent/features/tariffs/domain/charge.dart';
+import 'package:pay_rent/features/tariffs/presentation/charge_labels.dart';
+import 'package:pay_rent/features/tariffs/presentation/tariffs_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Who takes a meter's readings: a supplier from the directory or one of
@@ -113,15 +119,50 @@ class _SupplierEditorState extends ConsumerState<_SupplierEditor> {
 
   Future<void> _write(MeterSupplier? supplier) async {
     try {
-      await ref
-          .read(meterRepositoryProvider)
-          .update(widget.meter.copyWith(supplier: supplier));
+      final meter = widget.meter.copyWith(supplier: supplier);
+      await ref.read(meterRepositoryProvider).update(meter);
+      if (supplier != null) await _addTariffs(meter);
       if (mounted) context.pop();
     } on Exception {
       if (!mounted) return;
       setState(() => _saving = false);
       ScaffoldMessenger.of(context)
           .showSnackBar(SnackBar(content: Text(context.l10n.saveFailed)));
+    }
+  }
+
+  /// Once the supplier is known, the meter's tariff comes from the
+  /// directory instead of being typed in (FR-16). A missing tariff is not
+  /// an error: the user adds the charge by hand.
+  Future<void> _addTariffs(Meter meter) async {
+    final l10n = context.l10n;
+    final messenger = ScaffoldMessenger.of(context);
+    final today = ref.read(clockProvider).now().toCalendarDate();
+    try {
+      final catalogCharges = await ref.read(catalogChargesProvider.future);
+      final created = await catalogCharges.addFor(
+        meter,
+        title: (zone) => l10n.meterChargeTitle(meter.type, zone),
+        today: today,
+      );
+      if (created.isEmpty) return;
+      final price = created.first.latestRate!.price;
+      messenger.showSnackBar(
+        SnackBar(
+          content: Text(
+            l10n.catalogChargesAdded(
+              created.length,
+              l10n.priceWithUnit(
+                MoneyFormat(l10n.localeName).formatPrice(price),
+                ChargeKind.perUnit,
+                meter: meter,
+              ),
+            ),
+          ),
+        ),
+      );
+    } on Exception {
+      return;
     }
   }
 

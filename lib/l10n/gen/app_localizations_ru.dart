@@ -1516,4 +1516,55 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get samplesDeleted => 'Образцы удалены';
+
+  @override
+  String chargeFromCatalog(String source, String date) {
+    return 'Из справочника: $source, с $date. Измените, если ваша цена другая.';
+  }
+
+  @override
+  String chargeCatalogUpdate(String price, String date) {
+    return 'В справочнике новая цена: $price с $date.';
+  }
+
+  @override
+  String get chargeCatalogApply => 'Применить';
+
+  @override
+  String get catalogUpdatesTitle => 'Новые цены в справочнике';
+
+  @override
+  String catalogUpdatesBody(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Для $count начислений опубликованы новые цены.',
+      few: 'Для $count начислений опубликованы новые цены.',
+      one: 'Для $count начисления опубликована новая цена.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String catalogUpdateLine(String title, String price, String date) {
+    return '$title: $price с $date';
+  }
+
+  @override
+  String get catalogUpdatesApply => 'Обновить';
+
+  @override
+  String get catalogUpdatesDismiss => 'Не сейчас';
+
+  @override
+  String catalogChargesAdded(int count, String price) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Добавлено $count тарифов из справочника',
+      few: 'Добавлено $count тарифа из справочника',
+      one: 'Тариф добавлен из справочника: $price',
+    );
+    return '$_temp0';
+  }
 }

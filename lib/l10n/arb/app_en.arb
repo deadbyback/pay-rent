@@ -664,5 +664,19 @@
   "@samplesCount": {"placeholders": {"count": {"type": "int"}}},
   "samplesShare": "Share samples",
   "samplesDelete": "Delete samples",
-  "samplesDeleted": "Samples deleted"
+  "samplesDeleted": "Samples deleted",
+  "chargeFromCatalog": "From the directory: {source}, since {date}. Change it if your price differs.",
+  "@chargeFromCatalog": {"description": "Helper under a price prefilled from the tariff directory.", "placeholders": {"source": {"type": "String"}, "date": {"type": "String"}}},
+  "chargeCatalogUpdate": "The directory has a new price: {price} since {date}.",
+  "@chargeCatalogUpdate": {"description": "A newer directory price for an existing charge.", "placeholders": {"price": {"type": "String"}, "date": {"type": "String"}}},
+  "chargeCatalogApply": "Apply",
+  "catalogUpdatesTitle": "New prices in the directory",
+  "catalogUpdatesBody": "{count, plural, one{{count} charge has a newer published price.} other{{count} charges have newer published prices.}}",
+  "@catalogUpdatesBody": {"placeholders": {"count": {"type": "int"}}},
+  "catalogUpdateLine": "{title}: {price} since {date}",
+  "@catalogUpdateLine": {"placeholders": {"title": {"type": "String"}, "price": {"type": "String"}, "date": {"type": "String"}}},
+  "catalogUpdatesApply": "Update",
+  "catalogUpdatesDismiss": "Not now",
+  "catalogChargesAdded": "{count, plural, one{Tariff added from the directory: {price}} other{{count} tariffs added from the directory}}",
+  "@catalogChargesAdded": {"description": "Snackbar after charges were created from the tariff directory.", "placeholders": {"count": {"type": "int"}, "price": {"type": "String"}}}
 }

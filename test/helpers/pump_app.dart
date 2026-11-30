@@ -11,6 +11,7 @@ import 'package:pay_rent/features/feedback/presentation/feedback_providers.dart'
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/reminders/data/notification_service.dart';
+import 'package:pay_rent/features/tariffs/data/tariff_catalog.dart';
 import 'package:pay_rent/features/updates/domain/app_version.dart';
 import 'package:pay_rent/features/updates/presentation/update_providers.dart';
 import 'package:pay_rent/features/welcome/data/welcome_store.dart';
@@ -50,6 +51,7 @@ extension PumpApp on WidgetTester {
     List<Override> overrides = const [],
     NotificationService? notifications,
     CrashReporter? crashReporter,
+    TariffCatalog tariffs = TariffCatalog.empty,
   }) async {
     final prefs = await createTestPreferences({
       if (welcomed) WelcomeStore.key: '1',
@@ -66,6 +68,9 @@ extension PumpApp on WidgetTester {
           crashReporterProvider.overrideWithValue(
             crashReporter ?? FakeCrashReporter(),
           ),
+          // The bundle loads assets with real I/O, which widget tests
+          // don't wait for.
+          tariffCatalogProvider.overrideWithValue(AsyncData(tariffs)),
           installedVersionProvider.overrideWith(
             (ref) async => const AppVersion(0, 1, 0),
           ),

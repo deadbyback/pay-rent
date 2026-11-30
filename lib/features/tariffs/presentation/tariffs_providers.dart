@@ -1,7 +1,12 @@
 import 'package:pay_rent/core/time/clock.dart';
+import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
+import 'package:pay_rent/features/tariffs/data/catalog_update_store.dart';
 import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
+import 'package:pay_rent/features/tariffs/data/tariff_catalog.dart';
+import 'package:pay_rent/features/tariffs/domain/catalog_charges.dart';
+import 'package:pay_rent/features/tariffs/domain/catalog_tariff.dart';
 import 'package:pay_rent/features/tariffs/domain/charge.dart';
 import 'package:pay_rent/features/tariffs/domain/charge_presets.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -31,3 +36,34 @@ Future<List<ChargePreset>> suggestedCharges(Ref ref) async => chargePresets(
   existing: await ref.watch(chargesProvider.future),
   today: ref.watch(clockProvider).now(),
 );
+
+/// Fills charges in from the tariff directory.
+@Riverpod(keepAlive: true)
+Future<CatalogCharges> catalogCharges(Ref ref) async => CatalogCharges(
+  ref.watch(chargeRepositoryProvider),
+  await ref.watch(tariffCatalogProvider.future),
+);
+
+/// Directory prices newer than what each charge of the current property
+/// has, by charge id. Prices the user dismissed are left out.
+@riverpod
+Future<Map<String, List<CatalogRate>>> catalogUpdates(Ref ref) async {
+  final catalog = await ref.watch(tariffCatalogProvider.future);
+  final charges = await ref.watch(chargesProvider.future);
+  final meters = {
+    for (final Meter m in await ref.watch(allMetersProvider.future)) m.id: m,
+  };
+  final store = ref.watch(catalogUpdateStoreProvider);
+  return {
+    for (final charge in charges)
+      if ([
+            for (final rate in catalog.updatesFor(
+              charge,
+              meters[charge.meterId],
+            ))
+              if (!store.isDismissed(charge.id, rate)) rate,
+          ]
+          case final rates when rates.isNotEmpty)
+        charge.id: rates,
+  };
+}

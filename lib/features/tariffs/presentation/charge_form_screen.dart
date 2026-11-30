@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/money/price_input.dart';
+import 'package:pay_rent/core/numbers/decimal_format.dart';
 import 'package:pay_rent/core/numbers/decimal_input.dart';
 import 'package:pay_rent/core/time/calendar_date.dart';
 import 'package:pay_rent/core/time/clock.dart';
@@ -16,8 +17,12 @@ import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
+import 'package:pay_rent/features/tariffs/data/catalog_update_store.dart';
 import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
+import 'package:pay_rent/features/tariffs/data/tariff_catalog.dart';
 import 'package:pay_rent/features/tariffs/domain/active_months.dart';
+import 'package:pay_rent/features/tariffs/domain/catalog_charges.dart';
+import 'package:pay_rent/features/tariffs/domain/catalog_tariff.dart';
 import 'package:pay_rent/features/tariffs/domain/charge.dart';
 import 'package:pay_rent/features/tariffs/domain/charge_presets.dart';
 import 'package:pay_rent/features/tariffs/presentation/charge_labels.dart';
@@ -46,11 +51,17 @@ class ChargeFormScreen extends ConsumerWidget {
     final presets = presetId == null
         ? const AsyncData(<ChargePreset>[])
         : ref.watch(suggestedChargesProvider);
-    return switch ((property, meters, charge, presets)) {
-      (AsyncError(), _, _, _) ||
-      (_, AsyncError(), _, _) ||
-      (_, _, AsyncError(), _) ||
-      (_, _, _, AsyncError()) => Scaffold(
+    // Without the directory the price is typed in, as before.
+    final catalog = switch (ref.watch(tariffCatalogProvider)) {
+      AsyncData(:final value) => AsyncData(value),
+      AsyncError() => const AsyncData(TariffCatalog.empty),
+      _ => const AsyncLoading<TariffCatalog>(),
+    };
+    return switch ((property, meters, charge, presets, catalog)) {
+      (AsyncError(), _, _, _, _) ||
+      (_, AsyncError(), _, _, _) ||
+      (_, _, AsyncError(), _, _) ||
+      (_, _, _, AsyncError(), _) => Scaffold(
         appBar: AppBar(),
         body: Center(child: Text(context.l10n.errorGeneric)),
       ),
@@ -59,6 +70,7 @@ class ChargeFormScreen extends ConsumerWidget {
         AsyncData(value: final m),
         AsyncData(value: final c),
         AsyncData(value: final list),
+        AsyncData(value: final tariffs),
       )
           // A deleted charge closes the screen.
           when chargeId == null || c != null =>
@@ -67,6 +79,7 @@ class ChargeFormScreen extends ConsumerWidget {
           meters: m,
           charge: c,
           preset: list.where((x) => x.id == presetId).firstOrNull,
+          catalog: tariffs,
         ),
       _ => const Scaffold(body: SizedBox.shrink()),
     };
@@ -77,11 +90,13 @@ class _ChargeEditor extends ConsumerStatefulWidget {
   const new({
     required this.property,
     required this.meters,
+    required this.catalog,
     this.charge,
     this.preset,
   });
 
   final Property property;
+  final TariffCatalog catalog;
 
   /// All meters of the property, replaced ones included.
   final List<Meter> meters;
@@ -106,6 +121,12 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
 
   /// Once the user types a title, it no longer follows the meter.
   late var _titleEdited = widget.charge != null;
+
+  /// The directory's tariff for the chosen meter and zone, if any.
+  CatalogTariff? _suggested;
+
+  /// Once the user types a price, it no longer follows the directory.
+  var _priceEdited = false;
   var _submitted = false;
   var _saving = false;
 
@@ -138,10 +159,29 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
     }
   }
 
+  /// Prefills the price and its start day from the directory for the
+  /// chosen meter and zone, unless the user typed a price (FR-16).
+  void _refreshSuggestion() {
+    final meter = _meter;
+    _suggested = _isNew && _kind == ChargeKind.perUnit && meter != null
+        ? widget.catalog.forMeter(meter, _zone)
+        : null;
+    if (_priceEdited) return;
+    if (_suggested case final tariff?) {
+      final rate = tariff.rateOn(_today);
+      _price.text = formatDecimal(rate.price, context.l10n.localeName);
+      _validFrom = rate.validFrom;
+    } else if (_isNew) {
+      _price.clear();
+      _validFrom = DateTime.utc(_today.year, _today.month);
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_isNew && !_titleEdited) _title.text = _defaultTitle();
+    if (_isNew) _refreshSuggestion();
   }
 
   @override
@@ -167,6 +207,7 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
 
   void _refreshTitle() {
     if (!_titleEdited) _title.text = _defaultTitle();
+    _refreshSuggestion();
   }
 
   void _selectMeter(Meter? meter) {
@@ -216,7 +257,7 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
           ),
         );
       } else {
-        await repository.create(
+        final created = await repository.create(
           ChargeDraft(
             propertyId: widget.property.id,
             kind: _kind,
@@ -228,6 +269,13 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
             activeMonths: _months,
           ),
         );
+        // Prices the directory already announces for later.
+        if (_suggested case final tariff? when !_priceEdited) {
+          await CatalogCharges(
+            repository,
+            widget.catalog,
+          ).apply(created.id, tariff.ratesAfter(_validFrom));
+        }
       }
       if (mounted) context.pop();
     } on Exception {
@@ -454,7 +502,15 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
               controller: _price,
               unit: unit,
               errorText: shown(_priceError()),
-              onChanged: () => setState(() {}),
+              helperText: switch (_suggested) {
+                final tariff? => l10n.chargeFromCatalog(
+                  tariff.nameIn(l10n.localeName),
+                  DateFormat.yMMMd(l10n.localeName)
+                      .format(tariff.rateOn(_today).validFrom),
+                ),
+                null => null,
+              },
+              onChanged: () => setState(() => _priceEdited = true),
             ),
             const SizedBox(height: 16),
             DateFormField(
@@ -463,7 +519,10 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
               value: _validFrom,
               firstDate: DateTime.utc(2000),
               lastDate: DateTime.utc(_today.year + 1, 12, 31),
-              onChanged: (date) => setState(() => _validFrom = date),
+              onChanged: (date) => setState(() {
+                _validFrom = date;
+                _priceEdited = true;
+              }),
             ),
           ],
           const SizedBox(height: 16),
@@ -473,6 +532,24 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
             onChanged: (months) => setState(() => _months = months),
           ),
           if (widget.charge case final charge?) ...[
+            if (ref.watch(catalogUpdatesProvider).value?[charge.id]
+                case final updates?) ...[
+              const SizedBox(height: 24),
+              _CatalogUpdateCard(
+                rates: updates,
+                kind: charge.kind,
+                meter: _meter,
+                onApply: () => ref
+                    .read(catalogChargesProvider.future)
+                    .then((c) => c.apply(charge.id, updates)),
+                onDismiss: () async {
+                  await ref
+                      .read(catalogUpdateStoreProvider)
+                      .dismiss(charge.id, updates);
+                  ref.invalidate(catalogUpdatesProvider);
+                },
+              ),
+            ],
             const SizedBox(height: 24),
             _RateHistory(
               charge: charge,
@@ -495,12 +572,14 @@ class _PriceField extends StatelessWidget {
     required this.unit,
     required this.onChanged,
     this.errorText,
+    this.helperText,
   });
 
   final Key fieldKey;
   final TextEditingController controller;
   final String unit;
   final String? errorText;
+  final String? helperText;
   final VoidCallback onChanged;
 
   @override
@@ -516,6 +595,8 @@ class _PriceField extends StatelessWidget {
         suffixText: unit.isEmpty ? symbol : '$symbol/$unit',
         errorText: errorText,
         errorMaxLines: 2,
+        helperText: helperText,
+        helperMaxLines: 3,
       ),
       onChanged: (_) => onChanged(),
     );
@@ -723,6 +804,69 @@ class _NewRateDialogState extends State<_NewRateDialog> {
           child: Text(l10n.save),
         ),
       ],
+    );
+  }
+}
+
+/// A newer price the directory publishes for this charge, with a button
+/// to add it to the price history.
+class _CatalogUpdateCard extends StatelessWidget {
+  const new({
+    required this.rates,
+    required this.kind,
+    required this.meter,
+    required this.onApply,
+    required this.onDismiss,
+  });
+
+  final List<CatalogRate> rates;
+  final ChargeKind kind;
+  final Meter? meter;
+  final VoidCallback onApply;
+  final VoidCallback onDismiss;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final money = MoneyFormat(l10n.localeName);
+    final dates = DateFormat.yMMMd(l10n.localeName);
+    final rate = rates.last;
+    return Card.filled(
+      key: const Key('charge.catalogUpdate'),
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 8, 8),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              l10n.chargeCatalogUpdate(
+                l10n.priceWithUnit(
+                  money.formatPrice(rate.price),
+                  kind,
+                  meter: meter,
+                ),
+                dates.format(rate.validFrom),
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                TextButton(
+                  key: const Key('charge.catalogUpdate.dismiss'),
+                  onPressed: onDismiss,
+                  child: Text(l10n.catalogUpdatesDismiss),
+                ),
+                TextButton(
+                  key: const Key('charge.catalogUpdate.apply'),
+                  onPressed: onApply,
+                  child: Text(l10n.chargeCatalogApply),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

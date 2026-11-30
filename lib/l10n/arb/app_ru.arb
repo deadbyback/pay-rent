@@ -378,5 +378,14 @@
   "samplesCount": "{count, plural, =0{Образцов пока нет} one{{count} образец} few{{count} образца} many{{count} образцов} other{{count} образца}}",
   "samplesShare": "Отправить образцы",
   "samplesDelete": "Удалить образцы",
-  "samplesDeleted": "Образцы удалены"
+  "samplesDeleted": "Образцы удалены",
+  "chargeFromCatalog": "Из справочника: {source}, с {date}. Измените, если ваша цена другая.",
+  "chargeCatalogUpdate": "В справочнике новая цена: {price} с {date}.",
+  "chargeCatalogApply": "Применить",
+  "catalogUpdatesTitle": "Новые цены в справочнике",
+  "catalogUpdatesBody": "{count, plural, one{Для {count} начисления опубликована новая цена.} few{Для {count} начислений опубликованы новые цены.} other{Для {count} начислений опубликованы новые цены.}}",
+  "catalogUpdateLine": "{title}: {price} с {date}",
+  "catalogUpdatesApply": "Обновить",
+  "catalogUpdatesDismiss": "Не сейчас",
+  "catalogChargesAdded": "{count, plural, one{Тариф добавлен из справочника: {price}} few{Добавлено {count} тарифа из справочника} other{Добавлено {count} тарифов из справочника}}"
 }

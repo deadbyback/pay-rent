@@ -21,6 +21,7 @@ import 'package:pay_rent/features/suppliers/domain/meter_supplier.dart';
 import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
 import 'package:pay_rent/features/suppliers/domain/supplier.dart';
 import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
+import 'package:pay_rent/features/tariffs/data/tariff_catalog.dart';
 
 import '../../../helpers/fake_photos.dart';
 import '../../../helpers/fakes.dart';
@@ -92,9 +93,14 @@ void main() {
     return meter;
   }
 
-  Future<void> openMeter(WidgetTester tester, Meter meter) async {
+  Future<void> openMeter(
+    WidgetTester tester,
+    Meter meter, {
+    TariffCatalog tariffs = TariffCatalog.empty,
+  }) async {
     await tester.pumpApp(
       database: db,
+      tariffs: tariffs,
       overrides: [
         submitActionsProvider.overrideWithValue(actions),
         // The bundle loads assets with real I/O, which widget tests
@@ -158,6 +164,32 @@ void main() {
     await tester.tapKey('supplier.unmark.confirm');
     expect(await liveSubmissions(), isEmpty);
     expect(find.text('Not sent. Next window opens Dec 1'), findsOneWidget);
+  });
+
+  testWidgets('the tariff comes with the supplier', (tester) async {
+    final meter = await addGasMeter();
+    await openMeter(
+      tester,
+      meter,
+      tariffs: TariffCatalog.parse(
+        File(TariffCatalog.assetPath).readAsStringSync(),
+      ),
+    );
+    await tester.tapKey('supplier.setUp');
+    await tester.tapKey('supplier.save');
+
+    expect(
+      find.text('Tariff added from the directory: ₴7.96/m³'),
+      findsOneWidget,
+    );
+    final charges = await DriftChargeRepository(
+      db,
+      ids,
+      clock,
+    ).findByProperty(property.id);
+    expect(charges.single.meterId, meter.id);
+    expect(charges.single.title, 'Gas');
+    expect(charges.single.rates.single.price.toString(), '7.96');
   });
 
   testWidgets('a supplier of your own with a phone number', (tester) async {
