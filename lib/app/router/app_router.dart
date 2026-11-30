@@ -18,6 +18,8 @@ import 'package:pay_rent/features/statements/presentation/bill_screen.dart';
 import 'package:pay_rent/features/statements/presentation/bills_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/charge_form_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/tariffs_screen.dart';
+import 'package:pay_rent/features/welcome/data/welcome_store.dart';
+import 'package:pay_rent/features/welcome/presentation/welcome_screen.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 export 'package:pay_rent/app/router/app_routes.dart';
@@ -29,8 +31,14 @@ GoRouter appRouter(Ref ref) {
   final rootKey = GlobalKey<NavigatorState>();
   final router = GoRouter(
     navigatorKey: rootKey,
-    initialLocation: AppRoutes.month,
+    initialLocation: ref.read(welcomeStoreProvider).isDone
+        ? AppRoutes.month
+        : AppRoutes.welcome,
     routes: [
+      GoRoute(
+        path: AppRoutes.welcome,
+        builder: (context, state) => const WelcomeScreen(),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),
@@ -80,6 +88,7 @@ GoRouter appRouter(Ref ref) {
                         parentNavigatorKey: rootKey,
                         builder: (context, state) => ReadingFormScreen(
                           meterId: state.pathParameters['id']!,
+                          scan: state.uri.queryParameters['scan'] == '1',
                         ),
                       ),
                       GoRoute(

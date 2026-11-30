@@ -6,6 +6,7 @@ import 'package:pay_rent/features/meters/data/drift_meter_repository.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
+import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 import 'package:pay_rent/features/ocr/presentation/scan_screen.dart';
@@ -75,6 +76,33 @@ class _FakeRecognizer implements MeterTextRecognizer {
   }
 }
 
+/// Keeps samples in memory.
+class _FakeSamples implements RecognitionSamples {
+  @override
+  SampleConsent consent = SampleConsent.declined;
+  final added = <RecognitionSample>[];
+
+  @override
+  Future<void> setConsent({required bool granted}) async =>
+      consent = granted ? SampleConsent.granted : SampleConsent.declined;
+
+  @override
+  Future<void> add({
+    required String photoPath,
+    required ViewFrame frame,
+    required RecognitionSample sample,
+  }) async => added.add(sample);
+
+  @override
+  Future<int> count() async => added.length;
+
+  @override
+  Future<String> export(String outPath) async => outPath;
+
+  @override
+  Future<void> clear() async => added.clear();
+}
+
 void main() {
   late AppDatabase db;
   late DriftMeterRepository meters;
@@ -83,6 +111,7 @@ void main() {
   late FakePhotoPicker picker;
   late _FakeCamera camera;
   late _FakeRecognizer recognizer;
+  late _FakeSamples samples;
 
   setUp(() async {
     db = createTestDatabase();
@@ -98,6 +127,7 @@ void main() {
     picker = FakePhotoPicker();
     camera = _FakeCamera();
     recognizer = _FakeRecognizer();
+    samples = _FakeSamples();
   });
 
   tearDown(() => db.close());
@@ -111,7 +141,11 @@ void main() {
     ),
   );
 
-  Future<void> openForm(WidgetTester tester, Meter meter) async {
+  Future<void> openForm(
+    WidgetTester tester,
+    Meter meter, {
+    bool scan = false,
+  }) async {
     await tester.pumpApp(
       database: db,
       overrides: [
@@ -119,11 +153,16 @@ void main() {
         photoRepositoryProvider.overrideWithValue(FakePhotoRepository(db)),
         meterCameraProvider.overrideWithValue(camera),
         meterTextRecognizerProvider.overrideWithValue(recognizer),
+        recognitionSamplesProvider.overrideWithValue(samples),
       ],
     );
     await tester.tapAndSettle(find.text('Meters'));
     await tester.tapKey('meters.tile.${meter.id}');
-    await tester.tapKey('meterDetail.addReading');
+    if (scan) {
+      await tester.tapKey('meterDetail.scan');
+    } else {
+      await tester.tapKey('meterDetail.addReading');
+    }
   }
 
   String fieldText(WidgetTester tester, String key) => tester
@@ -161,6 +200,64 @@ void main() {
     expect(saved.source, ReadingSource.ocr);
     expect(saved.photoId, isNotNull);
     expect(find.textContaining('Scanned'), findsOneWidget);
+  });
+
+  testWidgets('Scan on the meter card opens the camera straight away', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    recognizer.words = [
+      ('00104', 250, 110, 300, 80),
+      ('234', 570, 120, 150, 60),
+    ];
+    await openForm(tester, meter, scan: true);
+
+    expect(camera.shots, 1);
+    expect(fieldText(tester, 'reading.value'), '104.234');
+  });
+
+  testWidgets('asks once to keep scanned digits and keeps them on yes', (
+    tester,
+  ) async {
+    samples.consent = SampleConsent.notAsked;
+    final meter = await addMeter();
+    recognizer.words = [
+      ('00104', 250, 110, 300, 80),
+      ('234', 570, 120, 150, 60),
+    ];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    await tester.enterKey('reading.value', '104,284');
+    await tester.tapKey('reading.save');
+    expect(find.text('Help improve recognition?'), findsOneWidget);
+    await tester.tapKey('reading.samples.accept');
+
+    expect(samples.consent, SampleConsent.granted);
+    final sample = samples.added.single;
+    expect(sample.confirmed, '104.284');
+    expect(sample.source, 'ocr_edited');
+    expect(sample.meterType, MeterType.coldWater.dbName);
+    expect(sample.candidates.first.value, Decimal.parse('104.234'));
+    expect(await readings.listByMeter(meter.id), hasLength(1));
+  });
+
+  testWidgets('keeps nothing when the user declines', (tester) async {
+    samples.consent = SampleConsent.notAsked;
+    final meter = await addMeter();
+    recognizer.words = [
+      ('00104', 250, 110, 300, 80),
+      ('234', 570, 120, 150, 60),
+    ];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    await tester.tapKey('reading.save');
+    await tester.tapKey('reading.samples.decline');
+
+    expect(samples.consent, SampleConsent.declined);
+    expect(samples.added, isEmpty);
+    expect(await readings.listByMeter(meter.id), hasLength(1));
   });
 
   testWidgets('a corrected scan is saved as corrected', (tester) async {

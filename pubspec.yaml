@@ -57,6 +57,7 @@ flutter:
 
   assets:
     - assets/fonts/export/
+    - assets/images/
 
   fonts:
     - family: RobotoFlex

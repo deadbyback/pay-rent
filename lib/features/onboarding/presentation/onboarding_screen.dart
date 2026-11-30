@@ -13,6 +13,7 @@ import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
 import 'package:pay_rent/features/onboarding/presentation/onboarding_providers.dart';
 import 'package:pay_rent/features/properties/presentation/property_form.dart';
+import 'package:pay_rent/features/welcome/data/welcome_store.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Meter types offered in the wizard; heat meters are added later from the
@@ -77,6 +78,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         for (final choice in _meters.values)
           if (choice.selected) choice.toDraft(today),
       ]);
+      await ref.read(welcomeStoreProvider).markDone();
       if (mounted) context.go(AppRoutes.meters);
     } on Exception {
       if (!mounted) return;

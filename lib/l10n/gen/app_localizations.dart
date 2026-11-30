@@ -1905,6 +1905,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The red digits didn’t read. Type the digits after the point.'**
   String get scanTypeFraction;
+
+  /// No description provided for @welcomeTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter readings, bills and rent in one place. Snap the meter, and the month adds itself up.'**
+  String get welcomeTagline;
+
+  /// No description provided for @samplesConsentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help improve recognition?'**
+  String get samplesConsentTitle;
+
+  /// No description provided for @samplesConsentBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay Rent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.'**
+  String get samplesConsentBody;
+
+  /// No description provided for @samplesConsentDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'No, thanks'**
+  String get samplesConsentDecline;
+
+  /// No description provided for @samplesConsentAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep'**
+  String get samplesConsentAccept;
+
+  /// No description provided for @samplesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognition samples'**
+  String get samplesTitle;
+
+  /// No description provided for @samplesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of meter digits with the values you confirmed. They stay on this phone until you share them to help improve recognition.'**
+  String get samplesBody;
+
+  /// No description provided for @samplesKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep scanned digits'**
+  String get samplesKeep;
+
+  /// No description provided for @samplesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No samples yet} one{{count} sample} other{{count} samples}}'**
+  String samplesCount(int count);
+
+  /// No description provided for @samplesShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share samples'**
+  String get samplesShare;
+
+  /// No description provided for @samplesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete samples'**
+  String get samplesDelete;
+
+  /// No description provided for @samplesDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Samples deleted'**
+  String get samplesDeleted;
 }
 
 class _AppLocalizationsDelegate
