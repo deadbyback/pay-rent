@@ -81,6 +81,28 @@ String _route(PlannedReminder r) => switch (r.kind) {
   ReminderKind.paymentOverdue => AppRoutes.bill(r.period.key),
 };
 
+/// Buttons under the notification: a shortcut to what it asks for, when
+/// there is one, and "Remind tomorrow".
+List<NotificationAction> _actions(PlannedReminder r, AppLocalizations l10n) => [
+  switch (r.kind) {
+    ReminderKind.readingsDue || ReminderKind.readingsMissing
+        when r.meterIds.length == 1 =>
+      NotificationAction.open(
+        id: 'scan',
+        label: l10n.notifyActionScan,
+        route: AppRoutes.readingNew(r.meterIds.single, scan: true),
+      ),
+    ReminderKind.paymentDue ||
+    ReminderKind.paymentOverdue => NotificationAction.open(
+      id: 'pay',
+      label: l10n.notifyActionPay,
+      route: AppRoutes.bill(r.period.key, pay: true),
+    ),
+    _ => null,
+  },
+  NotificationAction.snooze(label: l10n.notifyActionSnooze),
+].nonNulls.toList();
+
 /// Turns planned notifications into localized requests. [suppliers]
 /// holds supplier names by meter id.
 List<NotificationRequest> notificationRequests(
@@ -111,6 +133,7 @@ List<NotificationRequest> notificationRequests(
             ? l10n.notificationChannelPayments
             : l10n.notificationChannelReadings,
         route: _route(n.main),
+        actions: _actions(n.main, l10n),
       );
     }(),
 ];

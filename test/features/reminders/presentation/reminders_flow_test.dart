@@ -81,6 +81,14 @@ void main() {
     expect(first.channel, NotificationChannel.readings);
     expect(first.channelName, 'Meter readings');
     expect(notifications.latest[1].body, 'December 2026: 1 meter to read');
+    // One meter: a button straight to its camera, and snoozing.
+    expect(
+      [for (final a in first.actions) (a.label, a.route)],
+      [
+        ('Scan', '/meters/${water.id}/readings/new?scan=1'),
+        ('Remind tomorrow', null),
+      ],
+    );
 
     // A reading taken this month drops this month's reminder.
     await DriftReadingRepository(db, ids, clock).create(
@@ -129,6 +137,10 @@ void main() {
     expect(first.route, '/bills/2026-11');
     expect(first.channel, NotificationChannel.payments);
     expect(first.channelName, 'Платежі');
+    expect(
+      [for (final a in first.actions) (a.label, a.route)],
+      [('Позначити оплату', '/bills/2026-11?pay=1'), ('Нагадати завтра', null)],
+    );
   });
 
   testWidgets('tapping a notification opens its screen', (tester) async {
