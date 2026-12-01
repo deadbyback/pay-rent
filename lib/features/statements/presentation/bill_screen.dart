@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -24,15 +26,37 @@ import 'package:pay_rent/features/tariffs/presentation/widgets/charge_icon.dart'
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// A month's bill: its lines, adjustments, closing and payment.
-class BillScreen extends ConsumerWidget {
-  const new({required this.periodKey, super.key});
+class BillScreen extends ConsumerStatefulWidget {
+  const new({required this.periodKey, this.openPayment = false, super.key});
 
   final String periodKey;
 
+  /// Opens the payment dialog once the bill loads, if it waits for one
+  /// (the "Mark as paid" button of a payment reminder).
+  final bool openPayment;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<BillScreen> createState() => _BillScreenState();
+}
+
+class _BillScreenState extends ConsumerState<BillScreen> {
+  late bool _paymentPending = widget.openPayment;
+
+  String get periodKey => widget.periodKey;
+
+  @override
+  Widget build(BuildContext context) {
     final l10n = context.l10n;
     final statement = ref.watch(statementProvider(periodKey));
+    if (_paymentPending && statement.hasValue) {
+      _paymentPending = false;
+      // A draft has to be closed first; its bar says so.
+      if (statement.value case final s? when !s.isDraft && s.needsPayment) {
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) unawaited(_addPayment(context, ref, s));
+        });
+      }
+    }
     final meters = {
       for (final m in ref.watch(allMetersProvider).value ?? const <Meter>[])
         m.id: m,
@@ -299,13 +323,13 @@ class _Actions extends ConsumerWidget {
     final addPayment = s.needsPayment
         ? FilledButton.icon(
             key: const Key('bill.addPayment'),
-            onPressed: () => _addPayment(context, ref),
+            onPressed: () => _addPayment(context, ref, statement),
             icon: const Icon(Symbols.payments_rounded),
             label: Text(l10n.statementAddPayment),
           )
         : OutlinedButton.icon(
             key: const Key('bill.addPayment'),
-            onPressed: () => _addPayment(context, ref),
+            onPressed: () => _addPayment(context, ref, statement),
             icon: const Icon(Symbols.payments_rounded),
             label: Text(l10n.statementAddPayment),
           );
@@ -393,22 +417,27 @@ class _Actions extends ConsumerWidget {
           closedAt: ref.read(clockProvider).now(),
         );
   }
+}
 
-  Future<void> _addPayment(BuildContext context, WidgetRef ref) async {
-    final today = ref.read(clockProvider).now().toCalendarDate();
-    final left = statement.balance;
-    final result = await showDialog<({DateTime date, Money amount})>(
-      context: context,
-      builder: (context) => _PaymentDialog(
-        amount: left > Money.zero ? left : statement.total,
-        today: today,
-      ),
-    );
-    if (result == null) return;
-    await ref
-        .read(statementRepositoryProvider)
-        .addPayment(statement.id!, paidAt: result.date, amount: result.amount);
-  }
+/// Asks for a payment of [statement] and records it.
+Future<void> _addPayment(
+  BuildContext context,
+  WidgetRef ref,
+  Statement statement,
+) async {
+  final today = ref.read(clockProvider).now().toCalendarDate();
+  final left = statement.balance;
+  final result = await showDialog<({DateTime date, Money amount})>(
+    context: context,
+    builder: (context) => _PaymentDialog(
+      amount: left > Money.zero ? left : statement.total,
+      today: today,
+    ),
+  );
+  if (result == null) return;
+  await ref
+      .read(statementRepositoryProvider)
+      .addPayment(statement.id!, paidAt: result.date, amount: result.amount);
 }
 
 /// Asks when and how much was paid.

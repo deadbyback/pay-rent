@@ -918,6 +918,15 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get notifyActionScan => 'Сфотографировать';
+
+  @override
+  String get notifyActionPay => 'Отметить оплату';
+
+  @override
+  String get notifyActionSnooze => 'Напомнить завтра';
+
+  @override
   String get statementStatusUnpaid => 'Не оплачен';
 
   @override

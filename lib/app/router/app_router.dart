@@ -123,8 +123,10 @@ GoRouter appRouter(Ref ref) {
                   GoRoute(
                     path: ':period',
                     parentNavigatorKey: rootKey,
-                    builder: (context, state) =>
-                        BillScreen(periodKey: state.pathParameters['period']!),
+                    builder: (context, state) => BillScreen(
+                      periodKey: state.pathParameters['period']!,
+                      openPayment: state.uri.queryParameters['pay'] == '1',
+                    ),
                     routes: [
                       GoRoute(
                         path: 'export',

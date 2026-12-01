@@ -35,8 +35,10 @@ abstract final class AppRoutes {
       : '/tariffs/new?preset=${Uri.encodeQueryComponent(presetId)}';
   static String chargeEdit(String id) => '/tariffs/$id';
 
-  /// The bill of a month, by its `YYYY-MM` key.
-  static String bill(String periodKey) => '/bills/$periodKey';
+  /// The bill of a month, by its `YYYY-MM` key; with [pay], the payment
+  /// dialog opens right away.
+  static String bill(String periodKey, {bool pay = false}) =>
+      '/bills/$periodKey${pay ? '?pay=1' : ''}';
 
   /// Export preview of a month's bill: PDF or image, then share.
   static String billExport(String periodKey) => '/bills/$periodKey/export';

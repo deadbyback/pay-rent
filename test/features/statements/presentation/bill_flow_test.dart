@@ -7,6 +7,8 @@ import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
+import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
+import 'package:pay_rent/features/readings/domain/reading.dart';
 import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
 import 'package:pay_rent/features/tariffs/domain/charge.dart';
 
@@ -152,6 +154,35 @@ void main() {
     // Reopened, the month follows the new price and keeps the discount.
     expect(find.text('₴12,606.34'), findsWidgets);
     expect(find.text('Adjustment -₴500.00 · Repairs'), findsOneWidget);
+  });
+
+  testWidgets('"Mark as paid" in a reminder opens the payment dialog', (
+    tester,
+  ) async {
+    final notifications = FakeNotificationService();
+    await DriftReadingRepository(db, ids, clock).create(
+      ReadingDraft(
+        meterId: water.id,
+        takenAt: DateTime.utc(2026, 11, 20),
+        value: Decimal.parse('103.5'),
+      ),
+    );
+    await tester.pumpApp(database: db, notifications: notifications);
+
+    // A draft has to be closed first: no dialog.
+    notifications.onTap!('/bills/2026-11?pay=1');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('bill.paid.amount')), findsNothing);
+    await tester.tapKey('bill.close');
+    await tester.tapKey('bill.close.confirm');
+
+    notifications.onTap!('/month');
+    await tester.pumpAndSettle();
+    notifications.onTap!('/bills/2026-11?pay=1');
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('bill.paid.amount')), findsOneWidget);
+    await tester.tapKey('bill.paid.save');
+    expect(find.text('Paid'), findsOneWidget);
   });
 
   testWidgets('a month with a missing reading cannot be closed', (

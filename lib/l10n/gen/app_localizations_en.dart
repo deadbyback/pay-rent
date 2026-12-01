@@ -909,6 +909,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get notifyActionScan => 'Scan';
+
+  @override
+  String get notifyActionPay => 'Mark as paid';
+
+  @override
+  String get notifyActionSnooze => 'Remind tomorrow';
+
+  @override
   String get statementStatusUnpaid => 'Unpaid';
 
   @override

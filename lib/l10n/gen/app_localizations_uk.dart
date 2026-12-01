@@ -920,6 +920,15 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get notifyActionScan => 'Сфотографувати';
+
+  @override
+  String get notifyActionPay => 'Позначити оплату';
+
+  @override
+  String get notifyActionSnooze => 'Нагадати завтра';
+
+  @override
   String get statementStatusUnpaid => 'Не сплачено';
 
   @override

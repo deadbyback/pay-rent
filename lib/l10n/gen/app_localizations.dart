@@ -1636,6 +1636,24 @@ abstract class AppLocalizations {
   /// **'Also: {text}'**
   String notifyAlso(String text);
 
+  /// Notification button: opens the camera for the meter's reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get notifyActionScan;
+
+  /// Notification button: opens the bill with the payment dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as paid'**
+  String get notifyActionPay;
+
+  /// Notification button: hides the reminder until the same time tomorrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind tomorrow'**
+  String get notifyActionSnooze;
+
   /// Status of a closed bill with no payments.
   ///
   /// In en, this message translates to:
