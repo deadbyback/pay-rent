@@ -14,7 +14,7 @@ void main() {
     );
 
     test('reads every entry', () {
-      expect(catalog.suppliers, hasLength(8));
+      expect(catalog.suppliers, hasLength(40));
       final ids = catalog.suppliers.map((s) => s.id).toSet();
       expect(ids, hasLength(catalog.suppliers.length));
     });
@@ -24,7 +24,12 @@ void main() {
         expect(s.channels, isNotEmpty, reason: s.id);
         expect(s.window.isValid, isTrue, reason: s.id);
         for (final c in s.channels) {
-          expect({'https', 'tel'}, contains(c.uri.scheme), reason: s.id);
+          // Viber's own links open the bot in the app, as operators
+          // publish them.
+          final schemes = c.kind == ChannelKind.viber
+              ? {'https', 'viber'}
+              : {'https', 'tel'};
+          expect(schemes, contains(c.uri.scheme), reason: s.id);
         }
         for (final language in ['uk', 'ru', 'en']) {
           expect(s.names[language], isNotNull, reason: '${s.id} $language');
@@ -34,10 +39,21 @@ void main() {
 
     test('gas goes to the network operator, from the 1st to the 5th', () {
       final gas = catalog.forType(MeterType.gas);
-      expect(gas.map((s) => s.id), ['gas.grmu']);
-      expect(gas.single.window, const SubmissionWindow(fromDay: 1, toDay: 5));
+      expect(gas.map((s) => s.id), [
+        'gas.grmu',
+        'gas.kyivgaz',
+        'gas.odesagaz',
+        'gas.poltavagaz',
+      ]);
+      for (final s in gas) {
+        expect(
+          s.window,
+          const SubmissionWindow(fromDay: 1, toDay: 5),
+          reason: s.id,
+        );
+      }
       expect(
-        gas.single.channels.first.uri,
+        gas.first.channels.first.uri,
         Uri.parse('https://t.me/mygrmu_bot'),
       );
     });

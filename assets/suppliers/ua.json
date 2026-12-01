@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "checkedAt": "2026-11-30",
+  "version": 2,
+  "checkedAt": "2026-12-01",
   "note": "coverage: ISO 3166-2:UA region codes and settlement names (uk) used to suggest suppliers for a property; a suggestion only, the user confirms. Channels for submitting meter readings in Ukraine. Only channels confirmed by the operator or by at least two news sources are listed; each entry names its sources. Users can add their own link to any meter.",
   "suppliers": [
     {
@@ -24,6 +24,60 @@
       ]
     },
     {
+      "id": "gas.kyivgaz",
+      "names": {"uk": "Київгаз", "ru": "Киевгаз", "en": "Kyivgaz"},
+      "meterTypes": ["gas"],
+      "regions": "Київ",
+      "coverage": {"regions": ["UA-30"]},
+      "window": {"from": 1, "to": 5},
+      "accountDigits": 10,
+      "channels": [
+        {"kind": "viber", "uri": "https://viber.com/kyivgazchatbot"},
+        {"kind": "cabinet", "uri": "https://cabinet.kyivgaz.ua/"},
+        {"kind": "phone", "uri": "tel:+380444950404"}
+      ],
+      "sources": [
+        "https://kyivgaz.ua/peredacha-pokazan-gazovogo2-lichilnika.html",
+        "https://dengi.ua/ua/tarif/9763647-peredacha-pokazan-lichilnikiv-gazu-v-ukrayini-scho-zminitsya-z-28-listopada-ta-kudi-zvertatisya"
+      ]
+    },
+    {
+      "id": "gas.odesagaz",
+      "names": {"uk": "Одесагаз", "ru": "Одессагаз", "en": "Odesagaz"},
+      "meterTypes": ["gas"],
+      "regions": "Одеса",
+      "coverage": {"cities": ["Одеса"]},
+      "window": {"from": 1, "to": 5},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/OdessaGasDistributionBot"},
+        {"kind": "viber", "uri": "viber://pa?chatURI=odessagasdistributiond"},
+        {"kind": "cabinet", "uri": "https://gasolina-online.com/"},
+        {"kind": "phone", "uri": "tel:+380487053909"}
+      ],
+      "sources": [
+        "https://odgaz.odessa.ua/",
+        "https://odesa.novyny.live/peredacha-pokaznikiv-spozhitogo-gazu-chi-zminilisia-pravila-dlia-odesitiv-354338.html",
+        "https://sport.znaj.ua/573804-zmina-u-peredachi-pozaznikiv-gazu-kogo-ne-torknutsya-novi-pravila"
+      ]
+    },
+    {
+      "id": "gas.poltavagaz",
+      "names": {"uk": "Полтавагаз", "ru": "Полтавагаз", "en": "Poltavagaz"},
+      "meterTypes": ["gas"],
+      "regions": "Полтавська область (крім Кременчука, Лубен, Гадяча)",
+      "coverage": {"regions": ["UA-53"], "exceptCities": ["Кременчук", "Лубни", "Гадяч"]},
+      "window": {"from": 1, "to": 5},
+      "channels": [
+        {"kind": "viber", "uri": "viber://pa?chatURI=poltavagazchatbot"},
+        {"kind": "cabinet", "uri": "https://cabinet.poltavagaz.com.ua/"},
+        {"kind": "phone", "uri": "tel:0800204104"}
+      ],
+      "sources": [
+        "https://poltavagaz.com.ua/sposoby-peredachi-pokaznykiv",
+        "https://my.ua/uk/news/cluster/2026-11-30-pokazniki-lichilnika-gazu-iak-yikh-peredati"
+      ]
+    },
+    {
       "id": "power.yasno",
       "names": {"uk": "YASNO", "ru": "YASNO", "en": "YASNO"},
       "meterTypes": ["electricity"],
@@ -33,7 +87,9 @@
       "channels": [
         {"kind": "viber", "uri": "https://www.yasno.com.ua/chatbot"}
       ],
-      "sources": ["https://vikna.tv/dlia-tebe/ekonomiya/yak-peredaty-pokazannya-za-svitlo-instrukcziya/"]
+      "sources": [
+        "https://vikna.tv/dlia-tebe/ekonomiya/yak-peredaty-pokazannya-za-svitlo-instrukcziya/"
+      ]
     },
     {
       "id": "power.dtek_kem",
@@ -65,7 +121,9 @@
         {"kind": "cabinet", "uri": "https://www.my.dtek-krem.com.ua/"},
         {"kind": "phone", "uri": "tel:+380444590740"}
       ],
-      "sources": ["https://grids.dtek.com/en/media-center/press/yak-peredati-pokazi-u-dtek-5-nayzruchnishikh-onlayn-sposobiv/"]
+      "sources": [
+        "https://grids.dtek.com/en/media-center/press/yak-peredati-pokazi-u-dtek-5-nayzruchnishikh-onlayn-sposobiv/"
+      ]
     },
     {
       "id": "power.dtek_oem",
@@ -77,7 +135,9 @@
       "channels": [
         {"kind": "webForm", "uri": "https://www.dtek-oem.com.ua/ua/meter"}
       ],
-      "sources": ["https://www.dtek-oem.com.ua/ua/meter"]
+      "sources": [
+        "https://www.dtek-oem.com.ua/ua/meter"
+      ]
     },
     {
       "id": "power.dtek_dnem",
@@ -89,7 +149,350 @@
       "channels": [
         {"kind": "cabinet", "uri": "https://www.dtek-dnem.com.ua/"}
       ],
-      "sources": ["https://www.dtek-dnem.com.ua/ua/news/dtek-dniprovski-elektromerezhi-pidgotuvav-videoinstrukciyu-yak-shvidko-peredati-pokazi-lichilnikiv-cherez-chat-bot-u-viber-ta-telegram-video"]
+      "sources": [
+        "https://www.dtek-dnem.com.ua/ua/news/dtek-dniprovski-elektromerezhi-pidgotuvav-videoinstrukciyu-yak-shvidko-peredati-pokazi-lichilnikiv-cherez-chat-bot-u-viber-ta-telegram-video"
+      ]
+    },
+    {
+      "id": "power.voe",
+      "names": {"uk": "Вінницяобленерго", "ru": "Винницаоблэнерго", "en": "Vinnytsiaoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Вінницька область",
+      "coverage": {"regions": ["UA-05"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/pat_voe_bot"},
+        {"kind": "viber", "uri": "https://www.viber.com/patvoe"},
+        {"kind": "cabinet", "uri": "https://vn.e-svitlo.com.ua/"},
+        {"kind": "phone", "uri": "tel:0800309595"}
+      ],
+      "sources": [
+        "https://www.voe.com.ua/",
+        "https://www.voe.com.ua/peredacha-pokaziv"
+      ]
+    },
+    {
+      "id": "power.volyn",
+      "names": {"uk": "Волиньобленерго", "ru": "Волыньоблэнерго", "en": "Volynoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Волинська область",
+      "coverage": {"regions": ["UA-07"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "viber", "uri": "viber://pa?chatURI=botvoe"},
+        {"kind": "cabinet", "uri": "https://ok.prosvitlo.com/"},
+        {"kind": "phone", "uri": "tel:0800210131"}
+      ],
+      "sources": [
+        "https://energy.volyn.ua/spozhyvacham/oblik-elektroenerhii/jak-peredaty-pokazy-lichylnyka-p/"
+      ]
+    },
+    {
+      "id": "power.dtek_dem",
+      "names": {"uk": "ДТЕК Донецькі електромережі", "ru": "ДТЭК Донецкие электросети", "en": "DTEK Donetsk Grids"},
+      "meterTypes": ["electricity"],
+      "regions": "Донецька область",
+      "coverage": {"regions": ["UA-14"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/DTEKDonetskiElektromerezhiBot"},
+        {"kind": "viber", "uri": "viber://pa?chatURI=dtekdonetskielektromerezhi"},
+        {"kind": "webForm", "uri": "https://www.dtek-dem.com.ua/ua/meter"},
+        {"kind": "phone", "uri": "tel:0800500473"}
+      ],
+      "sources": [
+        "https://www.dtek-dem.com.ua/ua/meter",
+        "https://grids.dtek.com/en/media-center/press/dtek-donetski-elektromerezhi-nazvav-nayshvidshiy-onlayn-kanal-dlya-peredachi-pokaziv-za-svitlo/"
+      ]
+    },
+    {
+      "id": "power.ztoe",
+      "names": {"uk": "Житомиробленерго", "ru": "Житомироблэнерго", "en": "Zhytomyroblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Житомирська область",
+      "coverage": {"regions": ["UA-18"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "webForm", "uri": "https://www.ztoe.com.ua/GetMeashurementService/"},
+        {"kind": "cabinet", "uri": "https://www.ztoe.com.ua/cabpobut/"},
+        {"kind": "phone", "uri": "tel:0800309282"}
+      ],
+      "sources": [
+        "https://www.ztoe.com.ua/transmission.php",
+        "https://www.ztoe.com.ua/cabpobut/Home/GetInstruction"
+      ]
+    },
+    {
+      "id": "power.zakarpat",
+      "names": {"uk": "Закарпаттяобленерго", "ru": "Закарпатьеоблэнерго", "en": "Zakarpattiaoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Закарпатська область",
+      "coverage": {"regions": ["UA-21"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/zakarpatenergybot"},
+        {"kind": "viber", "uri": "viber://pa/info?uri=zakarpatenergybot"},
+        {"kind": "cabinet", "uri": "https://pay.zakarpat.energy/"},
+        {"kind": "phone", "uri": "tel:0800501620"}
+      ],
+      "sources": [
+        "https://zakarpat.energy/",
+        "https://kosht.media/yak-peredaty-pokaznyky-elektrolichylnyka-instruktsii-dlia-riznykh-mist/"
+      ]
+    },
+    {
+      "id": "power.zoe",
+      "names": {"uk": "Запоріжжяобленерго", "ru": "Запорожьеоблэнерго", "en": "Zaporizhzhiaoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Запорізька область",
+      "coverage": {"regions": ["UA-23"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/esozoebot"},
+        {"kind": "webForm", "uri": "https://www.zoe.com.ua/pokazania.php"},
+        {"kind": "phone", "uri": "tel:0800304502"}
+      ],
+      "sources": [
+        "https://www.zoe.com.ua/"
+      ]
+    },
+    {
+      "id": "power.oe_if",
+      "names": {"uk": "Прикарпаттяобленерго", "ru": "Прикарпатьеоблэнерго", "en": "Prykarpattiaoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Івано-Франківська область",
+      "coverage": {"regions": ["UA-26"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/oeifuabot"},
+        {"kind": "viber", "uri": "viber://pa?chatURI=oeifuabot"},
+        {"kind": "cabinet", "uri": "https://my.oe.if.ua/"}
+      ],
+      "sources": [
+        "https://oe.if.ua/uk",
+        "https://oe.if.ua/uk/submit_metrics"
+      ]
+    },
+    {
+      "id": "power.kiroe",
+      "names": {"uk": "Кіровоградобленерго", "ru": "Кировоградоблэнерго", "en": "Kirovohradoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Кіровоградська область",
+      "coverage": {"regions": ["UA-35"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/kirovogradoblenergobot"},
+        {"kind": "webForm", "uri": "https://kiroe.com.ua/peredacha-pokaziv-lichilnika"},
+        {"kind": "phone", "uri": "tel:0800300552"}
+      ],
+      "sources": [
+        "https://kiroe.com.ua/"
+      ]
+    },
+    {
+      "id": "power.loe",
+      "names": {"uk": "Львівобленерго", "ru": "Львовоблэнерго", "en": "Lvivoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Львівська область",
+      "coverage": {"regions": ["UA-46"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "webForm", "uri": "https://loe.lviv.ua/send-pokaz"},
+        {"kind": "cabinet", "uri": "https://info.loe.lviv.ua/"},
+        {"kind": "phone", "uri": "tel:+380322958513"}
+      ],
+      "sources": [
+        "https://loe.lviv.ua/",
+        "https://kosht.media/yak-peredaty-pokaznyky-elektrolichylnyka-instruktsii-dlia-riznykh-mist/"
+      ]
+    },
+    {
+      "id": "power.mk",
+      "names": {"uk": "Миколаївобленерго", "ru": "Николаевоблэнерго", "en": "Mykolaivoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Миколаївська область",
+      "coverage": {"regions": ["UA-48"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/mykolaivoblenergo_bot"},
+        {"kind": "viber", "uri": "viber://pa?chatURI=mykolaivoblenergo_bot"},
+        {"kind": "cabinet", "uri": "https://ok.energy.mk.ua/home"},
+        {"kind": "phone", "uri": "tel:0800306001"}
+      ],
+      "sources": [
+        "https://www.energy.mk.ua/",
+        "https://www.energy.mk.ua/pokaz/"
+      ]
+    },
+    {
+      "id": "power.poe",
+      "names": {"uk": "Полтаваобленерго", "ru": "Полтаваоблэнерго", "en": "Poltavaoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Полтавська область",
+      "coverage": {"regions": ["UA-53"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/PltOblEnergo_bot"},
+        {"kind": "viber", "uri": "viber://pa?chatURI=pltoblenergobot"},
+        {"kind": "cabinet", "uri": "https://www.poe.pl.ua/abon/"}
+      ],
+      "sources": [
+        "https://www.poe.pl.ua/peredacha-pokaziv/"
+      ]
+    },
+    {
+      "id": "power.roe",
+      "names": {"uk": "Рівнеобленерго", "ru": "Ровнооблэнерго", "en": "Rivneoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Рівненська область",
+      "coverage": {"regions": ["UA-56"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/Rivneoblenergo_bot"},
+        {"kind": "viber", "uri": "viber://pa?chatURI=rivneoblenergo"},
+        {"kind": "cabinet", "uri": "https://my.roe.vsei.ua/"},
+        {"kind": "phone", "uri": "tel:+380362694555"}
+      ],
+      "sources": [
+        "https://www.roe.vsei.ua/peredacha-pokaznykiv/"
+      ]
+    },
+    {
+      "id": "power.soe",
+      "names": {"uk": "Сумиобленерго", "ru": "Сумыоблэнерго", "en": "Sumyoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Сумська область",
+      "coverage": {"regions": ["UA-59"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/SumyOblEnergo_BOT"},
+        {"kind": "viber", "uri": "https://chats.viber.com/sumyoenergo"},
+        {"kind": "app", "uri": "https://play.google.com/store/apps/details?id=com.soe.superbill"},
+        {"kind": "cabinet", "uri": "https://sm.e-svitlo.com.ua/"},
+        {"kind": "phone", "uri": "tel:0800300247"}
+      ],
+      "sources": [
+        "https://www.soe.com.ua/consumers/residential/submit-readings"
+      ]
+    },
+    {
+      "id": "power.toe",
+      "names": {"uk": "Тернопільобленерго", "ru": "Тернопольоблэнерго", "en": "Ternopiloblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Тернопільська область",
+      "coverage": {"regions": ["UA-61"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/TOE_counter_bot"},
+        {"kind": "webForm", "uri": "https://counter.toe.com.ua/"},
+        {"kind": "cabinet", "uri": "https://my.toe.com.ua/"},
+        {"kind": "phone", "uri": "tel:0800509040"}
+      ],
+      "sources": [
+        "https://t.me/TOE_counter_bot",
+        "https://kosht.media/yak-peredaty-pokaznyky-elektrolichylnyka-instruktsii-dlia-riznykh-mist/"
+      ]
+    },
+    {
+      "id": "power.koe",
+      "names": {"uk": "Харківобленерго", "ru": "Харьковоблэнерго", "en": "Kharkivoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Харківська область",
+      "coverage": {"regions": ["UA-63"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/Kooz2bot"},
+        {"kind": "viber", "uri": "viber://pa?chatURI=kharkivoblenergobot"},
+        {"kind": "webForm", "uri": "https://www.oblenergo.kharkiv.ua/transmissionofmeterreadings"},
+        {"kind": "cabinet", "uri": "https://pa.oblenergo.kharkiv.ua/"},
+        {"kind": "phone", "uri": "tel:0800508413"}
+      ],
+      "sources": [
+        "https://www.oblenergo.kharkiv.ua/uk/pokaz",
+        "https://t.me/Kooz2bot"
+      ]
+    },
+    {
+      "id": "power.ksoe",
+      "names": {"uk": "Херсонобленерго", "ru": "Херсоноблэнерго", "en": "Khersonoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Херсонська область",
+      "coverage": {"regions": ["UA-65"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/KhersonoblenergoBot"},
+        {"kind": "viber", "uri": "viber://pa?chatURI=khersonoblenergy"},
+        {"kind": "webForm", "uri": "https://ksoe.com.ua/measurements/"},
+        {"kind": "cabinet", "uri": "https://ksoe.com.ua/cabinet/pokaz/"},
+        {"kind": "phone", "uri": "tel:0800500629"}
+      ],
+      "sources": [
+        "https://ksoe.com.ua/site/measurements/input_options/"
+      ]
+    },
+    {
+      "id": "power.hoe",
+      "names": {"uk": "Хмельницькобленерго", "ru": "Хмельницкоблэнерго", "en": "Khmelnytskoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Хмельницька область",
+      "coverage": {"regions": ["UA-68"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/KhmEnergobot"},
+        {"kind": "viber", "uri": "https://chats.viber.com/khmenergo"},
+        {"kind": "cabinet", "uri": "https://cabinet.hoe.com.ua/"},
+        {"kind": "phone", "uri": "tel:0800505062"}
+      ],
+      "sources": [
+        "https://www.hoe.com.ua/post/peredavajte-pokazniki-elektroenergiji-vchasno-shvidko-ta-zruchno.html"
+      ]
+    },
+    {
+      "id": "power.cherkasy",
+      "names": {"uk": "Черкасиобленерго", "ru": "Черкассыоблэнерго", "en": "Cherkasyoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Черкаська область",
+      "coverage": {"regions": ["UA-71"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/Cherkasyoblenergo_bot"},
+        {"kind": "viber", "uri": "https://www.viber.com/cherkasyoblenergo"},
+        {"kind": "cabinet", "uri": "https://cabinet.cherkasyoblenergo.com/"},
+        {"kind": "phone", "uri": "tel:0800501328"}
+      ],
+      "sources": [
+        "https://www.cherkasyoblenergo.com/static/telegram_pokazu"
+      ]
+    },
+    {
+      "id": "power.chernihiv",
+      "names": {"uk": "Чернігівобленерго", "ru": "Черниговоблэнерго", "en": "Chernihivoblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Чернігівська область",
+      "coverage": {"regions": ["UA-74"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "viber", "uri": "https://chernihivoblenergo.com.ua/in_viber"},
+        {"kind": "cabinet", "uri": "https://chernihivoblenergo.com.ua/personal_cabinet"}
+      ],
+      "sources": [
+        "https://chernihivoblenergo.com.ua/"
+      ]
+    },
+    {
+      "id": "power.cv",
+      "names": {"uk": "Чернівціобленерго", "ru": "Черновцыоблэнерго", "en": "Chernivtsioblenergo"},
+      "meterTypes": ["electricity"],
+      "regions": "Чернівецька область",
+      "coverage": {"regions": ["UA-77"]},
+      "window": {"from": -2, "to": 3},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/oecvua_bot"},
+        {"kind": "cabinet", "uri": "https://www.energy.cv.ua/"}
+      ],
+      "sources": [
+        "https://oblenergo.cv.ua/"
+      ]
     },
     {
       "id": "water.kyiv",
@@ -119,7 +522,144 @@
         {"kind": "cabinet", "uri": "https://vodokanal.dp.ua/"},
         {"kind": "phone", "uri": "tel:0567199386"}
       ],
-      "sources": ["https://fakty.com.ua/ua/ukraine/20260218-yak-peredaty-pokaznyky-za-vodu-prosti-sposoby/"]
+      "sources": [
+        "https://fakty.com.ua/ua/ukraine/20260218-yak-peredaty-pokaznyky-za-vodu-prosti-sposoby/"
+      ]
+    },
+    {
+      "id": "water.kharkiv",
+      "names": {"uk": "Харківводоканал (Харківські теплові мережі)", "ru": "Харьковводоканал (Харьковские тепловые сети)", "en": "Kharkivvodokanal (Kharkiv Heating Networks)"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Харків",
+      "coverage": {"cities": ["Харків"]},
+      "window": {"from": 1, "to": 20},
+      "channels": [
+        {"kind": "cabinet", "uri": "https://vodokanal.kharkov.ua/"}
+      ],
+      "sources": [
+        "https://vodokanal.kharkov.ua/"
+      ]
+    },
+    {
+      "id": "water.odesa",
+      "names": {"uk": "Інфоксводоканал", "ru": "Инфоксводоканал", "en": "Infoxvodokanal"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Одеса",
+      "coverage": {"cities": ["Одеса"]},
+      "window": {"from": 1, "to": 4},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/InfoxvodokanalBot"},
+        {"kind": "viber", "uri": "viber://pa?chatURI=infoxvodokanal"},
+        {"kind": "cabinet", "uri": "https://cpp.infoxvod.com.ua/"}
+      ],
+      "sources": [
+        "https://infoxvod.com.ua/uk/"
+      ]
+    },
+    {
+      "id": "water.lviv",
+      "names": {"uk": "Львівводоканал", "ru": "Львовводоканал", "en": "Lvivvodokanal"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Львів",
+      "coverage": {"cities": ["Львів"]},
+      "window": {"from": 10, "to": -2},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/vodokanal_lviv_bot"}
+      ],
+      "sources": [
+        "https://t.me/vodokanal_lviv_bot",
+        "https://zaxid.net/yak_podati_pokazniki_lichilnikiv_onlayn_n1528646"
+      ]
+    },
+    {
+      "id": "water.zaporizhzhia",
+      "names": {"uk": "Водоканал (Запоріжжя)", "ru": "Водоканал (Запорожье)", "en": "Vodokanal (Zaporizhzhia)"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Запоріжжя",
+      "coverage": {"cities": ["Запоріжжя"]},
+      "window": {"from": 1, "to": -1},
+      "channels": [
+        {"kind": "viber", "uri": "viber://pa?chatURI=gkh_in_ua"},
+        {"kind": "cabinet", "uri": "https://cpp.vodokanal.zp.ua/"}
+      ],
+      "sources": [
+        "https://vodokanal.zp.ua/?page_id=588"
+      ]
+    },
+    {
+      "id": "water.vinnytsia",
+      "names": {"uk": "Вінницяоблводоканал", "ru": "Винницаоблводоканал", "en": "Vinnytsiaoblvodokanal"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Вінниця",
+      "coverage": {"cities": ["Вінниця"]},
+      "window": {"from": 25, "to": 2},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/GKH_IN_UA_BOT"},
+        {"kind": "viber", "uri": "https://chats.viber.com/gkh_in_ua"}
+      ],
+      "sources": [
+        "https://vinvk.com.ua/uk/pro-podachu-pokaznikiv-lichilnikiv/"
+      ]
+    },
+    {
+      "id": "water.poltava",
+      "names": {"uk": "Полтававодоканал", "ru": "Полтававодоканал", "en": "Poltavavodokanal"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Полтава",
+      "coverage": {"cities": ["Полтава"]},
+      "window": {"from": 25, "to": -1},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/GKH_IN_UA_BOT"},
+        {"kind": "viber", "uri": "https://chats.viber.com/gkh_in_ua"}
+      ],
+      "sources": [
+        "https://vodokanal.poltava.ua/uk/peredacha-pokazan/"
+      ]
+    },
+    {
+      "id": "water.zhytomyr",
+      "names": {"uk": "Житомирводоканал", "ru": "Житомирводоканал", "en": "Zhytomyrvodokanal"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Житомир",
+      "coverage": {"cities": ["Житомир"]},
+      "window": {"from": 15, "to": 2},
+      "channels": [
+        {"kind": "telegram", "uri": "https://t.me/GKH_IN_UA_BOT"},
+        {"kind": "viber", "uri": "https://chats.viber.com/gkh_in_ua"},
+        {"kind": "cabinet", "uri": "https://cpp.vodokanal.zt.ua/"}
+      ],
+      "sources": [
+        "https://vodokanal.zt.ua/"
+      ]
+    },
+    {
+      "id": "water.chernihiv",
+      "names": {"uk": "Чернігівводоканал", "ru": "Черниговводоканал", "en": "Chernihivvodokanal"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Чернігів",
+      "coverage": {"cities": ["Чернігів"]},
+      "window": {"from": 20, "to": -1},
+      "channels": [
+        {"kind": "webForm", "uri": "https://water.cn.ua/"},
+        {"kind": "phone", "uri": "tel:0800505051"}
+      ],
+      "sources": [
+        "https://water.cn.ua/"
+      ]
+    },
+    {
+      "id": "water.cherkasy",
+      "names": {"uk": "Черкасиводоканал", "ru": "Черкассыводоканал", "en": "Cherkasyvodokanal"},
+      "meterTypes": ["cold_water", "hot_water"],
+      "regions": "Черкаси",
+      "coverage": {"cities": ["Черкаси"]},
+      "window": {"from": 25, "to": -1},
+      "channels": [
+        {"kind": "cabinet", "uri": "https://my.vodokanal-cherkasy.ck.ua/"}
+      ],
+      "sources": [
+        "https://vodokanal-cherkasy.ck.ua/"
+      ]
     }
   ]
 }

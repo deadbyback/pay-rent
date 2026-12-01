@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "checkedAt": "2026-11-30",
+  "version": 2,
+  "checkedAt": "2026-12-01",
   "note": "Household tariffs in Ukraine, UAH with VAT. scope: regulated = one price set by the state for everyone; default = the offer most households have, suggested when the supplier is unknown; supplier = only for the listed suppliers (ids from assets/suppliers/ua.json). Each entry names its sources. The app prefills these prices; users can always change them.",
   "tariffs": [
     {
@@ -83,6 +83,143 @@
       "rates": [{"price": "81.92", "validFrom": "2026-07-01"}],
       "notes": "47.100 water + 34.820 sewerage per m3 for households.",
       "sources": ["https://index.minfin.com.ua/ua/tariff/water/2026/"]
+    },
+    {
+      "id": "water.kharkiv.cold",
+      "scope": "supplier",
+      "supplierIds": ["water.kharkiv"],
+      "meterTypes": ["cold_water"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Харківводоканал (Харківські теплові мережі), водопостачання і водовідведення", "ru": "Харьковводоканал (Харьковские тепловые сети), водоснабжение и водоотведение", "en": "Kharkivvodokanal (Kharkiv Heating Networks), water and sewerage"},
+      "rates": [{"price": "69.239", "validFrom": "2026-10-01"}],
+      "notes": "48.629 water + 20.610 sewerage per m3 for households, executive committee decision No. 509 of 2026-09-23 for KP Kharkiv Heating Networks, which took over the water service from Kharkivvodokanal in November 2025. Until 2026-09-30: 16.032 + 8.484. News quoted the August draft (49.446 + 20.820) and a second step from 2027; the adopted decision has neither.",
+      "sources": [
+        "https://city.kharkiv.ua/documents/vazlivi-dokumenti/pro-vstanovlennia-tarifiv-na-poslugi-z-centralizovanogo-vodopostacannia-ta-centralizovanogo-vodovidvedennia-komunalnomu-pidprijemstvu-xarkivski-teplovi-merezi",
+        "https://www.hts.kharkov.ua/docs/2026_08_07_annonce_tarifi_vp_vv_Kharkiv.pdf",
+        "https://vodokanal.kharkov.ua/"
+      ]
+    },
+    {
+      "id": "water.odesa.cold",
+      "scope": "supplier",
+      "supplierIds": ["water.odesa"],
+      "meterTypes": ["cold_water"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Інфоксводоканал, водопостачання і водовідведення", "ru": "Инфоксводоканал, водоснабжение и водоотведение", "en": "Infoxvodokanal, water and sewerage"},
+      "rates": [{"price": "65.544", "validFrom": "2026-08-15"}],
+      "notes": "36.708 water + 28.836 sewerage per m3, set by the Odesa executive committee. Previous price 35.16.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/water/2026/",
+        "https://nikvesti.com/en/news/municipal/322533-water-charges-odessa-doubled-2026",
+        "https://tsn.ua/groshi/taryfy-na-vodu-zminylysia-khto-u-veresni-otrymaye-bilshi-platizky-3157706.html"
+      ]
+    },
+    {
+      "id": "water.lviv.cold",
+      "scope": "supplier",
+      "supplierIds": ["water.lviv"],
+      "meterTypes": ["cold_water"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Львівводоканал, водопостачання і водовідведення", "ru": "Львовводоканал, водоснабжение и водоотведение", "en": "Lvivvodokanal, water and sewerage"},
+      "rates": [{"price": "56.376", "validFrom": "2026-08-01"}],
+      "notes": "36.036 water + 20.340 sewerage per m3. Previous price 25.88.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/water/2026/",
+        "https://tsn.ua/groshi/taryfy-na-vodu-zminylysia-khto-u-veresni-otrymaye-bilshi-platizky-3157706.html"
+      ]
+    },
+    {
+      "id": "water.zaporizhzhia.cold",
+      "scope": "supplier",
+      "supplierIds": ["water.zaporizhzhia"],
+      "meterTypes": ["cold_water"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Водоканал (Запоріжжя), водопостачання і водовідведення", "ru": "Водоканал (Запорожье), водоснабжение и водоотведение", "en": "Vodokanal (Zaporizhzhia), water and sewerage"},
+      "rates": [{"price": "69.372", "validFrom": "2026-06-01"}],
+      "notes": "41.688 water + 27.684 sewerage per m3.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/water/2026/",
+        "https://www.slovoidilo.ua/2026/08/04/infografika/suspilstvo/yak-zrosly-taryfy-xolodnu-vodu-mistax-ukrayiny-pochatok-serpnya"
+      ]
+    },
+    {
+      "id": "water.vinnytsia.cold",
+      "scope": "supplier",
+      "supplierIds": ["water.vinnytsia"],
+      "meterTypes": ["cold_water"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Вінницяоблводоканал, водопостачання і водовідведення", "ru": "Винницаоблводоканал, водоснабжение и водоотведение", "en": "Vinnytsiaoblvodokanal, water and sewerage"},
+      "rates": [{"price": "81.012", "validFrom": "2026-07-01"}],
+      "notes": "45.528 water + 35.484 sewerage per m3.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/water/2026/",
+        "https://www.slovoidilo.ua/2026/08/04/infografika/suspilstvo/yak-zrosly-taryfy-xolodnu-vodu-mistax-ukrayiny-pochatok-serpnya"
+      ]
+    },
+    {
+      "id": "water.poltava.cold",
+      "scope": "supplier",
+      "supplierIds": ["water.poltava"],
+      "meterTypes": ["cold_water"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Полтававодоканал, водопостачання і водовідведення", "ru": "Полтававодоканал, водоснабжение и водоотведение", "en": "Poltavavodokanal, water and sewerage"},
+      "rates": [{"price": "83.712", "validFrom": "2026-08-01"}],
+      "notes": "46.800 water + 36.912 sewerage per m3.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/water/2026/",
+        "https://tsn.ua/groshi/taryfy-na-vodu-zminylysia-khto-u-veresni-otrymaye-bilshi-platizky-3157706.html"
+      ]
+    },
+    {
+      "id": "water.zhytomyr.cold",
+      "scope": "supplier",
+      "supplierIds": ["water.zhytomyr"],
+      "meterTypes": ["cold_water"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Житомирводоканал, водопостачання і водовідведення", "ru": "Житомирводоканал, водоснабжение и водоотведение", "en": "Zhytomyrvodokanal, water and sewerage"},
+      "rates": [{"price": "82.234", "validFrom": "2026-08-01"}],
+      "notes": "36.930 water + 45.304 sewerage per m3. Previous price 37.53.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/water/2026/",
+        "https://tsn.ua/groshi/taryfy-na-vodu-zminylysia-khto-u-veresni-otrymaye-bilshi-platizky-3157706.html"
+      ]
+    },
+    {
+      "id": "water.chernihiv.cold",
+      "scope": "supplier",
+      "supplierIds": ["water.chernihiv"],
+      "meterTypes": ["cold_water"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Чернігівводоканал, водопостачання і водовідведення", "ru": "Черниговводоканал, водоснабжение и водоотведение", "en": "Chernihivvodokanal, water and sewerage"},
+      "rates": [{"price": "77.712", "validFrom": "2026-08-21"}],
+      "notes": "40.500 water + 37.212 sewerage per m3. Minfin gives 2026-08-21, TSN says August; the later date is used.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/water/2026/",
+        "https://tsn.ua/groshi/taryfy-na-vodu-zminylysia-khto-u-veresni-otrymaye-bilshi-platizky-3157706.html"
+      ]
+    },
+    {
+      "id": "water.cherkasy.cold",
+      "scope": "supplier",
+      "supplierIds": ["water.cherkasy"],
+      "meterTypes": ["cold_water"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Черкасиводоканал, водопостачання і водовідведення", "ru": "Черкассыводоканал, водоснабжение и водоотведение", "en": "Cherkasyvodokanal, water and sewerage"},
+      "rates": [{"price": "56.712", "validFrom": "2026-07-01"}],
+      "notes": "28.572 water + 28.140 sewerage per m3.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/water/2026/",
+        "https://www.slovoidilo.ua/2026/08/04/infografika/suspilstvo/yak-zrosly-taryfy-xolodnu-vodu-mistax-ukrayiny-pochatok-serpnya"
+      ]
     }
   ]
 }

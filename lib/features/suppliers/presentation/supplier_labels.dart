@@ -43,9 +43,16 @@ IconData channelIcon(ChannelKind kind) => switch (kind) {
   ChannelKind.other => Symbols.link_rounded,
 };
 
-/// What a channel points to, for the list: a host or a phone number.
+/// What a channel points to, for the list: a host, a bot or a phone number.
 String channelTarget(SupplierChannel channel) => switch (channel.uri.scheme) {
   'tel' => channel.uri.path,
+  // Viber's own links, like `viber://pa?chatURI=bot`, name the bot in the
+  // query; their host is only the screen to open.
+  'viber' => switch (channel.uri.queryParameters['chatURI'] ??
+      channel.uri.queryParameters['uri']) {
+    final String bot => '@$bot',
+    null => 'Viber',
+  },
   _ when channel.uri.host == 't.me' => '@${channel.uri.pathSegments.first}',
   _ => channel.uri.host.replaceFirst(RegExp(r'^www\.'), ''),
 };
