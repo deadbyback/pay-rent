@@ -28,13 +28,29 @@ void main() {
     }
   });
 
-  test('Kyiv gets its grids, water and no gas network', () {
+  test('every directory entry is readable, named and has channels', () {
+    final json = File(SupplierCatalog.assetPath).readAsStringSync();
+    final count = RegExp('"id":').allMatches(json).length;
+    expect(catalog.suppliers, hasLength(count));
+    expect(catalog.suppliers.map((s) => s.id).toSet(), hasLength(count));
+    for (final s in catalog.suppliers) {
+      expect(s.names.keys, containsAll(['uk', 'ru', 'en']), reason: s.id);
+      expect(s.channels, isNotEmpty, reason: s.id);
+      expect(
+        s.channels.map((c) => c.kind),
+        isNot(contains(ChannelKind.other)),
+        reason: s.id,
+      );
+    }
+  });
+
+  test('Kyiv gets its grids, water and its own gas network', () {
     expect(serving(MeterType.electricity, kyiv), [
       'power.yasno',
       'power.dtek_kem',
     ]);
     expect(serving(MeterType.coldWater, kyiv), ['water.kyiv']);
-    expect(serving(MeterType.gas, kyiv), isEmpty);
+    expect(serving(MeterType.gas, kyiv), ['gas.kyivgaz']);
   });
 
   test('the region around Kyiv is not the city', () {
@@ -57,7 +73,7 @@ void main() {
   });
 
   test('a city excluded from a region-wide supplier is excluded', () {
-    expect(serving(MeterType.gas, odesa), isEmpty);
+    expect(serving(MeterType.gas, odesa), ['gas.odesagaz']);
     expect(
       serving(
         MeterType.gas,
@@ -66,6 +82,58 @@ void main() {
       ['gas.grmu'],
     );
     expect(serving(MeterType.gas, lviv), ['gas.grmu']);
+  });
+
+  test('every region under Ukrainian control has a grid operator', () {
+    const outside = {UaRegion.crimea, UaRegion.sevastopol, UaRegion.luhansk};
+    for (final region in UaRegion.values) {
+      if (outside.contains(region)) continue;
+      expect(
+        serving(MeterType.electricity, PropertyArea(region: region)),
+        isNotEmpty,
+        reason: region.code,
+      );
+    }
+  });
+
+  test('regional gas networks outside Gas Networks of Ukraine', () {
+    const poltava = PropertyArea(region: UaRegion.poltava, city: 'Полтава');
+    expect(serving(MeterType.gas, poltava), ['gas.poltavagaz']);
+    // Kremenchuk has its own network that is not in the directory yet.
+    expect(
+      serving(
+        MeterType.gas,
+        const PropertyArea(region: UaRegion.poltava, city: 'Кременчук'),
+      ),
+      isEmpty,
+    );
+  });
+
+  test('big cities get their water company', () {
+    const cities = {
+      'Харків': UaRegion.kharkiv,
+      'Одеса': UaRegion.odesa,
+      'Львів': UaRegion.lviv,
+      'Запоріжжя': UaRegion.zaporizhzhia,
+      'Вінниця': UaRegion.vinnytsia,
+      'Полтава': UaRegion.poltava,
+      'Житомир': UaRegion.zhytomyr,
+      'Чернігів': UaRegion.chernihiv,
+      'Черкаси': UaRegion.cherkasy,
+    };
+    for (final MapEntry(key: city, value: region) in cities.entries) {
+      final water = serving(
+        MeterType.coldWater,
+        PropertyArea(region: region, city: city),
+      );
+      expect(water, hasLength(1), reason: city);
+      // Not the region around it.
+      expect(
+        serving(MeterType.coldWater, PropertyArea(region: region)),
+        isEmpty,
+        reason: city,
+      );
+    }
   });
 
   test('without a region the order is the directory order', () {
