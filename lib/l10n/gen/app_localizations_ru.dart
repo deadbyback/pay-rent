@@ -103,6 +103,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Отчёты о сбоях выключены, поэтому откроется меню «Поделиться»: выберите почту или мессенджер.';
 
   @override
+  String get feedbackShareNoDirect =>
+      'Эта сборка не умеет отправлять отзыв напрямую, поэтому откроется меню «Поделиться»: выберите почту или мессенджер.';
+
+  @override
   String get feedbackSend => 'Отправить';
 
   @override

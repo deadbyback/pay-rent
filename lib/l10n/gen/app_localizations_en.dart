@@ -103,6 +103,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Crash reports are off, so the share menu opens: pick email or a messenger.';
 
   @override
+  String get feedbackShareNoDirect =>
+      'This build can\'t send feedback directly, so the share menu opens: pick email or a messenger.';
+
+  @override
   String get feedbackSend => 'Send';
 
   @override

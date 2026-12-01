@@ -61,6 +61,42 @@ void main() {
     expect(find.text('Send crash reports'), findsNothing);
   });
 
+  group('the hint under the form says how feedback leaves the app', () {
+    Future<void> openForm(
+      WidgetTester tester,
+      FakeCrashReporter reporter,
+    ) async {
+      await tester.pumpApp(crashReporter: reporter);
+      await openMore(tester);
+      await tester.tap(find.byKey(const Key('settings.feedback')));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('a build without a reporting key shares', (tester) async {
+      await openForm(tester, FakeCrashReporter());
+      expect(
+        find.textContaining("This build can't send feedback directly"),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('crash reports turned off share', (tester) async {
+      await openForm(tester, FakeCrashReporter(configured: true));
+      expect(find.textContaining('Crash reports are off'), findsOneWidget);
+    });
+
+    testWidgets('running crash reports send directly', (tester) async {
+      await openForm(
+        tester,
+        FakeCrashReporter(configured: true, running: true),
+      );
+      expect(
+        find.text('Sent with the app version and phone model, nothing else.'),
+        findsOneWidget,
+      );
+    });
+  });
+
   testWidgets('turning crash reports off stops them at once', (tester) async {
     final reporter = FakeCrashReporter(configured: true, running: true);
     final container = await tester.pumpApp(crashReporter: reporter);
