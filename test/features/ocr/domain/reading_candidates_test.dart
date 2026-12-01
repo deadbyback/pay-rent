@@ -178,6 +178,32 @@ void main() {
     expect(result.first.score, greaterThan(8));
   });
 
+  test('a fraction read short fills in only the cubic meters', () {
+    // 0 1124 797 with the red drums mid-turn: only one of them was read.
+    final result = pickReadingCandidates(
+      [
+        picture([('011249', 200, 110, 350, 80)]),
+      ],
+      ReadingExpectation(
+        digits: 5,
+        fractionDigits: 3,
+        previous: d('1124.102'),
+        expectedUsage: d('0.6'),
+      ),
+    );
+    expect(result.first.value.floor(), d('1124'));
+    expect(result.first.isConfident, isFalse);
+    expect(result.first.isWholeConfident, isTrue);
+  });
+
+  test('a short fraction split by colors is not filled in either', () {
+    final result = pickReadingCandidates([
+      coloredPicture([colored('011249', 200, 'bbbbbr')]),
+    ], water);
+    expect(result.first.value, d('1124.9'));
+    expect(result.first.isConfident, isFalse);
+  });
+
   test('mixed colors that don’t split cleanly are ignored', () {
     final result = pickReadingCandidates([
       coloredPicture([colored('01124465', 200, 'brbbbrrr')]),
