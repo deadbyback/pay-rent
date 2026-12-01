@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
+import 'package:pay_rent/features/suppliers/data/supplier_catalog.dart';
 import 'package:pay_rent/features/suppliers/domain/meter_supplier.dart';
 import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
 import 'package:pay_rent/features/tariffs/data/tariff_catalog.dart';
@@ -44,11 +45,24 @@ void main() {
       final json = File(TariffCatalog.assetPath).readAsStringSync();
       final count = RegExp('"id":').allMatches(json).length;
       expect(bundled.tariffs, hasLength(count));
-      expect(bundled.version, 1);
-      expect(bundled.checkedAt, DateTime.utc(2026, 11, 30));
+      expect(bundled.version, 2);
+      expect(bundled.checkedAt, DateTime.utc(2026, 12));
       for (final t in bundled.tariffs) {
         expect(t.sources, isNotEmpty, reason: t.id);
         expect(t.names.keys, containsAll(['uk', 'ru', 'en']), reason: t.id);
+      }
+    });
+
+    test('every water company with a price takes cold water readings', () {
+      final suppliers = SupplierCatalog.parse(
+        File(SupplierCatalog.assetPath).readAsStringSync(),
+      );
+      for (final t in bundled.tariffs) {
+        for (final id in t.supplierIds) {
+          final supplier = suppliers.byId(id);
+          expect(supplier, isNotNull, reason: t.id);
+          expect(supplier!.meterTypes, containsAll(t.meterTypes), reason: t.id);
+        }
       }
     });
 
@@ -110,6 +124,19 @@ void main() {
         ),
         isNull,
       );
+    });
+
+    test('city water companies have their own price', () {
+      CatalogRate rate(String supplier) => bundled
+          .forMeter(
+            meter(MeterType.coldWater, supplier: known(supplier)),
+            TariffZone.any,
+          )!
+          .rateOn(DateTime.utc(2026, 12));
+      expect(rate('water.kharkiv').price, Decimal.parse('69.239'));
+      expect(rate('water.kharkiv').validFrom, DateTime.utc(2026, 10));
+      expect(rate('water.odesa').price, Decimal.parse('65.544'));
+      expect(rate('water.lviv').price, Decimal.parse('56.376'));
     });
 
     test(
