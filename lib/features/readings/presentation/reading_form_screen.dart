@@ -17,7 +17,7 @@ import 'package:pay_rent/core/widgets/photo_viewer.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
-import 'package:pay_rent/features/meters/presentation/widgets/meter_drum.dart';
+import 'package:pay_rent/features/meters/presentation/widgets/drum_field.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
@@ -521,44 +521,35 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
             color: theme.colorScheme.surfaceContainerLow,
             child: Padding(
               padding: const EdgeInsets.all(16),
-              child: Column(
+              child: Row(
                 children: [
-                  Row(
-                    children: [
-                      UtilityIcon(meter.type),
-                      const SizedBox(width: 16),
-                      Expanded(
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          alignment: AlignmentDirectional.centerEnd,
-                          child: MeterDrum(
-                            value:
-                                parseDecimalInput(_value.text) ?? Decimal.zero,
-                            digits: meter.digits,
-                            fractionDigits: meter.fractionDigits,
-                            size: MeterDrumSize.lg,
+                  UtilityIcon(meter.type),
+                  const SizedBox(width: 16),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          key: const Key('reading.previous'),
+                          l10n.readingPrevious(
+                            '$previousText $unit',
+                            DateFormat.yMMMd(locale).format(previous.takenAt),
+                          ),
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
                           ),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    key: const Key('reading.previous'),
-                    l10n.readingPrevious(
-                      '$previousText $unit',
-                      DateFormat.yMMMd(locale).format(previous.takenAt),
-                    ),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
+                        if (check.usage case final usage?)
+                          Text(
+                            key: const Key('reading.usage'),
+                            l10n.readingUsage(
+                              l10n.usageWithUnit(usage, meter.unit),
+                            ),
+                            style: theme.textTheme.titleMedium,
+                          ),
+                      ],
                     ),
                   ),
-                  if (check.usage case final usage?)
-                    Text(
-                      key: const Key('reading.usage'),
-                      l10n.readingUsage(l10n.usageWithUnit(usage, meter.unit)),
-                      style: theme.textTheme.titleMedium,
-                    ),
                 ],
               ),
             ),
@@ -577,21 +568,17 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
             label: Text(check.needsNight ? l10n.scanMeterDay : l10n.scanMeter),
           ),
           const SizedBox(height: 16),
-          TextFormField(
-            key: const Key('reading.value'),
+          DrumField(
+            fieldKey: const Key('reading.value'),
             controller: _value,
             focusNode: _valueFocus,
             autofocus: _isNew,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [decimalInputFormatter],
-            decoration: InputDecoration(
-              labelText: check.needsNight
-                  ? l10n.readingValueDay
-                  : l10n.readingValue,
-              suffixText: unit,
-              errorText: valueError(check.valueError, night: false),
-              errorMaxLines: 2,
-            ),
+            digits: meter.digits,
+            fractionDigits: meter.fractionDigits,
+            ghost: previous.value,
+            label: check.needsNight ? l10n.readingValueDay : l10n.readingValue,
+            unit: unit,
+            errorText: valueError(check.valueError, night: false),
             onChanged: (_) => setState(() {}),
           ),
           _Recognized(
@@ -605,27 +592,23 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
           ),
           if (check.needsNight) ...[
             const SizedBox(height: 16),
-            TextFormField(
-              key: const Key('reading.night'),
+            DrumField(
+              fieldKey: const Key('reading.night'),
               controller: _night,
               focusNode: _nightFocus,
-              keyboardType: const TextInputType.numberWithOptions(
-                decimal: true,
-              ),
-              inputFormatters: [decimalInputFormatter],
-              decoration: InputDecoration(
-                labelText: l10n.readingValueNight,
-                suffixText: unit,
-                errorText: valueError(check.nightError, night: true),
-                errorMaxLines: 2,
-                suffixIcon: IconButton(
-                  key: const Key('reading.scan.night'),
-                  tooltip: l10n.scanMeterNight,
-                  onPressed: _recognizingNight != null
-                      ? null
-                      : () => _scan(night: true),
-                  icon: const Icon(Symbols.document_scanner_rounded),
-                ),
+              digits: meter.digits,
+              fractionDigits: meter.fractionDigits,
+              ghost: previous.valueNight,
+              label: l10n.readingValueNight,
+              unit: unit,
+              errorText: valueError(check.nightError, night: true),
+              trailing: IconButton(
+                key: const Key('reading.scan.night'),
+                tooltip: l10n.scanMeterNight,
+                onPressed: _recognizingNight != null
+                    ? null
+                    : () => _scan(night: true),
+                icon: const Icon(Symbols.document_scanner_rounded),
               ),
               onChanged: (_) => setState(() {}),
             ),

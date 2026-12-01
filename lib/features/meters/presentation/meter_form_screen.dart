@@ -1,4 +1,3 @@
-import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -16,7 +15,7 @@ import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/meters/domain/meter_validation.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
-import 'package:pay_rent/features/meters/presentation/widgets/meter_drum.dart';
+import 'package:pay_rent/features/meters/presentation/widgets/drum_field.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -265,13 +264,6 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            _DrumPreview(
-              type: _type,
-              value: parseDecimalInput(_initial.text) ?? Decimal.zero,
-              digits: _digits,
-              fractionDigits: _fractionDigits,
-            ),
-            const SizedBox(height: 24),
             DropdownButtonFormField<MeterType>(
               key: const Key('meter.type'),
               initialValue: _type,
@@ -328,6 +320,8 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
                   ? l10n.meterInitialReadingDay
                   : l10n.meterInitialReading,
               unit: unit,
+              digits: _digits,
+              fractionDigits: _fractionDigits,
               validator: _validateReading,
               onChanged: (_) => setState(() {}),
             ),
@@ -338,6 +332,8 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
                 controller: _initialNight,
                 label: l10n.meterInitialReadingNight,
                 unit: unit,
+                digits: _digits,
+                fractionDigits: _fractionDigits,
                 validator: _validateReading,
               ),
             ],
@@ -381,49 +377,6 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
   }
 }
 
-class _DrumPreview extends StatelessWidget {
-  const new({
-    required this.type,
-    required this.value,
-    required this.digits,
-    required this.fractionDigits,
-  });
-
-  final MeterType type;
-  final Decimal value;
-  final int digits;
-  final int fractionDigits;
-
-  @override
-  Widget build(BuildContext context) {
-    return Card(
-      color: Theme.of(context).colorScheme.surfaceContainerLow,
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            UtilityIcon(type),
-            const SizedBox(width: 16),
-            Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerEnd,
-                child: MeterDrum(
-                  value: value,
-                  digits: digits,
-                  fractionDigits: fractionDigits,
-                  size: MeterDrumSize.lg,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-/// Single tariff or day/night, as a segmented button.
 class _SchemeSelector extends StatelessWidget {
   const new({required this.value, required this.onChanged});
 
@@ -457,6 +410,8 @@ class _ReadingField extends StatelessWidget {
     required this.label,
     required this.unit,
     required this.validator,
+    required this.digits,
+    required this.fractionDigits,
     this.onChanged,
   });
 
@@ -465,15 +420,18 @@ class _ReadingField extends StatelessWidget {
   final String label;
   final String unit;
   final FormFieldValidator<String> validator;
+  final int digits;
+  final int fractionDigits;
   final ValueChanged<String>? onChanged;
 
   @override
-  Widget build(BuildContext context) => TextFormField(
-    key: fieldKey,
+  Widget build(BuildContext context) => DrumField(
+    fieldKey: fieldKey,
     controller: controller,
-    keyboardType: const TextInputType.numberWithOptions(decimal: true),
-    inputFormatters: [decimalInputFormatter],
-    decoration: InputDecoration(labelText: label, suffixText: unit),
+    digits: digits,
+    fractionDigits: fractionDigits,
+    label: label,
+    unit: unit,
     validator: validator,
     onChanged: onChanged,
   );
