@@ -1,7 +1,7 @@
 name: pay_rent
 description: "Track utility meter readings and plan monthly rent and utility bills."
 publish_to: 'none'
-version: 0.2.0+1
+version: 0.3.0+1
 
 environment:
   sdk: ^3.14.0
