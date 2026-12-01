@@ -45,6 +45,7 @@ void main() {
       'water-gross-01124.465-b-upside-down',
       'water-gross-01124.465-c-vertical',
       'water-gross-01124.465-d-vertical',
+      'water-gross-01124.797-f-upright',
     ]) {
       test('$name: cubic meters filled in, never a wrong fraction', () {
         final result = pickReadingCandidates(

@@ -18,8 +18,9 @@ class ReadingCandidate {
   final String text;
   final double score;
 
-  /// False when some digits were letters taken for digits in the fraction
-  /// (half-turned red drums): then the value is only suggested.
+  /// False when the fraction (red drums) wasn't read in full: some digits
+  /// were letters taken for digits, or some drums are missing. Then only
+  /// the whole part is filled in and the value is only suggested.
   final bool sure;
 
   /// Good enough to fill the field without asking.
@@ -322,6 +323,10 @@ List<ReadingCandidate> pickReadingCandidates(
             .skip(fracStart)
             .take(expectation.fractionDigits)
             .any((g) => g);
+        // Fewer fraction digits than drums: the red drums were mid-turn or
+        // lost, and the ones read can't be trusted to fill the field.
+        final fractionShort =
+            run.digits.length - fracStart < expectation.fractionDigits;
         final size = tallest <= 0 ? 0 : 2 * run.box.height / tallest;
         final dx = result.width <= 0
             ? 0
@@ -340,7 +345,7 @@ List<ReadingCandidate> pickReadingCandidates(
           value: value,
           text: run.digits,
           score: score,
-          sure: !fractionGuessed,
+          sure: !fractionGuessed && !fractionShort,
         );
         if (best[value] case final old? when old.score >= score) {
           // Keep the better reading of the same value.
