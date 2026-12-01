@@ -1,0 +1,1 @@
+First test build on Google Play: meter photos, bills, export for the landlord, supplier submission helper and reminders.

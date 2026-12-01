@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="512" height="512">
+  <!-- Same artwork as android/app/src/main/res/drawable/ic_launcher_foreground.xml.
+       Play applies its own rounded mask, so the square stays full-bleed. -->
+  <rect width="108" height="108" fill="#1F6B5A"/>
+  <path fill="#A8F2DB" d="M54,27 L84,52 L77,52 L77,80 Q77,82 75,82 L33,82 Q31,82 31,80 L31,52 L24,52 Z"/>
+  <path fill="#16191F" d="M38,57 L70,57 Q72,57 72,59 L72,71 Q72,73 70,73 L38,73 Q36,73 36,71 L36,59 Q36,57 38,57 Z"/>
+  <path fill="#2A2F38" d="M39,59 L47,59 L47,71 L39,71 Z M50,59 L58,59 L58,71 L50,71 Z"/>
+  <path fill="#D0453C" d="M61,59 L69,59 L69,71 L61,71 Z"/>
+</svg>

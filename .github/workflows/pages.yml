@@ -1,0 +1,54 @@
+name: Pages
+
+# Publishes the privacy policy (docs/PRIVACY.md) and a short home page to
+# GitHub Pages, so Google Play has a public URL for it:
+# https://deadbyback.github.io/pay-rent/privacy/
+# Pages must be turned on once with source "GitHub Actions", see docs/PLAY.md.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - docs/PRIVACY.md
+      - site/**
+      - .github/workflows/pages.yml
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy:
+    name: Publish site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Add the privacy policy
+        run: |
+          {
+            printf -- '---\ntitle: Privacy policy\npermalink: /privacy/\n---\n\n'
+            cat docs/PRIVACY.md
+          } > site/privacy.md
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: site
+          destination: _site
+
+      - uses: actions/upload-pages-artifact@v3
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
