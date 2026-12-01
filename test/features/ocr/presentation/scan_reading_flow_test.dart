@@ -16,6 +16,8 @@ import 'package:pay_rent/features/readings/data/drift_photo_repository.dart';
 import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
 import 'package:pay_rent/features/readings/data/photo_picker.dart';
 import 'package:pay_rent/features/readings/domain/reading.dart';
+import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
+import 'package:pay_rent/features/tariffs/domain/charge.dart';
 
 import '../../../helpers/fake_photos.dart';
 import '../../../helpers/fakes.dart';
@@ -35,11 +37,24 @@ const _frame = ViewFrame(
 class _FakeCamera implements MeterCamera {
   int shots = 0;
   final frames = <FrameRect?>[];
+  final titles = <String?>[];
+  final subtitles = <String?>[];
+
+  /// What the next shots end with instead of a photo.
+  ScanOutcome? outcome;
 
   @override
-  Future<ScanCapture?> capture(BuildContext context, {FrameRect? frame}) async {
+  Future<ScanOutcome?> capture(
+    BuildContext context, {
+    FrameRect? frame,
+    String? title,
+    String? subtitle,
+  }) async {
     shots++;
     frames.add(frame);
+    titles.add(title);
+    subtitles.add(subtitle);
+    if (outcome case final outcome?) return outcome;
     return const ScanCapture(
       photoPath: '/tmp/meter-small.jpg',
       originalPath: '/tmp/meter-full.jpg',
@@ -191,8 +206,12 @@ void main() {
     expect(recognizer.paths, ['/tmp/meter-full.jpg']);
     expect(recognizer.frames.single, same(_frame));
     expect(fieldText(tester, 'reading.value'), '104.234');
-    expect(find.byKey(const Key('reading.ocr.0')), findsOneWidget);
+    expect(find.byKey(const Key('reading.ocr.recognized')), findsOneWidget);
     expect(find.byKey(const Key('reading.photo.attached')), findsOneWidget);
+    expect(find.text('Confirm reading'), findsOneWidget);
+    expect(find.text('Retake'), findsOneWidget);
+    expect(camera.titles.single, 'Cold water');
+    expect(camera.subtitles.single, startsWith('Last 100'));
 
     await tester.tapKey('reading.save');
     final saved = (await readings.listByMeter(meter.id)).single;
@@ -200,6 +219,60 @@ void main() {
     expect(saved.source, ReadingSource.ocr);
     expect(saved.photoId, isNotNull);
     expect(find.textContaining('Scanned'), findsOneWidget);
+  });
+
+  testWidgets('shows usage and cost before saving', (tester) async {
+    final meter = await addMeter();
+    await DriftChargeRepository(
+      db,
+      SequentialIdGenerator(),
+      FakeClock(testNow),
+    ).create(
+      ChargeDraft(
+        propertyId: property.id,
+        kind: ChargeKind.perUnit,
+        title: 'Cold water',
+        meterId: meter.id,
+        price: Decimal.parse('30.38'),
+        validFrom: DateTime.utc(2026),
+      ),
+    );
+    recognizer.words = [
+      ('00104', 250, 110, 300, 80),
+      ('200', 570, 120, 150, 60),
+    ];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    final facts = find.byKey(const Key('reading.facts'));
+    expect(
+      find.descendant(of: facts, matching: find.textContaining('+4.2')),
+      findsOneWidget,
+    );
+    // 4.2 × 30.38 = 127.596
+    expect(
+      find.descendant(of: facts, matching: find.text('₴127.60')),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('the camera can hand over to the gallery or the keyboard', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    recognizer.words = [('00104234', 250, 110, 450, 80)];
+    await openForm(tester, meter);
+
+    camera.outcome = const ScanTypeInstead();
+    await tester.tapKey('reading.scan');
+    expect(recognizer.paths, isEmpty);
+    expect(find.byKey(const Key('reading.photo.attached')), findsNothing);
+
+    camera.outcome = const ScanFromGallery();
+    await tester.tapKey('reading.scan');
+    expect(picker.lastSource, PhotoSource.gallery);
+    expect(recognizer.paths, ['/tmp/meter.jpg']);
+    expect(fieldText(tester, 'reading.value'), '104.234');
   });
 
   testWidgets('Scan on the meter card opens the camera straight away', (

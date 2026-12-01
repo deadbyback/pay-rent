@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:decimal/decimal.dart';
 import 'package:flutter/services.dart' show HapticFeedback;
@@ -8,6 +9,9 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/core/db/app_database.dart';
+import 'package:pay_rent/core/money/money.dart';
+import 'package:pay_rent/core/money/money_format.dart';
+import 'package:pay_rent/core/motion/motion.dart';
 import 'package:pay_rent/core/numbers/decimal_format.dart';
 import 'package:pay_rent/core/numbers/decimal_input.dart';
 import 'package:pay_rent/core/time/calendar_date.dart';
@@ -18,7 +22,6 @@ import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/drum_field.dart';
-import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
 import 'package:pay_rent/features/ocr/data/scan_frame_store.dart';
@@ -33,6 +36,9 @@ import 'package:pay_rent/features/readings/domain/reading.dart';
 import 'package:pay_rent/features/readings/domain/reading_rules.dart';
 import 'package:pay_rent/features/readings/presentation/reading_labels.dart';
 import 'package:pay_rent/features/readings/presentation/readings_providers.dart';
+import 'package:pay_rent/features/statements/domain/statement_calculator.dart';
+import 'package:pay_rent/features/tariffs/domain/charge.dart';
+import 'package:pay_rent/features/tariffs/presentation/tariffs_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Adds a reading to [meterId], or edits [readingId].
@@ -123,6 +129,9 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
   /// A picked picture not saved yet.
   String? _pendingPhoto;
 
+  /// When [_pendingPhoto] was taken or picked.
+  DateTime? _pendingPhotoAt;
+
   /// Recognized values offered for each zone (FR-12).
   var _candidates = const <ReadingCandidate>[];
   var _nightCandidates = const <ReadingCandidate>[];
@@ -178,26 +187,72 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     super.dispose();
   }
 
-  Future<void> _pickPhoto(PhotoSource source) async {
+  /// Attaches a photo. One of an empty reading, or one picked instead of
+  /// a scan ([fromScan]), is also read for digits.
+  Future<void> _pickPhoto(
+    PhotoSource source, {
+    bool night = false,
+    bool fromScan = false,
+  }) async {
     final path = await ref.read(photoPickerProvider).pick(source);
     if (path == null || !mounted) return;
-    setState(() => _pendingPhoto = path);
-    // A photo of an empty reading: try to read the digits from it.
-    if (_value.text.trim().isEmpty) await _recognize(path, night: false);
+    setState(() {
+      _pendingPhoto = path;
+      _pendingPhotoAt = ref.read(clockProvider).now();
+    });
+    final empty = (night ? _night : _value).text.trim().isEmpty;
+    if (fromScan || empty) await _recognize(path, night: night);
+  }
+
+  /// The meter's name for the camera, with the zone on day/night meters.
+  String _scanTitle({required bool night, required bool needsNight}) {
+    final l10n = context.l10n;
+    final name = l10n.meterTypeName(widget.meter.type);
+    if (!needsNight) return name;
+    return '$name · ${night ? l10n.readingValueNight : l10n.readingValueDay}';
+  }
+
+  /// What the zone showed last time, for the camera.
+  String? _scanSubtitle(ReadingCheck check, {required bool night}) {
+    final l10n = context.l10n;
+    final locale = l10n.localeName;
+    final last = night ? check.previous.valueNight : check.previous.value;
+    if (last == null) return null;
+    return l10n.scanLastReading(
+      formatDecimal(last, locale),
+      DateFormat.MMMd(locale).format(check.previous.takenAt),
+    );
   }
 
   Future<void> _scan({required bool night}) async {
     final frames = ref.read(scanFrameStoreProvider);
-    final capture = await ref
+    final check = _check;
+    final outcome = await ref
         .read(meterCameraProvider)
-        .capture(context, frame: frames.frameFor(widget.meter.id));
-    if (capture == null || !mounted) return;
+        .capture(
+          context,
+          frame: frames.frameFor(widget.meter.id),
+          title: _scanTitle(night: night, needsNight: check.needsNight),
+          subtitle: _scanSubtitle(check, night: night),
+        );
+    if (outcome == null || !mounted) return;
+    final ScanCapture capture;
+    switch (outcome) {
+      case ScanFromGallery():
+        await _pickPhoto(PhotoSource.gallery, night: night, fromScan: true);
+        return;
+      case ScanTypeInstead():
+        return (night ? _nightFocus : _valueFocus).requestFocus();
+      case final ScanCapture shot:
+        capture = shot;
+    }
     // Next month the frame is already where this meter needs it.
     if (capture.frame case final frame?) {
       unawaited(frames.save(widget.meter.id, frame.fraction));
     }
     setState(() {
       _pendingPhoto = capture.photoPath;
+      _pendingPhotoAt = ref.read(clockProvider).now();
       if (night) {
         _nightScan = capture;
       } else {
@@ -318,6 +373,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
 
   void _removePhoto() => setState(() {
     _pendingPhoto = null;
+    _pendingPhotoAt = null;
     _photoId = null;
   });
 
@@ -489,15 +545,30 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
       return l10n.readingValueErrorMessage(error, meter, compared: compared);
     }
 
-    final previousText = [
-      formatDecimal(previous.value, locale),
-      if (check.needsNight && previous.valueNight != null)
-        formatDecimal(previous.valueNight!, locale),
-    ].join(' / ');
+    final scanned = _dayScan != null || _nightScan != null;
+    final recognized = _ocrText != null || _ocrNightText != null;
+    final busy = _recognizingNight != null;
+    final charges =
+        ref.watch(propertyChargesProvider(meter.propertyId)).value ??
+        const <Charge>[];
+    final hasPhoto = _pendingPhoto != null || _photoId != null;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(l10n.meterTypeName(meter.type)),
+        title: scanned
+            ? Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(l10n.readingConfirmTitle),
+                  Text(
+                    l10n.meterTypeName(meter.type),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              )
+            : Text(l10n.meterTypeName(meter.type)),
         actions: [
           if (!_isNew)
             IconButton(
@@ -506,179 +577,324 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
               onPressed: _saving ? null : _delete,
               icon: const Icon(Symbols.delete_rounded),
             ),
-          TextButton(
-            key: const Key('reading.save'),
-            onPressed: _saving ? null : _save,
-            child: Text(l10n.save),
-          ),
-          const SizedBox(width: 8),
+          const SizedBox(width: 4),
         ],
       ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+      body: Column(
         children: [
-          Card(
-            color: theme.colorScheme.surfaceContainerLow,
+          Expanded(
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 16),
+              children: [
+                if (hasPhoto) ...[
+                  _PhotoStrip(
+                    pendingPath: _pendingPhoto,
+                    photoId: _photoId,
+                    takenAt: _pendingPhoto != null
+                        ? DateFormat.MMMd(locale)
+                              .add_Hm()
+                              .format(_pendingPhotoAt ?? _today)
+                        : DateFormat.MMMd(locale).format(_takenAt),
+                    onRemove: _removePhoto,
+                  ),
+                  const SizedBox(height: 16),
+                ],
+                _SourceChip(
+                  keyPrefix: 'reading.ocr',
+                  busy: _recognizingNight == false,
+                  missed: _ocrMissed,
+                  partial: _ocrPartial && _value.text == _ocrText,
+                  recognizedText: _ocrText,
+                  text: _value.text,
+                ),
+                DrumField(
+                  fieldKey: const Key('reading.value'),
+                  controller: _value,
+                  focusNode: _valueFocus,
+                  autofocus: _isNew && !widget.scanFirst,
+                  digits: meter.digits,
+                  fractionDigits: meter.fractionDigits,
+                  ghost: previous.value,
+                  label: check.needsNight
+                      ? l10n.readingValueDay
+                      : l10n.readingValue,
+                  unit: unit,
+                  centered: true,
+                  errorText: valueError(check.valueError, night: false),
+                  onChanged: (_) => setState(() {}),
+                ),
+                _Alternatives(
+                  keyPrefix: 'reading.ocr',
+                  candidates: _candidates,
+                  selected: _value.text,
+                  onPick: (c) => setState(() => _useCandidate(c, night: false)),
+                ),
+                if (check.needsNight) ...[
+                  const SizedBox(height: 20),
+                  _SourceChip(
+                    keyPrefix: 'reading.ocr.night',
+                    busy: _recognizingNight ?? false,
+                    missed: _ocrNightMissed,
+                    partial: _ocrNightPartial && _night.text == _ocrNightText,
+                    recognizedText: _ocrNightText,
+                    text: _night.text,
+                  ),
+                  DrumField(
+                    fieldKey: const Key('reading.night'),
+                    controller: _night,
+                    focusNode: _nightFocus,
+                    digits: meter.digits,
+                    fractionDigits: meter.fractionDigits,
+                    ghost: previous.valueNight,
+                    label: l10n.readingValueNight,
+                    unit: unit,
+                    centered: true,
+                    errorText: valueError(check.nightError, night: true),
+                    trailing: IconButton(
+                      key: const Key('reading.scan.night'),
+                      tooltip: l10n.scanMeterNight,
+                      onPressed: busy ? null : () => _scan(night: true),
+                      icon: const Icon(Symbols.document_scanner_rounded),
+                    ),
+                    onChanged: (_) => setState(() {}),
+                  ),
+                  _Alternatives(
+                    keyPrefix: 'reading.ocr.night',
+                    candidates: _nightCandidates,
+                    selected: _night.text,
+                    onPick: (c) =>
+                        setState(() => _useCandidate(c, night: true)),
+                  ),
+                ],
+                const SizedBox(height: 20),
+                _Facts(
+                  meter: meter,
+                  check: check,
+                  takenAt: _takenAt,
+                  dayUsage: _zoneUsage(check, night: false),
+                  nightUsage: _zoneUsage(check, night: true),
+                  averageUsage: _averageUsage(),
+                  charges: charges,
+                ),
+                if (check.isAnomaly) ...[
+                  const SizedBox(height: 12),
+                  _AnomalyBanner(text: l10n.readingAnomaly(anomalyFactor)),
+                ],
+                const SizedBox(height: 20),
+                DateFormField(
+                  key: const Key('reading.date'),
+                  label: l10n.readingDate,
+                  value: _takenAt,
+                  firstDate: meter.installedAt,
+                  lastDate: _today,
+                  errorText: _submitted && check.dateError != null
+                      ? l10n.readingDateErrorMessage(check.dateError!)
+                      : null,
+                  onChanged: (date) => setState(() => _takenAt = date),
+                ),
+                if (!hasPhoto) ...[
+                  const SizedBox(height: 24),
+                  Text(l10n.readingPhoto, style: theme.textTheme.titleMedium),
+                  const SizedBox(height: 8),
+                  _PhotoButtons(onPick: _pickPhoto),
+                ],
+                const SizedBox(height: 24),
+                TextFormField(
+                  key: const Key('reading.note'),
+                  controller: _note,
+                  maxLength: 200,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: InputDecoration(
+                    labelText: l10n.readingNote,
+                    helperText: l10n.optional,
+                    counterText: '',
+                  ),
+                ),
+              ],
+            ),
+          ),
+          // Above the keyboard, so Confirm is always at hand.
+          SafeArea(
+            top: false,
             child: Padding(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               child: Row(
                 children: [
-                  UtilityIcon(meter.type),
-                  const SizedBox(width: 16),
+                  OutlinedButton.icon(
+                    key: const Key('reading.scan'),
+                    onPressed: busy ? null : () => _scan(night: false),
+                    icon: Icon(
+                      _dayScan != null
+                          ? Symbols.refresh_rounded
+                          : Symbols.photo_camera_rounded,
+                    ),
+                    label: Text(
+                      _dayScan != null ? l10n.scanRetake : l10n.scanShort,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
                   Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          key: const Key('reading.previous'),
-                          l10n.readingPrevious(
-                            '$previousText $unit',
-                            DateFormat.yMMMd(locale).format(previous.takenAt),
-                          ),
-                          style: theme.textTheme.bodyMedium?.copyWith(
-                            color: theme.colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                        if (check.usage case final usage?)
-                          Text(
-                            key: const Key('reading.usage'),
-                            l10n.readingUsage(
-                              l10n.usageWithUnit(usage, meter.unit),
-                            ),
-                            style: theme.textTheme.titleMedium,
-                          ),
-                      ],
+                    child: FilledButton(
+                      key: const Key('reading.save'),
+                      onPressed: _saving ? null : _save,
+                      child: Text(recognized ? l10n.readingConfirm : l10n.save),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          if (check.isAnomaly) ...[
-            const SizedBox(height: 12),
-            _AnomalyBanner(text: l10n.readingAnomaly(anomalyFactor)),
-          ],
-          const SizedBox(height: 16),
-          FilledButton.tonalIcon(
-            key: const Key('reading.scan'),
-            onPressed: _recognizingNight != null
-                ? null
-                : () => _scan(night: false),
-            icon: const Icon(Symbols.document_scanner_rounded),
-            label: Text(check.needsNight ? l10n.scanMeterDay : l10n.scanMeter),
-          ),
-          const SizedBox(height: 16),
-          DrumField(
-            fieldKey: const Key('reading.value'),
-            controller: _value,
-            focusNode: _valueFocus,
-            autofocus: _isNew,
-            digits: meter.digits,
-            fractionDigits: meter.fractionDigits,
-            ghost: previous.value,
-            label: check.needsNight ? l10n.readingValueDay : l10n.readingValue,
-            unit: unit,
-            errorText: valueError(check.valueError, night: false),
-            onChanged: (_) => setState(() {}),
-          ),
-          _Recognized(
-            keyPrefix: 'reading.ocr',
-            busy: _recognizingNight == false,
-            missed: _ocrMissed,
-            partial: _ocrPartial,
-            candidates: _candidates,
-            selected: _value.text,
-            onPick: (c) => setState(() => _useCandidate(c, night: false)),
-          ),
-          if (check.needsNight) ...[
-            const SizedBox(height: 16),
-            DrumField(
-              fieldKey: const Key('reading.night'),
-              controller: _night,
-              focusNode: _nightFocus,
-              digits: meter.digits,
-              fractionDigits: meter.fractionDigits,
-              ghost: previous.valueNight,
-              label: l10n.readingValueNight,
-              unit: unit,
-              errorText: valueError(check.nightError, night: true),
-              trailing: IconButton(
-                key: const Key('reading.scan.night'),
-                tooltip: l10n.scanMeterNight,
-                onPressed: _recognizingNight != null
-                    ? null
-                    : () => _scan(night: true),
-                icon: const Icon(Symbols.document_scanner_rounded),
-              ),
-              onChanged: (_) => setState(() {}),
-            ),
-            _Recognized(
-              keyPrefix: 'reading.ocr.night',
-              busy: _recognizingNight ?? false,
-              missed: _ocrNightMissed,
-              partial: _ocrNightPartial,
-              candidates: _nightCandidates,
-              selected: _night.text,
-              onPick: (c) => setState(() => _useCandidate(c, night: true)),
-            ),
-          ],
-          const SizedBox(height: 16),
-          DateFormField(
-            key: const Key('reading.date'),
-            label: l10n.readingDate,
-            value: _takenAt,
-            firstDate: meter.installedAt,
-            lastDate: _today,
-            errorText: _submitted && check.dateError != null
-                ? l10n.readingDateErrorMessage(check.dateError!)
-                : null,
-            onChanged: (date) => setState(() => _takenAt = date),
-          ),
-          const SizedBox(height: 24),
-          Text(l10n.readingPhoto, style: theme.textTheme.titleMedium),
-          const SizedBox(height: 8),
-          _PhotoSection(
-            pendingPath: _pendingPhoto,
-            photoId: _photoId,
-            onPick: _pickPhoto,
-            onRemove: _removePhoto,
-          ),
-          const SizedBox(height: 24),
-          TextFormField(
-            key: const Key('reading.note'),
-            controller: _note,
-            maxLength: 200,
-            textCapitalization: TextCapitalization.sentences,
-            decoration: InputDecoration(
-              labelText: l10n.readingNote,
-              helperText: l10n.optional,
-              counterText: '',
-            ),
-          ),
         ],
       ),
     );
   }
+
+  /// What the zone used since the previous reading, while its value is
+  /// valid.
+  Decimal? _zoneUsage(ReadingCheck check, {required bool night}) {
+    if (!check.isValid) return null;
+    final value = parseDecimalInput((night ? _night : _value).text);
+    final before = night ? check.previous.valueNight : check.previous.value;
+    if (value == null || before == null) return null;
+    if (night && !check.needsNight) return null;
+    return value - before;
+  }
+
+  /// The meter's average consumption over its last six readings.
+  Decimal? _averageUsage() {
+    final history = usageHistory(widget.meter, _others).reversed.take(6);
+    if (history.isEmpty) return null;
+    final sum = history.fold(Decimal.zero, (sum, h) => sum + h.total);
+    return (sum / Decimal.fromInt(history.length)).toDecimal(
+      scaleOnInfinitePrecision: 3,
+    );
+  }
 }
 
-/// Progress while recognizing, then the values found to choose from.
-class _Recognized extends StatelessWidget {
+/// What the drum's value is: being read, not read, half read, read or
+/// read and then corrected. Nothing for a typed value.
+class _SourceChip extends StatelessWidget {
   const new({
     required this.keyPrefix,
     required this.busy,
     required this.missed,
     required this.partial,
-    required this.candidates,
-    required this.selected,
-    required this.onPick,
+    required this.recognizedText,
+    required this.text,
   });
 
   final String keyPrefix;
   final bool busy;
   final bool missed;
 
-  /// Only the whole part was filled in.
+  /// Only the whole part was filled in, and the red digits are still
+  /// to type.
   final bool partial;
+
+  /// The text recognition put in the field, if any.
+  final String? recognizedText;
+
+  /// The field's text now.
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final scheme = Theme.of(context).colorScheme;
+    final chip = switch (this) {
+      _ when busy => (
+        'busy',
+        SizedBox.square(
+          dimension: 14,
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            color: scheme.onSecondaryContainer,
+          ),
+        ),
+        l10n.scanRecognizing,
+        scheme.secondaryContainer,
+        scheme.onSecondaryContainer,
+      ),
+      _ when missed => (
+        'missed',
+        const Icon(Symbols.help_rounded, size: 16),
+        l10n.scanNothingFound,
+        scheme.surfaceContainerHigh,
+        scheme.onSurfaceVariant,
+      ),
+      _ when partial => (
+        'partial',
+        const Icon(Symbols.edit_rounded, size: 16),
+        l10n.scanTypeFraction,
+        scheme.tertiaryContainer,
+        scheme.onTertiaryContainer,
+      ),
+      _ when recognizedText != null && text == recognizedText => (
+        'recognized',
+        const Icon(Symbols.document_scanner_rounded, size: 16),
+        l10n.scanRecognizedFix,
+        scheme.secondaryContainer,
+        scheme.onSecondaryContainer,
+      ),
+      _ when recognizedText != null => (
+        'edited',
+        const Icon(Symbols.edit_rounded, size: 16),
+        l10n.scanRecognizedEdited,
+        scheme.secondaryContainer,
+        scheme.onSecondaryContainer,
+      ),
+      _ => null,
+    };
+    if (chip == null) return const SizedBox.shrink();
+    final (suffix, icon, label, bg, fg) = chip;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Center(
+        child: AnimatedSwitcher(
+          duration: Motion.of(context, Motion.short),
+          child: Container(
+            key: Key('$keyPrefix.$suffix'),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            decoration: BoxDecoration(
+              color: bg,
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: IconTheme.merge(
+              data: IconThemeData(color: fg),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  icon,
+                  const SizedBox(width: 6),
+                  Flexible(
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.labelMedium
+                          ?.copyWith(color: fg),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Other values the recognizer found, to swap in with a tap. Hidden when
+/// it found just one: the drum already shows it.
+class _Alternatives extends StatelessWidget {
+  const new({
+    required this.keyPrefix,
+    required this.candidates,
+    required this.selected,
+    required this.onPick,
+  });
+
+  final String keyPrefix;
   final List<ReadingCandidate> candidates;
 
   /// The field's text: its chip shows as chosen.
@@ -687,47 +903,24 @@ class _Recognized extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (candidates.length < 2) return const SizedBox.shrink();
     final l10n = context.l10n;
     final theme = Theme.of(context);
-    final muted = theme.textTheme.bodySmall?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
-    if (busy) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Row(
-          key: Key('$keyPrefix.busy'),
-          children: [
-            const SizedBox.square(
-              dimension: 16,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            ),
-            const SizedBox(width: 8),
-            Text(l10n.scanRecognizing, style: muted),
-          ],
-        ),
-      );
-    }
-    if (missed) {
-      return Padding(
-        padding: const EdgeInsets.only(top: 8),
-        child: Text(
-          l10n.scanNothingFound,
-          key: Key('$keyPrefix.missed'),
-          style: muted,
-        ),
-      );
-    }
-    if (candidates.isEmpty) return const SizedBox.shrink();
     final locale = l10n.localeName;
-    final chips = Padding(
+    return Padding(
       padding: const EdgeInsets.only(top: 8),
       child: Wrap(
+        alignment: WrapAlignment.center,
         spacing: 8,
         runSpacing: 4,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text(l10n.scanRecognized, style: muted),
+          Text(
+            l10n.scanRecognized,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
           for (final (i, c) in candidates.indexed)
             ChoiceChip(
               key: Key('$keyPrefix.$i'),
@@ -738,22 +931,162 @@ class _Recognized extends StatelessWidget {
         ],
       ),
     );
-    if (!partial) return chips;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(top: 8),
-          child: Text(
-            l10n.scanTypeFraction,
-            key: Key('$keyPrefix.partial'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.primary,
+  }
+}
+
+/// Previous value, usage and cost side by side, before saving.
+class _Facts extends StatelessWidget {
+  const new({
+    required this.meter,
+    required this.check,
+    required this.takenAt,
+    required this.dayUsage,
+    required this.nightUsage,
+    required this.averageUsage,
+    required this.charges,
+  });
+
+  final Meter meter;
+  final ReadingCheck check;
+  final DateTime takenAt;
+  final Decimal? dayUsage;
+  final Decimal? nightUsage;
+  final Decimal? averageUsage;
+
+  /// Every charge of the meter's property.
+  final List<Charge> charges;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final locale = l10n.localeName;
+    final money = MoneyFormat(locale);
+    final previous = check.previous;
+    final previousText = [
+      formatDecimal(previous.value, locale),
+      if (check.needsNight && previous.valueNight != null)
+        formatDecimal(previous.valueNight!, locale),
+    ].join(' / ');
+
+    final usage = switch ((dayUsage, nightUsage)) {
+      (final day?, final night?) =>
+        '${formatUsage(day, locale)} / ${formatUsage(night, locale)}',
+      (final day?, null) when !check.needsNight => l10n.usageWithUnit(
+        day,
+        meter.unit,
+      ),
+      _ => null,
+    };
+
+    // Per-unit charges of this meter in force on the reading's day.
+    final priced = [
+      for (final c in charges)
+        if (c.kind == ChargeKind.perUnit &&
+            c.meterId == meter.id &&
+            c.isActiveIn(takenAt.month))
+          if (c.priceAt(takenAt) case final price?) (c, price),
+    ];
+    Money? cost;
+    if (usage != null && priced.isNotEmpty) {
+      var total = Money.zero;
+      for (final (charge, price) in priced) {
+        final quantity = switch (charge.zone) {
+          TariffZone.any => dayUsage! + (nightUsage ?? Decimal.zero),
+          TariffZone.day => dayUsage!,
+          TariffZone.night => nightUsage ?? Decimal.zero,
+        };
+        total += lineAmount(quantity, price);
+      }
+      cost = total;
+    }
+    final unit = l10n.unitLabel(meter.unit);
+    final priceText = priced.length == 1
+        ? l10n.readingPricePerUnit(money.formatPrice(priced.single.$2), unit)
+        : null;
+
+    return Container(
+      key: const Key('reading.facts'),
+      decoration: BoxDecoration(
+        color: Theme.of(context).colorScheme.surfaceContainerLowest,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Fact(
+              key: const Key('reading.previous'),
+              label: l10n.readingFactPrevious,
+              value: previousText,
+              note: DateFormat.MMMd(locale).format(previous.takenAt),
             ),
-          ),
+            const VerticalDivider(width: 1),
+            _Fact(
+              key: const Key('reading.usage'),
+              label: l10n.readingFactUsage,
+              value: usage ?? '—',
+              note: averageUsage == null
+                  ? null
+                  : l10n.readingFactAverage(
+                      formatDecimal(averageUsage!, locale),
+                    ),
+            ),
+            const VerticalDivider(width: 1),
+            _Fact(
+              key: const Key('reading.cost'),
+              label: l10n.readingFactCost,
+              value: cost == null ? '—' : money.format(cost),
+              note: priced.isEmpty ? l10n.readingFactNoTariff : priceText,
+            ),
+          ],
         ),
-        chips,
-      ],
+      ),
+    );
+  }
+}
+
+class _Fact extends StatelessWidget {
+  const new({required this.label, required this.value, this.note, super.key});
+
+  final String label;
+  final String value;
+  final String? note;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final muted = theme.textTheme.bodySmall?.copyWith(
+      color: theme.colorScheme.onSurfaceVariant,
+    );
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+        child: Column(
+          children: [
+            Text(label, style: muted, textAlign: TextAlign.center),
+            const SizedBox(height: 2),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                value,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
+              ),
+            ),
+            if (note != null) ...[
+              const SizedBox(height: 2),
+              Text(
+                note!,
+                style: muted,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+              ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
@@ -786,18 +1119,49 @@ class _AnomalyBanner extends StatelessWidget {
   }
 }
 
-/// The attached photo with a remove button, or buttons to attach one.
-class _PhotoSection extends ConsumerWidget {
+/// Buttons to attach a photo.
+class _PhotoButtons extends StatelessWidget {
+  const new({required this.onPick});
+
+  final ValueChanged<PhotoSource> onPick;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    return Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        OutlinedButton.icon(
+          key: const Key('reading.photo.camera'),
+          onPressed: () => onPick(PhotoSource.camera),
+          icon: const Icon(Symbols.photo_camera_rounded),
+          label: Text(l10n.readingPhotoTake),
+        ),
+        OutlinedButton.icon(
+          key: const Key('reading.photo.gallery'),
+          onPressed: () => onPick(PhotoSource.gallery),
+          icon: const Icon(Symbols.photo_library_rounded),
+          label: Text(l10n.readingPhotoPick),
+        ),
+      ],
+    );
+  }
+}
+
+/// The attached photo across the top, with when it was taken and a
+/// button to remove it. A tap opens it full screen.
+class _PhotoStrip extends ConsumerWidget {
   const new({
     required this.pendingPath,
     required this.photoId,
-    required this.onPick,
+    required this.takenAt,
     required this.onRemove,
   });
 
   final String? pendingPath;
   final String? photoId;
-  final ValueChanged<PhotoSource> onPick;
+  final String takenAt;
   final VoidCallback onRemove;
 
   @override
@@ -809,51 +1173,74 @@ class _PhotoSection extends ConsumerWidget {
           null => null,
           final id => ref.watch(photoPathProvider(id)).value,
         };
-    if (pendingPath == null && photoId == null) {
-      return Wrap(
-        spacing: 8,
-        runSpacing: 8,
-        children: [
-          OutlinedButton.icon(
-            key: const Key('reading.photo.camera'),
-            onPressed: () => onPick(PhotoSource.camera),
-            icon: const Icon(Symbols.photo_camera_rounded),
-            label: Text(l10n.readingPhotoTake),
-          ),
-          OutlinedButton.icon(
-            key: const Key('reading.photo.gallery'),
-            onPressed: () => onPick(PhotoSource.gallery),
-            icon: const Icon(Symbols.photo_library_rounded),
-            label: Text(l10n.readingPhotoPick),
-          ),
-        ],
-      );
-    }
-    return Row(
+    const height = 112.0;
+    return ClipRRect(
       key: const Key('reading.photo.attached'),
-      children: [
-        if (path == null)
-          ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: const SizedBox.square(
-              dimension: 96,
-              child: ColoredBox(color: Colors.black12),
+      borderRadius: BorderRadius.circular(16),
+      child: SizedBox(
+        height: height,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (path == null)
+              const ColoredBox(color: Colors.black12)
+            else
+              Semantics(
+                button: true,
+                label: l10n.readingPhoto,
+                child: GestureDetector(
+                  onTap: () => PhotoViewer.open(context, path),
+                  child: Hero(
+                    tag: PhotoViewer.heroTag(path),
+                    child: Image.file(
+                      File(path),
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => const ColoredBox(
+                        color: Colors.black12,
+                        child: Icon(Symbols.broken_image_rounded),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            PositionedDirectional(
+              top: 4,
+              end: 4,
+              child: IconButton(
+                key: const Key('reading.photo.remove'),
+                tooltip: l10n.readingPhotoRemove,
+                onPressed: onRemove,
+                style: IconButton.styleFrom(
+                  backgroundColor: Colors.black45,
+                  foregroundColor: Colors.white,
+                ),
+                icon: const Icon(Symbols.close_rounded, size: 20),
+              ),
             ),
-          )
-        else
-          PhotoThumbnail(
-            path: path,
-            size: 96,
-            semanticLabel: l10n.readingPhoto,
-          ),
-        const SizedBox(width: 16),
-        TextButton.icon(
-          key: const Key('reading.photo.remove'),
-          onPressed: onRemove,
-          icon: const Icon(Symbols.close_rounded),
-          label: Text(l10n.readingPhotoRemove),
+            PositionedDirectional(
+              end: 8,
+              bottom: 6,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Colors.black45,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 6,
+                    vertical: 2,
+                  ),
+                  child: Text(
+                    takenAt,
+                    style: Theme.of(context).textTheme.labelSmall
+                        ?.copyWith(color: Colors.white),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

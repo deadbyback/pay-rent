@@ -52,6 +52,90 @@ final class ChargesProvider
 
 String _$chargesHash() => r'935dff45044d4c030c49b405794c989f6108ae07';
 
+/// Charges of [propertyId], whichever property is current.
+
+@ProviderFor(propertyCharges)
+final propertyChargesProvider = PropertyChargesFamily._();
+
+/// Charges of [propertyId], whichever property is current.
+
+final class PropertyChargesProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<Charge>>,
+          List<Charge>,
+          Stream<List<Charge>>
+        >
+    with $FutureModifier<List<Charge>>, $StreamProvider<List<Charge>> {
+  /// Charges of [propertyId], whichever property is current.
+  PropertyChargesProvider._({
+    required PropertyChargesFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'propertyChargesProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$propertyChargesHash();
+
+  @override
+  String toString() {
+    return r'propertyChargesProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $StreamProviderElement<List<Charge>> $createElement(
+    $ProviderPointer pointer,
+  ) => $StreamProviderElement(pointer);
+
+  @override
+  Stream<List<Charge>> create(Ref ref) {
+    final argument = this.argument as String;
+    return propertyCharges(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is PropertyChargesProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$propertyChargesHash() => r'9ee768c167a54565811a36664bfd23eab5616164';
+
+/// Charges of [propertyId], whichever property is current.
+
+final class PropertyChargesFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<Charge>>, String> {
+  PropertyChargesFamily._()
+    : super(
+        retry: null,
+        name: r'propertyChargesProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// Charges of [propertyId], whichever property is current.
+
+  PropertyChargesProvider call(String propertyId) =>
+      PropertyChargesProvider._(argument: propertyId, from: this);
+
+  @override
+  String toString() => r'propertyChargesProvider';
+}
+
 /// One charge, or `null` once it is deleted.
 
 @ProviderFor(charge)

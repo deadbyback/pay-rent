@@ -89,10 +89,24 @@ void main() {
     expect(find.text('Started on Aug 1, 2026'), findsOneWidget);
 
     await tester.tapKey('meterDetail.addReading');
-    expect(find.text('Previous: 100 m³ on Aug 1, 2026'), findsOneWidget);
+    final previous = find.byKey(const Key('reading.previous'));
+    expect(
+      find.descendant(of: previous, matching: find.text('100')),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(of: previous, matching: find.text('Aug 1')),
+      findsOneWidget,
+    );
     await tester.enterKey('reading.value', '104,2');
     await tester.pump();
-    expect(find.text('Used: +4.2 m³'), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('reading.usage')),
+        matching: find.text('+4.2 m³'),
+      ),
+      findsOneWidget,
+    );
 
     await tester.tapKey('reading.photo.camera');
     expect(picker.lastSource, PhotoSource.camera);
