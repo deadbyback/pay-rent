@@ -352,6 +352,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get unitCubicMeters => 'm³';
 
   @override
+  String get unitCubicMetersPerYear => 'm³/yr';
+
+  @override
   String get unitKilowattHours => 'kWh';
 
   @override
@@ -575,6 +578,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chargeKindPerPerson => 'Per resident';
 
   @override
+  String get chargeKindPerCapacity => 'By annual capacity (gas distribution)';
+
+  @override
   String get chargeTitle => 'Name';
 
   @override
@@ -633,6 +639,16 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get chargeAreaMissing =>
       'Set the area in the property settings so this charge can be calculated.';
+
+  @override
+  String get chargeCapacity => 'Annual capacity';
+
+  @override
+  String get chargeCapacityHelper =>
+      'Usually your consumption over the last gas year (October to September). It is on the gas distribution bill or in the operator’s online account. Each month: capacity ÷ 12 × price.';
+
+  @override
+  String get chargeCapacityInvalid => 'Enter m³ a year, for example 1200';
 
   @override
   String get chargeRates => 'Price history';
@@ -724,10 +740,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statementMissingArea => 'The area of the place is not set';
 
   @override
+  String get statementMissingCapacity => 'The annual capacity is not set';
+
+  @override
   String get statementEnterReading => 'Enter';
 
   @override
   String get statementSetArea => 'Set area';
+
+  @override
+  String get statementSetCapacity => 'Set';
 
   @override
   String get statementNoCharges => 'Nothing to bill yet';

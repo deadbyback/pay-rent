@@ -3597,6 +3597,17 @@ class $ChargesTable extends Charges with TableInfo<$ChargesTable, ChargeRow> {
     type: DriftSqlType.string,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _annualCapacityMeta = const VerificationMeta(
+    'annualCapacity',
+  );
+  @override
+  late final GeneratedColumn<String> annualCapacity = GeneratedColumn<String>(
+    'annual_capacity',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _activeMonthsMeta = const VerificationMeta(
     'activeMonths',
   );
@@ -3620,6 +3631,7 @@ class $ChargesTable extends Charges with TableInfo<$ChargesTable, ChargeRow> {
     meterId,
     zone,
     title,
+    annualCapacity,
     activeMonths,
   ];
   @override
@@ -3697,6 +3709,15 @@ class $ChargesTable extends Charges with TableInfo<$ChargesTable, ChargeRow> {
     } else if (isInserting) {
       context.missing(_titleMeta);
     }
+    if (data.containsKey('annual_capacity')) {
+      context.handle(
+        _annualCapacityMeta,
+        annualCapacity.isAcceptableOrUnknown(
+          data['annual_capacity']!,
+          _annualCapacityMeta,
+        ),
+      );
+    }
     if (data.containsKey('active_months')) {
       context.handle(
         _activeMonthsMeta,
@@ -3751,6 +3772,10 @@ class $ChargesTable extends Charges with TableInfo<$ChargesTable, ChargeRow> {
         DriftSqlType.string,
         data['${effectivePrefix}title'],
       )!,
+      annualCapacity: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}annual_capacity'],
+      ),
       activeMonths: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}active_months'],
@@ -3771,7 +3796,7 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
   final DateTime? deletedAt;
   final String propertyId;
 
-  /// `per_unit`, `per_area`, `fixed` or `per_person`.
+  /// `per_unit`, `per_area`, `fixed`, `per_person` or `per_capacity`.
   final String kind;
 
   /// The meter a `per_unit` charge is billed by.
@@ -3780,6 +3805,10 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
   /// `any`, `day` or `night`: which zone of a day/night meter is billed.
   final String zone;
   final String title;
+
+  /// Decimal string in m³ a year: the contracted capacity a
+  /// `per_capacity` charge such as gas distribution is billed by.
+  final String? annualCapacity;
 
   /// Months the charge applies in: bit 0 is January. 4095 is all year.
   final int activeMonths;
@@ -3793,6 +3822,7 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
     this.meterId,
     required this.zone,
     required this.title,
+    this.annualCapacity,
     required this.activeMonths,
   });
   @override
@@ -3811,6 +3841,9 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
     }
     map['zone'] = Variable<String>(zone);
     map['title'] = Variable<String>(title);
+    if (!nullToAbsent || annualCapacity != null) {
+      map['annual_capacity'] = Variable<String>(annualCapacity);
+    }
     map['active_months'] = Variable<int>(activeMonths);
     return map;
   }
@@ -3830,6 +3863,9 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
           : Value(meterId),
       zone: Value(zone),
       title: Value(title),
+      annualCapacity: annualCapacity == null && nullToAbsent
+          ? const Value.absent()
+          : Value(annualCapacity),
       activeMonths: Value(activeMonths),
     );
   }
@@ -3849,6 +3885,7 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
       meterId: serializer.fromJson<String?>(json['meterId']),
       zone: serializer.fromJson<String>(json['zone']),
       title: serializer.fromJson<String>(json['title']),
+      annualCapacity: serializer.fromJson<String?>(json['annualCapacity']),
       activeMonths: serializer.fromJson<int>(json['activeMonths']),
     );
   }
@@ -3865,6 +3902,7 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
       'meterId': serializer.toJson<String?>(meterId),
       'zone': serializer.toJson<String>(zone),
       'title': serializer.toJson<String>(title),
+      'annualCapacity': serializer.toJson<String?>(annualCapacity),
       'activeMonths': serializer.toJson<int>(activeMonths),
     };
   }
@@ -3879,6 +3917,7 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
     Value<String?> meterId = const Value.absent(),
     String? zone,
     String? title,
+    Value<String?> annualCapacity = const Value.absent(),
     int? activeMonths,
   }) => ChargeRow(
     id: id ?? this.id,
@@ -3890,6 +3929,9 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
     meterId: meterId.present ? meterId.value : this.meterId,
     zone: zone ?? this.zone,
     title: title ?? this.title,
+    annualCapacity: annualCapacity.present
+        ? annualCapacity.value
+        : this.annualCapacity,
     activeMonths: activeMonths ?? this.activeMonths,
   );
   ChargeRow copyWithCompanion(ChargesCompanion data) {
@@ -3905,6 +3947,9 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
       meterId: data.meterId.present ? data.meterId.value : this.meterId,
       zone: data.zone.present ? data.zone.value : this.zone,
       title: data.title.present ? data.title.value : this.title,
+      annualCapacity: data.annualCapacity.present
+          ? data.annualCapacity.value
+          : this.annualCapacity,
       activeMonths: data.activeMonths.present
           ? data.activeMonths.value
           : this.activeMonths,
@@ -3923,6 +3968,7 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
           ..write('meterId: $meterId, ')
           ..write('zone: $zone, ')
           ..write('title: $title, ')
+          ..write('annualCapacity: $annualCapacity, ')
           ..write('activeMonths: $activeMonths')
           ..write(')'))
         .toString();
@@ -3939,6 +3985,7 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
     meterId,
     zone,
     title,
+    annualCapacity,
     activeMonths,
   );
   @override
@@ -3954,6 +4001,7 @@ class ChargeRow extends DataClass implements Insertable<ChargeRow> {
           other.meterId == this.meterId &&
           other.zone == this.zone &&
           other.title == this.title &&
+          other.annualCapacity == this.annualCapacity &&
           other.activeMonths == this.activeMonths);
 }
 
@@ -3967,6 +4015,7 @@ class ChargesCompanion extends UpdateCompanion<ChargeRow> {
   final Value<String?> meterId;
   final Value<String> zone;
   final Value<String> title;
+  final Value<String?> annualCapacity;
   final Value<int> activeMonths;
   final Value<int> rowid;
   const ChargesCompanion({
@@ -3979,6 +4028,7 @@ class ChargesCompanion extends UpdateCompanion<ChargeRow> {
     this.meterId = const Value.absent(),
     this.zone = const Value.absent(),
     this.title = const Value.absent(),
+    this.annualCapacity = const Value.absent(),
     this.activeMonths = const Value.absent(),
     this.rowid = const Value.absent(),
   });
@@ -3992,6 +4042,7 @@ class ChargesCompanion extends UpdateCompanion<ChargeRow> {
     this.meterId = const Value.absent(),
     this.zone = const Value.absent(),
     required String title,
+    this.annualCapacity = const Value.absent(),
     this.activeMonths = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
@@ -4010,6 +4061,7 @@ class ChargesCompanion extends UpdateCompanion<ChargeRow> {
     Expression<String>? meterId,
     Expression<String>? zone,
     Expression<String>? title,
+    Expression<String>? annualCapacity,
     Expression<int>? activeMonths,
     Expression<int>? rowid,
   }) {
@@ -4023,6 +4075,7 @@ class ChargesCompanion extends UpdateCompanion<ChargeRow> {
       if (meterId != null) 'meter_id': meterId,
       if (zone != null) 'zone': zone,
       if (title != null) 'title': title,
+      if (annualCapacity != null) 'annual_capacity': annualCapacity,
       if (activeMonths != null) 'active_months': activeMonths,
       if (rowid != null) 'rowid': rowid,
     });
@@ -4038,6 +4091,7 @@ class ChargesCompanion extends UpdateCompanion<ChargeRow> {
     Value<String?>? meterId,
     Value<String>? zone,
     Value<String>? title,
+    Value<String?>? annualCapacity,
     Value<int>? activeMonths,
     Value<int>? rowid,
   }) {
@@ -4051,6 +4105,7 @@ class ChargesCompanion extends UpdateCompanion<ChargeRow> {
       meterId: meterId ?? this.meterId,
       zone: zone ?? this.zone,
       title: title ?? this.title,
+      annualCapacity: annualCapacity ?? this.annualCapacity,
       activeMonths: activeMonths ?? this.activeMonths,
       rowid: rowid ?? this.rowid,
     );
@@ -4086,6 +4141,9 @@ class ChargesCompanion extends UpdateCompanion<ChargeRow> {
     if (title.present) {
       map['title'] = Variable<String>(title.value);
     }
+    if (annualCapacity.present) {
+      map['annual_capacity'] = Variable<String>(annualCapacity.value);
+    }
     if (activeMonths.present) {
       map['active_months'] = Variable<int>(activeMonths.value);
     }
@@ -4107,6 +4165,7 @@ class ChargesCompanion extends UpdateCompanion<ChargeRow> {
           ..write('meterId: $meterId, ')
           ..write('zone: $zone, ')
           ..write('title: $title, ')
+          ..write('annualCapacity: $annualCapacity, ')
           ..write('activeMonths: $activeMonths, ')
           ..write('rowid: $rowid')
           ..write(')'))
@@ -10908,6 +10967,7 @@ typedef $$ChargesTableCreateCompanionBuilder = ChargesCompanion Function({
   Value<String?> meterId,
   Value<String> zone,
   required String title,
+  Value<String?> annualCapacity,
   Value<int> activeMonths,
   Value<int> rowid,
 });
@@ -10921,6 +10981,7 @@ typedef $$ChargesTableUpdateCompanionBuilder = ChargesCompanion Function({
   Value<String?> meterId,
   Value<String> zone,
   Value<String> title,
+  Value<String?> annualCapacity,
   Value<int> activeMonths,
   Value<int> rowid,
 });
@@ -11041,6 +11102,11 @@ class $$ChargesTableFilterComposer
 
   ColumnFilters<String> get title => $composableBuilder(
     column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get annualCapacity => $composableBuilder(
+    column: $table.annualCapacity,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -11190,6 +11256,11 @@ class $$ChargesTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<String> get annualCapacity => $composableBuilder(
+    column: $table.annualCapacity,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<int> get activeMonths => $composableBuilder(
     column: $table.activeMonths,
     builder: (column) => ColumnOrderings(column),
@@ -11271,6 +11342,11 @@ class $$ChargesTableAnnotationComposer
 
   GeneratedColumn<String> get title =>
       $composableBuilder(column: $table.title, builder: (column) => column);
+
+  GeneratedColumn<String> get annualCapacity => $composableBuilder(
+    column: $table.annualCapacity,
+    builder: (column) => column,
+  );
 
   GeneratedColumn<int> get activeMonths => $composableBuilder(
     column: $table.activeMonths,
@@ -11416,6 +11492,7 @@ class $$ChargesTableTableManager
                 Value<String?> meterId = const Value.absent(),
                 Value<String> zone = const Value.absent(),
                 Value<String> title = const Value.absent(),
+                Value<String?> annualCapacity = const Value.absent(),
                 Value<int> activeMonths = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ChargesCompanion(
@@ -11428,6 +11505,7 @@ class $$ChargesTableTableManager
                 meterId: meterId,
                 zone: zone,
                 title: title,
+                annualCapacity: annualCapacity,
                 activeMonths: activeMonths,
                 rowid: rowid,
               ),
@@ -11442,6 +11520,7 @@ class $$ChargesTableTableManager
                 Value<String?> meterId = const Value.absent(),
                 Value<String> zone = const Value.absent(),
                 required String title,
+                Value<String?> annualCapacity = const Value.absent(),
                 Value<int> activeMonths = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ChargesCompanion.insert(
@@ -11454,6 +11533,7 @@ class $$ChargesTableTableManager
                 meterId: meterId,
                 zone: zone,
                 title: title,
+                annualCapacity: annualCapacity,
                 activeMonths: activeMonths,
                 rowid: rowid,
               ),

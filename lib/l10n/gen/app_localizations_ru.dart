@@ -355,6 +355,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get unitCubicMeters => 'м³';
 
   @override
+  String get unitCubicMetersPerYear => 'м³/год';
+
+  @override
   String get unitKilowattHours => 'кВт·ч';
 
   @override
@@ -578,6 +581,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chargeKindPerPerson => 'За каждого жильца';
 
   @override
+  String get chargeKindPerCapacity =>
+      'По годовой мощности (распределение газа)';
+
+  @override
   String get chargeTitle => 'Название';
 
   @override
@@ -636,6 +643,16 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get chargeAreaMissing =>
       'Укажите площадь в настройках жилья, чтобы это начисление можно было рассчитать.';
+
+  @override
+  String get chargeCapacity => 'Годовая заказанная мощность';
+
+  @override
+  String get chargeCapacityHelper =>
+      'Обычно это ваше потребление за прошлый газовый год (с октября по сентябрь). Есть в платёжке за распределение газа или в личном кабинете оператора. Каждый месяц: мощность ÷ 12 × цена.';
+
+  @override
+  String get chargeCapacityInvalid => 'Укажите м³ в год, например 1200';
 
   @override
   String get chargeRates => 'История цен';
@@ -729,10 +746,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statementMissingArea => 'Не указана площадь жилья';
 
   @override
+  String get statementMissingCapacity => 'Не указана годовая мощность';
+
+  @override
   String get statementEnterReading => 'Внести';
 
   @override
   String get statementSetArea => 'Указать';
+
+  @override
+  String get statementSetCapacity => 'Указать';
 
   @override
   String get statementNoCharges => 'Пока нечего начислять';

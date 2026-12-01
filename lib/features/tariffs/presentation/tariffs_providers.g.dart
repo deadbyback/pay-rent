@@ -266,4 +266,4 @@ final class CatalogUpdatesProvider
   }
 }
 
-String _$catalogUpdatesHash() => r'7d81068867eb603fda8c7c0b955a022346992848';
+String _$catalogUpdatesHash() => r'8c73575cba774b11bd504c27d64bf00f68d4d7a0';

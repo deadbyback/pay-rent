@@ -75,6 +75,35 @@ void main() {
     expect((created.meterId, created.zone), (null, TariffZone.any));
   });
 
+  test('keeps the annual capacity of per-capacity charges only', () async {
+    final distribution = await charges.create(
+      electricity().copyWith(
+        kind: ChargeKind.perCapacity,
+        title: 'Gas distribution',
+        price: Decimal.parse('1.788'),
+        annualCapacity: Decimal.parse('1200.5'),
+      ),
+    );
+    final found = await charges.findById(distribution.id);
+    expect(found!.annualCapacity, Decimal.parse('1200.5'));
+    expect(found.kind, ChargeKind.perCapacity);
+    expect(found.meterId, isNull);
+
+    await charges.update(found.copyWith(annualCapacity: Decimal.parse('980')));
+    expect(
+      (await charges.findById(distribution.id))!.annualCapacity,
+      Decimal.parse('980'),
+    );
+
+    final fixed = await charges.create(
+      electricity().copyWith(
+        kind: ChargeKind.fixed,
+        annualCapacity: Decimal.one,
+      ),
+    );
+    expect((await charges.findById(fixed.id))!.annualCapacity, isNull);
+  });
+
   test('a per-unit charge needs a meter', () {
     expect(
       () => charges.create(electricity().copyWith(meterId: null)),

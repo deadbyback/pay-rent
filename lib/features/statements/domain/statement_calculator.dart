@@ -15,6 +15,7 @@ typedef LineAdjustment = ({Money amount, String? comment});
 /// Order of lines in a statement, as on the Tariffs screen.
 const List<ChargeKind> _kindOrder = [
   ChargeKind.perUnit,
+  ChargeKind.perCapacity,
   ChargeKind.perArea,
   ChargeKind.fixed,
   ChargeKind.perPerson,
@@ -24,6 +25,15 @@ const List<ChargeKind> _kindOrder = [
 /// per line (docs/ARCHITECTURE.md, section 5).
 Money lineAmount(Decimal quantity, Decimal price) => Money.minor(
   (quantity * price * Decimal.fromInt(100)).round().toBigInt().toInt(),
+);
+
+/// A month's share of [annualCapacity] × [price] in kopiykas: the
+/// capacity ÷ 12 × the tariff, rounded once like [lineAmount]. Kyivgaz's
+/// own example: 150 m³ ÷ 12 × 0.384 = 4.80.
+Money capacityAmount(Decimal annualCapacity, Decimal price) => Money.minor(
+  (annualCapacity * price * Decimal.fromInt(100) / Decimal.fromInt(12))
+      .round()
+      .toInt(),
 );
 
 /// Computes a month's statement lines (FR-18).
@@ -77,6 +87,7 @@ List<StatementLine> calculateStatement({
           Decimal.fromInt(property.residents),
           QuantityUnits.person,
         ),
+        ChargeKind.perCapacity => _capacityLine(charge, price),
       };
       if (line == null) continue;
       final adjustment = adjustments[charge.id];
@@ -109,6 +120,22 @@ StatementLine _quantityLine(
   amount: quantity == null ? null : lineAmount(quantity, price),
   issue: quantity == null ? missing : null,
 );
+
+/// The quantity is the annual capacity; the amount is a twelfth of it
+/// times the price.
+StatementLine _capacityLine(Charge charge, Decimal price) {
+  final capacity = charge.annualCapacity;
+  return StatementLine(
+    chargeId: charge.id,
+    title: charge.title,
+    kind: charge.kind,
+    unit: QuantityUnits.cubicMetersPerYear,
+    quantity: capacity,
+    unitPrice: price,
+    amount: capacity == null ? null : capacityAmount(capacity, price),
+    issue: capacity == null ? LineIssue.missingCapacity : null,
+  );
+}
 
 /// The meter of the charge and the meters it replaced, newest first.
 List<Meter> _chain(String meterId, Map<String, Meter> meters) {

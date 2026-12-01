@@ -10,6 +10,7 @@ import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
 import 'package:pay_rent/features/suppliers/domain/meter_supplier.dart';
 import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
 import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
@@ -259,6 +260,33 @@ void main() {
     expect(charge.kind, ChargeKind.perArea);
     expect(charge.activeMonths.months, [1, 2, 3, 10, 11, 12]);
     expect(find.textContaining('Oct – Mar'), findsOneWidget);
+  });
+
+  testWidgets('gas distribution is billed by annual capacity', (tester) async {
+    await DriftPropertyRepository(
+      db,
+      ids,
+      clock,
+    ).update(property.copyWith(region: UaRegion.lviv));
+    await openTariffs(tester, tariffs: bundled);
+
+    await tester.tapKey('tariffs.preset.gasDistribution');
+    expect(find.text('Gas distribution'), findsWidgets);
+    expect(find.text('2.028'), findsOneWidget);
+    expect(find.textContaining('Lviv branch'), findsOneWidget);
+
+    await tester.enterKey('charge.capacity', 'abc12,5,');
+    await tester.tapKey('charge.save');
+    expect(find.text('Enter m³ a year, for example 1200'), findsOneWidget);
+
+    await tester.enterKey('charge.capacity', '1200');
+    await tester.tapKey('charge.save');
+
+    final charge = (await saved()).single;
+    expect(charge.kind, ChargeKind.perCapacity);
+    expect(charge.annualCapacity, Decimal.parse('1200'));
+    expect(charge.rates.single.price, Decimal.parse('2.028'));
+    expect(find.textContaining('1200 m³/yr'), findsOneWidget);
   });
 
   testWidgets('a custom fixed charge needs a name and a month', (tester) async {

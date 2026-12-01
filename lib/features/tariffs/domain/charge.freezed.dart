@@ -282,7 +282,9 @@ as DateTime,
 /// @nodoc
 mixin _$Charge {
 
- String get id; String get propertyId; ChargeKind get kind; String get title; String? get meterId; TariffZone get zone; ActiveMonths get activeMonths;/// Oldest first; never empty for a saved charge.
+ String get id; String get propertyId; ChargeKind get kind; String get title; String? get meterId; TariffZone get zone; ActiveMonths get activeMonths;/// m³ a year a [ChargeKind.perCapacity] charge is billed by; `null`
+/// until the user enters it.
+ Decimal? get annualCapacity;/// Oldest first; never empty for a saved charge.
  List<TariffRate> get rates;
 /// Create a copy of Charge
 /// with the given fields replaced by the non-null parameter values.
@@ -295,20 +297,20 @@ $ChargeCopyWith<Charge> get copyWith => _$ChargeCopyWithImpl<Charge>(this as Cha
 @override
 bool operator ==(Object other) {
   final _this = this as Charge;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is Charge&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.propertyId, _this.propertyId) || other.propertyId == _this.propertyId)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.meterId, _this.meterId) || other.meterId == _this.meterId)&&(identical(other.zone, _this.zone) || other.zone == _this.zone)&&(identical(other.activeMonths, _this.activeMonths) || other.activeMonths == _this.activeMonths)&&const DeepCollectionEquality().equals(other.rates, _this.rates));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Charge&&(identical(other.id, _this.id) || other.id == _this.id)&&(identical(other.propertyId, _this.propertyId) || other.propertyId == _this.propertyId)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.meterId, _this.meterId) || other.meterId == _this.meterId)&&(identical(other.zone, _this.zone) || other.zone == _this.zone)&&(identical(other.activeMonths, _this.activeMonths) || other.activeMonths == _this.activeMonths)&&(identical(other.annualCapacity, _this.annualCapacity) || other.annualCapacity == _this.annualCapacity)&&const DeepCollectionEquality().equals(other.rates, _this.rates));
 }
 
 
 @override
 int get hashCode {
   final _this = this as Charge;
-  return Object.hash(runtimeType,_this.id,_this.propertyId,_this.kind,_this.title,_this.meterId,_this.zone,_this.activeMonths,const DeepCollectionEquality().hash(_this.rates));
+  return Object.hash(runtimeType,_this.id,_this.propertyId,_this.kind,_this.title,_this.meterId,_this.zone,_this.activeMonths,_this.annualCapacity,const DeepCollectionEquality().hash(_this.rates));
 }
 
 @override
 String toString() {
   final _this = this as Charge;
-  return 'Charge(id: ${_this.id}, propertyId: ${_this.propertyId}, kind: ${_this.kind}, title: ${_this.title}, meterId: ${_this.meterId}, zone: ${_this.zone}, activeMonths: ${_this.activeMonths}, rates: ${_this.rates})';
+  return 'Charge(id: ${_this.id}, propertyId: ${_this.propertyId}, kind: ${_this.kind}, title: ${_this.title}, meterId: ${_this.meterId}, zone: ${_this.zone}, activeMonths: ${_this.activeMonths}, annualCapacity: ${_this.annualCapacity}, rates: ${_this.rates})';
 }
 
 
@@ -319,7 +321,7 @@ abstract mixin class $ChargeCopyWith<$Res>  {
   factory $ChargeCopyWith(Charge value, $Res Function(Charge) _then) = _$ChargeCopyWithImpl;
 @useResult
 $Res call({
- String id, String propertyId, ChargeKind kind, String title, String? meterId, TariffZone zone, ActiveMonths activeMonths, List<TariffRate> rates
+ String id, String propertyId, ChargeKind kind, String title, String? meterId, TariffZone zone, ActiveMonths activeMonths, Decimal? annualCapacity, List<TariffRate> rates
 });
 
 
@@ -336,7 +338,7 @@ class _$ChargeCopyWithImpl<$Res>
 
 /// Create a copy of Charge
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? propertyId = null,Object? kind = null,Object? title = null,Object? meterId = freezed,Object? zone = null,Object? activeMonths = null,Object? rates = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? propertyId = null,Object? kind = null,Object? title = null,Object? meterId = freezed,Object? zone = null,Object? activeMonths = null,Object? annualCapacity = freezed,Object? rates = null,}) {
   return _then(Charge(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,propertyId: null == propertyId ? _self.propertyId : propertyId // ignore: cast_nullable_to_non_nullable
@@ -345,7 +347,8 @@ as ChargeKind,title: null == title ? _self.title : title // ignore: cast_nullabl
 as String,meterId: freezed == meterId ? _self.meterId : meterId // ignore: cast_nullable_to_non_nullable
 as String?,zone: null == zone ? _self.zone : zone // ignore: cast_nullable_to_non_nullable
 as TariffZone,activeMonths: null == activeMonths ? _self.activeMonths : activeMonths // ignore: cast_nullable_to_non_nullable
-as ActiveMonths,rates: null == rates ? _self.rates : rates // ignore: cast_nullable_to_non_nullable
+as ActiveMonths,annualCapacity: freezed == annualCapacity ? _self.annualCapacity : annualCapacity // ignore: cast_nullable_to_non_nullable
+as Decimal?,rates: null == rates ? _self.rates : rates // ignore: cast_nullable_to_non_nullable
 as List<TariffRate>,
   ));
 }
@@ -431,10 +434,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String propertyId,  ChargeKind kind,  String title,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths,  List<TariffRate> rates)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String propertyId,  ChargeKind kind,  String title,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths,  Decimal? annualCapacity,  List<TariffRate> rates)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _Charge() when $default != null:
-return $default(_that.id,_that.propertyId,_that.kind,_that.title,_that.meterId,_that.zone,_that.activeMonths,_that.rates);case _:
+return $default(_that.id,_that.propertyId,_that.kind,_that.title,_that.meterId,_that.zone,_that.activeMonths,_that.annualCapacity,_that.rates);case _:
   return orElse();
 
 }
@@ -452,10 +455,10 @@ return $default(_that.id,_that.propertyId,_that.kind,_that.title,_that.meterId,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String propertyId,  ChargeKind kind,  String title,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths,  List<TariffRate> rates)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String propertyId,  ChargeKind kind,  String title,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths,  Decimal? annualCapacity,  List<TariffRate> rates)  $default,) {final _that = this;
 switch (_that) {
 case _Charge():
-return $default(_that.id,_that.propertyId,_that.kind,_that.title,_that.meterId,_that.zone,_that.activeMonths,_that.rates);case _:
+return $default(_that.id,_that.propertyId,_that.kind,_that.title,_that.meterId,_that.zone,_that.activeMonths,_that.annualCapacity,_that.rates);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -472,10 +475,10 @@ return $default(_that.id,_that.propertyId,_that.kind,_that.title,_that.meterId,_
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String propertyId,  ChargeKind kind,  String title,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths,  List<TariffRate> rates)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String propertyId,  ChargeKind kind,  String title,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths,  Decimal? annualCapacity,  List<TariffRate> rates)?  $default,) {final _that = this;
 switch (_that) {
 case _Charge() when $default != null:
-return $default(_that.id,_that.propertyId,_that.kind,_that.title,_that.meterId,_that.zone,_that.activeMonths,_that.rates);case _:
+return $default(_that.id,_that.propertyId,_that.kind,_that.title,_that.meterId,_that.zone,_that.activeMonths,_that.annualCapacity,_that.rates);case _:
   return null;
 
 }
@@ -487,7 +490,7 @@ return $default(_that.id,_that.propertyId,_that.kind,_that.title,_that.meterId,_
 
 
 class _Charge extends Charge {
-  const _Charge({required this.id, required this.propertyId, required this.kind, required this.title, this.meterId, this.zone = TariffZone.any, this.activeMonths = ActiveMonths.all,  List<TariffRate> rates = const <TariffRate>[]}): _rates = rates,super._();
+  const _Charge({required this.id, required this.propertyId, required this.kind, required this.title, this.meterId, this.zone = TariffZone.any, this.activeMonths = ActiveMonths.all, this.annualCapacity,  List<TariffRate> rates = const <TariffRate>[]}): _rates = rates,super._();
   
 
 @override final  String id;
@@ -497,6 +500,9 @@ class _Charge extends Charge {
 @override final  String? meterId;
 @override@JsonKey() final  TariffZone zone;
 @override@JsonKey() final  ActiveMonths activeMonths;
+/// m³ a year a [ChargeKind.perCapacity] charge is billed by; `null`
+/// until the user enters it.
+@override final  Decimal? annualCapacity;
 /// Oldest first; never empty for a saved charge.
  final  List<TariffRate> _rates;
 /// Oldest first; never empty for a saved charge.
@@ -517,18 +523,18 @@ _$ChargeCopyWith<_Charge> get copyWith => __$ChargeCopyWithImpl<_Charge>(this, _
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Charge&&(identical(other.id, id) || other.id == id)&&(identical(other.propertyId, propertyId) || other.propertyId == propertyId)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.meterId, meterId) || other.meterId == meterId)&&(identical(other.zone, zone) || other.zone == zone)&&(identical(other.activeMonths, activeMonths) || other.activeMonths == activeMonths)&&const DeepCollectionEquality().equals(other.rates, _rates));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _Charge&&(identical(other.id, id) || other.id == id)&&(identical(other.propertyId, propertyId) || other.propertyId == propertyId)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.meterId, meterId) || other.meterId == meterId)&&(identical(other.zone, zone) || other.zone == zone)&&(identical(other.activeMonths, activeMonths) || other.activeMonths == activeMonths)&&(identical(other.annualCapacity, annualCapacity) || other.annualCapacity == annualCapacity)&&const DeepCollectionEquality().equals(other.rates, _rates));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,id,propertyId,kind,title,meterId,zone,activeMonths,const DeepCollectionEquality().hash(_rates));
+    return Object.hash(runtimeType,id,propertyId,kind,title,meterId,zone,activeMonths,annualCapacity,const DeepCollectionEquality().hash(_rates));
 }
 
 @override
 String toString() {
-    return 'Charge(id: $id, propertyId: $propertyId, kind: $kind, title: $title, meterId: $meterId, zone: $zone, activeMonths: $activeMonths, rates: $rates)';
+    return 'Charge(id: $id, propertyId: $propertyId, kind: $kind, title: $title, meterId: $meterId, zone: $zone, activeMonths: $activeMonths, annualCapacity: $annualCapacity, rates: $rates)';
 }
 
 
@@ -539,7 +545,7 @@ abstract mixin class _$ChargeCopyWith<$Res> implements $ChargeCopyWith<$Res> {
   factory _$ChargeCopyWith(_Charge value, $Res Function(_Charge) _then) = __$ChargeCopyWithImpl;
 @override @useResult
 $Res call({
- String id, String propertyId, ChargeKind kind, String title, String? meterId, TariffZone zone, ActiveMonths activeMonths, List<TariffRate> rates
+ String id, String propertyId, ChargeKind kind, String title, String? meterId, TariffZone zone, ActiveMonths activeMonths, Decimal? annualCapacity, List<TariffRate> rates
 });
 
 
@@ -556,7 +562,7 @@ class __$ChargeCopyWithImpl<$Res>
 
 /// Create a copy of Charge
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? propertyId = null,Object? kind = null,Object? title = null,Object? meterId = freezed,Object? zone = null,Object? activeMonths = null,Object? rates = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? propertyId = null,Object? kind = null,Object? title = null,Object? meterId = freezed,Object? zone = null,Object? activeMonths = null,Object? annualCapacity = freezed,Object? rates = null,}) {
   return _then(_Charge(
 id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as String,propertyId: null == propertyId ? _self.propertyId : propertyId // ignore: cast_nullable_to_non_nullable
@@ -565,7 +571,8 @@ as ChargeKind,title: null == title ? _self.title : title // ignore: cast_nullabl
 as String,meterId: freezed == meterId ? _self.meterId : meterId // ignore: cast_nullable_to_non_nullable
 as String?,zone: null == zone ? _self.zone : zone // ignore: cast_nullable_to_non_nullable
 as TariffZone,activeMonths: null == activeMonths ? _self.activeMonths : activeMonths // ignore: cast_nullable_to_non_nullable
-as ActiveMonths,rates: null == rates ? _self._rates : rates // ignore: cast_nullable_to_non_nullable
+as ActiveMonths,annualCapacity: freezed == annualCapacity ? _self.annualCapacity : annualCapacity // ignore: cast_nullable_to_non_nullable
+as Decimal?,rates: null == rates ? _self._rates : rates // ignore: cast_nullable_to_non_nullable
 as List<TariffRate>,
   ));
 }
@@ -576,7 +583,7 @@ as List<TariffRate>,
 /// @nodoc
 mixin _$ChargeDraft {
 
- String get propertyId; ChargeKind get kind; String get title; Decimal get price; DateTime get validFrom; String? get meterId; TariffZone get zone; ActiveMonths get activeMonths;
+ String get propertyId; ChargeKind get kind; String get title; Decimal get price; DateTime get validFrom; String? get meterId; TariffZone get zone; ActiveMonths get activeMonths; Decimal? get annualCapacity;
 /// Create a copy of ChargeDraft
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -588,20 +595,20 @@ $ChargeDraftCopyWith<ChargeDraft> get copyWith => _$ChargeDraftCopyWithImpl<Char
 @override
 bool operator ==(Object other) {
   final _this = this as ChargeDraft;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChargeDraft&&(identical(other.propertyId, _this.propertyId) || other.propertyId == _this.propertyId)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.validFrom, _this.validFrom) || other.validFrom == _this.validFrom)&&(identical(other.meterId, _this.meterId) || other.meterId == _this.meterId)&&(identical(other.zone, _this.zone) || other.zone == _this.zone)&&(identical(other.activeMonths, _this.activeMonths) || other.activeMonths == _this.activeMonths));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is ChargeDraft&&(identical(other.propertyId, _this.propertyId) || other.propertyId == _this.propertyId)&&(identical(other.kind, _this.kind) || other.kind == _this.kind)&&(identical(other.title, _this.title) || other.title == _this.title)&&(identical(other.price, _this.price) || other.price == _this.price)&&(identical(other.validFrom, _this.validFrom) || other.validFrom == _this.validFrom)&&(identical(other.meterId, _this.meterId) || other.meterId == _this.meterId)&&(identical(other.zone, _this.zone) || other.zone == _this.zone)&&(identical(other.activeMonths, _this.activeMonths) || other.activeMonths == _this.activeMonths)&&(identical(other.annualCapacity, _this.annualCapacity) || other.annualCapacity == _this.annualCapacity));
 }
 
 
 @override
 int get hashCode {
   final _this = this as ChargeDraft;
-  return Object.hash(runtimeType,_this.propertyId,_this.kind,_this.title,_this.price,_this.validFrom,_this.meterId,_this.zone,_this.activeMonths);
+  return Object.hash(runtimeType,_this.propertyId,_this.kind,_this.title,_this.price,_this.validFrom,_this.meterId,_this.zone,_this.activeMonths,_this.annualCapacity);
 }
 
 @override
 String toString() {
   final _this = this as ChargeDraft;
-  return 'ChargeDraft(propertyId: ${_this.propertyId}, kind: ${_this.kind}, title: ${_this.title}, price: ${_this.price}, validFrom: ${_this.validFrom}, meterId: ${_this.meterId}, zone: ${_this.zone}, activeMonths: ${_this.activeMonths})';
+  return 'ChargeDraft(propertyId: ${_this.propertyId}, kind: ${_this.kind}, title: ${_this.title}, price: ${_this.price}, validFrom: ${_this.validFrom}, meterId: ${_this.meterId}, zone: ${_this.zone}, activeMonths: ${_this.activeMonths}, annualCapacity: ${_this.annualCapacity})';
 }
 
 
@@ -612,7 +619,7 @@ abstract mixin class $ChargeDraftCopyWith<$Res>  {
   factory $ChargeDraftCopyWith(ChargeDraft value, $Res Function(ChargeDraft) _then) = _$ChargeDraftCopyWithImpl;
 @useResult
 $Res call({
- String propertyId, ChargeKind kind, String title, Decimal price, DateTime validFrom, String? meterId, TariffZone zone, ActiveMonths activeMonths
+ String propertyId, ChargeKind kind, String title, Decimal price, DateTime validFrom, String? meterId, TariffZone zone, ActiveMonths activeMonths, Decimal? annualCapacity
 });
 
 
@@ -629,7 +636,7 @@ class _$ChargeDraftCopyWithImpl<$Res>
 
 /// Create a copy of ChargeDraft
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? propertyId = null,Object? kind = null,Object? title = null,Object? price = null,Object? validFrom = null,Object? meterId = freezed,Object? zone = null,Object? activeMonths = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? propertyId = null,Object? kind = null,Object? title = null,Object? price = null,Object? validFrom = null,Object? meterId = freezed,Object? zone = null,Object? activeMonths = null,Object? annualCapacity = freezed,}) {
   return _then(ChargeDraft(
 propertyId: null == propertyId ? _self.propertyId : propertyId // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -639,7 +646,8 @@ as Decimal,validFrom: null == validFrom ? _self.validFrom : validFrom // ignore:
 as DateTime,meterId: freezed == meterId ? _self.meterId : meterId // ignore: cast_nullable_to_non_nullable
 as String?,zone: null == zone ? _self.zone : zone // ignore: cast_nullable_to_non_nullable
 as TariffZone,activeMonths: null == activeMonths ? _self.activeMonths : activeMonths // ignore: cast_nullable_to_non_nullable
-as ActiveMonths,
+as ActiveMonths,annualCapacity: freezed == annualCapacity ? _self.annualCapacity : annualCapacity // ignore: cast_nullable_to_non_nullable
+as Decimal?,
   ));
 }
 
@@ -724,10 +732,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String propertyId,  ChargeKind kind,  String title,  Decimal price,  DateTime validFrom,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String propertyId,  ChargeKind kind,  String title,  Decimal price,  DateTime validFrom,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths,  Decimal? annualCapacity)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _ChargeDraft() when $default != null:
-return $default(_that.propertyId,_that.kind,_that.title,_that.price,_that.validFrom,_that.meterId,_that.zone,_that.activeMonths);case _:
+return $default(_that.propertyId,_that.kind,_that.title,_that.price,_that.validFrom,_that.meterId,_that.zone,_that.activeMonths,_that.annualCapacity);case _:
   return orElse();
 
 }
@@ -745,10 +753,10 @@ return $default(_that.propertyId,_that.kind,_that.title,_that.price,_that.validF
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String propertyId,  ChargeKind kind,  String title,  Decimal price,  DateTime validFrom,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String propertyId,  ChargeKind kind,  String title,  Decimal price,  DateTime validFrom,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths,  Decimal? annualCapacity)  $default,) {final _that = this;
 switch (_that) {
 case _ChargeDraft():
-return $default(_that.propertyId,_that.kind,_that.title,_that.price,_that.validFrom,_that.meterId,_that.zone,_that.activeMonths);case _:
+return $default(_that.propertyId,_that.kind,_that.title,_that.price,_that.validFrom,_that.meterId,_that.zone,_that.activeMonths,_that.annualCapacity);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -765,10 +773,10 @@ return $default(_that.propertyId,_that.kind,_that.title,_that.price,_that.validF
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String propertyId,  ChargeKind kind,  String title,  Decimal price,  DateTime validFrom,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String propertyId,  ChargeKind kind,  String title,  Decimal price,  DateTime validFrom,  String? meterId,  TariffZone zone,  ActiveMonths activeMonths,  Decimal? annualCapacity)?  $default,) {final _that = this;
 switch (_that) {
 case _ChargeDraft() when $default != null:
-return $default(_that.propertyId,_that.kind,_that.title,_that.price,_that.validFrom,_that.meterId,_that.zone,_that.activeMonths);case _:
+return $default(_that.propertyId,_that.kind,_that.title,_that.price,_that.validFrom,_that.meterId,_that.zone,_that.activeMonths,_that.annualCapacity);case _:
   return null;
 
 }
@@ -780,7 +788,7 @@ return $default(_that.propertyId,_that.kind,_that.title,_that.price,_that.validF
 
 
 class _ChargeDraft implements ChargeDraft {
-  const _ChargeDraft({required this.propertyId, required this.kind, required this.title, required this.price, required this.validFrom, this.meterId, this.zone = TariffZone.any, this.activeMonths = ActiveMonths.all});
+  const _ChargeDraft({required this.propertyId, required this.kind, required this.title, required this.price, required this.validFrom, this.meterId, this.zone = TariffZone.any, this.activeMonths = ActiveMonths.all, this.annualCapacity});
   
 
 @override final  String propertyId;
@@ -791,6 +799,7 @@ class _ChargeDraft implements ChargeDraft {
 @override final  String? meterId;
 @override@JsonKey() final  TariffZone zone;
 @override@JsonKey() final  ActiveMonths activeMonths;
+@override final  Decimal? annualCapacity;
 
 /// Create a copy of ChargeDraft
 /// with the given fields replaced by the non-null parameter values.
@@ -802,18 +811,18 @@ _$ChargeDraftCopyWith<_ChargeDraft> get copyWith => __$ChargeDraftCopyWithImpl<_
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChargeDraft&&(identical(other.propertyId, propertyId) || other.propertyId == propertyId)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.price, price) || other.price == price)&&(identical(other.validFrom, validFrom) || other.validFrom == validFrom)&&(identical(other.meterId, meterId) || other.meterId == meterId)&&(identical(other.zone, zone) || other.zone == zone)&&(identical(other.activeMonths, activeMonths) || other.activeMonths == activeMonths));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _ChargeDraft&&(identical(other.propertyId, propertyId) || other.propertyId == propertyId)&&(identical(other.kind, kind) || other.kind == kind)&&(identical(other.title, title) || other.title == title)&&(identical(other.price, price) || other.price == price)&&(identical(other.validFrom, validFrom) || other.validFrom == validFrom)&&(identical(other.meterId, meterId) || other.meterId == meterId)&&(identical(other.zone, zone) || other.zone == zone)&&(identical(other.activeMonths, activeMonths) || other.activeMonths == activeMonths)&&(identical(other.annualCapacity, annualCapacity) || other.annualCapacity == annualCapacity));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,propertyId,kind,title,price,validFrom,meterId,zone,activeMonths);
+    return Object.hash(runtimeType,propertyId,kind,title,price,validFrom,meterId,zone,activeMonths,annualCapacity);
 }
 
 @override
 String toString() {
-    return 'ChargeDraft(propertyId: $propertyId, kind: $kind, title: $title, price: $price, validFrom: $validFrom, meterId: $meterId, zone: $zone, activeMonths: $activeMonths)';
+    return 'ChargeDraft(propertyId: $propertyId, kind: $kind, title: $title, price: $price, validFrom: $validFrom, meterId: $meterId, zone: $zone, activeMonths: $activeMonths, annualCapacity: $annualCapacity)';
 }
 
 
@@ -824,7 +833,7 @@ abstract mixin class _$ChargeDraftCopyWith<$Res> implements $ChargeDraftCopyWith
   factory _$ChargeDraftCopyWith(_ChargeDraft value, $Res Function(_ChargeDraft) _then) = __$ChargeDraftCopyWithImpl;
 @override @useResult
 $Res call({
- String propertyId, ChargeKind kind, String title, Decimal price, DateTime validFrom, String? meterId, TariffZone zone, ActiveMonths activeMonths
+ String propertyId, ChargeKind kind, String title, Decimal price, DateTime validFrom, String? meterId, TariffZone zone, ActiveMonths activeMonths, Decimal? annualCapacity
 });
 
 
@@ -841,7 +850,7 @@ class __$ChargeDraftCopyWithImpl<$Res>
 
 /// Create a copy of ChargeDraft
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? propertyId = null,Object? kind = null,Object? title = null,Object? price = null,Object? validFrom = null,Object? meterId = freezed,Object? zone = null,Object? activeMonths = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? propertyId = null,Object? kind = null,Object? title = null,Object? price = null,Object? validFrom = null,Object? meterId = freezed,Object? zone = null,Object? activeMonths = null,Object? annualCapacity = freezed,}) {
   return _then(_ChargeDraft(
 propertyId: null == propertyId ? _self.propertyId : propertyId // ignore: cast_nullable_to_non_nullable
 as String,kind: null == kind ? _self.kind : kind // ignore: cast_nullable_to_non_nullable
@@ -851,7 +860,8 @@ as Decimal,validFrom: null == validFrom ? _self.validFrom : validFrom // ignore:
 as DateTime,meterId: freezed == meterId ? _self.meterId : meterId // ignore: cast_nullable_to_non_nullable
 as String?,zone: null == zone ? _self.zone : zone // ignore: cast_nullable_to_non_nullable
 as TariffZone,activeMonths: null == activeMonths ? _self.activeMonths : activeMonths // ignore: cast_nullable_to_non_nullable
-as ActiveMonths,
+as ActiveMonths,annualCapacity: freezed == annualCapacity ? _self.annualCapacity : annualCapacity // ignore: cast_nullable_to_non_nullable
+as Decimal?,
   ));
 }
 

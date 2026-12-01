@@ -14,6 +14,7 @@ extension ChargeLabels on AppLocalizations {
     ChargeKind.perArea => chargeKindPerArea,
     ChargeKind.fixed => chargeKindFixed,
     ChargeKind.perPerson => chargeKindPerPerson,
+    ChargeKind.perCapacity => chargeKindPerCapacity,
   };
 
   String tariffZoneName(TariffZone zone) => switch (zone) {
@@ -48,6 +49,7 @@ extension ChargeLabels on AppLocalizations {
     ChargeKind.perArea => unitSquareMeters,
     ChargeKind.fixed => unitMonth,
     ChargeKind.perPerson => unitPerson,
+    ChargeKind.perCapacity => unitCubicMeters,
   };
 
   /// [price] with its unit, for example `4,32 ₴/kWh`.

@@ -78,14 +78,15 @@ List<ChargePreset> chargePresets({
     if (!hasKind(ChargeKind.fixed)) ...[
       const ChargePreset(type: ChargePresetType.rent, kind: ChargeKind.fixed),
       const ChargePreset(
-        type: ChargePresetType.gasDistribution,
-        kind: ChargeKind.fixed,
-      ),
-      const ChargePreset(
         type: ChargePresetType.internet,
         kind: ChargeKind.fixed,
       ),
     ],
+    if (!hasKind(ChargeKind.perCapacity) && !_hasGasDistribution(existing))
+      const ChargePreset(
+        type: ChargePresetType.gasDistribution,
+        kind: ChargeKind.perCapacity,
+      ),
     if (!hasKind(ChargeKind.perArea)) ...[
       ChargePreset(
         type: ChargePresetType.heating,
@@ -104,3 +105,14 @@ List<ChargePreset> chargePresets({
       ),
   ];
 }
+
+/// Before per-capacity charges, gas distribution was added as a fixed
+/// amount; such a charge still covers it.
+bool _hasGasDistribution(List<Charge> existing) => existing.any(
+  (c) =>
+      c.kind == ChargeKind.fixed &&
+      RegExp(
+        'розподіл газу|распределение газа|gas distribution',
+        caseSensitive: false,
+      ).hasMatch(c.title),
+);

@@ -1,6 +1,7 @@
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
+import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
 import 'package:pay_rent/features/tariffs/domain/charge.dart';
 import 'package:pay_rent/features/tariffs/domain/charge_presets.dart';
@@ -37,6 +38,10 @@ class ChargeIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (meter case final meter?) return UtilityIcon(meter.type);
+    // Billed by capacity is gas distribution in practice.
+    if (kind == ChargeKind.perCapacity && icon == null) {
+      return const UtilityIcon(MeterType.gas);
+    }
     final colors = Theme.of(context).colorScheme;
     return Container(
       width: size,
@@ -53,6 +58,7 @@ class ChargeIcon extends StatelessWidget {
               ChargeKind.perArea => Symbols.square_foot_rounded,
               ChargeKind.fixed => Symbols.event_repeat_rounded,
               ChargeKind.perPerson => Symbols.group_rounded,
+              ChargeKind.perCapacity => Symbols.local_fire_department_rounded,
             },
         size: size * 0.6,
         color: colors.onSurfaceVariant,

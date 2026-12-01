@@ -4,6 +4,8 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
+import 'package:pay_rent/features/suppliers/domain/supplier.dart';
 import 'package:pay_rent/features/tariffs/domain/catalog_tariff.dart';
 import 'package:pay_rent/features/tariffs/domain/charge.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -55,12 +57,22 @@ class TariffCatalog {
             for (final s in e['sources'] as List<dynamic>? ?? const [])
               Uri.parse(s as String),
           ],
+          kind: ChargeKind.fromDbName(e['kind'] as String? ?? 'per_unit'),
+          coverage: switch (e['coverage']) {
+            final Map<String, dynamic> c => SupplierCoverage.fromJson(c),
+            _ => null,
+          },
         );
         final valid =
             rates.isNotEmpty &&
             rates.every((r) => r.price > Decimal.zero) &&
             tariff.names.containsKey('uk') &&
-            (scope != TariffScope.supplier || tariff.supplierIds.isNotEmpty);
+            (scope != TariffScope.supplier || tariff.supplierIds.isNotEmpty) &&
+            (scope != TariffScope.regional || tariff.coverage != null) &&
+            const {
+              ChargeKind.perUnit,
+              ChargeKind.perCapacity,
+            }.contains(tariff.kind);
         if (valid) tariffs.add(tariff);
       } on Object {
         continue;
@@ -100,7 +112,9 @@ class TariffCatalog {
   CatalogTariff? forMeter(Meter meter, TariffZone zone) {
     final candidates = [
       for (final t in tariffs)
-        if (t.meterTypes.contains(meter.type) &&
+        if (t.kind == ChargeKind.perUnit &&
+            t.scope != TariffScope.regional &&
+            t.meterTypes.contains(meter.type) &&
             t.unit == meter.unit &&
             t.zone == zone)
           t,
@@ -123,12 +137,49 @@ class TariffCatalog {
             : null);
   }
 
-  /// Directory prices newer than everything [charge] has, for a per-unit
-  /// charge billed by [meter]. Empty when the charge is up to date.
-  List<CatalogRate> updatesFor(Charge charge, Meter? meter) {
-    if (charge.kind != ChargeKind.perUnit || meter == null) return const [];
+  /// The gas distribution tariff for a property in [area], or `null`
+  /// when the price has to be typed in.
+  ///
+  /// Operators bill by region and by city, so the property's place
+  /// decides; among several matches the one of the property's gas
+  /// supplier ([supplierIds]) wins. Without a place, an operator that has
+  /// one price everywhere is found by the supplier alone.
+  CatalogTariff? forCapacity(
+    PropertyArea area, {
+    Set<String> supplierIds = const {},
+  }) {
+    final candidates = [
+      for (final t in tariffs)
+        if (t.kind == ChargeKind.perCapacity) t,
+    ];
+    bool ofSupplier(CatalogTariff t) => t.supplierIds.any(supplierIds.contains);
+    final here = [
+      for (final t in candidates)
+        if (t.coverage?.serves(area) ?? false) t,
+    ];
+    if (here.isNotEmpty) {
+      return here.where(ofSupplier).firstOrNull ?? here.first;
+    }
+    // An operator with branches has several prices: pick none.
+    final bySupplier = candidates.where(ofSupplier).toList();
+    return bySupplier.length == 1 ? bySupplier.single : null;
+  }
+
+  /// Directory prices newer than everything [charge] has: for a per-unit
+  /// charge billed by [meter], or a per-capacity one of a property in
+  /// [area]. Empty when the charge is up to date.
+  List<CatalogRate> updatesFor(
+    Charge charge,
+    Meter? meter, {
+    PropertyArea area = const PropertyArea(),
+    Set<String> supplierIds = const {},
+  }) {
+    final tariff = switch (charge.kind) {
+      ChargeKind.perUnit when meter != null => forMeter(meter, charge.zone),
+      ChargeKind.perCapacity => forCapacity(area, supplierIds: supplierIds),
+      _ => null,
+    };
     final latest = charge.latestRate;
-    final tariff = forMeter(meter, charge.zone);
     if (latest == null || tariff == null) return const [];
     final updates = <CatalogRate>[];
     var price = latest.price;
