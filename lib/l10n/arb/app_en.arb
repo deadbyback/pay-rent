@@ -48,6 +48,7 @@
   "feedbackContactHint": "Email or Telegram",
   "feedbackSentWith": "Sent with the app version and phone model, nothing else.",
   "feedbackShareInstead": "Crash reports are off, so the share menu opens: pick email or a messenger.",
+  "feedbackShareNoDirect": "This build can't send feedback directly, so the share menu opens: pick email or a messenger.",
   "feedbackSend": "Send",
   "feedbackSent": "Thanks! Your feedback is sent.",
   "feedbackFailed": "Couldn't send feedback. Try again later.",

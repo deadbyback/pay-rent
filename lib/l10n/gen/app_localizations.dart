@@ -274,6 +274,12 @@ abstract class AppLocalizations {
   /// **'Crash reports are off, so the share menu opens: pick email or a messenger.'**
   String get feedbackShareInstead;
 
+  /// No description provided for @feedbackShareNoDirect.
+  ///
+  /// In en, this message translates to:
+  /// **'This build can\'t send feedback directly, so the share menu opens: pick email or a messenger.'**
+  String get feedbackShareNoDirect;
+
   /// No description provided for @feedbackSend.
   ///
   /// In en, this message translates to:

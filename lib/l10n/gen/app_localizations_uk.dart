@@ -105,6 +105,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Звіти про збої вимкнено, тому відкриється меню «Поділитися»: виберіть пошту або месенджер.';
 
   @override
+  String get feedbackShareNoDirect =>
+      'Ця збірка не може надіслати відгук напряму, тому відкриється меню «Поділитися»: виберіть пошту або месенджер.';
+
+  @override
   String get feedbackSend => 'Надіслати';
 
   @override

@@ -36,7 +36,7 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
     final muted = theme.textTheme.bodyMedium?.copyWith(
       color: theme.colorScheme.onSurfaceVariant,
     );
-    final direct = ref.watch(crashReporterProvider).running;
+    final reporter = ref.watch(crashReporterProvider);
     final photoPath = _photoPath;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.feedbackTitle)),
@@ -118,7 +118,11 @@ class _FeedbackScreenState extends ConsumerState<FeedbackScreen> {
             ),
           const SizedBox(height: 24),
           Text(
-            direct ? l10n.feedbackSentWith : l10n.feedbackShareInstead,
+            reporter.running
+                ? l10n.feedbackSentWith
+                : reporter.configured
+                ? l10n.feedbackShareInstead
+                : l10n.feedbackShareNoDirect,
             style: muted,
           ),
           const SizedBox(height: 12),
