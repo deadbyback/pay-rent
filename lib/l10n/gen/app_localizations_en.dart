@@ -1866,4 +1866,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String readingPricePerUnit(String price, String unit) {
     return '$price / $unit';
   }
+
+  @override
+  String get scanLiveSearching => 'Looking for the digits…';
+
+  @override
+  String get scanLiveSure => 'Read. Take the photo';
+
+  @override
+  String get scanLivePartial => 'You’ll type the red digits';
+
+  @override
+  String get scanLiveUnsure => 'Not sure yet. Hold still';
+
+  @override
+  String get scanPhotoHint =>
+      'Move the frame onto the digits. Drag the photo with one finger, zoom with two.';
+
+  @override
+  String get scanUsePhoto => 'Use this photo';
+
+  @override
+  String get scanBackToCamera => 'Back to the camera';
+
+  @override
+  String get scanPhotoFailed => 'Can’t open this photo';
 }

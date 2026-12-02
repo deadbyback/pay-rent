@@ -3117,6 +3117,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{price} / {unit}'**
   String readingPricePerUnit(String price, String unit);
+
+  /// Scan screen: shown under the frame while nothing reads yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for the digits…'**
+  String get scanLiveSearching;
+
+  /// Scan screen: under a value read surely before the shot.
+  ///
+  /// In en, this message translates to:
+  /// **'Read. Take the photo'**
+  String get scanLiveSure;
+
+  /// Scan screen: under a value whose whole part read but the red (fraction) digits didn't.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ll type the red digits'**
+  String get scanLivePartial;
+
+  /// Scan screen: under a value read but not surely yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure yet. Hold still'**
+  String get scanLiveUnsure;
+
+  /// Scan screen with a gallery photo: how to aim the frame.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the frame onto the digits. Drag the photo with one finger, zoom with two.'**
+  String get scanPhotoHint;
+
+  /// Scan screen with a gallery photo: the button that takes it.
+  ///
+  /// In en, this message translates to:
+  /// **'Use this photo'**
+  String get scanUsePhoto;
+
+  /// Scan screen with a gallery photo: button that returns to the camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the camera'**
+  String get scanBackToCamera;
+
+  /// Scan screen: a gallery photo failed to load.
+  ///
+  /// In en, this message translates to:
+  /// **'Can’t open this photo'**
+  String get scanPhotoFailed;
 }
 
 class _AppLocalizationsDelegate

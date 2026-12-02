@@ -48,4 +48,4 @@ final class MeterCameraProvider
   }
 }
 
-String _$meterCameraHash() => r'df0c4eb3354d8233568519c25472ab6c032179c2';
+String _$meterCameraHash() => r'95f771fbe2acccf22b04ccfe2ab08ec0cac06898';

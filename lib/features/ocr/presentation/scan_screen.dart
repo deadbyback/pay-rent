@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/services.dart';
@@ -6,9 +7,14 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:pay_rent/app/theme/color_schemes.dart';
+import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
+import 'package:pay_rent/features/ocr/data/preview_prep.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
+import 'package:pay_rent/features/ocr/domain/live_readings.dart';
+import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
 import 'package:pay_rent/features/ocr/presentation/scan_frame_editing.dart';
+import 'package:pay_rent/features/readings/data/photo_picker.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
@@ -19,9 +25,16 @@ sealed class ScanOutcome {
   const new();
 }
 
-/// A photo taken through the scan screen, with the frame the user aimed.
+/// A photo taken (or picked from the gallery) through the scan screen,
+/// with the frame the user aimed.
 class ScanCapture extends ScanOutcome {
-  const new({required this.photoPath, required this.originalPath, this.frame});
+  const new({
+    required this.photoPath,
+    required this.originalPath,
+    this.frame,
+    this.candidates = const [],
+    this.fromGallery = false,
+  });
 
   /// The photo to keep with the reading, downsized.
   final String photoPath;
@@ -29,11 +42,16 @@ class ScanCapture extends ScanOutcome {
   /// The full-size picture, read by the recognizer.
   final String originalPath;
   final ViewFrame? frame;
-}
 
-/// The user would rather pick a photo from the gallery.
-class ScanFromGallery extends ScanOutcome {
-  const new();
+  /// What the screen had read by the time the photo was taken: from the
+  /// live camera, or from the gallery photo itself. Empty when nothing
+  /// sure enough was read.
+  final List<ReadingCandidate> candidates;
+
+  /// The photo came from the gallery. Its [frame] is then on the photo
+  /// itself (see [frameOnPhoto]) and is not this meter's camera frame;
+  /// [candidates] were read from this very photo and frame.
+  final bool fromGallery;
 }
 
 /// The user would rather type the reading.
@@ -46,17 +64,22 @@ class ScanTypeInstead extends ScanOutcome {
 abstract interface class MeterCamera {
   /// Opens the camera with the frame at [frame] (fractions of the view),
   /// or at the default place. [title] names the meter and [subtitle] says
-  /// what it showed last time.
+  /// what it showed last time. With [expectation], the digits inside the
+  /// frame are read live, before the shot.
   Future<ScanOutcome?> capture(
     BuildContext context, {
     FrameRect? frame,
     String? title,
     String? subtitle,
+    ReadingExpectation? expectation,
   });
 }
 
 class ScanScreenCamera implements MeterCamera {
-  const new();
+  const new({required this.recognizer, required this.picker});
+
+  final MeterTextRecognizer recognizer;
+  final PhotoPicker picker;
 
   @override
   Future<ScanOutcome?> capture(
@@ -64,27 +87,58 @@ class ScanScreenCamera implements MeterCamera {
     FrameRect? frame,
     String? title,
     String? subtitle,
+    ReadingExpectation? expectation,
   }) => Navigator.of(context).push<ScanOutcome>(
     MaterialPageRoute(
       fullscreenDialog: true,
-      builder: (_) =>
-          ScanScreen(initialFrame: frame, title: title, subtitle: subtitle),
+      builder: (_) => ScanScreen(
+        initialFrame: frame,
+        title: title,
+        subtitle: subtitle,
+        expectation: expectation,
+        recognizer: recognizer,
+        picker: picker,
+      ),
     ),
   );
 }
 
 @Riverpod(keepAlive: true)
-MeterCamera meterCamera(Ref ref) => const ScanScreenCamera();
+MeterCamera meterCamera(Ref ref) => ScanScreenCamera(
+  recognizer: ref.watch(meterTextRecognizerProvider),
+  picker: ref.watch(photoPickerProvider),
+);
 
 /// Live camera with a frame to aim at the meter's digits. The frame can be
 /// dragged, resized from a corner and turned for a meter mounted on its
 /// side; two fingers zoom the camera.
 ///
+/// With an [expectation], what's inside the frame is read a few times a
+/// second and shown next to it, so the user sees whether the digits read
+/// before taking the photo. A photo from the gallery opens in place of
+/// the camera, under the same frame, and is read whenever the frame or
+/// the photo stops moving; one finger outside the frame pans the photo
+/// and two fingers zoom it.
+///
 /// Laid out as in the design's Scan mockup: the meter on top, the camera
 /// in the middle, the hint and the shutter between the gallery and typing
 /// by hand at the bottom. Always dark, whatever the app theme.
 class ScanScreen extends StatefulWidget {
-  const new({this.initialFrame, this.title, this.subtitle, super.key});
+  const new({
+    required this.recognizer,
+    required this.picker,
+    this.initialFrame,
+    this.title,
+    this.subtitle,
+    this.expectation,
+    super.key,
+  });
+
+  final MeterTextRecognizer recognizer;
+  final PhotoPicker picker;
+
+  /// What the meter's reading looks like; `null` reads nothing live.
+  final ReadingExpectation? expectation;
 
   /// Where the frame starts, as fractions of the camera view.
   final FrameRect? initialFrame;
@@ -97,7 +151,25 @@ class ScanScreen extends StatefulWidget {
   State<ScanScreen> createState() => _ScanScreenState();
 }
 
-enum _Drag { none, move, resize, zoom }
+enum _Drag { none, move, resize, zoom, pan }
+
+/// How often the live camera looks at the digits.
+const liveInterval = Duration(milliseconds: 350);
+
+/// How long the frame or the photo rests before a gallery photo is read.
+const photoReadDelay = Duration(milliseconds: 400);
+
+/// A gallery photo opened in place of the camera.
+class _Photo {
+  new(this.path);
+
+  final String path;
+
+  /// Its size once loaded.
+  Size? size;
+  double scale = 1;
+  Offset offset = .zero;
+}
 
 class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   CameraController? _controller;
@@ -118,9 +190,48 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   var _zoom = 1.0;
   var _zoomAtStart = 1.0;
 
+  /// The photo's scale and offset, and the point under the fingers, when
+  /// two fingers went down on it.
+  var _photoScaleAtStart = 1.0;
+  Offset _photoOffsetAtStart = .zero;
+  Offset _focalAtStart = .zero;
+
+  /// What the live camera has read lately.
+  LiveReadings? _live;
+  var _liveBusy = false;
+  var _streaming = false;
+  DateTime _lastLook = DateTime.fromMillisecondsSinceEpoch(0);
+
+  /// The camera's rotation from the sensor to the screen.
+  var _sensorRotation = 90;
+
+  /// A gallery photo shown instead of the camera, and what it reads.
+  _Photo? _photo;
+  var _photoCandidates = const <ReadingCandidate>[];
+  var _photoReading = false;
+  var _picking = false;
+  Timer? _photoTimer;
+
+  /// Bumped whenever what's read goes stale: the frame moved, the source
+  /// changed. A recognition that started before is thrown away.
+  var _generation = 0;
+
+  /// What the screen shows as read, and how sure it is.
+  List<ReadingCandidate> get _candidates =>
+      _photo != null ? _photoCandidates : (_live?.candidates ?? const []);
+
+  LiveState get _liveState => _photo != null
+      ? (_photoReading && _photoCandidates.isEmpty
+            ? LiveState.searching
+            : liveStateOf(_photoCandidates))
+      : (_live?.state ?? LiveState.searching);
+
   @override
   void initState() {
     super.initState();
+    if (widget.expectation case final expectation?) {
+      _live = LiveReadings(expectation);
+    }
     WidgetsBinding.instance.addObserver(this);
     unawaited(_start());
   }
@@ -128,6 +239,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    _photoTimer?.cancel();
     unawaited(_controller?.dispose());
     super.dispose();
   }
@@ -138,6 +250,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     if (controller == null || !controller.value.isInitialized) return;
     if (state == AppLifecycleState.inactive) {
       _controller = null;
+      _streaming = false;
       unawaited(controller.dispose());
       setState(() {});
     } else if (state == AppLifecycleState.resumed) {
@@ -172,10 +285,249 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
         _minZoom = minZoom;
         _maxZoom = maxZoom;
         _zoom = minZoom;
+        _sensorRotation = back.sensorOrientation;
       });
+      await _startLive();
     } on Object {
       if (mounted) setState(() => _failed = true);
     }
+  }
+
+  /// Starts reading preview frames, unless there's nothing to read for or
+  /// a gallery photo is shown.
+  Future<void> _startLive() async {
+    final controller = _controller;
+    if (_live == null || controller == null || _streaming || _photo != null) {
+      return;
+    }
+    try {
+      await controller.startImageStream(_onPreview);
+      _streaming = true;
+    } on Object {
+      // No live reading on this camera: the shot is still read.
+    }
+  }
+
+  Future<void> _stopLive() async {
+    final controller = _controller;
+    if (!_streaming || controller == null) return;
+    _streaming = false;
+    try {
+      await controller.stopImageStream();
+    } on Object {
+      // Already stopped.
+    }
+  }
+
+  /// Takes a preview frame now and then, one at a time.
+  void _onPreview(CameraImage image) {
+    final now = DateTime.now();
+    if (_liveBusy ||
+        _busy ||
+        _photo != null ||
+        now.difference(_lastLook) < liveInterval) {
+      return;
+    }
+    final frame = _frame;
+    final view = _view;
+    if (frame == null || view == null || _drag != _Drag.none) return;
+    _liveBusy = true;
+    _lastLook = now;
+    unawaited(
+      _look(
+        PreviewFrame(
+          width: image.width,
+          height: image.height,
+          rotation: _sensorRotation,
+          planes: [
+            for (final plane in image.planes)
+              PreviewPlane(
+                plane.bytes,
+                rowStride: plane.bytesPerRow,
+                pixelStride: plane.bytesPerPixel ?? 1,
+              ),
+          ],
+        ),
+        _viewFrame(frame, view),
+      ),
+    );
+  }
+
+  /// Every other look reads the frame upside down: a tall frame can't tell
+  /// which way the digits run.
+  var _looks = 0;
+
+  Future<void> _look(PreviewFrame preview, ViewFrame frame) async {
+    final generation = _generation;
+    try {
+      final results = await widget.recognizer.readPreview(
+        preview,
+        frame,
+        turn: (_looks++).isEven ? 0 : 180,
+      );
+      final live = _live;
+      if (!mounted || live == null || generation != _generation) return;
+      final before = live.state;
+      live.add(results);
+      final after = live.state;
+      if (after != before) {
+        if (after == LiveState.sure || after == LiveState.partial) {
+          unawaited(HapticFeedback.selectionClick());
+        }
+      }
+      setState(() {});
+    } on Object {
+      // A missed look; the next one tries again.
+    } finally {
+      _liveBusy = false;
+    }
+  }
+
+  ViewFrame _viewFrame(Rect frame, Size view) => ViewFrame(
+    viewWidth: view.width,
+    viewHeight: view.height,
+    left: frame.left,
+    top: frame.top,
+    width: frame.width,
+    height: frame.height,
+  );
+
+  /// What's read so far no longer matches the frame.
+  void _stale() {
+    _generation++;
+    _live?.clear();
+    if (_photo != null) _schedulePhotoRead();
+  }
+
+  Future<void> _pickPhoto() async {
+    if (_picking) return;
+    _picking = true;
+    try {
+      final path = await widget.picker.pick(PhotoSource.gallery);
+      if (path == null || !mounted) return;
+      await _stopLive();
+      if (_torch) {
+        await _controller?.setFlashMode(FlashMode.off).catchError((_) {});
+      }
+      final photo = _Photo(path);
+      setState(() {
+        _photo = photo;
+        _torch = false;
+        _photoCandidates = const [];
+      });
+      _stale();
+      _loadPhotoSize(photo);
+    } finally {
+      _picking = false;
+    }
+  }
+
+  void _loadPhotoSize(_Photo photo) {
+    final stream = FileImage(File(photo.path))
+        .resolve(ImageConfiguration.empty);
+    late final ImageStreamListener listener;
+    listener = ImageStreamListener(
+      (info, _) {
+        stream.removeListener(listener);
+        if (!mounted || _photo != photo) return;
+        setState(
+          () => photo.size = Size(
+            info.image.width.toDouble(),
+            info.image.height.toDouble(),
+          ),
+        );
+        _schedulePhotoRead();
+      },
+      onError: (_, _) {
+        stream.removeListener(listener);
+        if (!mounted || _photo != photo) return;
+        setState(() => _photo = null);
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(context.l10n.scanPhotoFailed)));
+        unawaited(_startLive());
+      },
+    );
+    stream.addListener(listener);
+  }
+
+  Future<void> _backToCamera() async {
+    _photoTimer?.cancel();
+    setState(() {
+      _photo = null;
+      _photoCandidates = const [];
+      _photoReading = false;
+    });
+    _stale();
+    await _startLive();
+  }
+
+  /// The frame on the shown photo, or `null` until it can be read.
+  ViewFrame? _photoFrame() {
+    final photo = _photo;
+    final size = photo?.size;
+    final frame = _frame;
+    final view = _view;
+    if (photo == null || size == null || frame == null || view == null) {
+      return null;
+    }
+    return frameOnPhoto(
+      frame,
+      photoRect(size, view, scale: photo.scale, offset: photo.offset),
+      size,
+    );
+  }
+
+  void _schedulePhotoRead() {
+    _photoTimer?.cancel();
+    if (widget.expectation == null) return;
+    _photoTimer = Timer(photoReadDelay, () => unawaited(_readPhoto()));
+  }
+
+  Future<void> _readPhoto() async {
+    final photo = _photo;
+    final expectation = widget.expectation;
+    final frame = _photoFrame();
+    if (photo == null || expectation == null || frame == null) return;
+    if (_drag != _Drag.none) return _schedulePhotoRead();
+    final generation = ++_generation;
+    setState(() => _photoReading = true);
+    List<ReadingCandidate> candidates;
+    try {
+      candidates = pickReadingCandidates(
+        await widget.recognizer.read(photo.path, frame: frame),
+        expectation,
+        limit: 3,
+      );
+    } on Object {
+      candidates = const [];
+    }
+    if (!mounted || generation != _generation || _photo != photo) return;
+    final before = liveStateOf(_photoCandidates);
+    setState(() {
+      _photoCandidates = candidates;
+      _photoReading = false;
+    });
+    final after = liveStateOf(candidates);
+    if (after != before &&
+        (after == LiveState.sure || after == LiveState.partial)) {
+      unawaited(HapticFeedback.selectionClick());
+    }
+  }
+
+  void _usePhoto() {
+    final photo = _photo;
+    final frame = _photoFrame();
+    if (photo == null || frame == null || _photoReading) return;
+    Navigator.of(context).pop(
+      ScanCapture(
+        photoPath: photo.path,
+        originalPath: photo.path,
+        frame: frame,
+        candidates: _photoCandidates,
+        fromGallery: true,
+      ),
+    );
   }
 
   Future<void> _toggleTorch() async {
@@ -195,14 +547,22 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     final view = _view;
     if (frame == null || view == null) return;
     setState(() => _frame = rotateFrame(frame, view));
+    _stale();
+  }
+
+  void _startZoom(Offset focal) {
+    _drag = _Drag.zoom;
+    _zoomAtStart = _zoom;
+    _photoScaleAtStart = _photo?.scale ?? 1;
+    _photoOffsetAtStart = _photo?.offset ?? Offset.zero;
+    _focalAtStart = focal;
   }
 
   void _onScaleStart(ScaleStartDetails details) {
     final frame = _frame;
     if (frame == null) return;
     if (details.pointerCount >= 2) {
-      _drag = _Drag.zoom;
-      _zoomAtStart = _zoom;
+      _startZoom(details.localFocalPoint);
       return;
     }
     final point = details.localFocalPoint;
@@ -211,9 +571,17 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       _anchor = anchor;
     } else if (frame.inflate(8).contains(point)) {
       _drag = _Drag.move;
+    } else if (_photo != null) {
+      _drag = _Drag.pan;
     } else {
       _drag = _Drag.none;
     }
+  }
+
+  void _onScaleEnd(ScaleEndDetails details) {
+    final moved = _drag != _Drag.none;
+    _drag = _Drag.none;
+    if (moved) _stale();
   }
 
   void _onScaleUpdate(ScaleUpdateDetails details) {
@@ -221,15 +589,40 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     final view = _view;
     if (frame == null || view == null) return;
     if (details.pointerCount >= 2 && _drag != _Drag.zoom) {
-      _drag = _Drag.zoom;
-      _zoomAtStart = _zoom;
+      _startZoom(details.localFocalPoint);
     }
     switch (_drag) {
       case _Drag.zoom:
+        if (_photo case final photo?) {
+          final scale = (_photoScaleAtStart * details.scale).clamp(1.0, 8.0);
+          final center = view.center(Offset.zero);
+          // Keep the point that was under the fingers under them.
+          final under =
+              (_focalAtStart - center - _photoOffsetAtStart) /
+              _photoScaleAtStart;
+          setState(() {
+            photo
+              ..scale = scale
+              ..offset = keepPhotoInView(
+                details.localFocalPoint - center - under * scale,
+                view,
+              );
+          });
+          return;
+        }
         final zoom = (_zoomAtStart * details.scale).clamp(_minZoom, _maxZoom);
         if (zoom != _zoom) {
           _zoom = zoom;
           unawaited(_controller?.setZoomLevel(zoom).catchError((Object _) {}));
+        }
+      case _Drag.pan:
+        if (_photo case final photo?) {
+          setState(
+            () => photo.offset = keepPhotoInView(
+              photo.offset + details.focalPointDelta,
+              view,
+            ),
+          );
         }
       case _Drag.move:
         setState(
@@ -249,7 +642,12 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     final frame = _frame;
     final view = _view;
     if (controller == null || frame == null || view == null || _busy) return;
+    final state = _live?.state;
+    final candidates = state == LiveState.sure || state == LiveState.partial
+        ? _live!.candidates
+        : const <ReadingCandidate>[];
     setState(() => _busy = true);
+    await _stopLive();
     try {
       final picture = await controller.takePicture();
       if (_torch) await controller.setFlashMode(FlashMode.off);
@@ -270,10 +668,12 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
             width: frame.width,
             height: frame.height,
           ),
+          candidates: candidates,
         ),
       );
     } on CameraException {
       if (mounted) setState(() => _busy = false);
+      await _startLive();
     }
   }
 
@@ -284,6 +684,10 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     final controller = _controller;
     final title = widget.title;
     final subtitle = widget.subtitle;
+    final photo = _photo;
+    final hint = photo != null
+        ? l10n.scanPhotoHint
+        : (_failed ? l10n.scanCameraFailed : l10n.scanHint);
     return Scaffold(
       backgroundColor: _background,
       body: SafeArea(
@@ -333,7 +737,9 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                   IconButton(
                     key: const Key('scan.torch'),
                     tooltip: l10n.scanTorch,
-                    onPressed: controller == null ? null : _toggleTorch,
+                    onPressed: controller == null || photo != null
+                        ? null
+                        : _toggleTorch,
                     icon: Icon(
                       _torch
                           ? Symbols.flash_on_rounded
@@ -349,7 +755,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
             Padding(
               padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
               child: Text(
-                _failed ? l10n.scanCameraFailed : l10n.scanHint,
+                hint,
                 key: const Key('scan.hint'),
                 textAlign: TextAlign.center,
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -362,21 +768,35 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
-                  _SideButton(
-                    key: const Key('scan.gallery'),
-                    icon: Symbols.photo_library_rounded,
-                    tooltip: l10n.readingPhotoPick,
-                    onPressed: _busy
-                        ? null
-                        : () =>
-                              Navigator.of(context)
-                                  .pop(const ScanFromGallery()),
-                  ),
-                  _Shutter(
-                    busy: _busy,
-                    label: l10n.scanShoot,
-                    onTap: controller == null ? null : _shoot,
-                  ),
+                  if (photo == null)
+                    _SideButton(
+                      key: const Key('scan.gallery'),
+                      icon: Symbols.photo_library_rounded,
+                      tooltip: l10n.readingPhotoPick,
+                      onPressed: _busy ? null : _pickPhoto,
+                    )
+                  else
+                    _SideButton(
+                      key: const Key('scan.camera'),
+                      icon: Symbols.photo_camera_rounded,
+                      tooltip: l10n.scanBackToCamera,
+                      onPressed: _backToCamera,
+                    ),
+                  if (photo == null)
+                    _Shutter(
+                      key: const Key('scan.shoot'),
+                      busy: _busy,
+                      label: l10n.scanShoot,
+                      onTap: controller == null ? null : _shoot,
+                    )
+                  else
+                    _Shutter(
+                      key: const Key('scan.use'),
+                      busy: _photoReading || _photoFrame() == null,
+                      label: l10n.scanUsePhoto,
+                      icon: Symbols.check_rounded,
+                      onTap: _usePhoto,
+                    ),
                   _SideButton(
                     key: const Key('scan.type'),
                     icon: Symbols.keyboard_rounded,
@@ -420,12 +840,30 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
             behavior: HitTestBehavior.opaque,
             onScaleStart: _onScaleStart,
             onScaleUpdate: _onScaleUpdate,
-            onScaleEnd: (_) => _drag = _Drag.none,
+            onScaleEnd: _onScaleEnd,
             child: Stack(
               fit: StackFit.expand,
               children: [
                 const ColoredBox(color: _feedBackground),
-                if (controller != null && controller.value.isInitialized)
+                if (_photo case final photo?)
+                  if (photo.size case final size?)
+                    Positioned.fromRect(
+                      rect: photoRect(
+                        size,
+                        view,
+                        scale: photo.scale,
+                        offset: photo.offset,
+                      ),
+                      child: Image.file(
+                        File(photo.path),
+                        key: const Key('scan.photo'),
+                        fit: BoxFit.fill,
+                        gaplessPlayback: true,
+                      ),
+                    )
+                  else
+                    const SizedBox.shrink()
+                else if (controller != null && controller.value.isInitialized)
                   FittedBox(
                     fit: BoxFit.cover,
                     clipBehavior: Clip.hardEdge,
@@ -437,8 +875,22 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                   ),
                 CustomPaint(
                   key: const Key('scan.frame'),
-                  painter: _FramePainter(frame),
+                  painter: _FramePainter(
+                    frame,
+                    sure: _liveState == LiveState.sure,
+                  ),
                 ),
+                if (widget.expectation case final expectation?)
+                  _placeReadout(
+                    frame,
+                    view,
+                    _LiveReadout(
+                      state: _liveState,
+                      candidate: _candidates.firstOrNull,
+                      expectation: expectation,
+                      onTap: _photo != null ? _usePhoto : _shoot,
+                    ),
+                  ),
                 PositionedDirectional(
                   end: 12,
                   bottom: 12,
@@ -457,11 +909,150 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       );
 }
 
+/// Puts the live readout just under the frame, or above it when there's
+/// no room below.
+Widget _placeReadout(Rect frame, Size view, Widget readout) {
+  const gap = 12.0;
+  const height = 64.0;
+  final below = frame.bottom + gap + height <= view.height - 60;
+  return Positioned(
+    left: 16,
+    right: 16,
+    top: below ? frame.bottom + gap : null,
+    bottom: below ? null : view.height - frame.top + gap,
+    child: Center(child: readout),
+  );
+}
+
+/// What the frame reads right now: a pill with the value and how sure it
+/// is, or a quiet note while nothing reads.
+class _LiveReadout extends StatelessWidget {
+  const new({
+    required this.state,
+    required this.candidate,
+    required this.expectation,
+    required this.onTap,
+  });
+
+  final LiveState state;
+  final ReadingCandidate? candidate;
+  final ReadingExpectation expectation;
+  final VoidCallback onTap;
+
+  /// The value as the drums show it: leading zeros, every fraction digit;
+  /// underscores for red digits the user will type.
+  String _digits(ReadingCandidate c) {
+    final whole = c.value.truncate().toString().padLeft(
+      expectation.digits,
+      '0',
+    );
+    final fd = expectation.fractionDigits;
+    if (fd == 0) return whole;
+    if (state == LiveState.partial) return '$whole.${'_' * fd}';
+    final fixed = c.value.toStringAsFixed(fd);
+    return '$whole.${fixed.substring(fixed.indexOf('.') + 1)}';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final c = candidate;
+    final Widget child;
+    if (state == LiveState.searching || c == null) {
+      child = Container(
+        key: const ValueKey('searching'),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+        decoration: BoxDecoration(
+          color: Colors.black54,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Text(
+          l10n.scanLiveSearching,
+          style: theme.textTheme.bodyMedium?.copyWith(color: _muted),
+        ),
+      );
+    } else {
+      final sure = state == LiveState.sure;
+      final partial = state == LiveState.partial;
+      final background = sure
+          ? AppColorSchemes.light.primaryContainer
+          : (partial ? const Color(0xFFFFE08A) : Colors.black87);
+      final foreground = sure || partial
+          ? const Color(0xFF0B0D0C)
+          : Colors.white;
+      final caption = sure
+          ? l10n.scanLiveSure
+          : (partial ? l10n.scanLivePartial : l10n.scanLiveUnsure);
+      child = Material(
+        key: ValueKey(state),
+        color: background,
+        borderRadius: BorderRadius.circular(16),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(16),
+          onTap: sure || partial ? onTap : null,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(12, 6, 16, 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  sure
+                      ? Symbols.check_circle_rounded
+                      : (partial ? Symbols.edit_rounded : Symbols.help_rounded),
+                  color: foreground,
+                  size: 22,
+                ),
+                const SizedBox(width: 10),
+                Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _digits(c),
+                      key: const Key('scan.live.value'),
+                      style: theme.textTheme.titleLarge?.copyWith(
+                        color: foreground,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                        letterSpacing: 1.5,
+                      ),
+                    ),
+                    Text(
+                      caption,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: foreground.withValues(alpha: 0.8),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: AnimatedSwitcher(
+        key: const Key('scan.live'),
+        duration: MediaQuery.disableAnimationsOf(context)
+            ? Duration.zero
+            : const Duration(milliseconds: 180),
+        child: child,
+      ),
+    );
+  }
+}
+
 /// The screen behind the camera, as in the mockup.
 const _background = Color(0xFF0B0D0C);
 
 /// Shown until the camera starts.
 const _feedBackground = Color(0xFF2A2D2C);
+
+/// The frame's corners once the digits read surely.
+const _sureCorner = Color(0xFF7BE0A0);
 
 /// Secondary text on the dark screen.
 const _muted = Color(0xFFB8C2BE);
@@ -501,19 +1092,27 @@ class _SideButton extends StatelessWidget {
 
 /// The white shutter with a ring around it.
 class _Shutter extends StatelessWidget {
-  const new({required this.busy, required this.label, required this.onTap});
+  const new({
+    required this.busy,
+    required this.label,
+    required this.onTap,
+    this.icon,
+    super.key,
+  });
 
   final bool busy;
   final String label;
   final VoidCallback? onTap;
+
+  /// Shown on the button, as the check that takes a gallery photo.
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) => Semantics(
     button: true,
     label: label,
     child: GestureDetector(
-      key: const Key('scan.shoot'),
-      onTap: onTap,
+      onTap: busy ? null : onTap,
       child: Container(
         width: 80,
         height: 80,
@@ -527,6 +1126,7 @@ class _Shutter extends StatelessWidget {
             shape: BoxShape.circle,
             color: busy ? Colors.white54 : Colors.white,
           ),
+          child: icon == null ? null : Icon(icon, color: _background, size: 32),
         ),
       ),
     ),
@@ -536,9 +1136,12 @@ class _Shutter extends StatelessWidget {
 /// Dims everything outside the frame and marks its corners, which resize
 /// it.
 class _FramePainter extends CustomPainter {
-  const new(this.frame);
+  const new(this.frame, {this.sure = false});
 
   final Rect frame;
+
+  /// The digits inside read surely: the corners light up.
+  final bool sure;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -546,9 +1149,9 @@ class _FramePainter extends CustomPainter {
     final corner = Paint()
       // The light theme's primary container, as in the mockup: it stays
       // light on the camera in both themes.
-      ..color = AppColorSchemes.light.primaryContainer
+      ..color = sure ? _sureCorner : AppColorSchemes.light.primaryContainer
       ..style = PaintingStyle.stroke
-      ..strokeWidth = 4
+      ..strokeWidth = sure ? 6 : 4
       ..strokeCap = StrokeCap.round;
     canvas
       ..drawPath(
@@ -580,5 +1183,6 @@ class _FramePainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FramePainter old) => old.frame != frame;
+  bool shouldRepaint(_FramePainter old) =>
+      old.frame != frame || old.sure != sure;
 }

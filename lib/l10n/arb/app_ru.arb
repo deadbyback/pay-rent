@@ -502,5 +502,13 @@
   "readingFactCost": "Стоимость",
   "readingFactAverage": "ср. за 6 мес. {value}",
   "readingFactNoTariff": "нет тарифа",
-  "readingPricePerUnit": "{price} / {unit}"
+  "readingPricePerUnit": "{price} / {unit}",
+  "scanLiveSearching": "Ищу цифры…",
+  "scanLiveSure": "Распознано. Можно снимать",
+  "scanLivePartial": "Красные цифры введёте сами",
+  "scanLiveUnsure": "Пока не уверенно. Держите ровно",
+  "scanPhotoHint": "Наведите рамку на цифры. Фото двигается одним пальцем, масштаб — двумя.",
+  "scanUsePhoto": "Использовать фото",
+  "scanBackToCamera": "Вернуться к камере",
+  "scanPhotoFailed": "Не удалось открыть фото"
 }

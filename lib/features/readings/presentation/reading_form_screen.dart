@@ -187,13 +187,8 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     super.dispose();
   }
 
-  /// Attaches a photo. One of an empty reading, or one picked instead of
-  /// a scan ([fromScan]), is also read for digits.
-  Future<void> _pickPhoto(
-    PhotoSource source, {
-    bool night = false,
-    bool fromScan = false,
-  }) async {
+  /// Attaches a photo. One of an empty reading is also read for digits.
+  Future<void> _pickPhoto(PhotoSource source, {bool night = false}) async {
     final path = await ref.read(photoPickerProvider).pick(source);
     if (path == null || !mounted) return;
     setState(() {
@@ -201,7 +196,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
       _pendingPhotoAt = ref.read(clockProvider).now();
     });
     final empty = (night ? _night : _value).text.trim().isEmpty;
-    if (fromScan || empty) await _recognize(path, night: night);
+    if (empty) await _recognize(path, night: night);
   }
 
   /// The meter's name for the camera, with the zone on day/night meters.
@@ -234,20 +229,19 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
           frame: frames.frameFor(widget.meter.id),
           title: _scanTitle(night: night, needsNight: check.needsNight),
           subtitle: _scanSubtitle(check, night: night),
+          expectation: _expectation(check, night: night),
         );
     if (outcome == null || !mounted) return;
     final ScanCapture capture;
     switch (outcome) {
-      case ScanFromGallery():
-        await _pickPhoto(PhotoSource.gallery, night: night, fromScan: true);
-        return;
       case ScanTypeInstead():
         return (night ? _nightFocus : _valueFocus).requestFocus();
       case final ScanCapture shot:
         capture = shot;
     }
-    // Next month the frame is already where this meter needs it.
-    if (capture.frame case final frame?) {
+    // Next month the frame is already where this meter needs it. A frame
+    // on a gallery photo says nothing about where the camera should aim.
+    if (capture.frame case final frame? when !capture.fromGallery) {
       unawaited(frames.save(widget.meter.id, frame.fraction));
     }
     setState(() {
@@ -259,8 +253,27 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
         _dayScan = capture;
       }
     });
-    await _recognize(capture.originalPath, night: night, frame: capture.frame);
+    // The gallery photo was read with this very frame while it was aimed:
+    // reading it again would give the same.
+    if (capture.fromGallery && capture.candidates.isNotEmpty) {
+      setState(() => _applyCandidates(capture.candidates, night: night));
+      return;
+    }
+    await _recognize(
+      capture.originalPath,
+      night: night,
+      frame: capture.frame,
+      live: capture.candidates,
+    );
   }
+
+  ReadingExpectation _expectation(ReadingCheck check, {required bool night}) =>
+      ReadingExpectation(
+        digits: widget.meter.digits,
+        fractionDigits: widget.meter.fractionDigits,
+        previous: night ? check.previous.valueNight : check.previous.value,
+        expectedUsage: _expectedUsage(check, night: night),
+      );
 
   /// Consumption expected since the previous reading, from the meter's
   /// recent average.
@@ -276,10 +289,14 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     return Decimal.parse((average * (days < 1 ? 1 : days)).toStringAsFixed(3));
   }
 
+  /// Reads [path] for digits and fills the zone in. [live] is what the
+  /// camera read before the shot: it stands in when the photo itself
+  /// reads less surely, as when the hand moved at the shutter.
   Future<void> _recognize(
     String path, {
     required bool night,
     ViewFrame? frame,
+    List<ReadingCandidate> live = const [],
   }) async {
     setState(() => _recognizingNight = night);
     List<OcrResult> results;
@@ -291,34 +308,40 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
       results = const [];
     }
     if (!mounted) return;
-    final check = _check;
-    final candidates = pickReadingCandidates(
-      results,
-      ReadingExpectation(
-        digits: widget.meter.digits,
-        fractionDigits: widget.meter.fractionDigits,
-        previous: night ? check.previous.valueNight : check.previous.value,
-        expectedUsage: _expectedUsage(check, night: night),
+    final candidates = mergeCandidates(
+      pickReadingCandidates(
+        results,
+        _expectation(_check, night: night),
+        limit: 3,
       ),
-      limit: 3,
+      live,
     );
-    final best = candidates.firstOrNull;
     setState(() {
       _recognizingNight = null;
-      if (night) {
-        _nightCandidates = candidates;
-        _ocrNightMissed = candidates.isEmpty;
-      } else {
-        _candidates = candidates;
-        _ocrMissed = candidates.isEmpty;
-      }
-      if (best == null) return;
-      if (best.isConfident) {
-        _useCandidate(best, night: night);
-      } else if (best.isWholeConfident) {
-        _useWholePart(best, night: night);
-      }
+      _applyCandidates(candidates, night: night);
     });
+  }
+
+  /// Offers [candidates] for the zone and fills in the best one if it is
+  /// sure enough. Call inside setState.
+  void _applyCandidates(
+    List<ReadingCandidate> candidates, {
+    required bool night,
+  }) {
+    if (night) {
+      _nightCandidates = candidates;
+      _ocrNightMissed = candidates.isEmpty;
+    } else {
+      _candidates = candidates;
+      _ocrMissed = candidates.isEmpty;
+    }
+    final best = candidates.firstOrNull;
+    if (best == null) return;
+    if (best.isConfident) {
+      _useCandidate(best, night: night);
+    } else if (best.isWholeConfident) {
+      _useWholePart(best, night: night);
+    }
   }
 
   /// Fills in the whole part and leaves the cursor after the point, for
