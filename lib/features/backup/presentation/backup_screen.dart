@@ -4,11 +4,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/backup/data/backup_file_picker.dart';
 import 'package:pay_rent/features/backup/data/backup_service.dart';
 import 'package:pay_rent/features/backup/domain/backup_manifest.dart';
 import 'package:pay_rent/features/export/data/share_service.dart';
+import 'package:pay_rent/features/export/domain/csv_export.dart';
+import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
+import 'package:pay_rent/features/statements/presentation/statements_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Create a backup and share it, or restore one (FR-29).
@@ -65,6 +69,17 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             label: Text(l10n.backupRestore),
           ),
           const Divider(height: 48),
+          Text(l10n.csvTitle, style: theme.textTheme.titleMedium),
+          const SizedBox(height: 4),
+          Text(l10n.csvBody, style: muted),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            key: const Key('csv.export'),
+            onPressed: _busy ? null : _exportCsv,
+            icon: const Icon(Symbols.table_view_rounded),
+            label: Text(l10n.csvExport),
+          ),
+          const Divider(height: 48),
           Text(l10n.samplesTitle, style: theme.textTheme.titleMedium),
           const SizedBox(height: 4),
           Text(l10n.samplesBody, style: muted),
@@ -114,6 +129,38 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   }
 
   RecognitionSamples get _samples => ref.read(recognitionSamplesProvider);
+
+  /// Readings, bill lines and payments of the current property as CSV
+  /// tables in one zip, for a spreadsheet.
+  Future<void> _exportCsv() => _run<bool>(() async {
+    final meters = await ref.read(allMetersProvider.future);
+    final readings = await ref.read(propertyReadingsProvider.future);
+    final periods = await ref.read(billingPeriodsProvider.future);
+    final statements = [
+      for (final period in periods.reversed)
+        if (await ref.read(statementProvider(period.key).future) case final s?
+            when s.lines.isNotEmpty)
+          s,
+    ];
+    final day = ref
+        .read(clockProvider)
+        .now()
+        .toLocal()
+        .toIso8601String()
+        .substring(0, 10);
+    final path = await ref.read(backupServiceProvider).zipTexts(
+      'tables-$day.zip',
+      {
+        'readings.csv': CsvExport.readings(meters, readings),
+        'bills.csv': CsvExport.billLines(statements),
+        'payments.csv': CsvExport.payments(statements),
+      },
+    );
+    await ref
+        .read(shareServiceProvider)
+        .shareFile(path, mimeType: 'application/zip');
+    return true;
+  });
 
   Future<void> _countSamples() async {
     final count = await _samples.count();

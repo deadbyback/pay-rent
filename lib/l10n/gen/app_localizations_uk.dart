@@ -1540,6 +1540,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get samplesConsentAccept => 'Зберігати';
 
   @override
+  String get csvTitle => 'Таблиці';
+
+  @override
+  String get csvBody =>
+      'Показання, рахунки й оплати цього житла в таблицях CSV для Excel або Google Таблиць.';
+
+  @override
+  String get csvExport => 'Вивантажити CSV';
+
+  @override
   String get samplesTitle => 'Зразки для розпізнавання';
 
   @override

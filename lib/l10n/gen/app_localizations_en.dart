@@ -1513,6 +1513,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get samplesConsentAccept => 'Keep';
 
   @override
+  String get csvTitle => 'Spreadsheet';
+
+  @override
+  String get csvBody =>
+      'Readings, bills and payments of this place as CSV tables for Excel or Google Sheets.';
+
+  @override
+  String get csvExport => 'Export CSV';
+
+  @override
   String get samplesTitle => 'Recognition samples';
 
   @override
