@@ -15,6 +15,9 @@ abstract interface class ShareService {
     required String mimeType,
     String? subject,
   });
+
+  /// Shares plain text, such as a bill message for a messenger.
+  Future<void> shareText(String text, {String? subject});
 }
 
 class SystemShareService implements ShareService {
@@ -32,6 +35,11 @@ class SystemShareService implements ShareService {
         subject: subject,
       ),
     );
+  }
+
+  @override
+  Future<void> shareText(String text, {String? subject}) async {
+    await SharePlus.instance.share(ShareParams(text: text, subject: subject));
   }
 }
 
