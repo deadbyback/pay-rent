@@ -21,6 +21,7 @@ import 'package:pay_rent/features/statements/data/drift_statement_repository.dar
 import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/presentation/statement_labels.dart';
 import 'package:pay_rent/features/statements/presentation/statements_providers.dart';
+import 'package:pay_rent/features/statements/presentation/widgets/bill_change_card.dart';
 import 'package:pay_rent/features/statements/presentation/widgets/total_card.dart';
 import 'package:pay_rent/features/tariffs/presentation/widgets/charge_icon.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -94,6 +95,11 @@ class _BillScreenState extends ConsumerState<BillScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                   children: [
                     TotalCard(statement: s),
+                    if (ref.watch(billChangeProvider(periodKey)).value
+                        case final change?) ...[
+                      const SizedBox(height: 12),
+                      BillChangeCard(change: change),
+                    ],
                     const SizedBox(height: 16),
                     for (final line in s.lines)
                       _LineTile(

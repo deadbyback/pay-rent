@@ -1558,6 +1558,60 @@ abstract class AppLocalizations {
   /// **'Readings to enter'**
   String get monthReadingsDue;
 
+  /// Title of the card that explains how the bill changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Against last month'**
+  String get billChangeTitle;
+
+  /// The bill is the same as last month.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get billChangeNone;
+
+  /// Change cause: more or less consumed, at last month’s price.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get billChangeUsage;
+
+  /// Change cause: prices changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tariffs'**
+  String get billChangeTariff;
+
+  /// Change cause: fixed charges such as subscription fees changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed charges'**
+  String get billChangeFixed;
+
+  /// Change cause: charges not billed last month.
+  ///
+  /// In en, this message translates to:
+  /// **'New charges'**
+  String get billChangeAdded;
+
+  /// Change cause: charges billed last month only.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges gone'**
+  String get billChangeRemoved;
+
+  /// Change cause: manual adjustments differ.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustments'**
+  String get billChangeAdjustments;
+
+  /// Note under the change breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines still missing data in either month are left out.'**
+  String get billChangeIncomplete;
+
   /// No description provided for @remindersTitle.
   ///
   /// In en, this message translates to:

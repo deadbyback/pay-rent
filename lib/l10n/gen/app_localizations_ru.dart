@@ -851,6 +851,34 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monthReadingsDue => 'Нужно внести показания';
 
   @override
+  String get billChangeTitle => 'К прошлому месяцу';
+
+  @override
+  String get billChangeNone => 'Без изменений';
+
+  @override
+  String get billChangeUsage => 'Расход';
+
+  @override
+  String get billChangeTariff => 'Тарифы';
+
+  @override
+  String get billChangeFixed => 'Фиксированные платежи';
+
+  @override
+  String get billChangeAdded => 'Новые начисления';
+
+  @override
+  String get billChangeRemoved => 'Убранные начисления';
+
+  @override
+  String get billChangeAdjustments => 'Корректировки';
+
+  @override
+  String get billChangeIncomplete =>
+      'Строки, где в одном из месяцев не хватает данных, не учтены.';
+
+  @override
   String get remindersTitle => 'Напоминания';
 
   @override

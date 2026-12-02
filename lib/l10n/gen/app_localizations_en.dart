@@ -845,6 +845,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthReadingsDue => 'Readings to enter';
 
   @override
+  String get billChangeTitle => 'Against last month';
+
+  @override
+  String get billChangeNone => 'No change';
+
+  @override
+  String get billChangeUsage => 'Usage';
+
+  @override
+  String get billChangeTariff => 'Tariffs';
+
+  @override
+  String get billChangeFixed => 'Fixed charges';
+
+  @override
+  String get billChangeAdded => 'New charges';
+
+  @override
+  String get billChangeRemoved => 'Charges gone';
+
+  @override
+  String get billChangeAdjustments => 'Adjustments';
+
+  @override
+  String get billChangeIncomplete =>
+      'Lines still missing data in either month are left out.';
+
+  @override
   String get remindersTitle => 'Reminders';
 
   @override

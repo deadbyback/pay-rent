@@ -5,6 +5,7 @@ import 'package:pay_rent/features/properties/presentation/properties_providers.d
 import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
 import 'package:pay_rent/features/readings/domain/reading.dart';
 import 'package:pay_rent/features/statements/data/drift_statement_repository.dart';
+import 'package:pay_rent/features/statements/domain/bill_change.dart';
 import 'package:pay_rent/features/statements/domain/billing_period.dart';
 import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/domain/statement_calculator.dart';
@@ -98,4 +99,17 @@ Future<List<BillingPeriod>> billingPeriods(Ref ref) async {
     if (start.isBefore(first)) first = start;
   }
   return [for (var p = current; !p.isBefore(first); p = p.previous) p];
+}
+
+/// How the bill of [periodKey] changed against the month before; `null`
+/// when either month has nothing to compare.
+@riverpod
+Future<BillChange?> billChange(Ref ref, String periodKey) async {
+  final current = await ref.watch(statementProvider(periodKey).future);
+  final period = BillingPeriod.tryParse(periodKey);
+  if (current == null || period == null) return null;
+  final previous = await ref.watch(
+    statementProvider(period.previous.key).future,
+  );
+  return previous == null ? null : compareBills(current, previous);
 }
