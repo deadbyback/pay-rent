@@ -1,8 +1,8 @@
 ---
-title: Pay Rent
+title: PayRent
 ---
 
-# Pay Rent
+# PayRent
 
 Track utility meter readings and plan monthly rent and utility bills. Made for Ukraine.
 

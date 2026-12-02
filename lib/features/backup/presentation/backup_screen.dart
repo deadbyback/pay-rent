@@ -127,7 +127,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     await _samples.export(path);
     await ref
         .read(shareServiceProvider)
-        .shareFile(path, mimeType: 'application/zip', subject: 'Pay Rent');
+        .shareFile(path, mimeType: 'application/zip', subject: 'PayRent');
     return true;
   });
 
@@ -145,7 +145,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final path = await ref.read(backupServiceProvider).create();
     await ref
         .read(shareServiceProvider)
-        .shareFile(path, mimeType: 'application/zip', subject: 'Pay Rent');
+        .shareFile(path, mimeType: 'application/zip', subject: 'PayRent');
     return true;
   });
 

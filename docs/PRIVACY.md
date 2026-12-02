@@ -1,8 +1,8 @@
-# Pay Rent — Privacy Policy
+# PayRent — Privacy Policy
 
 Effective: 2026-12-01
 
-Pay Rent is a personal app for tracking utility meter readings and monthly bills. It is local-first: there are no accounts, and your data stays on your phone.
+PayRent is a personal app for tracking utility meter readings and monthly bills. It is local-first: there are no accounts, and your data stays on your phone.
 
 ## Data that stays on your phone
 
@@ -45,9 +45,9 @@ Changes to this policy are published in this file. The date at the top shows the
 
 ---
 
-# Pay Rent — Політика конфіденційності (коротко)
+# PayRent — Політика конфіденційності (коротко)
 
-Pay Rent зберігає житло, лічильники, показники, фото, тарифи й рахунки лише на вашому телефоні. Застосунок не має акаунтів і нічого з цього не вивантажує. Дані залишають телефон лише тоді, коли ви самі ділитеся рахунком (PDF чи зображення) або резервною копією.
+PayRent зберігає житло, лічильники, показники, фото, тарифи й рахунки лише на вашому телефоні. Застосунок не має акаунтів і нічого з цього не вивантажує. Дані залишають телефон лише тоді, коли ви самі ділитеся рахунком (PDF чи зображення) або резервною копією.
 
 Розробнику надсилаються лише:
 

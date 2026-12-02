@@ -10,7 +10,7 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get appTitle => 'Pay Rent';
+  String get appTitle => 'PayRent';
 
   @override
   String get navMonth => 'Місяць';
@@ -921,7 +921,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get remindersPermissionDenied =>
-      'Сповіщення для Pay Rent вимкнено. Увімкніть їх у налаштуваннях Android.';
+      'Сповіщення для PayRent вимкнено. Увімкніть їх у налаштуваннях Android.';
 
   @override
   String get notificationChannelReadings => 'Показання лічильників';
@@ -1160,7 +1160,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String docMadeWith(String date) {
-    return 'Створено в Pay Rent $date';
+    return 'Створено в PayRent $date';
   }
 
   @override
@@ -1250,12 +1250,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get backupRestored => 'Дані відновлено';
 
   @override
-  String get backupErrorNotABackup =>
-      'Цей файл не є резервною копією Pay Rent.';
+  String get backupErrorNotABackup => 'Цей файл не є резервною копією PayRent.';
 
   @override
   String get backupErrorTooNew =>
-      'Цю копію створено новішою версією Pay Rent. Спершу оновіть застосунок.';
+      'Цю копію створено новішою версією PayRent. Спершу оновіть застосунок.';
 
   @override
   String get backupErrorDamaged =>
@@ -1585,7 +1584,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'Pay Rent може зберігати на цьому телефоні фото цифр із кожного сканування разом зі збереженим значенням. Автоматично нічого не надсилається: зразки можна надіслати або видалити в розділі «Резервна копія».';
+      'PayRent може зберігати на цьому телефоні фото цифр із кожного сканування разом зі збереженим значенням. Автоматично нічого не надсилається: зразки можна надіслати або видалити в розділі «Резервна копія».';
 
   @override
   String get samplesConsentDecline => 'Ні, дякую';
@@ -1725,7 +1724,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get locateDeniedForever =>
-      'Доступ до геолокації для Pay Rent вимкнено. Дозвольте його в налаштуваннях або посуньте мапу вручну.';
+      'Доступ до геолокації для PayRent вимкнено. Дозвольте його в налаштуваннях або посуньте мапу вручну.';
 
   @override
   String get locateUnavailable =>

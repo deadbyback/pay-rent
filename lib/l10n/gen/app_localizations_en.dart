@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Pay Rent';
+  String get appTitle => 'PayRent';
 
   @override
   String get navMonth => 'Month';
@@ -913,7 +913,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersPermissionDenied =>
-      'Notifications are off for Pay Rent. Turn them on in Android settings.';
+      'Notifications are off for PayRent. Turn them on in Android settings.';
 
   @override
   String get notificationChannelReadings => 'Meter readings';
@@ -1144,7 +1144,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docMadeWith(String date) {
-    return 'Made with Pay Rent on $date';
+    return 'Made with PayRent on $date';
   }
 
   @override
@@ -1228,11 +1228,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupRestored => 'Data restored';
 
   @override
-  String get backupErrorNotABackup => 'This file isn’t a Pay Rent backup.';
+  String get backupErrorNotABackup => 'This file isn’t a PayRent backup.';
 
   @override
   String get backupErrorTooNew =>
-      'This backup was made by a newer version of Pay Rent. Update the app first.';
+      'This backup was made by a newer version of PayRent. Update the app first.';
 
   @override
   String get backupErrorDamaged =>
@@ -1557,7 +1557,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'Pay Rent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.';
+      'PayRent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.';
 
   @override
   String get samplesConsentDecline => 'No, thanks';
@@ -1692,7 +1692,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locateDeniedForever =>
-      'Location access is off for Pay Rent. Allow it in settings or move the map by hand.';
+      'Location access is off for PayRent. Allow it in settings or move the map by hand.';
 
   @override
   String get locateUnavailable =>

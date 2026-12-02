@@ -1,5 +1,5 @@
 {
-  "en-US": { "title": "Pay Rent", "tagline": "Meter readings from a photo.<br>The month's bill before it arrives." },
-  "uk": { "title": "Pay Rent", "tagline": "Показники лічильників з фото.<br>Рахунок за місяць наперед." },
-  "ru-RU": { "title": "Pay Rent", "tagline": "Показания счётчиков с фото.<br>Счёт за месяц заранее." }
+  "en-US": { "title": "PayRent", "tagline": "Meter readings from a photo.<br>The month's bill before it arrives." },
+  "uk": { "title": "PayRent", "tagline": "Показники лічильників з фото.<br>Рахунок за місяць наперед." },
+  "ru-RU": { "title": "PayRent", "tagline": "Показания счётчиков с фото.<br>Счёт за месяц заранее." }
 }

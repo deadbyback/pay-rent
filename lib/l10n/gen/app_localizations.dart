@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// App name shown in the task switcher.
   ///
   /// In en, this message translates to:
-  /// **'Pay Rent'**
+  /// **'PayRent'**
   String get appTitle;
 
   /// Bottom navigation tab: current month overview.
@@ -1669,7 +1669,7 @@ abstract class AppLocalizations {
   /// No description provided for @remindersPermissionDenied.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are off for Pay Rent. Turn them on in Android settings.'**
+  /// **'Notifications are off for PayRent. Turn them on in Android settings.'**
   String get remindersPermissionDenied;
 
   /// Android notification channel.
@@ -2011,7 +2011,7 @@ abstract class AppLocalizations {
   /// No description provided for @docMadeWith.
   ///
   /// In en, this message translates to:
-  /// **'Made with Pay Rent on {date}'**
+  /// **'Made with PayRent on {date}'**
   String docMadeWith(String date);
 
   /// No description provided for @docPage.
@@ -2113,13 +2113,13 @@ abstract class AppLocalizations {
   /// No description provided for @backupErrorNotABackup.
   ///
   /// In en, this message translates to:
-  /// **'This file isn’t a Pay Rent backup.'**
+  /// **'This file isn’t a PayRent backup.'**
   String get backupErrorNotABackup;
 
   /// No description provided for @backupErrorTooNew.
   ///
   /// In en, this message translates to:
-  /// **'This backup was made by a newer version of Pay Rent. Update the app first.'**
+  /// **'This backup was made by a newer version of PayRent. Update the app first.'**
   String get backupErrorTooNew;
 
   /// No description provided for @backupErrorDamaged.
@@ -2611,7 +2611,7 @@ abstract class AppLocalizations {
   /// No description provided for @samplesConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'Pay Rent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.'**
+  /// **'PayRent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.'**
   String get samplesConsentBody;
 
   /// No description provided for @samplesConsentDecline.
@@ -2803,7 +2803,7 @@ abstract class AppLocalizations {
   /// Snackbar: location permission denied permanently.
   ///
   /// In en, this message translates to:
-  /// **'Location access is off for Pay Rent. Allow it in settings or move the map by hand.'**
+  /// **'Location access is off for PayRent. Allow it in settings or move the map by hand.'**
   String get locateDeniedForever;
 
   /// Snackbar: no location fix.

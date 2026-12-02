@@ -57,7 +57,7 @@ Future<Uint8List> buildBillPdf(
   final meters = {for (final r in document.readings) r.meter.id: r.meter};
   final pdf = pw.Document(
     title: '${l10n.docSubtitle} · ${texts.period(s)}',
-    creator: 'Pay Rent',
+    creator: 'PayRent',
     theme: pw.ThemeData.withFont(base: fonts.regular, bold: fonts.bold),
   );
   const small = pw.TextStyle(fontSize: 9, color: _muted);

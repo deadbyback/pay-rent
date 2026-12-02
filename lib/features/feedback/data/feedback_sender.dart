@@ -29,11 +29,11 @@ class AppFeedbackSender implements FeedbackSender {
     final photoPath = draft.photoPath;
     await _share(
       ShareParams(
-        subject: 'Pay Rent feedback',
+        subject: 'PayRent feedback',
         text: [
           draft.message,
           if (draft.contact case final contact?) 'Contact: $contact',
-          'Pay Rent ${await appVersion()}',
+          'PayRent ${await appVersion()}',
         ].join('\n\n'),
         files: photoPath == null
             ? null
