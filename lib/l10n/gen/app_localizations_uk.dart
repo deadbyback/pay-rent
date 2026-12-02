@@ -824,6 +824,41 @@ class AppLocalizationsUk extends AppLocalizations {
   String get monthReadingsDue => 'Треба внести показання';
 
   @override
+  String get monthRoundDone => 'Усі показання зняті';
+
+  @override
+  String monthRoundProgress(int done, int total) {
+    return '$done з $total';
+  }
+
+  @override
+  String monthRoundNext(String meter) {
+    return 'Зняти: $meter';
+  }
+
+  @override
+  String monthChangePercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String get monthChangeHint =>
+      'Споживання за день порівняно з минулим показанням';
+
+  @override
+  String get monthSubmitSent => 'Передано';
+
+  @override
+  String monthSubmitDue(String date) {
+    return 'Передати до $date';
+  }
+
+  @override
+  String monthSubmitLater(String date) {
+    return 'Передати з $date';
+  }
+
+  @override
   String get remindersTitle => 'Нагадування';
 
   @override

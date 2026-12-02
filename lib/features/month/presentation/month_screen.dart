@@ -6,13 +6,10 @@ import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/core/motion/state_switcher.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
 import 'package:pay_rent/core/widgets/skeleton.dart';
-import 'package:pay_rent/features/meters/domain/meter.dart';
-import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
-import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
-import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
+import 'package:pay_rent/features/month/presentation/month_providers.dart';
+import 'package:pay_rent/features/month/presentation/widgets/meter_round_cards.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/statements/domain/billing_period.dart';
-import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/presentation/statement_labels.dart';
 import 'package:pay_rent/features/statements/presentation/statements_providers.dart';
 import 'package:pay_rent/features/statements/presentation/widgets/total_card.dart';
@@ -88,7 +85,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
                     label: Text(l10n.monthOpenBill),
                   ),
                 ),
-                _MissingReadings(statement: s),
+                _Round(period: period, current: period == current),
               ],
             ],
           ),
@@ -157,59 +154,25 @@ class _NoCharges extends StatelessWidget {
   }
 }
 
-/// Meters whose reading this month is still missing, each with its own
-/// Enter button.
-class _MissingReadings extends ConsumerWidget {
-  const new({required this.statement});
+/// The month's meter round: progress, then a card for each meter.
+class _Round extends ConsumerWidget {
+  const new({required this.period, required this.current});
 
-  final Statement statement;
+  final BillingPeriod period;
+  final bool current;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = context.l10n;
-    final meters = {
-      for (final m in ref.watch(allMetersProvider).value ?? const <Meter>[])
-        m.id: m,
-    };
-    final missing = <Meter>[
-      for (final id in {
-        for (final line in statement.lines)
-          if (line.issue == LineIssue.missingReading) ?line.meterId,
-      })
-        ?meters[id],
-    ];
-    if (missing.isEmpty || !statement.isDraft) return const SizedBox.shrink();
+    final round = ref.watch(meterRoundOfProvider(period.key)).value;
+    if (round == null || round.total == 0) return const SizedBox.shrink();
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 16),
-        Text(
-          l10n.monthReadingsDue,
-          style: Theme.of(context).textTheme.titleMedium,
-        ),
-        for (final meter in missing)
-          ListTile(
-            key: Key('month.missing.${meter.id}'),
-            contentPadding: EdgeInsets.zero,
-            leading: UtilityIcon(meter.type),
-            title: Text(l10n.meterTypeName(meter.type)),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                IconButton(
-                  key: Key('month.scan.${meter.id}'),
-                  tooltip: l10n.scanMeter,
-                  onPressed: () =>
-                      context.push(AppRoutes.readingNew(meter.id, scan: true)),
-                  icon: const Icon(Symbols.document_scanner_rounded),
-                ),
-                FilledButton.tonal(
-                  onPressed: () => context.push(AppRoutes.readingNew(meter.id)),
-                  child: Text(l10n.statementEnterReading),
-                ),
-              ],
-            ),
-          ),
+        const SizedBox(height: 8),
+        MeterRoundCard(round: round),
+        const SizedBox(height: 12),
+        for (final item in round.meters)
+          MeterMonthCard(item: item, current: current),
       ],
     );
   }
