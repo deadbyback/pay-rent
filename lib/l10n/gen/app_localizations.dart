@@ -1570,6 +1570,96 @@ abstract class AppLocalizations {
   /// **'Amount paid'**
   String get statementPaidAmount;
 
+  /// Report screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportTitle;
+
+  /// Report range: last N months.
+  ///
+  /// In en, this message translates to:
+  /// **'{months} mo'**
+  String reportRangeMonths(int months);
+
+  /// Report range: all time.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get reportRangeAll;
+
+  /// Report tile: total for the period.
+  ///
+  /// In en, this message translates to:
+  /// **'Spent'**
+  String get reportTotal;
+
+  /// Report tile: average month.
+  ///
+  /// In en, this message translates to:
+  /// **'Per month'**
+  String get reportAverage;
+
+  /// Report tile: the most expensive month.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest'**
+  String get reportMax;
+
+  /// Report section: stacked bars per month.
+  ///
+  /// In en, this message translates to:
+  /// **'By month'**
+  String get reportByMonth;
+
+  /// Caption under the month chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashed line: average month, {amount}'**
+  String reportAverageLine(String amount);
+
+  /// Report section: shares of services.
+  ///
+  /// In en, this message translates to:
+  /// **'By service'**
+  String get reportShares;
+
+  /// Report section: which months have full data.
+  ///
+  /// In en, this message translates to:
+  /// **'Data completeness'**
+  String get reportData;
+
+  /// Legend: every line has an amount.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete'**
+  String get reportDataComplete;
+
+  /// Legend: some lines lack data.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimate'**
+  String get reportDataPartial;
+
+  /// Legend: nothing billed.
+  ///
+  /// In en, this message translates to:
+  /// **'No bill'**
+  String get reportDataEmpty;
+
+  /// Report section: usage charts per meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage by meter'**
+  String get reportUsage;
+
+  /// Report empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'No bills in this period yet'**
+  String get reportEmpty;
+
   /// No description provided for @monthOpenBill.
   ///
   /// In en, this message translates to:

@@ -10,10 +10,11 @@ import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
 import 'package:pay_rent/features/welcome/data/welcome_store.dart';
+import 'package:pay_rent/features/welcome/presentation/widgets/welcome_intro.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// First screen on a fresh install: pick the language, then set up the
-/// first place or restore a backup.
+/// first place or restore a backup. Opens with the [WelcomeIntro].
 class WelcomeScreen extends ConsumerWidget {
   const new({super.key});
 
@@ -41,81 +42,92 @@ class WelcomeScreen extends ConsumerWidget {
       });
     }
     return Scaffold(
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) => SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                minHeight: constraints.maxHeight - 32,
-              ),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Center(
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(28),
-                      child: Image.asset(
-                        'assets/images/app_icon.png',
-                        width: 112,
-                        height: 112,
+      body: WelcomeIntro(
+        child: SafeArea(
+          child: LayoutBuilder(
+            builder: (context, constraints) => SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: constraints.maxHeight - 32,
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    const Center(child: IntroLogoSlot()),
+                    const SizedBox(height: 24),
+                    IntroItem(
+                      index: 0,
+                      child: Text(
+                        l10n.appTitle,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.headlineMedium,
                       ),
                     ),
-                  ),
-                  const SizedBox(height: 24),
-                  Text(
-                    l10n.appTitle,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.headlineMedium,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    l10n.welcomeTagline,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.bodyLarge?.copyWith(
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(height: 48),
-                  Text(
-                    l10n.settingsLanguage,
-                    textAlign: TextAlign.center,
-                    style: theme.textTheme.titleSmall,
-                  ),
-                  const SizedBox(height: 8),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final language in AppLanguage.values)
-                        ChoiceChip(
-                          key: Key('welcome.language.${language.code}'),
-                          label: Text(language.nativeName),
-                          selected: language == shown,
-                          onSelected: (_) => ref
-                              .read(languageControllerProvider.notifier)
-                              .select(language),
+                    const SizedBox(height: 8),
+                    IntroItem(
+                      index: 1,
+                      child: Text(
+                        l10n.welcomeTagline,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.bodyLarge?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
-                    ],
-                  ),
-                  const SizedBox(height: 48),
-                  FilledButton.icon(
-                    key: const Key('welcome.start'),
-                    onPressed: () => context.push(AppRoutes.onboarding),
-                    icon: const Icon(Symbols.add_home_rounded),
-                    label: Text(l10n.propertyAdd),
-                  ),
-                  const SizedBox(height: 8),
-                  TextButton(
-                    key: const Key('welcome.restore'),
-                    onPressed: () => context.push(AppRoutes.backup),
-                    child: Text(l10n.backupRestoreTitle),
-                  ),
-                  // Stage 3: sign-in and sign-up (including Google) go
-                  // here, below the local start.
-                ],
+                      ),
+                    ),
+                    const SizedBox(height: 48),
+                    IntroItem(
+                      index: 2,
+                      child: Text(
+                        l10n.settingsLanguage,
+                        textAlign: TextAlign.center,
+                        style: theme.textTheme.titleSmall,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    IntroItem(
+                      index: 2,
+                      child: Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: [
+                          for (final language in AppLanguage.values)
+                            ChoiceChip(
+                              key: Key('welcome.language.${language.code}'),
+                              label: Text(language.nativeName),
+                              selected: language == shown,
+                              onSelected: (_) => ref
+                                  .read(languageControllerProvider.notifier)
+                                  .select(language),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: 48),
+                    IntroItem(
+                      index: 3,
+                      child: FilledButton.icon(
+                        key: const Key('welcome.start'),
+                        onPressed: () => context.push(AppRoutes.onboarding),
+                        icon: const Icon(Symbols.add_home_rounded),
+                        label: Text(l10n.propertyAdd),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    IntroItem(
+                      index: 4,
+                      child: TextButton(
+                        key: const Key('welcome.restore'),
+                        onPressed: () => context.push(AppRoutes.backup),
+                        child: Text(l10n.backupRestoreTitle),
+                      ),
+                    ),
+                    // Stage 3: sign-in and sign-up (including Google) go
+                    // here, below the local start.
+                  ],
+                ),
               ),
             ),
           ),

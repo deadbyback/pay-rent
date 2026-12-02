@@ -27,7 +27,18 @@ class BillsScreen extends ConsumerWidget {
     final property = ref.watch(currentPropertyProvider);
     final periods = ref.watch(billingPeriodsProvider);
     return Scaffold(
-      appBar: AppBar(title: Text(l10n.navBills)),
+      appBar: AppBar(
+        title: Text(l10n.navBills),
+        actions: [
+          IconButton(
+            key: const Key('bills.report'),
+            tooltip: l10n.reportTitle,
+            onPressed: () => context.push(AppRoutes.report),
+            icon: const Icon(Symbols.bar_chart_rounded),
+          ),
+          const SizedBox(width: 4),
+        ],
+      ),
       body: StateSwitcher(
         child: switch ((property, periods)) {
           (AsyncData(value: null), _) => EmptyState(
