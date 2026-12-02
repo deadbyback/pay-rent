@@ -124,6 +124,12 @@
   "readingDeleteTitle": "Видалити це показання?",
   "readingDeleteBody": "Споживання буде перераховано за сусідніми показаннями.",
   "readingAnomaly": "Це перевищує звичайне споживання більш ніж у {factor} рази. Перевірте цифри перед збереженням.",
+  "readingAnomalyLow": "Це набагато менше за звичайне споживання. Перевірте цифри перед збереженням.",
+  "readingAnomalyScanned": "Розпізнане значення сильно відрізняється від звичайного споживання. Звірте його з барабанами перед збереженням.",
+  "readingMissedMonths": "Немає показань за {months}: споживання пораховано і за цей час.",
+  "readingMoveToDate": "Записати на {date}",
+  "readingSupplierUntil": "Постачальник приймає показання до {date}",
+  "readingSupplierWindow": "Постачальник приймає показання з {from} по {to}",
   "readingValue": "Показання",
   "readingValueDay": "Показання «день»",
   "readingValueNight": "Показання «ніч»",
@@ -448,7 +454,7 @@
   "readingFactPrevious": "Попередній",
   "readingFactUsage": "Споживання",
   "readingFactCost": "Вартість",
-  "readingFactAverage": "сер. {value}",
+  "readingFactAverage": "сер. за 6 міс. {value}",
   "readingFactNoTariff": "немає тарифу",
   "readingPricePerUnit": "{price} / {unit}"
 }

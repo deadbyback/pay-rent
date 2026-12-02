@@ -844,6 +844,42 @@ abstract class AppLocalizations {
   /// **'That is over {factor} times your usual consumption. Check the digits before saving.'**
   String readingAnomaly(int factor);
 
+  /// Unusually low consumption warning.
+  ///
+  /// In en, this message translates to:
+  /// **'That is far below your usual consumption. Check the digits before saving.'**
+  String get readingAnomalyLow;
+
+  /// Warning: a recognized value gives unusual consumption.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanned value is far from your usual consumption. Compare it with the drums before saving.'**
+  String get readingAnomalyScanned;
+
+  /// Warning: months without a reading before this one.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading for {months}: the usage covers that time too.'**
+  String readingMissedMonths(String months);
+
+  /// Moves the reading to the last day of the missed month.
+  ///
+  /// In en, this message translates to:
+  /// **'Record for {date}'**
+  String readingMoveToDate(String date);
+
+  /// Reading form: the supplier window is open now.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes readings until {date}'**
+  String readingSupplierUntil(String date);
+
+  /// Reading form: the next supplier window.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes readings {from} – {to}'**
+  String readingSupplierWindow(String from, String to);
+
   /// Reading value field.
   ///
   /// In en, this message translates to:
@@ -2785,7 +2821,7 @@ abstract class AppLocalizations {
   /// Confirm screen: the meter's average consumption.
   ///
   /// In en, this message translates to:
-  /// **'avg {value}'**
+  /// **'6-mo avg {value}'**
   String readingFactAverage(String value);
 
   /// Confirm screen: no tariff is set for this meter, so the cost is unknown.

@@ -124,6 +124,12 @@
   "readingDeleteTitle": "Удалить это показание?",
   "readingDeleteBody": "Расход пересчитается по соседним показаниям.",
   "readingAnomaly": "Расход больше обычного более чем в {factor} раза. Проверьте цифры перед сохранением.",
+  "readingAnomalyLow": "Это намного меньше обычного расхода. Проверьте цифры перед сохранением.",
+  "readingAnomalyScanned": "Распознанное значение сильно отличается от обычного расхода. Сверьте его с барабанами перед сохранением.",
+  "readingMissedMonths": "Нет показаний за {months}: расход посчитан и за это время.",
+  "readingMoveToDate": "Записать на {date}",
+  "readingSupplierUntil": "Поставщик принимает показания до {date}",
+  "readingSupplierWindow": "Поставщик принимает показания с {from} по {to}",
   "readingValue": "Показание",
   "readingValueDay": "Показание «день»",
   "readingValueNight": "Показание «ночь»",
@@ -447,7 +453,7 @@
   "readingFactPrevious": "Предыдущее",
   "readingFactUsage": "Расход",
   "readingFactCost": "Стоимость",
-  "readingFactAverage": "в ср. {value}",
+  "readingFactAverage": "ср. за 6 мес. {value}",
   "readingFactNoTariff": "нет тарифа",
   "readingPricePerUnit": "{price} / {unit}"
 }
