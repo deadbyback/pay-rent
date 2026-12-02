@@ -175,19 +175,73 @@ void main() {
       ];
 
       expect(
-        check('112', at: DateTime.utc(2026, 5), others: others).isAnomaly,
-        isFalse,
+        check('112', at: DateTime.utc(2026, 5), others: others).anomaly,
+        isNull,
       );
       expect(
-        check('130', at: DateTime.utc(2026, 5), others: others).isAnomaly,
-        isTrue,
+        check('130', at: DateTime.utc(2026, 5), others: others).anomaly,
+        UsageAnomaly.high,
       );
     });
 
     test('does not warn without enough history', () {
       final others = [reading('a', DateTime.utc(2026, 2), '101')];
 
-      expect(check('190', others: others).isAnomaly, isFalse);
+      expect(check('190', others: others).anomaly, isNull);
+    });
+
+    test('warns when daily usage is under a third of the average', () {
+      final others = [
+        reading('a', DateTime.utc(2026, 2), '103'),
+        reading('b', DateTime.utc(2026, 3), '106'),
+        reading('c', DateTime.utc(2026, 4), '109'),
+      ];
+
+      expect(
+        check('109.5', at: DateTime.utc(2026, 5), others: others).anomaly,
+        UsageAnomaly.low,
+      );
+    });
+
+    test('averages the last six intervals', () {
+      // The first interval (+50) is older than the last six (+2 each).
+      final first = DateTime.utc(2026, 1, 10);
+      final others = [
+        reading('a', first, '150'),
+        for (var k = 1; k <= 6; k++)
+          reading('k$k', first.add(Duration(days: 14 * k)), '${150 + k * 2}'),
+      ];
+
+      final result = check(
+        '164',
+        at: first.add(const Duration(days: 14 * 7)),
+        others: others,
+      );
+
+      expect(result.averageUsage, d('2'));
+      expect(result.anomaly, isNull);
+    });
+
+    test('lists the months between readings that have none', () {
+      final others = [reading('a', DateTime.utc(2026, 3, 28), '103')];
+
+      expect(
+        check('110', at: DateTime.utc(2026, 6, 2), others: others).missedMonths,
+        [DateTime.utc(2026, 4), DateTime.utc(2026, 5)],
+      );
+      expect(
+        check('104', at: DateTime.utc(2026, 4), others: others).missedMonths,
+        isEmpty,
+      );
+    });
+  });
+
+  group('monthsBetween', () {
+    test('crosses the year', () {
+      expect(monthsBetween(DateTime.utc(2025, 11, 30), DateTime.utc(2026, 2)), [
+        DateTime.utc(2025, 12),
+        DateTime.utc(2026),
+      ]);
     });
   });
 }

@@ -430,6 +430,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get readingAnomalyLow =>
+      'That is far below your usual consumption. Check the digits before saving.';
+
+  @override
+  String get readingAnomalyScanned =>
+      'The scanned value is far from your usual consumption. Compare it with the drums before saving.';
+
+  @override
+  String readingMissedMonths(String months) {
+    return 'No reading for $months: the usage covers that time too.';
+  }
+
+  @override
+  String readingMoveToDate(String date) {
+    return 'Record for $date';
+  }
+
+  @override
+  String readingSupplierUntil(String date) {
+    return 'The supplier takes readings until $date';
+  }
+
+  @override
+  String readingSupplierWindow(String from, String to) {
+    return 'The supplier takes readings $from – $to';
+  }
+
+  @override
   String get readingValue => 'Reading';
 
   @override
@@ -1669,7 +1697,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String readingFactAverage(String value) {
-    return 'avg $value';
+    return '6-mo avg $value';
   }
 
   @override

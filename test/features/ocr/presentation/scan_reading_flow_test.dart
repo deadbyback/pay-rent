@@ -380,6 +380,9 @@ void main() {
     expect(recognizer.frames.single, isNull);
     expect(fieldText(tester, 'reading.value'), '104.234');
 
+    // The photo shows at the top of the form.
+    await tester.drag(find.byType(ListView), const Offset(0, 2000));
+    await tester.pumpAndSettle();
     await tester.tapKey('reading.photo.remove');
     await tester.tapKey('reading.photo.gallery');
     expect(recognizer.paths, hasLength(1));

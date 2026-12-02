@@ -110,6 +110,9 @@ void main() {
 
     await tester.tapKey('reading.photo.camera');
     expect(picker.lastSource, PhotoSource.camera);
+    // The photo shows at the top of the form.
+    await tester.drag(find.byType(ListView), const Offset(0, 2000));
+    await tester.pumpAndSettle();
     expect(find.byKey(const Key('reading.photo.attached')), findsOneWidget);
     await tester.tapKey('reading.save');
 
@@ -157,6 +160,29 @@ void main() {
 
     expect(await readings.listByMeter(meter.id), hasLength(4));
     expect(find.text('Consumption'), findsOneWidget);
+  });
+
+  testWidgets('offers to record a missed month on its last day', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    await addReading(meter, DateTime.utc(2026, 9, 20), '103');
+    await openMeter(tester, meter);
+
+    await tester.tapKey('meterDetail.addReading');
+    await tester.enterKey('reading.value', '106');
+    await tester.pump();
+    expect(
+      find.text('No reading for October: the usage covers that time too.'),
+      findsOneWidget,
+    );
+
+    await tester.tapKey('reading.missed.move');
+    expect(find.byKey(const Key('reading.missed')), findsNothing);
+    await tester.tapKey('reading.save');
+
+    final saved = await readings.listByMeter(meter.id);
+    expect(saved.map((r) => r.takenAt), contains(DateTime.utc(2026, 10, 31)));
   });
 
   testWidgets('day/night meters take both values', (tester) async {

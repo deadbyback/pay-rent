@@ -436,6 +436,34 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get readingAnomalyLow =>
+      'Це набагато менше за звичайне споживання. Перевірте цифри перед збереженням.';
+
+  @override
+  String get readingAnomalyScanned =>
+      'Розпізнане значення сильно відрізняється від звичайного споживання. Звірте його з барабанами перед збереженням.';
+
+  @override
+  String readingMissedMonths(String months) {
+    return 'Немає показань за $months: споживання пораховано і за цей час.';
+  }
+
+  @override
+  String readingMoveToDate(String date) {
+    return 'Записати на $date';
+  }
+
+  @override
+  String readingSupplierUntil(String date) {
+    return 'Постачальник приймає показання до $date';
+  }
+
+  @override
+  String readingSupplierWindow(String from, String to) {
+    return 'Постачальник приймає показання з $from по $to';
+  }
+
+  @override
   String get readingValue => 'Показання';
 
   @override
@@ -1702,7 +1730,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String readingFactAverage(String value) {
-    return 'сер. $value';
+    return 'сер. за 6 міс. $value';
   }
 
   @override
