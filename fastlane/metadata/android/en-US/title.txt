@@ -1,1 +1,1 @@
-Pay Rent: meters and bills
+PayRent: meters and bills

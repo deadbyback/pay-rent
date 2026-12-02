@@ -1,4 +1,4 @@
-# Pay Rent
+# PayRent
 
 Mobile app (Flutter, Android first) for reading, storing and sharing utility meter readings and calculating the monthly budget for utilities and rent.
 

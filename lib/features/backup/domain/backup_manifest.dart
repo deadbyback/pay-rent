@@ -33,7 +33,7 @@ class BackupManifest {
     );
   }
 
-  /// Marks the archive as a Pay Rent backup.
+  /// Marks the archive as a PayRent backup.
   static const format = 'pay-rent-backup';
 
   /// Layout of the archive: bumped when files move or change meaning.
@@ -61,7 +61,7 @@ class BackupManifest {
 
 /// Why a file cannot be restored.
 enum BackupError {
-  /// Not a zip, or a zip without a Pay Rent manifest.
+  /// Not a zip, or a zip without a PayRent manifest.
   notABackup,
 
   /// Made by a newer version of the app.

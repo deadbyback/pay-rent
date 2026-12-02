@@ -1,4 +1,4 @@
-Pay Rent keeps your meter readings, utility tariffs and monthly bills in one place, so you always know what the month will cost and can prove every number.
+PayRent keeps your meter readings, utility tariffs and monthly bills in one place, so you always know what the month will cost and can prove every number.
 
 Made for Ukraine: prices in hryvnia, tariffs and suppliers for Ukrainian cities, and the app speaks English, Ukrainian and Russian.
 
@@ -30,4 +30,4 @@ YOUR DATA STAYS ON YOUR PHONE
 • Back up to a single file and restore it on a new phone.
 • Only optional crash reports and the feedback you choose to send leave the phone. Details are in the privacy policy.
 
-Pay Rent is an independent app. It is not affiliated with any utility supplier and does not make payments: it counts, reminds and keeps the proof.
+PayRent is an independent app. It is not affiliated with any utility supplier and does not make payments: it counts, reminds and keeps the proof.

@@ -1,4 +1,4 @@
-# Pay Rent — Публикация в Google Play
+# PayRent — Публикация в Google Play
 
 Что уже готово в репозитории и что делается руками в Play Console. Подпись, ключ и выпуск APK для тестеров описаны в `docs/RELEASE.md`.
 
@@ -38,7 +38,7 @@
 
 ## 3. Создать приложение
 
-**Home → Create app**: название `Pay Rent`, язык по умолчанию **English (United States) – en-US**, App, Free, подтвердить декларации.
+**Home → Create app**: название `PayRent`, язык по умолчанию **English (United States) – en-US**, App, Free, подтвердить декларации.
 
 Бесплатное приложение потом нельзя сделать платным, но встроенные покупки (подписка «Плюс») добавляются в любой момент.
 
@@ -56,7 +56,7 @@
 ### Content rating (анкета IARC)
 - Email для сертификатов рейтинга, категория **All Other App Types** (не игра, не соцсеть).
 - Насилие, сексуальный контент, ненормативная лексика, наркотики, алкоголь, табак, азартные игры, страх: **No** везде.
-- «Can users interact or exchange content with other users?» — **No**. Отправка счёта через меню «Поделиться» уходит в другие приложения, внутри Pay Rent пользователи не общаются.
+- «Can users interact or exchange content with other users?» — **No**. Отправка счёта через меню «Поделиться» уходит в другие приложения, внутри PayRent пользователи не общаются.
 - «Shares the user's current physical location with other users?» — **No**.
 - «Allows users to purchase digital goods?» — **No** (пока нет «Плюс»; когда появится Play Billing, анкету обновить).
 - «Is it a web browser or search engine?» — **No**.
@@ -73,7 +73,7 @@
 **No.** Приложение не связано с поставщиками и госорганами (это сказано и в полном описании).
 
 ### Financial features
-**My app doesn't provide any financial features.** Pay Rent не проводит платежи, не даёт кредиты и не хранит платёжные данные: он только считает суммы и отмечает оплаты, сделанные в другом месте. Ни одна категория формы (банкинг, кредиты, платежи, переводы, крипта, инвестиции, страхование, финсоветы) к нему не относится.
+**My app doesn't provide any financial features.** PayRent не проводит платежи, не даёт кредиты и не хранит платёжные данные: он только считает суммы и отмечает оплаты, сделанные в другом месте. Ни одна категория формы (банкинг, кредиты, платежи, переводы, крипта, инвестиции, страхование, финсоветы) к нему не относится.
 
 ### Health apps
 **My app does not have any health features.**
@@ -148,7 +148,7 @@ node tool/store_graphics/render.mjs
 
 1. **Google Cloud Console** → проект → **APIs & Services → Enable APIs** → *Google Play Android Developer API*.
 2. **IAM → Service accounts → Create**, роль не нужна. **Keys → Add key → JSON** — скачать файл.
-3. **Play Console → Users and permissions → Invite new users** → email сервисного аккаунта, доступ к приложению Pay Rent: *Release to testing tracks* (и *Release to production*, когда понадобится).
+3. **Play Console → Users and permissions → Invite new users** → email сервисного аккаунта, доступ к приложению PayRent: *Release to testing tracks* (и *Release to production*, когда понадобится).
 4. GitHub → **Settings → Secrets and variables → Actions**:
    - секрет `PLAY_SERVICE_ACCOUNT_JSON` — содержимое JSON-файла целиком;
    - переменная (вкладка **Variables**) `PLAY_TRACK` = `alpha`, если каждый тег `v*` должен сразу уходить в закрытый тест. Без переменной теги выпускают только APK на GitHub.

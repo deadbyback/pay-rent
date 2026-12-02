@@ -18,7 +18,7 @@
          gallery, so phones without a camera can still install the app. -->
     <uses-feature android:name="android.hardware.camera.any" android:required="false"/>
     <application
-        android:label="Pay Rent"
+        android:label="PayRent"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
