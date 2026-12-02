@@ -49,6 +49,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get languageSystem => 'Как в системе';
 
   @override
+  String get appLockSetting => 'Блокировка приложения';
+
+  @override
+  String get appLockSettingHint => 'Отпечаток, лицо или PIN телефона при входе';
+
+  @override
+  String get appLockUnavailable =>
+      'Сначала включите блокировку экрана на телефоне.';
+
+  @override
+  String get appLockReason => 'Разблокировать PayRent';
+
+  @override
+  String get appLockTitle => 'PayRent заблокирован';
+
+  @override
+  String get appLockUnlock => 'Разблокировать';
+
+  @override
   String get settingsTheme => 'Тема';
 
   @override

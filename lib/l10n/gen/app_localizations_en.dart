@@ -50,6 +50,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get languageSystem => 'System default';
 
   @override
+  String get appLockSetting => 'App lock';
+
+  @override
+  String get appLockSettingHint =>
+      'Fingerprint, face or the phone’s PIN when the app opens';
+
+  @override
+  String get appLockUnavailable => 'Set up a screen lock on the phone first.';
+
+  @override
+  String get appLockReason => 'Unlock PayRent';
+
+  @override
+  String get appLockTitle => 'PayRent is locked';
+
+  @override
+  String get appLockUnlock => 'Unlock';
+
+  @override
   String get settingsTheme => 'Theme';
 
   @override

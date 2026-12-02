@@ -49,6 +49,26 @@ class AppLocalizationsUk extends AppLocalizations {
   String get languageSystem => 'Як у системі';
 
   @override
+  String get appLockSetting => 'Блокування застосунку';
+
+  @override
+  String get appLockSettingHint =>
+      'Відбиток, обличчя або PIN телефона під час входу';
+
+  @override
+  String get appLockUnavailable =>
+      'Спершу ввімкніть блокування екрана на телефоні.';
+
+  @override
+  String get appLockReason => 'Розблокувати PayRent';
+
+  @override
+  String get appLockTitle => 'PayRent заблоковано';
+
+  @override
+  String get appLockUnlock => 'Розблокувати';
+
+  @override
   String get settingsTheme => 'Тема';
 
   @override

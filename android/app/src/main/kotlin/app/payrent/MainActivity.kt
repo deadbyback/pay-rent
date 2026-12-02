@@ -1,5 +1,6 @@
 package app.payrent
 
-import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity : FlutterActivity()
+// A FragmentActivity: the app lock's system prompt (local_auth) needs one.
+class MainActivity : FlutterFragmentActivity()
