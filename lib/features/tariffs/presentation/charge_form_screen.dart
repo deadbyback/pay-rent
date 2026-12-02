@@ -1,3 +1,4 @@
+import 'package:decimal/decimal.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart' show DateFormat;
@@ -12,6 +13,7 @@ import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/date_form_field.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
+import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
@@ -111,6 +113,12 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
   late final DateTime _today = ref.read(clockProvider).now().toCalendarDate();
   late final _title = TextEditingController(text: widget.charge?.title);
   final _price = TextEditingController();
+  late final _capacity = TextEditingController(
+    text: switch (widget.charge?.annualCapacity) {
+      final c? => c.toString(),
+      null => null,
+    },
+  );
   late ChargeKind _kind;
   String? _meterId;
   late TariffZone _zone;
@@ -122,7 +130,15 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
   /// Once the user types a title, it no longer follows the meter.
   late var _titleEdited = widget.charge != null;
 
-  /// The directory's tariff for the chosen meter and zone, if any.
+  /// Gas suppliers the property's meters name, which pick the gas
+  /// distribution operator when the place alone does not.
+  Set<String> get _gasSupplierIds => {
+    for (final m in widget.meters)
+      if (m.type == MeterType.gas && !m.isReplaced) ?m.supplier?.supplierId,
+  };
+
+  /// The directory's tariff for the chosen meter and zone, or for gas
+  /// distribution where the property is, if any.
   CatalogTariff? _suggested;
 
   /// Once the user types a price, it no longer follows the directory.
@@ -163,9 +179,19 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
   /// chosen meter and zone, unless the user typed a price (FR-16).
   void _refreshSuggestion() {
     final meter = _meter;
-    _suggested = _isNew && _kind == ChargeKind.perUnit && meter != null
-        ? widget.catalog.forMeter(meter, _zone)
-        : null;
+    _suggested = !_isNew
+        ? null
+        : switch (_kind) {
+            ChargeKind.perUnit when meter != null => widget.catalog.forMeter(
+              meter,
+              _zone,
+            ),
+            ChargeKind.perCapacity => widget.catalog.forCapacity(
+              widget.property.area,
+              supplierIds: _gasSupplierIds,
+            ),
+            _ => null,
+          };
     if (_priceEdited) return;
     if (_suggested case final tariff?) {
       final rate = tariff.rateOn(_today);
@@ -188,6 +214,7 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
   void dispose() {
     _title.dispose();
     _price.dispose();
+    _capacity.dispose();
     super.dispose();
   }
 
@@ -231,12 +258,23 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
       ? context.l10n.chargeMeterRequired
       : null;
 
+  /// Optional: without it the bill asks for it.
+  Decimal? get _annualCapacity => parseDecimalInput(_capacity.text);
+
+  String? _capacityError() =>
+      _kind == ChargeKind.perCapacity &&
+          _capacity.text.trim().isNotEmpty &&
+          (_annualCapacity == null || _annualCapacity! <= Decimal.zero)
+      ? context.l10n.chargeCapacityInvalid
+      : null;
+
   String? _monthsError() =>
       _months.isEmpty ? context.l10n.chargeMonthsRequired : null;
 
   bool get _isValid =>
       _titleError() == null &&
       _meterError() == null &&
+      _capacityError() == null &&
       _monthsError() == null &&
       (!_isNew || _priceError() == null);
 
@@ -246,6 +284,7 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
     setState(() => _saving = true);
     final repository = ref.read(chargeRepositoryProvider);
     final perUnit = _kind == ChargeKind.perUnit;
+    final capacity = _kind == ChargeKind.perCapacity ? _annualCapacity : null;
     try {
       if (widget.charge case final charge?) {
         await repository.update(
@@ -254,6 +293,7 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
             meterId: perUnit ? _meterId : null,
             zone: perUnit ? _zone : TariffZone.any,
             activeMonths: _months,
+            annualCapacity: capacity,
           ),
         );
       } else {
@@ -267,6 +307,7 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
             meterId: perUnit ? _meterId : null,
             zone: perUnit ? _zone : TariffZone.any,
             activeMonths: _months,
+            annualCapacity: capacity,
           ),
         );
         // Prices the directory already announces for later.
@@ -485,6 +526,25 @@ class _ChargeEditorState extends ConsumerState<_ChargeEditor> {
             ),
             onChanged: (_) => setState(() => _titleEdited = true),
           ),
+          if (_kind == ChargeKind.perCapacity) ...[
+            const SizedBox(height: 16),
+            TextFormField(
+              key: const Key('charge.capacity'),
+              controller: _capacity,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              inputFormatters: [decimalInputFormatter],
+              decoration: InputDecoration(
+                labelText: l10n.chargeCapacity,
+                suffixText: l10n.unitCubicMetersPerYear,
+                helperText: l10n.chargeCapacityHelper,
+                helperMaxLines: 4,
+                errorText: shown(_capacityError()),
+              ),
+              onChanged: (_) => setState(() {}),
+            ),
+          ],
           if (_kind == ChargeKind.perArea && widget.property.areaM2 == null)
             Padding(
               padding: const EdgeInsets.only(top: 8),

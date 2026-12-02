@@ -1,5 +1,6 @@
 import 'package:decimal/decimal.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
+import 'package:pay_rent/features/suppliers/domain/supplier.dart';
 import 'package:pay_rent/features/tariffs/domain/charge.dart';
 
 /// Who a tariff from the directory applies to.
@@ -12,12 +13,17 @@ enum TariffScope {
   defaultOffer,
 
   /// Only the suppliers the tariff lists, like a city's water company.
-  supplier;
+  supplier,
+
+  /// Where the property is, by [CatalogTariff.coverage], like a gas
+  /// distribution operator's branch in a region.
+  regional;
 
   static TariffScope? fromName(String value) => switch (value) {
     'regulated' => regulated,
     'default' => defaultOffer,
     'supplier' => supplier,
+    'regional' => regional,
     _ => null,
   };
 }
@@ -45,6 +51,8 @@ class CatalogTariff {
     this.supplierIds = const {},
     this.zone = TariffZone.any,
     this.sources = const [],
+    this.kind = ChargeKind.perUnit,
+    this.coverage,
   });
 
   final String id;
@@ -64,6 +72,13 @@ class CatalogTariff {
   final Set<String> supplierIds;
 
   final TariffZone zone;
+
+  /// How the price is billed: per unit of a meter, or per m³ of annual
+  /// capacity for gas distribution.
+  final ChargeKind kind;
+
+  /// Where a [TariffScope.regional] tariff applies.
+  final SupplierCoverage? coverage;
 
   /// Pages the price was checked on.
   final List<Uri> sources;

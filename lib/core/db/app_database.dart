@@ -55,7 +55,7 @@ class AppDatabase extends _$AppDatabase {
   );
 
   @override
-  int get schemaVersion => 8;
+  int get schemaVersion => 9;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -105,6 +105,9 @@ class AppDatabase extends _$AppDatabase {
       from7To8: (m, schema) async {
         await m.addColumn(schema.properties, schema.properties.regionCode);
         await m.addColumn(schema.properties, schema.properties.city);
+      },
+      from8To9: (m, schema) async {
+        await m.addColumn(schema.charges, schema.charges.annualCapacity);
       },
     ),
     beforeOpen: (details) async {

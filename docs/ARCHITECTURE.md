@@ -106,8 +106,9 @@ Reading         id, meter_id, taken_at(день, одно показание в 
                 source(manual|ocr|ocr_edited),
                 photo_id?, note
 Photo           id, path, sha256, taken_at                         -- path относительно каталога фото
-Charge          id, property_id, kind(per_unit|per_area|fixed|per_person),
-                meter_id?, zone(day|night|any), title, active_months(bitmask)
+Charge          id, property_id, kind(per_unit|per_area|fixed|per_person|per_capacity),
+                meter_id?, zone(day|night|any), title, active_months(bitmask),
+                annual_capacity?                         -- м³/год для per_capacity, Decimal TEXT
 TariffRate      id, charge_id, price, valid_from                        -- история цен; price — Decimal TEXT
 Statement       id, property_id, period(YYYY-MM), status(draft|closed|paid),
                 total_minor, closed_at, paid_at, paid_minor
@@ -140,7 +141,7 @@ output: List<StatementLine>
 3. Замена счётчика: начисление указывает на новый счётчик, к расходу добавляется последний расход старого. В прошлых месяцах считается счётчик, который тогда работал.
 4. День/ночь — по зонам, `any` — сумма зон.
 5. Тариф — действующий на последний день месяца; начисление, у которого первая цена начинается позже, в месяц не входит. Сезонность — `active_months`.
-6. per_area × площадь, per_person × жильцы, fixed × 1.
+6. per_area × площадь, per_person × жильцы, fixed × 1, per_capacity — годовая мощность ÷ 12 × цена (в строке: количество = годовая мощность, единица `m3_year`).
 7. Сумма строки округляется до копейки один раз (половина — от нуля), итог — сумма строк с корректировками.
 
 Покрывается unit-тестами с табличными кейсами.

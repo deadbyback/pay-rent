@@ -5,6 +5,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/core/money/money_format.dart';
+import 'package:pay_rent/core/numbers/decimal_format.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
@@ -22,6 +23,7 @@ import 'package:pay_rent/l10n/l10n.dart';
 /// Order of the charge groups, from docs/DESIGN.md.
 const List<ChargeKind> _kindOrder = [
   ChargeKind.perUnit,
+  ChargeKind.perCapacity,
   ChargeKind.perArea,
   ChargeKind.fixed,
   ChargeKind.perPerson,
@@ -282,12 +284,22 @@ class ChargeTile extends ConsumerWidget {
     final since = l10n.chargeRateSince(
       DateFormat.yMMMd(l10n.localeName).format(rate.validFrom),
     );
+    final capacity = switch (charge.annualCapacity) {
+      final c? when charge.kind == ChargeKind.perCapacity =>
+        '${formatDecimal(c, l10n.localeName)} ${l10n.unitCubicMetersPerYear}',
+      _ => null,
+    };
     return ListTile(
       key: Key('tariffs.charge.${charge.id}'),
       leading: ChargeIcon(kind: charge.kind, meter: meter),
       title: Text(charge.title),
       subtitle: Text(
-        [price, since, ?l10n.seasonText(charge.activeMonths)].join(' · '),
+        [
+          price,
+          ?capacity,
+          since,
+          ?l10n.seasonText(charge.activeMonths),
+        ].join(' · '),
       ),
       trailing: const Icon(Symbols.chevron_right_rounded),
       onTap: () => context.push(AppRoutes.chargeEdit(charge.id)),

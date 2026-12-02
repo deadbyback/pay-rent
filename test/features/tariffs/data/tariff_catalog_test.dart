@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
 import 'package:pay_rent/features/suppliers/data/supplier_catalog.dart';
 import 'package:pay_rent/features/suppliers/domain/meter_supplier.dart';
 import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
@@ -45,7 +46,7 @@ void main() {
       final json = File(TariffCatalog.assetPath).readAsStringSync();
       final count = RegExp('"id":').allMatches(json).length;
       expect(bundled.tariffs, hasLength(count));
-      expect(bundled.version, 2);
+      expect(bundled.version, 3);
       expect(bundled.checkedAt, DateTime.utc(2026, 12));
       for (final t in bundled.tariffs) {
         expect(t.sources, isNotEmpty, reason: t.id);
@@ -171,6 +172,119 @@ void main() {
         ),
         isNull,
       );
+    });
+  });
+
+  group('forCapacity', () {
+    CatalogTariff? at(
+      UaRegion? region, {
+      String? city,
+      Set<String> suppliers = const {},
+    }) => bundled.forCapacity(
+      PropertyArea(region: region, city: city),
+      supplierIds: suppliers,
+    );
+
+    test('every region with an operator branch has a price', () {
+      expect(at(UaRegion.kyivCity)!.id, 'gas_distribution.kyivgaz');
+      expect(
+        at(UaRegion.kyivCity)!.rateOn(DateTime.utc(2026, 12)).price,
+        Decimal.parse('0.384'),
+      );
+      expect(at(UaRegion.lviv)!.id, 'gas_distribution.lviv');
+      expect(
+        at(UaRegion.odesa, city: 'м. Одеса')!.id,
+        'gas_distribution.odesagaz',
+      );
+    });
+
+    test('a city with its own operator beats the region', () {
+      expect(
+        at(UaRegion.dnipropetrovsk, city: 'Дніпро')!.id,
+        'gas_distribution.dnipro_city',
+      );
+      expect(
+        at(UaRegion.dnipropetrovsk, city: 'Кривий Ріг')!.id,
+        'gas_distribution.kryvyi_rih',
+      );
+      expect(
+        at(UaRegion.dnipropetrovsk, city: 'Павлоград')!.id,
+        'gas_distribution.dnipropetrovsk',
+      );
+      expect(
+        at(
+          UaRegion.kharkiv,
+          city: 'Харків',
+        )!.rateOn(DateTime.utc(2026, 12)).price,
+        Decimal.parse('0.516'),
+      );
+      expect(
+        at(UaRegion.poltava, city: 'Кременчук')!.id,
+        'gas_distribution.kremenchukgaz',
+      );
+    });
+
+    test('every place matches at most one operator', () {
+      for (final region in UaRegion.values) {
+        final matches = [
+          for (final t in bundled.tariffs)
+            if (t.kind == ChargeKind.perCapacity &&
+                t.coverage!.serves(PropertyArea(region: region)))
+              t.id,
+        ];
+        expect(matches.length, lessThanOrEqualTo(1), reason: '$region');
+      }
+    });
+
+    test('without a place, only an operator with one price is found', () {
+      expect(
+        at(null, suppliers: {'gas.kyivgaz'})!.id,
+        'gas_distribution.kyivgaz',
+      );
+      expect(at(null, suppliers: {'gas.grmu'}), isNull);
+      expect(at(null), isNull);
+    });
+
+    test('a later price is kept as an upcoming rate', () {
+      final chernihiv = at(UaRegion.chernihiv)!;
+      expect(
+        chernihiv.rateOn(DateTime.utc(2026, 6)).price,
+        Decimal.parse('2.112'),
+      );
+      expect(
+        chernihiv.rateOn(DateTime.utc(2026, 12)).price,
+        Decimal.parse('2.052'),
+      );
+    });
+
+    test('meter prices never come from distribution tariffs', () {
+      final gas = meter(MeterType.gas, supplier: known('gas.kyivgaz'));
+      expect(
+        bundled.forMeter(gas, TariffZone.any)?.kind,
+        anyOf(isNull, ChargeKind.perUnit),
+      );
+    });
+
+    test('updatesFor offers newer distribution prices', () {
+      final charge = Charge(
+        id: 'c',
+        propertyId: 'p',
+        kind: ChargeKind.perCapacity,
+        title: 'Distribution',
+        rates: [
+          TariffRate(
+            price: Decimal.parse('2.112'),
+            validFrom: DateTime.utc(2026),
+          ),
+        ],
+      );
+      final updates = bundled.updatesFor(
+        charge,
+        null,
+        area: const PropertyArea(region: UaRegion.chernihiv),
+      );
+      expect(updates.single.price, Decimal.parse('2.052'));
+      expect(bundled.updatesFor(charge, null), isEmpty);
     });
   });
 

@@ -62,6 +62,10 @@ class DriftChargeRepository implements ChargeRepository {
           meterId: row.meterId,
           zone: TariffZone.fromDbName(row.zone),
           activeMonths: ActiveMonths(row.activeMonths),
+          annualCapacity: switch (row.annualCapacity) {
+            final text? => Decimal.tryParse(text),
+            null => null,
+          },
           rates: rates[row.id]!,
         ),
     ];
@@ -74,6 +78,11 @@ class DriftChargeRepository implements ChargeRepository {
     meterId: Value(charge.meterId),
     zone: Value(charge.zone.dbName),
     activeMonths: Value(charge.activeMonths.mask),
+    annualCapacity: Value(
+      charge.kind == ChargeKind.perCapacity
+          ? charge.annualCapacity?.toString()
+          : null,
+    ),
   );
 
   @override
@@ -104,6 +113,9 @@ class DriftChargeRepository implements ChargeRepository {
       meterId: draft.kind == ChargeKind.perUnit ? draft.meterId : null,
       zone: draft.kind == ChargeKind.perUnit ? draft.zone : TariffZone.any,
       activeMonths: draft.activeMonths,
+      annualCapacity: draft.kind == ChargeKind.perCapacity
+          ? draft.annualCapacity
+          : null,
       rates: [TariffRate(price: draft.price, validFrom: draft.validFrom)],
     );
     if (charge.kind == ChargeKind.perUnit && charge.meterId == null) {

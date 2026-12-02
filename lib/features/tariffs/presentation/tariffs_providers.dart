@@ -1,6 +1,9 @@
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
+import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
+import 'package:pay_rent/features/properties/domain/property.dart';
+import 'package:pay_rent/features/properties/domain/ua_region.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/tariffs/data/catalog_update_store.dart';
 import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
@@ -53,6 +56,11 @@ Future<Map<String, List<CatalogRate>>> catalogUpdates(Ref ref) async {
   final meters = {
     for (final Meter m in await ref.watch(allMetersProvider.future)) m.id: m,
   };
+  final area = (await ref.watch(currentPropertyProvider.future))?.area;
+  final gasSuppliers = {
+    for (final m in meters.values)
+      if (m.type == MeterType.gas && !m.isReplaced) ?m.supplier?.supplierId,
+  };
   final store = ref.watch(catalogUpdateStoreProvider);
   return {
     for (final charge in charges)
@@ -60,6 +68,8 @@ Future<Map<String, List<CatalogRate>>> catalogUpdates(Ref ref) async {
             for (final rate in catalog.updatesFor(
               charge,
               meters[charge.meterId],
+              area: area ?? const PropertyArea(),
+              supplierIds: gasSuppliers,
             ))
               if (!store.isDismissed(charge.id, rate)) rate,
           ]

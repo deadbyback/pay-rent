@@ -706,6 +706,12 @@ abstract class AppLocalizations {
   /// **'m³'**
   String get unitCubicMeters;
 
+  /// No description provided for @unitCubicMetersPerYear.
+  ///
+  /// In en, this message translates to:
+  /// **'m³/yr'**
+  String get unitCubicMetersPerYear;
+
   /// Unit: kilowatt-hours.
   ///
   /// In en, this message translates to:
@@ -1102,6 +1108,12 @@ abstract class AppLocalizations {
   /// **'Per resident'**
   String get chargeKindPerPerson;
 
+  /// No description provided for @chargeKindPerCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'By annual capacity (gas distribution)'**
+  String get chargeKindPerCapacity;
+
   /// No description provided for @chargeTitle.
   ///
   /// In en, this message translates to:
@@ -1203,6 +1215,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set the area in the property settings so this charge can be calculated.'**
   String get chargeAreaMissing;
+
+  /// Field of a per-capacity charge: contracted gas capacity in m³ a year.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual capacity'**
+  String get chargeCapacity;
+
+  /// No description provided for @chargeCapacityHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually your consumption over the last gas year (October to September). It is on the gas distribution bill or in the operator’s online account. Each month: capacity ÷ 12 × price.'**
+  String get chargeCapacityHelper;
+
+  /// No description provided for @chargeCapacityInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter m³ a year, for example 1200'**
+  String get chargeCapacityInvalid;
 
   /// No description provided for @chargeRates.
   ///
@@ -1354,6 +1384,12 @@ abstract class AppLocalizations {
   /// **'The area of the place is not set'**
   String get statementMissingArea;
 
+  /// No description provided for @statementMissingCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'The annual capacity is not set'**
+  String get statementMissingCapacity;
+
   /// Button that opens the reading form.
   ///
   /// In en, this message translates to:
@@ -1365,6 +1401,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set area'**
   String get statementSetArea;
+
+  /// No description provided for @statementSetCapacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Set'**
+  String get statementSetCapacity;
 
   /// No description provided for @statementNoCharges.
   ///

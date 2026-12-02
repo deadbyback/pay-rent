@@ -184,6 +184,11 @@ class _LineTile extends ConsumerWidget {
           onPressed: () => context.push(AppRoutes.property),
           child: Text(l10n.statementSetArea),
         ),
+        LineIssue.missingCapacity => TextButton(
+          key: Key('bill.line.${line.chargeId}.fix'),
+          onPressed: () => context.push(AppRoutes.chargeEdit(line.chargeId)),
+          child: Text(l10n.statementSetCapacity),
+        ),
         _ => Text(switch (line.total) {
           final total? => money.format(total),
           null => '—',

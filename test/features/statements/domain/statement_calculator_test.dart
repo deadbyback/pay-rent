@@ -115,6 +115,17 @@ void main() {
     });
   });
 
+  group('capacityAmount', () {
+    test('is a twelfth of capacity × price, rounded once', () {
+      // Kyivgaz's own example.
+      expect(capacityAmount(d('150'), d('0.384')), const Money.minor(480));
+      // 1000 / 12 × 1.788 = 149.0 exactly.
+      expect(capacityAmount(d('1000'), d('1.788')), const Money.minor(14900));
+      // 700 / 12 × 0.516 = 30.1 exactly; 701 → 30.143 → 30.14.
+      expect(capacityAmount(d('701'), d('0.516')), const Money.minor(3014));
+    });
+  });
+
   group('calculateStatement', () {
     test('bills the readings of the month from the previous one', () {
       final water = meter('w');
@@ -254,6 +265,36 @@ void main() {
       expect(lines.map((l) => l.quantity), [d('54.3'), d('1'), d('2')]);
       expect(lines.map((l) => l.unit), ['m2', 'month', 'person']);
       expect(lines.map((l) => l.amount?.minor), [258359, 1200000, 9100]);
+    });
+
+    test('gas distribution bills a twelfth of the annual capacity', () {
+      final lines = calculate(
+        meters: [meter('g', type: MeterType.gas)],
+        charges: [
+          charge('Gas', ChargeKind.perUnit, '7.96', meterId: 'g'),
+          charge(
+            'Distribution',
+            ChargeKind.perCapacity,
+            '1.788',
+          ).copyWith(annualCapacity: d('1200')),
+          charge('Rent', ChargeKind.fixed, '12000'),
+        ],
+        readings: [reading('g', DateTime.utc(2026, 11, 3), '150')],
+      );
+      expect(lines.map((l) => l.title), ['Gas', 'Distribution', 'Rent']);
+      final distribution = lines[1];
+      expect(distribution.quantity, d('1200'));
+      expect(distribution.unit, QuantityUnits.cubicMetersPerYear);
+      expect(distribution.amount, const Money.minor(17880));
+      expect(distribution.issue, isNull);
+    });
+
+    test('gas distribution needs the annual capacity', () {
+      final lines = calculate(
+        charges: [charge('Distribution', ChargeKind.perCapacity, '1.788')],
+      );
+      expect(lines.single.issue, LineIssue.missingCapacity);
+      expect(lines.single.amount, isNull);
     });
 
     test('per-m² charges need the area', () {

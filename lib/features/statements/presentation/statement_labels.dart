@@ -25,10 +25,12 @@ extension StatementLabels on AppLocalizations {
   String lineIssueText(LineIssue issue) => switch (issue) {
     LineIssue.missingReading => statementMissingReading,
     LineIssue.missingArea => statementMissingArea,
+    LineIssue.missingCapacity => statementMissingCapacity,
   };
 
   /// How a line's amount was computed, for example
-  /// `107.5 → 111 m³ · 3.5 × ₴30.384`.
+  /// `107.5 → 111 m³ · 3.5 × ₴30.384`, or `1200 m³/yr ÷ 12 × ₴1.788` for
+  /// gas distribution.
   String lineDetail(StatementLine line) {
     final money = MoneyFormat(localeName);
     final unit = unitLabel(line.unit);
@@ -52,6 +54,8 @@ extension StatementLabels on AppLocalizations {
             '× $price',
       ChargeKind.fixed => '$price/$unit',
       ChargeKind.perPerson => amount,
+      ChargeKind.perCapacity =>
+        '${formatDecimal(quantity, localeName)} $unit ÷ 12 × $price',
     };
   }
 }

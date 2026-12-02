@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "checkedAt": "2026-12-01",
-  "note": "Household tariffs in Ukraine, UAH with VAT. scope: regulated = one price set by the state for everyone; default = the offer most households have, suggested when the supplier is unknown; supplier = only for the listed suppliers (ids from assets/suppliers/ua.json). Each entry names its sources. The app prefills these prices; users can always change them.",
+  "note": "Household tariffs in Ukraine, UAH with VAT. scope: regulated = one price set by the state for everyone; default = the offer most households have, suggested when the supplier is unknown; supplier = only for the listed suppliers (ids from assets/suppliers/ua.json). Each entry names its sources. The app prefills these prices; users can always change them. kind: per_unit (default) is price x meter consumption; per_capacity is price x annual capacity / 12, like gas distribution. scope regional = by the property's region and city (coverage, as in the supplier directory).",
   "tariffs": [
     {
       "id": "power.household",
@@ -219,6 +219,590 @@
       "sources": [
         "https://index.minfin.com.ua/ua/tariff/water/2026/",
         "https://www.slovoidilo.ua/2026/08/04/infografika/suspilstvo/yak-zrosly-taryfy-xolodnu-vodu-mistax-ukrayiny-pochatok-serpnya"
+      ]
+    },
+    {
+      "id": "gas_distribution.vinnytsia",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Вінницька філія, розподіл газу", "ru": "Газсети, Винницкий филиал, распределение газа", "en": "Gas Networks of Ukraine, Vinnytsia branch, gas distribution"},
+      "coverage": {"regions": ["UA-05"]},
+      "rates": [{"price": "2.112", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.volyn",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Волинська філія, розподіл газу", "ru": "Газсети, Волынский филиал, распределение газа", "en": "Gas Networks of Ukraine, Volyn branch, gas distribution"},
+      "coverage": {"regions": ["UA-07"]},
+      "rates": [{"price": "1.884", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.dnipro_city",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Дніпровська філія, розподіл газу", "ru": "Газсети, Днепровский филиал, распределение газа", "en": "Gas Networks of Ukraine, Dnipro branch, gas distribution"},
+      "coverage": {"cities": ["Дніпро"]},
+      "rates": [{"price": "1.08", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.kryvyi_rih",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Криворізька філія, розподіл газу", "ru": "Газсети, Криворожский филиал, распределение газа", "en": "Gas Networks of Ukraine, Kryvyi Rih branch, gas distribution"},
+      "coverage": {"cities": ["Кривий Ріг"]},
+      "rates": [{"price": "0.636", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.dnipropetrovsk",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Дніпропетровська філія, розподіл газу", "ru": "Газсети, Днепропетровский филиал, распределение газа", "en": "Gas Networks of Ukraine, Dnipropetrovsk branch, gas distribution"},
+      "coverage": {"regions": ["UA-12"], "exceptCities": ["Дніпро", "Кривий Ріг"]},
+      "rates": [{"price": "1.512", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.zhytomyr",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Житомирська філія, розподіл газу", "ru": "Газсети, Житомирский филиал, распределение газа", "en": "Gas Networks of Ukraine, Zhytomyr branch, gas distribution"},
+      "coverage": {"regions": ["UA-18"]},
+      "rates": [{"price": "2.04", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.zakarpattia",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Закарпатська філія, розподіл газу", "ru": "Газсети, Закарпатский филиал, распределение газа", "en": "Gas Networks of Ukraine, Zakarpattia branch, gas distribution"},
+      "coverage": {"regions": ["UA-21"]},
+      "rates": [{"price": "2.388", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.zaporizhzhia",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Запорізька філія, розподіл газу", "ru": "Газсети, Запорожский филиал, распределение газа", "en": "Gas Networks of Ukraine, Zaporizhzhia branch, gas distribution"},
+      "coverage": {"regions": ["UA-23"]},
+      "rates": [{"price": "1.104", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.ivano_frankivsk",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Івано-Франківська філія, розподіл газу", "ru": "Газсети, Ивано-Франковский филиал, распределение газа", "en": "Gas Networks of Ukraine, Ivano-Frankivsk branch, gas distribution"},
+      "coverage": {"regions": ["UA-26"]},
+      "rates": [{"price": "2.232", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.kyiv_oblast",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Київська філія, розподіл газу", "ru": "Газсети, Киевский филиал, распределение газа", "en": "Gas Networks of Ukraine, Kyiv Oblast branch, gas distribution"},
+      "coverage": {"regions": ["UA-32"]},
+      "rates": [{"price": "1.788", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.kropyvnytskyi",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Кропивницька філія, розподіл газу", "ru": "Газсети, Кропивницкий филиал, распределение газа", "en": "Gas Networks of Ukraine, Kropyvnytskyi branch, gas distribution"},
+      "coverage": {"regions": ["UA-35"]},
+      "rates": [{"price": "1.788", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.lviv",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Львівська філія, розподіл газу", "ru": "Газсети, Львовский филиал, распределение газа", "en": "Gas Networks of Ukraine, Lviv branch, gas distribution"},
+      "coverage": {"regions": ["UA-46"]},
+      "rates": [{"price": "2.028", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.mykolaiv",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Миколаївська філія, розподіл газу", "ru": "Газсети, Николаевский филиал, распределение газа", "en": "Gas Networks of Ukraine, Mykolaiv branch, gas distribution"},
+      "coverage": {"regions": ["UA-48"]},
+      "rates": [{"price": "2.388", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.rivne",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Рівненська філія, розподіл газу", "ru": "Газсети, Ровенский филиал, распределение газа", "en": "Gas Networks of Ukraine, Rivne branch, gas distribution"},
+      "coverage": {"regions": ["UA-56"]},
+      "rates": [{"price": "1.848", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.sumy",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Сумська філія, розподіл газу", "ru": "Газсети, Сумской филиал, распределение газа", "en": "Gas Networks of Ukraine, Sumy branch, gas distribution"},
+      "coverage": {"regions": ["UA-59"]},
+      "rates": [{"price": "1.608", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.ternopil",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Тернопільська філія, розподіл газу", "ru": "Газсети, Тернопольский филиал, распределение газа", "en": "Gas Networks of Ukraine, Ternopil branch, gas distribution"},
+      "coverage": {"regions": ["UA-61"], "exceptCities": ["Тернопіль"]},
+      "rates": [{"price": "2.1", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.kharkiv_city",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Харківська міська філія, розподіл газу", "ru": "Газсети, Харьковский городской филиал, распределение газа", "en": "Gas Networks of Ukraine, Kharkiv city branch, gas distribution"},
+      "coverage": {"cities": ["Харків"]},
+      "rates": [{"price": "0.516", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.kharkiv",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Харківська філія, розподіл газу", "ru": "Газсети, Харьковский филиал, распределение газа", "en": "Gas Networks of Ukraine, Kharkiv branch, gas distribution"},
+      "coverage": {"regions": ["UA-63"], "exceptCities": ["Харків"]},
+      "rates": [{"price": "2.388", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.khmelnytskyi",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Хмельницька філія, розподіл газу", "ru": "Газсети, Хмельницкий филиал, распределение газа", "en": "Gas Networks of Ukraine, Khmelnytskyi branch, gas distribution"},
+      "coverage": {"regions": ["UA-68"], "exceptCities": ["Шепетівка"]},
+      "rates": [{"price": "1.848", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.cherkasy",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Черкаська філія, розподіл газу", "ru": "Газсети, Черкасский филиал, распределение газа", "en": "Gas Networks of Ukraine, Cherkasy branch, gas distribution"},
+      "coverage": {"regions": ["UA-71"], "exceptCities": ["Умань"]},
+      "rates": [{"price": "0.684", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.chernivtsi",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Чернівецька філія, розподіл газу", "ru": "Газсети, Черновицкий филиал, распределение газа", "en": "Gas Networks of Ukraine, Chernivtsi branch, gas distribution"},
+      "coverage": {"regions": ["UA-77"]},
+      "rates": [{"price": "2.388", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.chernihiv",
+      "scope": "regional",
+      "supplierIds": ["gas.grmu"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Газмережі, Чернігівська філія, розподіл газу", "ru": "Газсети, Черниговский филиал, распределение газа", "en": "Gas Networks of Ukraine, Chernihiv branch, gas distribution"},
+      "coverage": {"regions": ["UA-74"]},
+      "rates": [{"price": "2.112", "validFrom": "2026-01-01"}, {"price": "2.052", "validFrom": "2026-11-01"}],
+      "notes": "Minfin shows 2.112 for June 2026 and 2.052 for November 2026; the exact day of the change is not verified, 2026-11-01 is the first day it is confirmed.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/"
+      ]
+    },
+    {
+      "id": "gas_distribution.kyivgaz",
+      "scope": "regional",
+      "supplierIds": ["gas.kyivgaz"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Київгаз, розподіл газу", "ru": "Киевгаз, распределение газа", "en": "Kyivgaz, gas distribution"},
+      "coverage": {"regions": ["UA-30"]},
+      "rates": [{"price": "0.384", "validFrom": "2022-01-01"}],
+      "notes": "Household rate 0.32 without VAT (0.384 with VAT) per m3 of monthly capacity since 2022-01-01, kept for 2026 by NEURC resolution No. 2151 of 2025-12-19.",
+      "sources": [
+        "https://kyivgaz.ua/ofitsijna-informatsiya3/tsini-ta-tarifi/128-tsiny-na-posluhy/3785-vartist-poslugi-rozpodilu-prirodnogo-gazu.html",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/"
+      ]
+    },
+    {
+      "id": "gas_distribution.odesagaz",
+      "scope": "regional",
+      "supplierIds": ["gas.odesagaz"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Одесагаз, розподіл газу", "ru": "Одессагаз, распределение газа", "en": "Odesagaz, gas distribution"},
+      "coverage": {"regions": ["UA-51"]},
+      "rates": [{"price": "1.308", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.poltavagaz",
+      "scope": "regional",
+      "supplierIds": ["gas.poltavagaz"],
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Полтавагаз, розподіл газу", "ru": "Полтавагаз, распределение газа", "en": "Poltavagaz, gas distribution"},
+      "coverage": {"regions": ["UA-53"], "exceptCities": ["Кременчук", "Лубни", "Гадяч"]},
+      "rates": [{"price": "2.112", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.kremenchukgaz",
+      "scope": "regional",
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Кременчукгаз, розподіл газу", "ru": "Кременчуггаз, распределение газа", "en": "Kremenchukgaz, gas distribution"},
+      "coverage": {"cities": ["Кременчук"]},
+      "rates": [{"price": "0.552", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.lubnygaz",
+      "scope": "regional",
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Лубнигаз, розподіл газу", "ru": "Лубныгаз, распределение газа", "en": "Lubnygaz, gas distribution"},
+      "coverage": {"cities": ["Лубни"]},
+      "rates": [{"price": "2.388", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.hadiachgaz",
+      "scope": "regional",
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Гадячгаз, розподіл газу", "ru": "Гадячгаз, распределение газа", "en": "Hadiachgaz, gas distribution"},
+      "coverage": {"cities": ["Гадяч"]},
+      "rates": [{"price": "2.388", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.ternopilmistgaz",
+      "scope": "regional",
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Тернопільміськгаз, розподіл газу", "ru": "Тернопольгоргаз, распределение газа", "en": "Ternopilmiskgaz, gas distribution"},
+      "coverage": {"cities": ["Тернопіль"]},
+      "rates": [{"price": "0.96", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.shepetivkagaz",
+      "scope": "regional",
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Шепетівкагаз, розподіл газу", "ru": "Шепетовкагаз, распределение газа", "en": "Shepetivkagaz, gas distribution"},
+      "coverage": {"cities": ["Шепетівка"]},
+      "rates": [{"price": "1.284", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.umangaz",
+      "scope": "regional",
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Уманьгаз, розподіл газу", "ru": "Уманьгаз, распределение газа", "en": "Umangaz, gas distribution"},
+      "coverage": {"cities": ["Умань"]},
+      "rates": [{"price": "2.34", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.khersongaz",
+      "scope": "regional",
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Херсонгаз, розподіл газу", "ru": "Херсонгаз, распределение газа", "en": "Khersongaz, gas distribution"},
+      "coverage": {"regions": ["UA-65"]},
+      "rates": [{"price": "1.944", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
+      ]
+    },
+    {
+      "id": "gas_distribution.donetskoblgaz",
+      "scope": "regional",
+      "kind": "per_capacity",
+      "meterTypes": ["gas"],
+      "unit": "m3",
+      "zone": "any",
+      "names": {"uk": "Донецькоблгаз, розподіл газу", "ru": "Донецкоблгаз, распределение газа", "en": "Donetskoblgaz, gas distribution"},
+      "coverage": {"regions": ["UA-14"]},
+      "rates": [{"price": "1.416", "validFrom": "2026-01-01"}],
+      "notes": "Household rate in effect in 2026; household distribution tariffs are frozen during martial law, so the start date is the earliest confirmed, not the day the rate was set.",
+      "sources": [
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/",
+        "https://index.minfin.com.ua/ua/tariff/gas/distrib/2026-06/",
+        "https://interfax.com.ua/news/economic/1129931.html"
       ]
     }
   ]

@@ -21,6 +21,7 @@ extension MeterLabels on AppLocalizations {
   /// Known unit codes are translated; anything else is shown as typed.
   String unitLabel(String unit) => switch (unit) {
     'm3' => unitCubicMeters,
+    'm3_year' => unitCubicMetersPerYear,
     'm2' => unitSquareMeters,
     'month' => unitMonth,
     'person' => unitPerson,

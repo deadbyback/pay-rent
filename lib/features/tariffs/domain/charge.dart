@@ -18,7 +18,12 @@ enum ChargeKind {
   fixed(dbName: 'fixed'),
 
   /// Price × the number of residents.
-  perPerson(dbName: 'per_person');
+  perPerson(dbName: 'per_person'),
+
+  /// Price × a twelfth of the annual contracted capacity, whatever the
+  /// meter shows, like gas distribution in Ukraine: the operator bills
+  /// last gas year's consumption ÷ 12 × the tariff every month.
+  perCapacity(dbName: 'per_capacity');
 
   new({required this.dbName});
 
@@ -61,6 +66,10 @@ abstract class Charge with _$Charge {
     String? meterId,
     @Default(TariffZone.any) TariffZone zone,
     @Default(ActiveMonths.all) ActiveMonths activeMonths,
+
+    /// m³ a year a [ChargeKind.perCapacity] charge is billed by; `null`
+    /// until the user enters it.
+    Decimal? annualCapacity,
 
     /// Oldest first; never empty for a saved charge.
     @Default(<TariffRate>[]) List<TariffRate> rates,
@@ -105,5 +114,6 @@ abstract class ChargeDraft with _$ChargeDraft {
     String? meterId,
     @Default(TariffZone.any) TariffZone zone,
     @Default(ActiveMonths.all) ActiveMonths activeMonths,
+    Decimal? annualCapacity,
   }) = _ChargeDraft;
 }

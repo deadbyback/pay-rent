@@ -52,8 +52,8 @@ void main() {
       'meter:e:day',
       'meter:e:night',
       'rent',
-      'gasDistribution',
       'internet',
+      'gasDistribution',
       'heating',
       'maintenance',
       'garbage',
@@ -76,7 +76,40 @@ void main() {
       ],
       today: today,
     );
-    expect(presets.map((p) => p.id), ['meter:e:day', 'heating', 'maintenance']);
+    expect(presets.map((p) => p.id), [
+      'meter:e:day',
+      'gasDistribution',
+      'heating',
+      'maintenance',
+    ]);
+    final gas = presets.firstWhere(
+      (p) => p.type == ChargePresetType.gasDistribution,
+    );
+    expect(gas.kind, ChargeKind.perCapacity);
+  });
+
+  test('gas distribution is covered by a per-capacity charge or an old '
+      'fixed one with that name', () {
+    List<String> ids(List<Charge> existing) => [
+      for (final p in chargePresets(
+        meters: const [],
+        existing: existing,
+        today: today,
+      ))
+        p.id,
+    ];
+    expect(
+      ids([charge(ChargeKind.perCapacity)]),
+      isNot(contains('gasDistribution')),
+    );
+    expect(
+      ids([charge(ChargeKind.fixed).copyWith(title: 'Розподіл газу')]),
+      isNot(contains('gasDistribution')),
+    );
+    expect(
+      ids([charge(ChargeKind.fixed).copyWith(title: 'Rent')]),
+      contains('gasDistribution'),
+    );
   });
 
   test('a both-zones charge covers a day/night meter', () {

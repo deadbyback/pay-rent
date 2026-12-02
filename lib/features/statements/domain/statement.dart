@@ -47,6 +47,9 @@ enum LineIssue {
 
   /// A per-m² charge, but the property's area is not set.
   missingArea,
+
+  /// A per-capacity charge without its annual capacity.
+  missingCapacity,
 }
 
 /// Units of quantities that are not meter units.
@@ -54,6 +57,9 @@ abstract final class QuantityUnits {
   static const squareMeters = 'm2';
   static const month = 'month';
   static const person = 'person';
+
+  /// Annual capacity of a per-capacity charge, m³ a year.
+  static const cubicMetersPerYear = 'm3_year';
 }
 
 /// One charge in a month's statement: quantity × price, plus a manual
