@@ -1,4 +1,5 @@
 import 'package:pay_rent/features/app_lock/data/app_lock.dart';
+import 'package:pay_rent/features/export/data/message_options_store.dart';
 import 'package:pay_rent/features/feedback/presentation/feedback_providers.dart';
 import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
 import 'package:pay_rent/features/ocr/data/scan_frame_store.dart';
@@ -17,4 +18,5 @@ const Set<String> preferenceKeys = {
   WelcomeStore.key,
   CatalogUpdateStore.key,
   AppLockStore.key,
+  MessageOptionsStore.key,
 };

@@ -65,6 +65,13 @@ class FakeShareService implements ShareService {
   }) async {
     shared.add((path: path, mimeType: mimeType, subject: subject));
   }
+
+  final texts = <String>[];
+
+  @override
+  Future<void> shareText(String text, {String? subject}) async {
+    texts.add(text);
+  }
 }
 
 /// Crash reporting without Sentry; records what would be sent.
