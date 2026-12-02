@@ -191,7 +191,7 @@ void main() {
     expect(full, contains('100 → 103.5 m³'));
     expect(full, contains('• Rent — ₴12,000.00'));
     expect(full, contains('Total: ₴12,106.34'));
-    expect(full, endsWith('Calculated in Pay Rent'));
+    expect(full, endsWith('Calculated in PayRent'));
 
     await tester.tapAndSettle(find.text('Meter values (previous → current)'));
     await tester.tapAndSettle(find.widgetWithText(CheckboxListTile, 'Rent'));

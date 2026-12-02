@@ -288,7 +288,7 @@
   "exportTextReadings": "Показання (було → стало)",
   "exportCopy": "Копіювати",
   "exportCopied": "Повідомлення скопійовано",
-  "messageSignature": "Пораховано в Pay Rent",
+  "messageSignature": "Пораховано в PayRent",
   "exportLanguage": "Мова документа",
   "exportPhotos": "Фото лічильників",
   "exportPhotosCount": "{count, plural, =0{Цього місяця фото немає} one{{count} фото} few{{count} фото} many{{count} фото} other{{count} фото}}",

@@ -1030,7 +1030,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportCopied => 'Message copied';
 
   @override
-  String get messageSignature => 'Calculated in Pay Rent';
+  String get messageSignature => 'Calculated in PayRent';
 
   @override
   String get exportLanguage => 'Document language';

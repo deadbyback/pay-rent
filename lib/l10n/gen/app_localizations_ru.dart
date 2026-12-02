@@ -1042,7 +1042,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get exportCopied => 'Сообщение скопировано';
 
   @override
-  String get messageSignature => 'Посчитано в Pay Rent';
+  String get messageSignature => 'Посчитано в PayRent';
 
   @override
   String get exportLanguage => 'Язык документа';

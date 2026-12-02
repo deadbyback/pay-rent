@@ -288,7 +288,7 @@
   "exportTextReadings": "Показания (было → стало)",
   "exportCopy": "Копировать",
   "exportCopied": "Сообщение скопировано",
-  "messageSignature": "Посчитано в Pay Rent",
+  "messageSignature": "Посчитано в PayRent",
   "exportLanguage": "Язык документа",
   "exportPhotos": "Фото счётчиков",
   "exportPhotosCount": "{count, plural, =0{В этом месяце фото нет} one{{count} фото} few{{count} фото} many{{count} фото} other{{count} фото}}",

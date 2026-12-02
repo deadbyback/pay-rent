@@ -485,7 +485,7 @@
   "@exportCopy": {"description": "Copies the message."},
   "exportCopied": "Message copied",
   "@exportCopied": {"description": "Snack bar after copying the message."},
-  "messageSignature": "Calculated in Pay Rent",
+  "messageSignature": "Calculated in PayRent",
   "@messageSignature": {"description": "Signature at the end of a bill message."},
   "exportLanguage": "Document language",
   "exportPhotos": "Meter photos",

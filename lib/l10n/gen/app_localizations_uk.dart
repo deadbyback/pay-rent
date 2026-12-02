@@ -1043,7 +1043,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get exportCopied => 'Повідомлення скопійовано';
 
   @override
-  String get messageSignature => 'Пораховано в Pay Rent';
+  String get messageSignature => 'Пораховано в PayRent';
 
   @override
   String get exportLanguage => 'Мова документа';

@@ -1831,7 +1831,7 @@ abstract class AppLocalizations {
   /// Signature at the end of a bill message.
   ///
   /// In en, this message translates to:
-  /// **'Calculated in Pay Rent'**
+  /// **'Calculated in PayRent'**
   String get messageSignature;
 
   /// No description provided for @exportLanguage.
