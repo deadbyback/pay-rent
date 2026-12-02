@@ -285,3 +285,92 @@ final class BillingPeriodsProvider
 }
 
 String _$billingPeriodsHash() => r'e7e32153b58d1cb1b0f940eed7b13f2a8fb0b23b';
+
+/// How the bill of [periodKey] changed against the month before; `null`
+/// when either month has nothing to compare.
+
+@ProviderFor(billChange)
+final billChangeProvider = BillChangeFamily._();
+
+/// How the bill of [periodKey] changed against the month before; `null`
+/// when either month has nothing to compare.
+
+final class BillChangeProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<BillChange?>,
+          BillChange?,
+          FutureOr<BillChange?>
+        >
+    with $FutureModifier<BillChange?>, $FutureProvider<BillChange?> {
+  /// How the bill of [periodKey] changed against the month before; `null`
+  /// when either month has nothing to compare.
+  BillChangeProvider._({
+    required BillChangeFamily super.from,
+    required String super.argument,
+  }) : super(
+         retry: null,
+         name: r'billChangeProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$billChangeHash();
+
+  @override
+  String toString() {
+    return r'billChangeProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<BillChange?> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<BillChange?> create(Ref ref) {
+    final argument = this.argument as String;
+    return billChange(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is BillChangeProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$billChangeHash() => r'1a3770ab6a893a8fc9162c8a65c8e0d6f35d2293';
+
+/// How the bill of [periodKey] changed against the month before; `null`
+/// when either month has nothing to compare.
+
+final class BillChangeFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<BillChange?>, String> {
+  BillChangeFamily._()
+    : super(
+        retry: null,
+        name: r'billChangeProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  /// How the bill of [periodKey] changed against the month before; `null`
+  /// when either month has nothing to compare.
+
+  BillChangeProvider call(String periodKey) =>
+      BillChangeProvider._(argument: periodKey, from: this);
+
+  @override
+  String toString() => r'billChangeProvider';
+}

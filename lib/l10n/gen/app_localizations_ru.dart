@@ -10,7 +10,7 @@ class AppLocalizationsRu extends AppLocalizations {
   AppLocalizationsRu([String locale = 'ru']) : super(locale);
 
   @override
-  String get appTitle => 'Pay Rent';
+  String get appTitle => 'PayRent';
 
   @override
   String get navMonth => 'Месяц';
@@ -47,6 +47,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get languageSystem => 'Как в системе';
+
+  @override
+  String get appLockSetting => 'Блокировка приложения';
+
+  @override
+  String get appLockSettingHint => 'Отпечаток, лицо или PIN телефона при входе';
+
+  @override
+  String get appLockUnavailable =>
+      'Сначала включите блокировку экрана на телефоне.';
+
+  @override
+  String get appLockReason => 'Разблокировать PayRent';
+
+  @override
+  String get appLockTitle => 'PayRent заблокирован';
+
+  @override
+  String get appLockUnlock => 'Разблокировать';
 
   @override
   String get settingsTheme => 'Тема';
@@ -851,6 +870,69 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monthReadingsDue => 'Нужно внести показания';
 
   @override
+  String get billChangeTitle => 'К прошлому месяцу';
+
+  @override
+  String get billChangeNone => 'Без изменений';
+
+  @override
+  String get billChangeUsage => 'Расход';
+
+  @override
+  String get billChangeTariff => 'Тарифы';
+
+  @override
+  String get billChangeFixed => 'Фиксированные платежи';
+
+  @override
+  String get billChangeAdded => 'Новые начисления';
+
+  @override
+  String get billChangeRemoved => 'Убранные начисления';
+
+  @override
+  String get billChangeAdjustments => 'Корректировки';
+
+  @override
+  String get billChangeIncomplete =>
+      'Строки, где в одном из месяцев не хватает данных, не учтены.';
+
+  @override
+  String get monthRoundDone => 'Все показания сняты';
+
+  @override
+  String monthRoundProgress(int done, int total) {
+    return '$done из $total';
+  }
+
+  @override
+  String monthRoundNext(String meter) {
+    return 'Снять: $meter';
+  }
+
+  @override
+  String monthChangePercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String get monthChangeHint =>
+      'Расход в день по сравнению с прошлым показанием';
+
+  @override
+  String get monthSubmitSent => 'Передано';
+
+  @override
+  String monthSubmitDue(String date) {
+    return 'Передать до $date';
+  }
+
+  @override
+  String monthSubmitLater(String date) {
+    return 'Передать с $date';
+  }
+
+  @override
   String get remindersTitle => 'Напоминания';
 
   @override
@@ -885,7 +967,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get remindersPermissionDenied =>
-      'Уведомления для Pay Rent выключены. Включите их в настройках Android.';
+      'Уведомления для PayRent выключены. Включите их в настройках Android.';
 
   @override
   String get notificationChannelReadings => 'Показания счётчиков';
@@ -1124,7 +1206,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String docMadeWith(String date) {
-    return 'Создано в Pay Rent $date';
+    return 'Создано в PayRent $date';
   }
 
   @override
@@ -1215,11 +1297,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get backupErrorNotABackup =>
-      'Этот файл не является резервной копией Pay Rent.';
+      'Этот файл не является резервной копией PayRent.';
 
   @override
   String get backupErrorTooNew =>
-      'Эта копия создана более новой версией Pay Rent. Сначала обновите приложение.';
+      'Эта копия создана более новой версией PayRent. Сначала обновите приложение.';
 
   @override
   String get backupErrorDamaged =>
@@ -1550,7 +1632,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'Pay Rent может хранить на этом телефоне фото цифр с каждого сканирования вместе с сохранённым значением. Автоматически ничего не отправляется: образцы можно отправить или удалить в разделе «Резервная копия».';
+      'PayRent может хранить на этом телефоне фото цифр с каждого сканирования вместе с сохранённым значением. Автоматически ничего не отправляется: образцы можно отправить или удалить в разделе «Резервная копия».';
 
   @override
   String get samplesConsentDecline => 'Нет, спасибо';
@@ -1699,7 +1781,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get locateDeniedForever =>
-      'Доступ к геолокации для Pay Rent выключен. Разрешите его в настройках или сдвиньте карту вручную.';
+      'Доступ к геолокации для PayRent выключен. Разрешите его в настройках или сдвиньте карту вручную.';
 
   @override
   String get locateUnavailable =>

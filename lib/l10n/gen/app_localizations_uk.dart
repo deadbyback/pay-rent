@@ -10,7 +10,7 @@ class AppLocalizationsUk extends AppLocalizations {
   AppLocalizationsUk([String locale = 'uk']) : super(locale);
 
   @override
-  String get appTitle => 'Pay Rent';
+  String get appTitle => 'PayRent';
 
   @override
   String get navMonth => 'Місяць';
@@ -47,6 +47,26 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get languageSystem => 'Як у системі';
+
+  @override
+  String get appLockSetting => 'Блокування застосунку';
+
+  @override
+  String get appLockSettingHint =>
+      'Відбиток, обличчя або PIN телефона під час входу';
+
+  @override
+  String get appLockUnavailable =>
+      'Спершу ввімкніть блокування екрана на телефоні.';
+
+  @override
+  String get appLockReason => 'Розблокувати PayRent';
+
+  @override
+  String get appLockTitle => 'PayRent заблоковано';
+
+  @override
+  String get appLockUnlock => 'Розблокувати';
 
   @override
   String get settingsTheme => 'Тема';
@@ -852,6 +872,69 @@ class AppLocalizationsUk extends AppLocalizations {
   String get monthReadingsDue => 'Треба внести показання';
 
   @override
+  String get billChangeTitle => 'До минулого місяця';
+
+  @override
+  String get billChangeNone => 'Без змін';
+
+  @override
+  String get billChangeUsage => 'Споживання';
+
+  @override
+  String get billChangeTariff => 'Тарифи';
+
+  @override
+  String get billChangeFixed => 'Фіксовані платежі';
+
+  @override
+  String get billChangeAdded => 'Нові нарахування';
+
+  @override
+  String get billChangeRemoved => 'Прибрані нарахування';
+
+  @override
+  String get billChangeAdjustments => 'Коригування';
+
+  @override
+  String get billChangeIncomplete =>
+      'Рядки, де в одному з місяців бракує даних, не враховано.';
+
+  @override
+  String get monthRoundDone => 'Усі показання зняті';
+
+  @override
+  String monthRoundProgress(int done, int total) {
+    return '$done з $total';
+  }
+
+  @override
+  String monthRoundNext(String meter) {
+    return 'Зняти: $meter';
+  }
+
+  @override
+  String monthChangePercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String get monthChangeHint =>
+      'Споживання за день порівняно з минулим показанням';
+
+  @override
+  String get monthSubmitSent => 'Передано';
+
+  @override
+  String monthSubmitDue(String date) {
+    return 'Передати до $date';
+  }
+
+  @override
+  String monthSubmitLater(String date) {
+    return 'Передати з $date';
+  }
+
+  @override
   String get remindersTitle => 'Нагадування';
 
   @override
@@ -886,7 +969,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get remindersPermissionDenied =>
-      'Сповіщення для Pay Rent вимкнено. Увімкніть їх у налаштуваннях Android.';
+      'Сповіщення для PayRent вимкнено. Увімкніть їх у налаштуваннях Android.';
 
   @override
   String get notificationChannelReadings => 'Показання лічильників';
@@ -1125,7 +1208,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String docMadeWith(String date) {
-    return 'Створено в Pay Rent $date';
+    return 'Створено в PayRent $date';
   }
 
   @override
@@ -1215,12 +1298,11 @@ class AppLocalizationsUk extends AppLocalizations {
   String get backupRestored => 'Дані відновлено';
 
   @override
-  String get backupErrorNotABackup =>
-      'Цей файл не є резервною копією Pay Rent.';
+  String get backupErrorNotABackup => 'Цей файл не є резервною копією PayRent.';
 
   @override
   String get backupErrorTooNew =>
-      'Цю копію створено новішою версією Pay Rent. Спершу оновіть застосунок.';
+      'Цю копію створено новішою версією PayRent. Спершу оновіть застосунок.';
 
   @override
   String get backupErrorDamaged =>
@@ -1550,7 +1632,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'Pay Rent може зберігати на цьому телефоні фото цифр із кожного сканування разом зі збереженим значенням. Автоматично нічого не надсилається: зразки можна надіслати або видалити в розділі «Резервна копія».';
+      'PayRent може зберігати на цьому телефоні фото цифр із кожного сканування разом зі збереженим значенням. Автоматично нічого не надсилається: зразки можна надіслати або видалити в розділі «Резервна копія».';
 
   @override
   String get samplesConsentDecline => 'Ні, дякую';
@@ -1700,7 +1782,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get locateDeniedForever =>
-      'Доступ до геолокації для Pay Rent вимкнено. Дозвольте його в налаштуваннях або посуньте мапу вручну.';
+      'Доступ до геолокації для PayRent вимкнено. Дозвольте його в налаштуваннях або посуньте мапу вручну.';
 
   @override
   String get locateUnavailable =>

@@ -105,6 +105,9 @@ void main() {
       find.byKey(const Key('settings.crashReports')),
       200,
     );
+    // Clear of the navigation bar, which covers the bottom of the list.
+    await tester.ensureVisible(find.byKey(const Key('settings.crashReports')));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.byKey(const Key('settings.crashReports')));
     await tester.pumpAndSettle();

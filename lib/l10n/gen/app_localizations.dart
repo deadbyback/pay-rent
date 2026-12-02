@@ -103,7 +103,7 @@ abstract class AppLocalizations {
   /// App name shown in the task switcher.
   ///
   /// In en, this message translates to:
-  /// **'Pay Rent'**
+  /// **'PayRent'**
   String get appTitle;
 
   /// Bottom navigation tab: current month overview.
@@ -177,6 +177,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'System default'**
   String get languageSystem;
+
+  /// Settings switch: ask for the phone screen lock when the app opens.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get appLockSetting;
+
+  /// Subtitle of the app lock switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint, face or the phone’s PIN when the app opens'**
+  String get appLockSettingHint;
+
+  /// Snack bar: the phone has no screen lock.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a screen lock on the phone first.'**
+  String get appLockUnavailable;
+
+  /// System prompt reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock PayRent'**
+  String get appLockReason;
+
+  /// Lock screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'PayRent is locked'**
+  String get appLockTitle;
+
+  /// Lock screen button.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get appLockUnlock;
 
   /// Settings item for light or dark appearance.
   ///
@@ -1558,6 +1594,108 @@ abstract class AppLocalizations {
   /// **'Readings to enter'**
   String get monthReadingsDue;
 
+  /// Title of the card that explains how the bill changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Against last month'**
+  String get billChangeTitle;
+
+  /// The bill is the same as last month.
+  ///
+  /// In en, this message translates to:
+  /// **'No change'**
+  String get billChangeNone;
+
+  /// Change cause: more or less consumed, at last month’s price.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get billChangeUsage;
+
+  /// Change cause: prices changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Tariffs'**
+  String get billChangeTariff;
+
+  /// Change cause: fixed charges such as subscription fees changed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed charges'**
+  String get billChangeFixed;
+
+  /// Change cause: charges not billed last month.
+  ///
+  /// In en, this message translates to:
+  /// **'New charges'**
+  String get billChangeAdded;
+
+  /// Change cause: charges billed last month only.
+  ///
+  /// In en, this message translates to:
+  /// **'Charges gone'**
+  String get billChangeRemoved;
+
+  /// Change cause: manual adjustments differ.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjustments'**
+  String get billChangeAdjustments;
+
+  /// Note under the change breakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lines still missing data in either month are left out.'**
+  String get billChangeIncomplete;
+
+  /// Meter round card when every meter is read this month.
+  ///
+  /// In en, this message translates to:
+  /// **'All readings are in'**
+  String get monthRoundDone;
+
+  /// Meter round progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String monthRoundProgress(int done, int total);
+
+  /// Opens the camera for the next meter to read.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan {meter}'**
+  String monthRoundNext(String meter);
+
+  /// Change in consumption, like +12 %.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} %'**
+  String monthChangePercent(String value);
+
+  /// Tooltip of the consumption change chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily consumption against the reading before'**
+  String get monthChangeHint;
+
+  /// Chip: the reading is sent to the supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get monthSubmitSent;
+
+  /// Chip: the supplier takes readings now.
+  ///
+  /// In en, this message translates to:
+  /// **'Send by {date}'**
+  String monthSubmitDue(String date);
+
+  /// Chip: the supplier window opens later.
+  ///
+  /// In en, this message translates to:
+  /// **'Send from {date}'**
+  String monthSubmitLater(String date);
+
   /// No description provided for @remindersTitle.
   ///
   /// In en, this message translates to:
@@ -1621,7 +1759,7 @@ abstract class AppLocalizations {
   /// No description provided for @remindersPermissionDenied.
   ///
   /// In en, this message translates to:
-  /// **'Notifications are off for Pay Rent. Turn them on in Android settings.'**
+  /// **'Notifications are off for PayRent. Turn them on in Android settings.'**
   String get remindersPermissionDenied;
 
   /// Android notification channel.
@@ -1963,7 +2101,7 @@ abstract class AppLocalizations {
   /// No description provided for @docMadeWith.
   ///
   /// In en, this message translates to:
-  /// **'Made with Pay Rent on {date}'**
+  /// **'Made with PayRent on {date}'**
   String docMadeWith(String date);
 
   /// No description provided for @docPage.
@@ -2065,13 +2203,13 @@ abstract class AppLocalizations {
   /// No description provided for @backupErrorNotABackup.
   ///
   /// In en, this message translates to:
-  /// **'This file isn’t a Pay Rent backup.'**
+  /// **'This file isn’t a PayRent backup.'**
   String get backupErrorNotABackup;
 
   /// No description provided for @backupErrorTooNew.
   ///
   /// In en, this message translates to:
-  /// **'This backup was made by a newer version of Pay Rent. Update the app first.'**
+  /// **'This backup was made by a newer version of PayRent. Update the app first.'**
   String get backupErrorTooNew;
 
   /// No description provided for @backupErrorDamaged.
@@ -2563,7 +2701,7 @@ abstract class AppLocalizations {
   /// No description provided for @samplesConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'Pay Rent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.'**
+  /// **'PayRent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.'**
   String get samplesConsentBody;
 
   /// No description provided for @samplesConsentDecline.
@@ -2773,7 +2911,7 @@ abstract class AppLocalizations {
   /// Snackbar: location permission denied permanently.
   ///
   /// In en, this message translates to:
-  /// **'Location access is off for Pay Rent. Allow it in settings or move the map by hand.'**
+  /// **'Location access is off for PayRent. Allow it in settings or move the map by hand.'**
   String get locateDeniedForever;
 
   /// Snackbar: no location fix.

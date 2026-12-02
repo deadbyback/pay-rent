@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Pay Rent';
+  String get appTitle => 'PayRent';
 
   @override
   String get navMonth => 'Month';
@@ -48,6 +48,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageSystem => 'System default';
+
+  @override
+  String get appLockSetting => 'App lock';
+
+  @override
+  String get appLockSettingHint =>
+      'Fingerprint, face or the phone’s PIN when the app opens';
+
+  @override
+  String get appLockUnavailable => 'Set up a screen lock on the phone first.';
+
+  @override
+  String get appLockReason => 'Unlock PayRent';
+
+  @override
+  String get appLockTitle => 'PayRent is locked';
+
+  @override
+  String get appLockUnlock => 'Unlock';
 
   @override
   String get settingsTheme => 'Theme';
@@ -845,6 +864,68 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthReadingsDue => 'Readings to enter';
 
   @override
+  String get billChangeTitle => 'Against last month';
+
+  @override
+  String get billChangeNone => 'No change';
+
+  @override
+  String get billChangeUsage => 'Usage';
+
+  @override
+  String get billChangeTariff => 'Tariffs';
+
+  @override
+  String get billChangeFixed => 'Fixed charges';
+
+  @override
+  String get billChangeAdded => 'New charges';
+
+  @override
+  String get billChangeRemoved => 'Charges gone';
+
+  @override
+  String get billChangeAdjustments => 'Adjustments';
+
+  @override
+  String get billChangeIncomplete =>
+      'Lines still missing data in either month are left out.';
+
+  @override
+  String get monthRoundDone => 'All readings are in';
+
+  @override
+  String monthRoundProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String monthRoundNext(String meter) {
+    return 'Scan $meter';
+  }
+
+  @override
+  String monthChangePercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String get monthChangeHint => 'Daily consumption against the reading before';
+
+  @override
+  String get monthSubmitSent => 'Sent';
+
+  @override
+  String monthSubmitDue(String date) {
+    return 'Send by $date';
+  }
+
+  @override
+  String monthSubmitLater(String date) {
+    return 'Send from $date';
+  }
+
+  @override
   String get remindersTitle => 'Reminders';
 
   @override
@@ -879,7 +960,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get remindersPermissionDenied =>
-      'Notifications are off for Pay Rent. Turn them on in Android settings.';
+      'Notifications are off for PayRent. Turn them on in Android settings.';
 
   @override
   String get notificationChannelReadings => 'Meter readings';
@@ -1110,7 +1191,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String docMadeWith(String date) {
-    return 'Made with Pay Rent on $date';
+    return 'Made with PayRent on $date';
   }
 
   @override
@@ -1194,11 +1275,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupRestored => 'Data restored';
 
   @override
-  String get backupErrorNotABackup => 'This file isn’t a Pay Rent backup.';
+  String get backupErrorNotABackup => 'This file isn’t a PayRent backup.';
 
   @override
   String get backupErrorTooNew =>
-      'This backup was made by a newer version of Pay Rent. Update the app first.';
+      'This backup was made by a newer version of PayRent. Update the app first.';
 
   @override
   String get backupErrorDamaged =>
@@ -1523,7 +1604,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'Pay Rent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.';
+      'PayRent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.';
 
   @override
   String get samplesConsentDecline => 'No, thanks';
@@ -1668,7 +1749,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get locateDeniedForever =>
-      'Location access is off for Pay Rent. Allow it in settings or move the map by hand.';
+      'Location access is off for PayRent. Allow it in settings or move the map by hand.';
 
   @override
   String get locateUnavailable =>

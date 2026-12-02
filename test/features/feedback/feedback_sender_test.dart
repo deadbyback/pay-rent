@@ -40,7 +40,7 @@ void main() {
     final params = shared.single;
     expect(params.text, contains(draft.message));
     expect(params.text, contains('Contact: @tester'));
-    expect(params.text, contains('Pay Rent 0.1.0 (7)'));
+    expect(params.text, contains('PayRent 0.1.0 (7)'));
     expect(params.files?.single.path, '/tmp/meter.jpg');
   });
 }

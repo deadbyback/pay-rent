@@ -146,7 +146,7 @@ void main() {
     await tester.tap(find.byKey(const Key('backup.restore')));
     await tester.pump();
     await settleIo(tester, () => find.byType(SnackBar).evaluate().isNotEmpty);
-    expect(find.text('This file isn’t a Pay Rent backup.'), findsOneWidget);
+    expect(find.text('This file isn’t a PayRent backup.'), findsOneWidget);
   });
 
   testWidgets('recognition samples can be kept, shared and deleted', (

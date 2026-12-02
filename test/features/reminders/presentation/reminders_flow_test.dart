@@ -167,7 +167,7 @@ void main() {
     await tester.tapKey('reminders.payment.enabled');
     expect(
       find.text(
-        'Notifications are off for Pay Rent. Turn them on in Android settings.',
+        'Notifications are off for PayRent. Turn them on in Android settings.',
       ),
       findsOneWidget,
     );

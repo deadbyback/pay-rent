@@ -124,7 +124,7 @@ jobs:
           apk="pay-rent-${GITHUB_REF_NAME#v}.apk"
           cp build/app/outputs/flutter-apk/app-release.apk "$apk"
           gh release create "$GITHUB_REF_NAME" "$apk" \
-            --title "Pay Rent ${GITHUB_REF_NAME#v}" --generate-notes
+            --title "PayRent ${GITHUB_REF_NAME#v}" --generate-notes
 
       - name: Pick the Google Play track
         id: play
