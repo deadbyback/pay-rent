@@ -844,6 +844,42 @@ abstract class AppLocalizations {
   /// **'That is over {factor} times your usual consumption. Check the digits before saving.'**
   String readingAnomaly(int factor);
 
+  /// Unusually low consumption warning.
+  ///
+  /// In en, this message translates to:
+  /// **'That is far below your usual consumption. Check the digits before saving.'**
+  String get readingAnomalyLow;
+
+  /// Warning: a recognized value gives unusual consumption.
+  ///
+  /// In en, this message translates to:
+  /// **'The scanned value is far from your usual consumption. Compare it with the drums before saving.'**
+  String get readingAnomalyScanned;
+
+  /// Warning: months without a reading before this one.
+  ///
+  /// In en, this message translates to:
+  /// **'No reading for {months}: the usage covers that time too.'**
+  String readingMissedMonths(String months);
+
+  /// Moves the reading to the last day of the missed month.
+  ///
+  /// In en, this message translates to:
+  /// **'Record for {date}'**
+  String readingMoveToDate(String date);
+
+  /// Reading form: the supplier window is open now.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes readings until {date}'**
+  String readingSupplierUntil(String date);
+
+  /// Reading form: the next supplier window.
+  ///
+  /// In en, this message translates to:
+  /// **'The supplier takes readings {from} – {to}'**
+  String readingSupplierWindow(String from, String to);
+
   /// Reading value field.
   ///
   /// In en, this message translates to:
@@ -1809,6 +1845,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Image'**
   String get exportFormatImage;
+
+  /// Export format: a plain-text message.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get exportFormatText;
+
+  /// Hint above the text message options.
+  ///
+  /// In en, this message translates to:
+  /// **'A ready message for Telegram, Viber or WhatsApp. What you leave out is remembered for this property.'**
+  String get exportTextHint;
+
+  /// Switch: include meter values in the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter values (previous → current)'**
+  String get exportTextReadings;
+
+  /// Copies the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get exportCopy;
+
+  /// Snack bar after copying the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied'**
+  String get exportCopied;
+
+  /// Signature at the end of a bill message.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated in PayRent'**
+  String get messageSignature;
 
   /// No description provided for @exportLanguage.
   ///
@@ -2833,7 +2905,7 @@ abstract class AppLocalizations {
   /// Confirm screen: the meter's average consumption.
   ///
   /// In en, this message translates to:
-  /// **'avg {value}'**
+  /// **'6-mo avg {value}'**
   String readingFactAverage(String value);
 
   /// Confirm screen: no tariff is set for this meter, so the cost is unknown.

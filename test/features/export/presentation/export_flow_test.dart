@@ -5,12 +5,14 @@ import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/core/db/app_database.dart';
+import 'package:pay_rent/features/export/data/message_options_store.dart';
 import 'package:pay_rent/features/export/data/share_service.dart';
 import 'package:pay_rent/features/meters/data/drift_meter_repository.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
+import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
 import 'package:pay_rent/features/readings/domain/reading.dart';
 import 'package:pay_rent/features/settings/data/shared_prefs_settings_repository.dart';
@@ -166,5 +168,47 @@ void main() {
     expect(pngBytes.sublist(1, 4), ascii.encode('PNG'));
     // 1200 px wide: bytes 16-19 of the IHDR chunk.
     expect(pngBytes.sublist(16, 20), [0, 0, 1200 ~/ 256, 1200 % 256]);
+  });
+
+  testWidgets('sends the bill as text and remembers what was left out', (
+    tester,
+  ) async {
+    final container = await tester.pumpApp(
+      database: db,
+      overrides: [shareServiceProvider.overrideWithValue(share)],
+    );
+
+    await tester.tapKey('month.openBill');
+    await tester.tapKey('bill.export');
+    await tester.tapAndSettle(find.text('Text'));
+
+    String preview() => tester
+        .widget<SelectableText>(find.byKey(const Key('export.text.preview')))
+        .data!;
+    final full = preview();
+    expect(full, startsWith('Flat · November 2026'));
+    expect(full, contains('💧 Cold water — ₴106.34'));
+    expect(full, contains('100 → 103.5 m³'));
+    expect(full, contains('• Rent — ₴12,000.00'));
+    expect(full, contains('Total: ₴12,106.34'));
+    expect(full, endsWith('Calculated in PayRent'));
+
+    await tester.tapAndSettle(find.text('Meter values (previous → current)'));
+    await tester.tapAndSettle(find.widgetWithText(CheckboxListTile, 'Rent'));
+    final short = preview();
+    expect(short, isNot(contains('100 → 103.5')));
+    expect(short, isNot(contains('• Rent')));
+    expect(short, contains('Total: ₴106.34'));
+
+    await tester.tapKey('export.share');
+    expect(share.texts.single, short);
+
+    // Next time the message comes out the same.
+    final store = container.read(messageOptionsStoreProvider);
+    final options = store.optionsFor(
+      (await container.read(currentPropertyProvider.future))!.id,
+    );
+    expect(options.readings, isFalse);
+    expect(options.hiddenCharges, hasLength(1));
   });
 }

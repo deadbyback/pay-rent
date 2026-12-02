@@ -673,12 +673,27 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
                   takenAt: _takenAt,
                   dayUsage: _zoneUsage(check, night: false),
                   nightUsage: _zoneUsage(check, night: true),
-                  averageUsage: _averageUsage(),
+                  averageUsage: check.averageUsage,
                   charges: charges,
                 ),
-                if (check.isAnomaly) ...[
+                if (meter.supplier case final supplier? when _isNew) ...[
+                  const SizedBox(height: 8),
+                  _SupplierDeadline(
+                    window: supplier.window.current(_today),
+                    open: supplier.window.isOpen(_today),
+                  ),
+                ],
+                if (check.anomaly case final anomaly?) ...[
                   const SizedBox(height: 12),
-                  _AnomalyBanner(text: l10n.readingAnomaly(anomalyFactor)),
+                  _Banner(
+                    key: const Key('reading.anomaly'),
+                    tone: _BannerTone.warning,
+                    text: _anomalyText(anomaly),
+                  ),
+                ],
+                if (check.missedMonths.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  _missedBanner(check),
                 ],
                 const SizedBox(height: 20),
                 DateFormField(
@@ -749,6 +764,54 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     );
   }
 
+  /// Recognized digits that look off get a hint about the drums.
+  String _anomalyText(UsageAnomaly anomaly) {
+    final l10n = context.l10n;
+    final scannedKept =
+        (_ocrText != null && _value.text == _ocrText) ||
+        (_ocrNightText != null && _night.text == _ocrNightText);
+    if (scannedKept) return l10n.readingAnomalyScanned;
+    return switch (anomaly) {
+      UsageAnomaly.high => l10n.readingAnomaly(anomalyFactor),
+      UsageAnomaly.low => l10n.readingAnomalyLow,
+    };
+  }
+
+  /// No reading in the months before this one. When only the month just
+  /// before is missing, the reading can be moved to its last day: people
+  /// often read on the 1st for the month that ended.
+  Widget _missedBanner(ReadingCheck check) {
+    final l10n = context.l10n;
+    final locale = l10n.localeName;
+    final months = check.missedMonths
+        .map(
+          (m) => m.year == _takenAt.year
+              ? DateFormat.LLLL(locale).format(m)
+              : DateFormat.yMMMM(locale).format(m),
+        )
+        .join(', ');
+    final lastDay = DateTime.utc(_takenAt.year, _takenAt.month, 0);
+    final canMove =
+        _isNew &&
+        check.missedMonths.last == DateTime.utc(lastDay.year, lastDay.month) &&
+        lastDay.isAfter(check.previous.takenAt) &&
+        !_others.any((r) => r.takenAt == lastDay);
+    return _Banner(
+      key: const Key('reading.missed'),
+      tone: _BannerTone.info,
+      text: l10n.readingMissedMonths(months),
+      action: canMove
+          ? TextButton(
+              key: const Key('reading.missed.move'),
+              onPressed: () => setState(() => _takenAt = lastDay),
+              child: Text(
+                l10n.readingMoveToDate(DateFormat.MMMd(locale).format(lastDay)),
+              ),
+            )
+          : null,
+    );
+  }
+
   /// What the zone used since the previous reading, while its value is
   /// valid.
   Decimal? _zoneUsage(ReadingCheck check, {required bool night}) {
@@ -758,16 +821,6 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     if (value == null || before == null) return null;
     if (night && !check.needsNight) return null;
     return value - before;
-  }
-
-  /// The meter's average consumption over its last six readings.
-  Decimal? _averageUsage() {
-    final history = usageHistory(widget.meter, _others).reversed.take(6);
-    if (history.isEmpty) return null;
-    final sum = history.fold(Decimal.zero, (sum, h) => sum + h.total);
-    return (sum / Decimal.fromInt(history.length)).toDecimal(
-      scaleOnInfinitePrecision: 3,
-    );
   }
 }
 
@@ -1091,27 +1144,89 @@ class _Fact extends StatelessWidget {
   }
 }
 
-class _AnomalyBanner extends StatelessWidget {
-  const new({required this.text});
+enum _BannerTone { warning, info }
 
+class _Banner extends StatelessWidget {
+  const new({required this.tone, required this.text, this.action, super.key});
+
+  final _BannerTone tone;
   final String text;
+  final Widget? action;
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    final (bg, fg, icon) = switch (tone) {
+      _BannerTone.warning => (
+        scheme.errorContainer,
+        scheme.onErrorContainer,
+        Symbols.warning_rounded,
+      ),
+      _BannerTone.info => (
+        scheme.surfaceContainerHigh,
+        scheme.onSurfaceVariant,
+        Symbols.event_busy_rounded,
+      ),
+    };
     return Container(
-      key: const Key('reading.anomaly'),
-      padding: const EdgeInsets.all(16),
+      padding: EdgeInsets.fromLTRB(16, 16, 16, action == null ? 16 : 4),
       decoration: BoxDecoration(
-        color: scheme.errorContainer,
+        color: bg,
         borderRadius: BorderRadius.circular(16),
       ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Row(
+            children: [
+              Icon(icon, color: fg),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(text, style: TextStyle(color: fg)),
+              ),
+            ],
+          ),
+          ?action,
+        ],
+      ),
+    );
+  }
+}
+
+/// When the meter's supplier takes readings, so they go out in time.
+class _SupplierDeadline extends StatelessWidget {
+  const new({required this.window, required this.open});
+
+  final ({DateTime start, DateTime end}) window;
+
+  /// The supplier takes readings today.
+  final bool open;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final dates = DateFormat.MMMd(l10n.localeName);
+    final color = open
+        ? theme.colorScheme.primary
+        : theme.colorScheme.onSurfaceVariant;
+    return Padding(
+      key: const Key('reading.deadline'),
+      padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(
         children: [
-          Icon(Symbols.warning_rounded, color: scheme.onErrorContainer),
-          const SizedBox(width: 12),
+          Icon(Symbols.send_rounded, size: 18, color: color),
+          const SizedBox(width: 8),
           Expanded(
-            child: Text(text, style: TextStyle(color: scheme.onErrorContainer)),
+            child: Text(
+              open
+                  ? l10n.readingSupplierUntil(dates.format(window.end))
+                  : l10n.readingSupplierWindow(
+                      dates.format(window.start),
+                      dates.format(window.end),
+                    ),
+              style: theme.textTheme.bodySmall?.copyWith(color: color),
+            ),
           ),
         ],
       ),

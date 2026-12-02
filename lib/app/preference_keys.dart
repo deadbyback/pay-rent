@@ -1,3 +1,4 @@
+import 'package:pay_rent/features/export/data/message_options_store.dart';
 import 'package:pay_rent/features/feedback/presentation/feedback_providers.dart';
 import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
 import 'package:pay_rent/features/ocr/data/scan_frame_store.dart';
@@ -15,4 +16,5 @@ const Set<String> preferenceKeys = {
   RecognitionSamples.consentKey,
   WelcomeStore.key,
   CatalogUpdateStore.key,
+  MessageOptionsStore.key,
 };

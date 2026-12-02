@@ -3,14 +3,17 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
+import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
+import 'package:pay_rent/features/export/data/message_options_store.dart';
 import 'package:pay_rent/features/export/data/share_service.dart';
 import 'package:pay_rent/features/export/domain/bill_document.dart';
 import 'package:pay_rent/features/export/presentation/bill_image.dart';
+import 'package:pay_rent/features/export/presentation/bill_message.dart';
 import 'package:pay_rent/features/export/presentation/bill_pdf.dart';
 import 'package:pay_rent/features/export/presentation/bill_texts.dart';
 import 'package:pay_rent/features/export/presentation/export_providers.dart';
@@ -18,7 +21,7 @@ import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
-enum ExportFormat { pdf, image }
+enum ExportFormat { pdf, image, text }
 
 /// Width of the exported picture in pixels.
 const double exportImageWidth = 1200;
@@ -39,6 +42,23 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
   ExportFormat _format = ExportFormat.pdf;
   var _photos = true;
   var _busy = false;
+
+  /// What the text message leaves out, loaded per property on first use.
+  BillMessageOptions? _messageOptions;
+
+  BillMessageOptions _optionsFor(BillDocument doc) => _messageOptions ??= ref
+      .read(messageOptionsStoreProvider)
+      .optionsFor(doc.property.id);
+
+  void _setOptions(BillDocument doc, BillMessageOptions options) {
+    setState(() => _messageOptions = options);
+    unawaited(
+      ref.read(messageOptionsStoreProvider).save(doc.property.id, options),
+    );
+  }
+
+  String _message(BillDocument doc, BillTexts texts) =>
+      buildBillMessage(doc, texts, options: _optionsFor(doc));
 
   AppLanguage _language(BuildContext context) =>
       ref.watch(exportLanguageControllerProvider) ??
@@ -64,6 +84,31 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         _ => const SizedBox.shrink(),
       },
       bottomNavigationBar: switch (document) {
+        AsyncData(value: final doc?) when _format == ExportFormat.text =>
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: Row(
+                children: [
+                  OutlinedButton.icon(
+                    key: const Key('export.copy'),
+                    onPressed: () => _copy(doc),
+                    icon: const Icon(Symbols.content_copy_rounded),
+                    label: Text(l10n.exportCopy),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: FilledButton.icon(
+                      key: const Key('export.share'),
+                      onPressed: () => _shareText(doc),
+                      icon: const Icon(Symbols.send_rounded),
+                      label: Text(l10n.exportShare),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         AsyncData(value: final doc?) => SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
@@ -109,6 +154,11 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                 label: Text(l10n.exportFormatImage),
                 icon: const Icon(Symbols.image_rounded),
               ),
+              ButtonSegment(
+                value: ExportFormat.text,
+                label: Text(l10n.exportFormatText),
+                icon: const Icon(Symbols.chat_rounded),
+              ),
             ],
             selected: {_format},
             onSelectionChanged: (s) => setState(() => _format = s.single),
@@ -132,47 +182,134 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
               }
             },
           ),
-          SwitchListTile(
-            key: const Key('export.photos'),
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.exportPhotos),
-            subtitle: Text(l10n.exportPhotosCount(photoCount)),
-            value: _photos && photoCount > 0,
-            onChanged: photoCount == 0
-                ? null
-                : (on) => setState(() => _photos = on),
-          ),
-          Text(
-            _format == ExportFormat.pdf
-                ? l10n.exportPdfHint
-                : l10n.exportImageHint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
+          if (_format == ExportFormat.text)
+            ..._textOptions(context, doc, texts)
+          else ...[
+            SwitchListTile(
+              key: const Key('export.photos'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.exportPhotos),
+              subtitle: Text(l10n.exportPhotosCount(photoCount)),
+              value: _photos && photoCount > 0,
+              onChanged: photoCount == 0
+                  ? null
+                  : (on) => setState(() => _photos = on),
             ),
-          ),
-          const SizedBox(height: 16),
-          DecoratedBox(
-            decoration: BoxDecoration(
-              border: Border.all(color: theme.colorScheme.outlineVariant),
-              borderRadius: BorderRadius.circular(12),
+            Text(
+              _format == ExportFormat.pdf
+                  ? l10n.exportPdfHint
+                  : l10n.exportImageHint,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
             ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: RepaintBoundary(
-                key: _preview,
-                child: BillImage(
-                  key: const Key('export.preview'),
-                  document: doc,
-                  texts: texts,
-                  createdAt: ref.read(clockProvider).now(),
-                  photos: _photos,
+            const SizedBox(height: 16),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                border: Border.all(color: theme.colorScheme.outlineVariant),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: RepaintBoundary(
+                  key: _preview,
+                  child: BillImage(
+                    key: const Key('export.preview'),
+                    document: doc,
+                    texts: texts,
+                    createdAt: ref.read(clockProvider).now(),
+                    photos: _photos,
+                  ),
                 ),
               ),
             ),
-          ),
+          ],
         ],
       ),
     );
+  }
+
+  /// What goes into the message, and the message itself.
+  List<Widget> _textOptions(
+    BuildContext context,
+    BillDocument doc,
+    BillTexts texts,
+  ) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final options = _optionsFor(doc);
+    return [
+      const SizedBox(height: 8),
+      Text(
+        l10n.exportTextHint,
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+      const SizedBox(height: 8),
+      SwitchListTile(
+        key: const Key('export.text.readings'),
+        contentPadding: EdgeInsets.zero,
+        title: Text(l10n.exportTextReadings),
+        value: options.readings,
+        onChanged: (on) => _setOptions(doc, options.copyWith(readings: on)),
+      ),
+      for (final line in doc.statement.lines)
+        CheckboxListTile(
+          key: Key('export.text.line.${line.chargeId}'),
+          contentPadding: EdgeInsets.zero,
+          controlAffinity: ListTileControlAffinity.leading,
+          title: Text(line.title),
+          secondary: Text(
+            texts.lineTotal(line),
+            style: theme.textTheme.bodyMedium,
+          ),
+          value: !options.hiddenCharges.contains(line.chargeId),
+          onChanged: (on) => _setOptions(
+            doc,
+            options.copyWith(
+              hiddenCharges: on ?? false
+                  ? ({...options.hiddenCharges}..remove(line.chargeId))
+                  : {...options.hiddenCharges, line.chargeId},
+            ),
+          ),
+        ),
+      const SizedBox(height: 12),
+      DecoratedBox(
+        decoration: BoxDecoration(
+          color: theme.colorScheme.surfaceContainerLow,
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: SelectableText(
+            _message(doc, texts),
+            key: const Key('export.text.preview'),
+            style: theme.textTheme.bodyMedium,
+          ),
+        ),
+      ),
+    ];
+  }
+
+  BillTexts get _texts =>
+      BillTexts(lookupAppLocalizations(Locale(_language(context).code)));
+
+  Future<void> _copy(BillDocument doc) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final copied = context.l10n.exportCopied;
+    await Clipboard.setData(ClipboardData(text: _message(doc, _texts)));
+    messenger.showSnackBar(SnackBar(content: Text(copied)));
+  }
+
+  Future<void> _shareText(BillDocument doc) async {
+    final texts = _texts;
+    await ref
+        .read(shareServiceProvider)
+        .shareText(
+          _message(doc, texts),
+          subject: '${texts.l10n.docSubtitle} · ${texts.period(doc.statement)}',
+        );
   }
 
   Future<void> _share(BillDocument doc) async {
@@ -196,7 +333,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
             photos: _photos,
           ),
         ),
-        ExportFormat.image => (
+        ExportFormat.image || ExportFormat.text => (
           'bill-$period.png',
           'image/png',
           await _capture(),

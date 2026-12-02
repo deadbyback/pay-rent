@@ -430,6 +430,34 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get readingAnomalyLow =>
+      'That is far below your usual consumption. Check the digits before saving.';
+
+  @override
+  String get readingAnomalyScanned =>
+      'The scanned value is far from your usual consumption. Compare it with the drums before saving.';
+
+  @override
+  String readingMissedMonths(String months) {
+    return 'No reading for $months: the usage covers that time too.';
+  }
+
+  @override
+  String readingMoveToDate(String date) {
+    return 'Record for $date';
+  }
+
+  @override
+  String readingSupplierUntil(String date) {
+    return 'The supplier takes readings until $date';
+  }
+
+  @override
+  String readingSupplierWindow(String from, String to) {
+    return 'The supplier takes readings $from – $to';
+  }
+
+  @override
   String get readingValue => 'Reading';
 
   @override
@@ -1018,6 +1046,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get exportFormatImage => 'Image';
+
+  @override
+  String get exportFormatText => 'Text';
+
+  @override
+  String get exportTextHint =>
+      'A ready message for Telegram, Viber or WhatsApp. What you leave out is remembered for this property.';
+
+  @override
+  String get exportTextReadings => 'Meter values (previous → current)';
+
+  @override
+  String get exportCopy => 'Copy';
+
+  @override
+  String get exportCopied => 'Message copied';
+
+  @override
+  String get messageSignature => 'Calculated in PayRent';
 
   @override
   String get exportLanguage => 'Document language';
@@ -1703,7 +1750,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String readingFactAverage(String value) {
-    return 'avg $value';
+    return '6-mo avg $value';
   }
 
   @override
