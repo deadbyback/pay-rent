@@ -178,6 +178,42 @@ abstract class AppLocalizations {
   /// **'System default'**
   String get languageSystem;
 
+  /// Settings switch: ask for the phone screen lock when the app opens.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get appLockSetting;
+
+  /// Subtitle of the app lock switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Fingerprint, face or the phone’s PIN when the app opens'**
+  String get appLockSettingHint;
+
+  /// Snack bar: the phone has no screen lock.
+  ///
+  /// In en, this message translates to:
+  /// **'Set up a screen lock on the phone first.'**
+  String get appLockUnavailable;
+
+  /// System prompt reason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock PayRent'**
+  String get appLockReason;
+
+  /// Lock screen title.
+  ///
+  /// In en, this message translates to:
+  /// **'PayRent is locked'**
+  String get appLockTitle;
+
+  /// Lock screen button.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock'**
+  String get appLockUnlock;
+
   /// Settings item for light or dark appearance.
   ///
   /// In en, this message translates to:

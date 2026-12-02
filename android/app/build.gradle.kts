@@ -86,4 +86,7 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+    // AppCompat launch theme: the app lock's biometric prompt crashes on
+    // Android 8 and older without one (local_auth).
+    implementation("androidx.appcompat:appcompat:1.7.1")
 }
