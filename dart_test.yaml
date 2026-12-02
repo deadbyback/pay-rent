@@ -1,0 +1,5 @@
+tags:
+  # Play Store screenshots: slow and only needed before a store update.
+  # See test/store_screenshots/store_screenshots_test.dart.
+  store-screenshots:
+    skip: "Store screenshots; run with --run-skipped --tags store-screenshots --update-goldens"

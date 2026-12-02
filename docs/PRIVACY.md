@@ -14,7 +14,7 @@ Meter photos are recognized on the device (Google ML Kit on-device text recognit
 
 ## Data sent to the developer
 
-**Crash reports.** When the app crashes or hits an error, it sends a report to [Sentry](https://sentry.io) (servers in the EU, Germany): the error and where in the code it happened, the app version, the phone model, Android version, screen size and a list of recent app actions such as screens opened. Reports contain no meter readings, photos, amounts, addresses, names or other content you entered. You can turn crash reports off in **More → Send crash reports**.
+**Crash reports.** When the app crashes or hits an error, it sends a report to [Sentry](https://sentry.io) (servers in the EU, Germany): the error and where in the code it happened, the app version, the phone model, Android version, screen size, a list of recent app actions such as screens opened, and a random installation ID that the crash reporting library creates on first launch. The ID only tells reports from one installation apart (for example, to see how many phones hit the same error); it is not linked to your name, account or any other ID, and reinstalling the app creates a new one. Reports contain no meter readings, photos, amounts, addresses, names or other content you entered. You can turn crash reports off in **More → Send crash reports**.
 
 **Feedback you send.** When you use **More → Send feedback**, your message, the contact you optionally enter, the photo you optionally attach, the app version and the phone model are sent to Sentry. With crash reports turned off, feedback opens in the share menu instead and goes to the app you pick.
 
@@ -43,13 +43,6 @@ The app is not intended for children under 13.
 
 Changes to this policy are published in this file. The date at the top shows the latest version.
 
-## For the Google Play Data safety form
-
-- Data collected: **App info and performance → Crash logs, Diagnostics**; **App activity → Other user-generated content** (feedback text); **Photos** (optional, only in feedback); **Device or other IDs** — no.
-- Purpose: App functionality, Analytics (crash diagnostics). Not shared with third parties (Sentry is a service provider).
-- Collection is optional: crash reports can be turned off, feedback is user-initiated.
-- Data is encrypted in transit. Users can request deletion.
-
 ---
 
 # Pay Rent — Політика конфіденційності (коротко)
@@ -58,7 +51,7 @@ Pay Rent зберігає житло, лічильники, показники, 
 
 Розробнику надсилаються лише:
 
-- **звіти про збої** до Sentry (сервери в ЄС): помилка, версія застосунку, модель телефону та версія Android, без ваших показників, фото й сум. Вимикається в **Ще → Надсилати звіти про збої**;
+- **звіти про збої** до Sentry (сервери в ЄС): помилка, версія застосунку, модель телефону, версія Android і випадковий ідентифікатор встановлення, без ваших показників, фото й сум. Вимикається в **Ще → Надсилати звіти про збої**;
 - **відгуки**, які ви надсилаєте самі: текст, контакт і фото за бажанням;
 - **перевірка оновлень** у збірках із GitHub: раз на добу, без жодних даних про вас.
 

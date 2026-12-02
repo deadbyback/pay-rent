@@ -48,3 +48,8 @@ app.*.map.json
 *.keystore
 key.properties
 dart_defines.json
+
+# Store graphics: temporary pages written by tool/store_graphics/render.mjs
+tool/store_graphics/.feature_graphic.*.html
+# Golden diffs from the store screenshot test
+test/store_screenshots/failures/
