@@ -1,11 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Status bar icon: a house, white on transparent as Android requires. -->
+<!-- Status bar icon: the roof hug with a three-cell drum, white on
+     transparent as Android requires. Drawn on the launcher icon's grid,
+     cropped to the artwork. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
-    android:viewportWidth="24"
-    android:viewportHeight="24">
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M12,3L2,11.5h3V21h5v-5.5h4V21h5v-9.5h3z" />
+    android:viewportWidth="64"
+    android:viewportHeight="64">
+    <group
+        android:translateX="-22"
+        android:translateY="-23">
+        <path
+            android:strokeColor="#FFFFFFFF"
+            android:strokeWidth="8.5"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round"
+            android:pathData="M40,82 Q27,81 27,69 L27,52 L54,29 L81,52 L81,69 Q81,81 68,82" />
+        <path
+            android:fillColor="#FFFFFFFF"
+            android:fillType="evenOdd"
+            android:pathData="M39.5,54.5 L68.5,54.5 Q71,54.5 71,57 L71,70 Q71,72.5 68.5,72.5 L39.5,72.5 Q37,72.5 37,70 L37,57 Q37,54.5 39.5,54.5 Z M40.5,57 L47.3,57 Q48.3,57 48.3,58 L48.3,69 Q48.3,70 47.3,70 L40.5,70 Q39.5,70 39.5,69 L39.5,58 Q39.5,57 40.5,57 Z M50.7,57 L57.5,57 Q58.5,57 58.5,58 L58.5,69 Q58.5,70 57.5,70 L50.7,70 Q49.7,70 49.7,69 L49.7,58 Q49.7,57 50.7,57 Z M60.9,57 L67.7,57 Q68.7,57 68.7,58 L68.7,69 Q68.7,70 67.7,70 L60.9,70 Q59.9,70 59.9,69 L59.9,58 Q59.9,57 60.9,57 Z" />
+    </group>
 </vector>
