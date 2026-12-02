@@ -1798,6 +1798,42 @@ abstract class AppLocalizations {
   /// **'Image'**
   String get exportFormatImage;
 
+  /// Export format: a plain-text message.
+  ///
+  /// In en, this message translates to:
+  /// **'Text'**
+  String get exportFormatText;
+
+  /// Hint above the text message options.
+  ///
+  /// In en, this message translates to:
+  /// **'A ready message for Telegram, Viber or WhatsApp. What you leave out is remembered for this property.'**
+  String get exportTextHint;
+
+  /// Switch: include meter values in the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Meter values (previous → current)'**
+  String get exportTextReadings;
+
+  /// Copies the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy'**
+  String get exportCopy;
+
+  /// Snack bar after copying the message.
+  ///
+  /// In en, this message translates to:
+  /// **'Message copied'**
+  String get exportCopied;
+
+  /// Signature at the end of a bill message.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculated in Pay Rent'**
+  String get messageSignature;
+
   /// No description provided for @exportLanguage.
   ///
   /// In en, this message translates to:

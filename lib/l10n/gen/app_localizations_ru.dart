@@ -1026,6 +1026,25 @@ class AppLocalizationsRu extends AppLocalizations {
   String get exportFormatImage => 'Изображение';
 
   @override
+  String get exportFormatText => 'Текст';
+
+  @override
+  String get exportTextHint =>
+      'Готовое сообщение для Telegram, Viber или WhatsApp. Что вы уберёте, запомнится для этого жилья.';
+
+  @override
+  String get exportTextReadings => 'Показания (было → стало)';
+
+  @override
+  String get exportCopy => 'Копировать';
+
+  @override
+  String get exportCopied => 'Сообщение скопировано';
+
+  @override
+  String get messageSignature => 'Посчитано в Pay Rent';
+
+  @override
   String get exportLanguage => 'Язык документа';
 
   @override

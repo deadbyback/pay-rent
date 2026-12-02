@@ -1014,6 +1014,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportFormatImage => 'Image';
 
   @override
+  String get exportFormatText => 'Text';
+
+  @override
+  String get exportTextHint =>
+      'A ready message for Telegram, Viber or WhatsApp. What you leave out is remembered for this property.';
+
+  @override
+  String get exportTextReadings => 'Meter values (previous → current)';
+
+  @override
+  String get exportCopy => 'Copy';
+
+  @override
+  String get exportCopied => 'Message copied';
+
+  @override
+  String get messageSignature => 'Calculated in Pay Rent';
+
+  @override
   String get exportLanguage => 'Document language';
 
   @override
