@@ -839,6 +839,55 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statementPaidAmount => 'Оплаченная сумма';
 
   @override
+  String get reportTitle => 'Отчёт';
+
+  @override
+  String reportRangeMonths(int months) {
+    return '$months мес.';
+  }
+
+  @override
+  String get reportRangeAll => 'Всё';
+
+  @override
+  String get reportTotal => 'Потрачено';
+
+  @override
+  String get reportAverage => 'В месяц';
+
+  @override
+  String get reportMax => 'Максимум';
+
+  @override
+  String get reportByMonth => 'По месяцам';
+
+  @override
+  String reportAverageLine(String amount) {
+    return 'Пунктир: средний месяц, $amount';
+  }
+
+  @override
+  String get reportShares => 'По услугам';
+
+  @override
+  String get reportData => 'Полнота данных';
+
+  @override
+  String get reportDataComplete => 'Полные';
+
+  @override
+  String get reportDataPartial => 'Оценка';
+
+  @override
+  String get reportDataEmpty => 'Нет счёта';
+
+  @override
+  String get reportUsage => 'Расход по счётчикам';
+
+  @override
+  String get reportEmpty => 'За этот период счетов пока нет';
+
+  @override
   String get monthOpenBill => 'Открыть счёт';
 
   @override

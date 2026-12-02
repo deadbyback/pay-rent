@@ -840,6 +840,55 @@ class AppLocalizationsUk extends AppLocalizations {
   String get statementPaidAmount => 'Сплачена сума';
 
   @override
+  String get reportTitle => 'Звіт';
+
+  @override
+  String reportRangeMonths(int months) {
+    return '$months міс.';
+  }
+
+  @override
+  String get reportRangeAll => 'Усе';
+
+  @override
+  String get reportTotal => 'Витрачено';
+
+  @override
+  String get reportAverage => 'На місяць';
+
+  @override
+  String get reportMax => 'Максимум';
+
+  @override
+  String get reportByMonth => 'За місяцями';
+
+  @override
+  String reportAverageLine(String amount) {
+    return 'Пунктир: середній місяць, $amount';
+  }
+
+  @override
+  String get reportShares => 'За послугами';
+
+  @override
+  String get reportData => 'Повнота даних';
+
+  @override
+  String get reportDataComplete => 'Повні';
+
+  @override
+  String get reportDataPartial => 'Оцінка';
+
+  @override
+  String get reportDataEmpty => 'Немає рахунку';
+
+  @override
+  String get reportUsage => 'Споживання за лічильниками';
+
+  @override
+  String get reportEmpty => 'За цей період рахунків поки немає';
+
+  @override
   String get monthOpenBill => 'Відкрити рахунок';
 
   @override

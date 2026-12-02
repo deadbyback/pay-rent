@@ -833,6 +833,55 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statementPaidAmount => 'Amount paid';
 
   @override
+  String get reportTitle => 'Report';
+
+  @override
+  String reportRangeMonths(int months) {
+    return '$months mo';
+  }
+
+  @override
+  String get reportRangeAll => 'All';
+
+  @override
+  String get reportTotal => 'Spent';
+
+  @override
+  String get reportAverage => 'Per month';
+
+  @override
+  String get reportMax => 'Highest';
+
+  @override
+  String get reportByMonth => 'By month';
+
+  @override
+  String reportAverageLine(String amount) {
+    return 'Dashed line: average month, $amount';
+  }
+
+  @override
+  String get reportShares => 'By service';
+
+  @override
+  String get reportData => 'Data completeness';
+
+  @override
+  String get reportDataComplete => 'Complete';
+
+  @override
+  String get reportDataPartial => 'Estimate';
+
+  @override
+  String get reportDataEmpty => 'No bill';
+
+  @override
+  String get reportUsage => 'Usage by meter';
+
+  @override
+  String get reportEmpty => 'No bills in this period yet';
+
+  @override
   String get monthOpenBill => 'Open bill';
 
   @override

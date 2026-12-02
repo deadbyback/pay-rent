@@ -47,5 +47,8 @@ abstract final class AppRoutes {
 
   static const backup = '/backup';
 
+  /// Spending and usage over several months.
+  static const report = '/report';
+
   static const feedback = '/feedback';
 }
