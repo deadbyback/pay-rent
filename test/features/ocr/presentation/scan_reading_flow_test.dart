@@ -6,9 +6,11 @@ import 'package:pay_rent/features/meters/data/drift_meter_repository.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
+import 'package:pay_rent/features/ocr/data/preview_prep.dart';
 import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
+import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
 import 'package:pay_rent/features/ocr/presentation/scan_screen.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
@@ -39,6 +41,7 @@ class _FakeCamera implements MeterCamera {
   final frames = <FrameRect?>[];
   final titles = <String?>[];
   final subtitles = <String?>[];
+  final expectations = <ReadingExpectation?>[];
 
   /// What the next shots end with instead of a photo.
   ScanOutcome? outcome;
@@ -49,11 +52,13 @@ class _FakeCamera implements MeterCamera {
     FrameRect? frame,
     String? title,
     String? subtitle,
+    ReadingExpectation? expectation,
   }) async {
     shots++;
     frames.add(frame);
     titles.add(title);
     subtitles.add(subtitle);
+    expectations.add(expectation);
     if (outcome case final outcome?) return outcome;
     return const ScanCapture(
       photoPath: '/tmp/meter-small.jpg',
@@ -89,6 +94,13 @@ class _FakeRecognizer implements MeterTextRecognizer {
       ),
     ];
   }
+
+  @override
+  Future<List<OcrResult>> readPreview(
+    PreviewFrame preview,
+    ViewFrame frame, {
+    int turn = 0,
+  }) async => const [];
 }
 
 /// Keeps samples in memory.
@@ -256,9 +268,7 @@ void main() {
     );
   });
 
-  testWidgets('the camera can hand over to the gallery or the keyboard', (
-    tester,
-  ) async {
+  testWidgets('the camera can hand over to the keyboard', (tester) async {
     final meter = await addMeter();
     recognizer.words = [('00104234', 250, 110, 450, 80)];
     await openForm(tester, meter);
@@ -267,11 +277,87 @@ void main() {
     await tester.tapKey('reading.scan');
     expect(recognizer.paths, isEmpty);
     expect(find.byKey(const Key('reading.photo.attached')), findsNothing);
+  });
 
-    camera.outcome = const ScanFromGallery();
+  testWidgets('the camera knows what the reading should look like', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    await openForm(tester, meter);
+
     await tester.tapKey('reading.scan');
-    expect(picker.lastSource, PhotoSource.gallery);
-    expect(recognizer.paths, ['/tmp/meter.jpg']);
+    final expectation = camera.expectations.single!;
+    expect(expectation.digits, meter.digits);
+    expect(expectation.fractionDigits, meter.fractionDigits);
+    expect(expectation.previous, Decimal.parse('100'));
+  });
+
+  testWidgets('a gallery photo read in the camera is used as read', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    await openForm(tester, meter);
+
+    camera.outcome = ScanCapture(
+      photoPath: '/tmp/gallery.jpg',
+      originalPath: '/tmp/gallery.jpg',
+      frame: const ViewFrame(
+        viewWidth: 2048,
+        viewHeight: 1536,
+        left: 400,
+        top: 600,
+        width: 1200,
+        height: 300,
+      ),
+      candidates: [
+        ReadingCandidate(
+          value: Decimal.parse('104.234'),
+          text: '00104234',
+          score: 8,
+        ),
+      ],
+      fromGallery: true,
+    );
+    await tester.tapKey('reading.scan');
+    // Already read with this frame: not read again.
+    expect(recognizer.paths, isEmpty);
+    expect(fieldText(tester, 'reading.value'), '104.234');
+    expect(find.byKey(const Key('reading.photo.attached')), findsOneWidget);
+
+    // A frame on a gallery photo is not where the camera should aim.
+    await tester.enterKey('reading.value', '');
+    camera.outcome = const ScanTypeInstead();
+    await tester.tapKey('reading.scan');
+    expect(camera.frames.last, isNull);
+
+    await tester.enterKey('reading.value', '104.234');
+    await tester.tapKey('reading.save');
+    final saved = (await readings.listByMeter(meter.id)).single;
+    expect(saved.source, ReadingSource.ocr);
+  });
+
+  testWidgets('what the camera read live stands in for a blurred shot', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    // The shot itself reads nothing.
+    recognizer.words = [];
+    await openForm(tester, meter);
+
+    camera.outcome = ScanCapture(
+      photoPath: '/tmp/meter-small.jpg',
+      originalPath: '/tmp/meter-full.jpg',
+      frame: _frame,
+      candidates: [
+        ReadingCandidate(
+          value: Decimal.parse('104.234'),
+          text: '00104234',
+          score: 8,
+        ),
+      ],
+    );
+    await tester.tapKey('reading.scan');
+    expect(recognizer.paths, ['/tmp/meter-full.jpg']);
     expect(fieldText(tester, 'reading.value'), '104.234');
   });
 

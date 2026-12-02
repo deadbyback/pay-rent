@@ -1900,4 +1900,29 @@ class AppLocalizationsUk extends AppLocalizations {
   String readingPricePerUnit(String price, String unit) {
     return '$price / $unit';
   }
+
+  @override
+  String get scanLiveSearching => 'Шукаю цифри…';
+
+  @override
+  String get scanLiveSure => 'Розпізнано. Можна знімати';
+
+  @override
+  String get scanLivePartial => 'Червоні цифри введете самі';
+
+  @override
+  String get scanLiveUnsure => 'Ще не впевнено. Тримайте рівно';
+
+  @override
+  String get scanPhotoHint =>
+      'Наведіть рамку на цифри. Фото рухається одним пальцем, масштаб — двома.';
+
+  @override
+  String get scanUsePhoto => 'Використати фото';
+
+  @override
+  String get scanBackToCamera => 'Назад до камери';
+
+  @override
+  String get scanPhotoFailed => 'Не вдалося відкрити фото';
 }

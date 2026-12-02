@@ -503,5 +503,13 @@
   "readingFactCost": "Вартість",
   "readingFactAverage": "сер. за 6 міс. {value}",
   "readingFactNoTariff": "немає тарифу",
-  "readingPricePerUnit": "{price} / {unit}"
+  "readingPricePerUnit": "{price} / {unit}",
+  "scanLiveSearching": "Шукаю цифри…",
+  "scanLiveSure": "Розпізнано. Можна знімати",
+  "scanLivePartial": "Червоні цифри введете самі",
+  "scanLiveUnsure": "Ще не впевнено. Тримайте рівно",
+  "scanPhotoHint": "Наведіть рамку на цифри. Фото рухається одним пальцем, масштаб — двома.",
+  "scanUsePhoto": "Використати фото",
+  "scanBackToCamera": "Назад до камери",
+  "scanPhotoFailed": "Не вдалося відкрити фото"
 }

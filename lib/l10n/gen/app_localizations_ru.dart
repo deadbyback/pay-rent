@@ -1899,4 +1899,29 @@ class AppLocalizationsRu extends AppLocalizations {
   String readingPricePerUnit(String price, String unit) {
     return '$price / $unit';
   }
+
+  @override
+  String get scanLiveSearching => 'Ищу цифры…';
+
+  @override
+  String get scanLiveSure => 'Распознано. Можно снимать';
+
+  @override
+  String get scanLivePartial => 'Красные цифры введёте сами';
+
+  @override
+  String get scanLiveUnsure => 'Пока не уверенно. Держите ровно';
+
+  @override
+  String get scanPhotoHint =>
+      'Наведите рамку на цифры. Фото двигается одним пальцем, масштаб — двумя.';
+
+  @override
+  String get scanUsePhoto => 'Использовать фото';
+
+  @override
+  String get scanBackToCamera => 'Вернуться к камере';
+
+  @override
+  String get scanPhotoFailed => 'Не удалось открыть фото';
 }

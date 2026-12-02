@@ -368,3 +368,28 @@ List<ReadingCandidate> pickReadingCandidates(
   ]..sort((a, b) => b.score.compareTo(a.score));
   return ranked.take(limit).toList();
 }
+
+/// The candidates of a photo, with those the live camera read before the
+/// shot. The photo's best stays first while it is at least as sure as the
+/// camera's; otherwise the camera's sure value leads (the hand moved at
+/// the shutter, glare came and went). Each value appears once.
+List<ReadingCandidate> mergeCandidates(
+  List<ReadingCandidate> photo,
+  List<ReadingCandidate> live, {
+  int limit = 3,
+}) {
+  if (live.isEmpty) return photo;
+  int rank(ReadingCandidate? c) => c == null
+      ? 0
+      : c.isConfident
+      ? 2
+      : (c.isWholeConfident ? 1 : 0);
+  final first = rank(live.first) > rank(photo.firstOrNull)
+      ? [...live, ...photo]
+      : [...photo, ...live];
+  final seen = <Decimal>{};
+  return [
+    for (final c in first)
+      if (seen.add(c.value)) c,
+  ].take(limit).toList();
+}

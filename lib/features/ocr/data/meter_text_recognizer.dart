@@ -1,10 +1,11 @@
 import 'dart:io';
-import 'dart:ui' show Rect;
+import 'dart:ui' show Rect, Size;
 
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
+import 'package:pay_rent/features/ocr/data/preview_prep.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -17,6 +18,15 @@ abstract interface class MeterTextRecognizer {
   /// picture. With [frame], only the part of the photo inside the camera
   /// frame is read.
   Future<List<OcrResult>> read(String photoPath, {ViewFrame? frame});
+
+  /// Text inside [frame] on a live camera [preview], read as is and in
+  /// grayscale, turned by [turn] degrees (0 or 180): quick enough to show
+  /// what the camera sees before the shot.
+  Future<List<OcrResult>> readPreview(
+    PreviewFrame preview,
+    ViewFrame frame, {
+    int turn = 0,
+  });
 }
 
 /// Google ML Kit text recognition (Latin script, bundled model: works
@@ -49,9 +59,10 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
               await recognizer.processImage(
                 InputImage.fromFilePath(image.path),
               ),
-              image,
+              width: image.width,
+              height: image.height,
             ),
-            image.colorPath,
+            (boxes) => measureRedness(image.colorPath, boxes),
           ),
       ];
     } finally {
@@ -59,11 +70,52 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
     }
   }
 
+  @override
+  Future<List<OcrResult>> readPreview(
+    PreviewFrame preview,
+    ViewFrame frame, {
+    int turn = 0,
+  }) async {
+    final area = frame
+        .onPicture(
+          preview.uprightWidth.toDouble(),
+          preview.uprightHeight.toDouble(),
+        )
+        .inflate(0.08);
+    final images = await preparePreview(preview, area, turn: turn);
+    final recognizer = _recognizer ??= TextRecognizer();
+    return [
+      for (final image in images)
+        await _withRedness(
+          _convert(
+            await recognizer.processImage(
+              InputImage.fromBytes(
+                bytes: image.nv21,
+                metadata: InputImageMetadata(
+                  size: Size(image.width.toDouble(), image.height.toDouble()),
+                  rotation: InputImageRotation.rotation0deg,
+                  format: InputImageFormat.nv21,
+                  bytesPerRow: image.width,
+                ),
+              ),
+            ),
+            width: image.width,
+            height: image.height,
+          ),
+          (boxes) async => [for (final b in boxes) rednessOf(image.color, b)],
+        ),
+    ];
+  }
+
   static OcrBox _box(Rect r) => OcrBox(r.left, r.top, r.width, r.height);
 
-  static OcrResult _convert(RecognizedText text, OcrImage image) => OcrResult(
-    width: image.width.toDouble(),
-    height: image.height.toDouble(),
+  static OcrResult _convert(
+    RecognizedText text, {
+    required int width,
+    required int height,
+  }) => OcrResult(
+    width: width.toDouble(),
+    height: height.toDouble(),
     lines: [
       for (final block in text.blocks)
         for (final line in block.lines)
@@ -88,16 +140,14 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
   /// Measures how red each character is on the color picture.
   static Future<OcrResult> _withRedness(
     OcrResult result,
-    String colorPath,
+    Future<List<double>> Function(List<OcrBox> boxes) measure,
   ) async {
     final symbols = [
       for (final line in result.lines)
         for (final e in line.elements) ...e.symbols,
     ];
     if (symbols.isEmpty) return result;
-    final redness = await measureRedness(colorPath, [
-      for (final s in symbols) s.box,
-    ]);
+    final redness = await measure([for (final s in symbols) s.box]);
     var i = 0;
     return OcrResult(
       width: result.width,

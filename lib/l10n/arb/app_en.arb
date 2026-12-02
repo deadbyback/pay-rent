@@ -861,5 +861,21 @@
   "readingFactNoTariff": "no tariff",
   "@readingFactNoTariff": {"description": "Confirm screen: no tariff is set for this meter, so the cost is unknown."},
   "readingPricePerUnit": "{price} / {unit}",
-  "@readingPricePerUnit": {"description": "A price per unit, such as ₴7.96 / m³.", "placeholders": {"price": {"type": "String"}, "unit": {"type": "String"}}}
+  "@readingPricePerUnit": {"description": "A price per unit, such as ₴7.96 / m³.", "placeholders": {"price": {"type": "String"}, "unit": {"type": "String"}}},
+  "scanLiveSearching": "Looking for the digits…",
+  "@scanLiveSearching": {"description": "Scan screen: shown under the frame while nothing reads yet."},
+  "scanLiveSure": "Read. Take the photo",
+  "@scanLiveSure": {"description": "Scan screen: under a value read surely before the shot."},
+  "scanLivePartial": "You’ll type the red digits",
+  "@scanLivePartial": {"description": "Scan screen: under a value whose whole part read but the red (fraction) digits didn't."},
+  "scanLiveUnsure": "Not sure yet. Hold still",
+  "@scanLiveUnsure": {"description": "Scan screen: under a value read but not surely yet."},
+  "scanPhotoHint": "Move the frame onto the digits. Drag the photo with one finger, zoom with two.",
+  "@scanPhotoHint": {"description": "Scan screen with a gallery photo: how to aim the frame."},
+  "scanUsePhoto": "Use this photo",
+  "@scanUsePhoto": {"description": "Scan screen with a gallery photo: the button that takes it."},
+  "scanBackToCamera": "Back to the camera",
+  "@scanBackToCamera": {"description": "Scan screen with a gallery photo: button that returns to the camera."},
+  "scanPhotoFailed": "Can’t open this photo",
+  "@scanPhotoFailed": {"description": "Scan screen: a gallery photo failed to load."}
 }

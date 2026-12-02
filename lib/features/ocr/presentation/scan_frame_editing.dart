@@ -101,3 +101,44 @@ Rect frameFromFraction(FrameRect fraction, Size view) => keepInside(
   ),
   view,
 );
+
+/// Where a [photo] of this size sits in [view] at [scale] (1 = whole
+/// photo in view) with its center moved by [offset] from the view's.
+Rect photoRect(
+  Size photo,
+  Size view, {
+  double scale = 1,
+  Offset offset = .zero,
+}) {
+  final fit = math.min(view.width / photo.width, view.height / photo.height);
+  return Rect.fromCenter(
+    center: view.center(Offset.zero) + offset,
+    width: photo.width * fit * scale,
+    height: photo.height * fit * scale,
+  );
+}
+
+/// [offset] kept so the photo's center stays inside [view].
+Offset keepPhotoInView(Offset offset, Size view) => Offset(
+  offset.dx.clamp(-view.width / 2, view.width / 2),
+  offset.dy.clamp(-view.height / 2, view.height / 2),
+);
+
+/// The camera [frame] over a photo shown at [shown], as a frame on the
+/// photo itself: a view of the photo's own size, so the recognizer crops
+/// the same part a camera shot would. `null` when the frame misses the
+/// photo.
+ViewFrame? frameOnPhoto(Rect frame, Rect shown, Size photo) {
+  final part = frame.intersect(shown);
+  if (part.width <= 1 || part.height <= 1) return null;
+  final sx = photo.width / shown.width;
+  final sy = photo.height / shown.height;
+  return ViewFrame(
+    viewWidth: photo.width,
+    viewHeight: photo.height,
+    left: (part.left - shown.left) * sx,
+    top: (part.top - shown.top) * sy,
+    width: part.width * sx,
+    height: part.height * sy,
+  );
+}

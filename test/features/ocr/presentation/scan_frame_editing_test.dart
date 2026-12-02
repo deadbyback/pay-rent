@@ -76,4 +76,48 @@ void main() {
       const Rect.fromLTWH(200, 400, 200, 400),
     );
   });
+
+  test('a gallery photo fits the view and zooms around its center', () {
+    const photo = Size(2000, 1000);
+    expect(photoRect(photo, view), const Rect.fromLTWH(0, 300, 400, 200));
+    expect(
+      photoRect(photo, view, scale: 2, offset: const Offset(10, 0)),
+      const Rect.fromLTWH(-190, 200, 800, 400),
+    );
+    expect(
+      keepPhotoInView(const Offset(500, -900), view),
+      const Offset(200, -400),
+    );
+  });
+
+  test('the frame over a gallery photo lands on the photo itself', () {
+    const photo = Size(2000, 1000);
+    const shown = Rect.fromLTWH(0, 300, 400, 200);
+    final frame = frameOnPhoto(
+      const Rect.fromLTWH(100, 350, 200, 50),
+      shown,
+      photo,
+    )!;
+    final onPhoto = frame.onPicture(photo.width, photo.height);
+    expect(onPhoto.left, closeTo(0.25, 1e-9));
+    expect(onPhoto.top, closeTo(0.25, 1e-9));
+    expect(onPhoto.width, closeTo(0.5, 1e-9));
+    expect(onPhoto.height, closeTo(0.25, 1e-9));
+
+    // Hanging over the edge: only the part on the photo.
+    final cut = frameOnPhoto(
+      const Rect.fromLTWH(300, 250, 200, 100),
+      shown,
+      photo,
+    )!.onPicture(photo.width, photo.height);
+    expect(cut.left, closeTo(0.75, 1e-9));
+    expect(cut.top, closeTo(0, 1e-9));
+    expect(cut.width, closeTo(0.25, 1e-9));
+    expect(cut.height, closeTo(0.25, 1e-9));
+
+    expect(
+      frameOnPhoto(const Rect.fromLTWH(0, 0, 100, 100), shown, photo),
+      isNull,
+    );
+  });
 }
