@@ -205,4 +205,33 @@ void main() {
     expect(find.text('Samples deleted'), findsOneWidget);
     expect(Directory(p.join(root.path, 'recognition')).existsSync(), isFalse);
   });
+
+  testWidgets('exports readings, bills and payments as CSV tables', (
+    tester,
+  ) async {
+    await tester.pumpApp(
+      database: db,
+      overrides: [
+        backupServiceProvider.overrideWithValue(backups),
+        recognitionSamplesProvider.overrideWithValue(samples),
+        shareServiceProvider.overrideWithValue(share),
+      ],
+    );
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+    await tester.tapKey('settings.backup');
+
+    await tester.tapAndSettle(find.byKey(const Key('csv.export')));
+    await settleIo(tester, () => share.shared.isNotEmpty);
+    final zip = share.shared.single;
+    expect(zip.path, endsWith('tables-2026-11-29.zip'));
+    final archive = (await tester.runAsync(
+      () async => ZipDecoder().decodeBytes(File(zip.path).readAsBytesSync()),
+    ))!;
+    expect(archive.files.map((f) => f.name), [
+      'readings.csv',
+      'bills.csv',
+      'payments.csv',
+    ]);
+  });
 }

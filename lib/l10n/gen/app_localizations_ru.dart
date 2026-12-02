@@ -1690,6 +1690,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get samplesConsentAccept => 'Сохранять';
 
   @override
+  String get csvTitle => 'Таблицы';
+
+  @override
+  String get csvBody =>
+      'Показания, счета и оплаты этого жилья в таблицах CSV для Excel или Google Таблиц.';
+
+  @override
+  String get csvExport => 'Выгрузить CSV';
+
+  @override
   String get samplesTitle => 'Образцы для распознавания';
 
   @override

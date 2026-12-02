@@ -91,6 +91,21 @@ class BackupService {
   }
 
   /// A path named [name] in the scratch folder, for files to share.
+  /// Zips text [files] (name → content) into the scratch folder as
+  /// [name] and returns its path.
+  Future<String> zipTexts(String name, Map<String, String> files) async {
+    final path = await scratchFile(name);
+    final encoder = ZipFileEncoder()..create(path);
+    try {
+      for (final MapEntry(key: file, value: text) in files.entries) {
+        encoder.addArchiveFile(ArchiveFile.string(file, text));
+      }
+    } finally {
+      await encoder.close();
+    }
+    return path;
+  }
+
   Future<String> scratchFile(String name) async {
     final dir = await (await _work()).create(recursive: true);
     return p.join(dir.path, name);

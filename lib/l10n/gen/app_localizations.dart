@@ -2806,6 +2806,24 @@ abstract class AppLocalizations {
   /// **'Keep'**
   String get samplesConsentAccept;
 
+  /// Backup screen: CSV export section.
+  ///
+  /// In en, this message translates to:
+  /// **'Spreadsheet'**
+  String get csvTitle;
+
+  /// CSV export description.
+  ///
+  /// In en, this message translates to:
+  /// **'Readings, bills and payments of this place as CSV tables for Excel or Google Sheets.'**
+  String get csvBody;
+
+  /// Exports and shares the CSV tables.
+  ///
+  /// In en, this message translates to:
+  /// **'Export CSV'**
+  String get csvExport;
+
   /// No description provided for @samplesTitle.
   ///
   /// In en, this message translates to:
