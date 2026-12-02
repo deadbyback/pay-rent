@@ -1612,6 +1612,54 @@ abstract class AppLocalizations {
   /// **'Lines still missing data in either month are left out.'**
   String get billChangeIncomplete;
 
+  /// Meter round card when every meter is read this month.
+  ///
+  /// In en, this message translates to:
+  /// **'All readings are in'**
+  String get monthRoundDone;
+
+  /// Meter round progress.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String monthRoundProgress(int done, int total);
+
+  /// Opens the camera for the next meter to read.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan {meter}'**
+  String monthRoundNext(String meter);
+
+  /// Change in consumption, like +12 %.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} %'**
+  String monthChangePercent(String value);
+
+  /// Tooltip of the consumption change chip.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily consumption against the reading before'**
+  String get monthChangeHint;
+
+  /// Chip: the reading is sent to the supplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get monthSubmitSent;
+
+  /// Chip: the supplier takes readings now.
+  ///
+  /// In en, this message translates to:
+  /// **'Send by {date}'**
+  String monthSubmitDue(String date);
+
+  /// Chip: the supplier window opens later.
+  ///
+  /// In en, this message translates to:
+  /// **'Send from {date}'**
+  String monthSubmitLater(String date);
+
   /// No description provided for @remindersTitle.
   ///
   /// In en, this message translates to:

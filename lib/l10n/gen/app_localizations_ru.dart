@@ -879,6 +879,41 @@ class AppLocalizationsRu extends AppLocalizations {
       'Строки, где в одном из месяцев не хватает данных, не учтены.';
 
   @override
+  String get monthRoundDone => 'Все показания сняты';
+
+  @override
+  String monthRoundProgress(int done, int total) {
+    return '$done из $total';
+  }
+
+  @override
+  String monthRoundNext(String meter) {
+    return 'Снять: $meter';
+  }
+
+  @override
+  String monthChangePercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String get monthChangeHint =>
+      'Расход в день по сравнению с прошлым показанием';
+
+  @override
+  String get monthSubmitSent => 'Передано';
+
+  @override
+  String monthSubmitDue(String date) {
+    return 'Передать до $date';
+  }
+
+  @override
+  String monthSubmitLater(String date) {
+    return 'Передать с $date';
+  }
+
+  @override
   String get remindersTitle => 'Напоминания';
 
   @override

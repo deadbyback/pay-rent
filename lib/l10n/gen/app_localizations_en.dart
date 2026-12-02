@@ -873,6 +873,40 @@ class AppLocalizationsEn extends AppLocalizations {
       'Lines still missing data in either month are left out.';
 
   @override
+  String get monthRoundDone => 'All readings are in';
+
+  @override
+  String monthRoundProgress(int done, int total) {
+    return '$done of $total';
+  }
+
+  @override
+  String monthRoundNext(String meter) {
+    return 'Scan $meter';
+  }
+
+  @override
+  String monthChangePercent(String value) {
+    return '$value %';
+  }
+
+  @override
+  String get monthChangeHint => 'Daily consumption against the reading before';
+
+  @override
+  String get monthSubmitSent => 'Sent';
+
+  @override
+  String monthSubmitDue(String date) {
+    return 'Send by $date';
+  }
+
+  @override
+  String monthSubmitLater(String date) {
+    return 'Send from $date';
+  }
+
+  @override
   String get remindersTitle => 'Reminders';
 
   @override

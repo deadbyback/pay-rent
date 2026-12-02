@@ -79,6 +79,7 @@ void main() {
     expect(find.text('Estimated total'), findsOneWidget);
     expect(find.text('₴12,000.00'), findsOneWidget);
     expect(find.text('Readings to enter'), findsOneWidget);
+    expect(find.text('0 of 1'), findsOneWidget);
 
     await tester.tapAndSettle(
       find.descendant(
@@ -92,6 +93,9 @@ void main() {
     expect(find.text('Total'), findsOneWidget);
     expect(find.text('₴12,106.34'), findsOneWidget);
     expect(find.text('Readings to enter'), findsNothing);
+    expect(find.text('All readings are in'), findsOneWidget);
+    expect(find.text('1 of 1'), findsOneWidget);
+    expect(find.text('103.5 m³ · Nov 29'), findsOneWidget);
 
     await tester.tapKey('month.openBill');
     expect(find.text('100 → 103.5 m³ · +3.5 m³ × ₴30.384'), findsOneWidget);
