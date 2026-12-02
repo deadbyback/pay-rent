@@ -99,6 +99,13 @@ void main() {
 
     await tester.tapKey('month.openBill');
     expect(find.text('100 → 103.5 m³ · +3.5 m³ × ₴30.384'), findsOneWidget);
+    // October had the rent only; its water reading was missing.
+    expect(find.text('Against last month'), findsOneWidget);
+    expect(find.text('No change'), findsOneWidget);
+    expect(
+      find.text('Lines still missing data in either month are left out.'),
+      findsOneWidget,
+    );
     expect(find.text('₴106.34'), findsOneWidget);
 
     // A discount on the rent.

@@ -852,6 +852,34 @@ class AppLocalizationsUk extends AppLocalizations {
   String get monthReadingsDue => 'Треба внести показання';
 
   @override
+  String get billChangeTitle => 'До минулого місяця';
+
+  @override
+  String get billChangeNone => 'Без змін';
+
+  @override
+  String get billChangeUsage => 'Споживання';
+
+  @override
+  String get billChangeTariff => 'Тарифи';
+
+  @override
+  String get billChangeFixed => 'Фіксовані платежі';
+
+  @override
+  String get billChangeAdded => 'Нові нарахування';
+
+  @override
+  String get billChangeRemoved => 'Прибрані нарахування';
+
+  @override
+  String get billChangeAdjustments => 'Коригування';
+
+  @override
+  String get billChangeIncomplete =>
+      'Рядки, де в одному з місяців бракує даних, не враховано.';
+
+  @override
   String get monthRoundDone => 'Усі показання зняті';
 
   @override
