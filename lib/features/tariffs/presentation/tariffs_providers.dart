@@ -27,6 +27,11 @@ Stream<List<Charge>> charges(Ref ref) async* {
   yield* ref.watch(chargeRepositoryProvider).watchByProperty(property.id);
 }
 
+/// Charges of [propertyId], whichever property is current.
+@riverpod
+Stream<List<Charge>> propertyCharges(Ref ref, String propertyId) =>
+    ref.watch(chargeRepositoryProvider).watchByProperty(propertyId);
+
 /// One charge, or `null` once it is deleted.
 @riverpod
 Stream<Charge?> charge(Ref ref, String id) =>

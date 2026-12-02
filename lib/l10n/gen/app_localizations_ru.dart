@@ -428,16 +428,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Расход пересчитается по соседним показаниям.';
 
   @override
-  String readingPrevious(String value, String date) {
-    return 'Предыдущее: $value, $date';
-  }
-
-  @override
-  String readingUsage(String usage) {
-    return 'Расход: $usage';
-  }
-
-  @override
   String readingAnomaly(int factor) {
     return 'Расход больше обычного более чем в $factor раза. Проверьте цифры перед сохранением.';
   }
@@ -1669,4 +1659,56 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get supplierAreaHint =>
       'Укажите область в данных жилья, и ваши поставщики будут первыми в списке.';
+
+  @override
+  String get scanShoot => 'Сделать фото';
+
+  @override
+  String get scanTypeInstead => 'Ввести вручную';
+
+  @override
+  String scanLastReading(String value, String date) {
+    return 'Последнее $value · $date';
+  }
+
+  @override
+  String get scanShort => 'Сканировать';
+
+  @override
+  String get scanRetake => 'Переснять';
+
+  @override
+  String get scanRecognizedFix =>
+      'Распознано · нажмите на цифру, чтобы исправить';
+
+  @override
+  String get scanRecognizedEdited => 'Распознано и исправлено';
+
+  @override
+  String get readingConfirmTitle => 'Подтвердите показание';
+
+  @override
+  String get readingConfirm => 'Подтвердить';
+
+  @override
+  String get readingFactPrevious => 'Предыдущее';
+
+  @override
+  String get readingFactUsage => 'Расход';
+
+  @override
+  String get readingFactCost => 'Стоимость';
+
+  @override
+  String readingFactAverage(String value) {
+    return 'в ср. $value';
+  }
+
+  @override
+  String get readingFactNoTariff => 'нет тарифа';
+
+  @override
+  String readingPricePerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
 }

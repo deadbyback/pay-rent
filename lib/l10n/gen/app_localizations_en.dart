@@ -425,16 +425,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Consumption is recalculated from the readings around it.';
 
   @override
-  String readingPrevious(String value, String date) {
-    return 'Previous: $value on $date';
-  }
-
-  @override
-  String readingUsage(String usage) {
-    return 'Used: $usage';
-  }
-
-  @override
   String readingAnomaly(int factor) {
     return 'That is over $factor times your usual consumption. Check the digits before saving.';
   }
@@ -1638,4 +1628,55 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get supplierAreaHint =>
       'Set the region in your home\'s details to see your suppliers first.';
+
+  @override
+  String get scanShoot => 'Take the photo';
+
+  @override
+  String get scanTypeInstead => 'Type it instead';
+
+  @override
+  String scanLastReading(String value, String date) {
+    return 'Last $value · $date';
+  }
+
+  @override
+  String get scanShort => 'Scan';
+
+  @override
+  String get scanRetake => 'Retake';
+
+  @override
+  String get scanRecognizedFix => 'Recognized · tap a digit to fix';
+
+  @override
+  String get scanRecognizedEdited => 'Recognized and corrected';
+
+  @override
+  String get readingConfirmTitle => 'Confirm reading';
+
+  @override
+  String get readingConfirm => 'Confirm';
+
+  @override
+  String get readingFactPrevious => 'Previous';
+
+  @override
+  String get readingFactUsage => 'Usage';
+
+  @override
+  String get readingFactCost => 'Cost';
+
+  @override
+  String readingFactAverage(String value) {
+    return 'avg $value';
+  }
+
+  @override
+  String get readingFactNoTariff => 'no tariff';
+
+  @override
+  String readingPricePerUnit(String price, String unit) {
+    return '$price / $unit';
+  }
 }

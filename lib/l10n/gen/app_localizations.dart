@@ -838,18 +838,6 @@ abstract class AppLocalizations {
   /// **'Consumption is recalculated from the readings around it.'**
   String get readingDeleteBody;
 
-  /// Previous reading shown above the form.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous: {value} on {date}'**
-  String readingPrevious(String value, String date);
-
-  /// Consumption since the previous reading.
-  ///
-  /// In en, this message translates to:
-  /// **'Used: {usage}'**
-  String readingUsage(String usage);
-
   /// Unusual consumption warning.
   ///
   /// In en, this message translates to:
@@ -2721,6 +2709,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Set the region in your home\'s details to see your suppliers first.'**
   String get supplierAreaHint;
+
+  /// Scan screen: the shutter button, for screen readers.
+  ///
+  /// In en, this message translates to:
+  /// **'Take the photo'**
+  String get scanShoot;
+
+  /// Scan screen: button that closes the camera to type the reading by hand.
+  ///
+  /// In en, this message translates to:
+  /// **'Type it instead'**
+  String get scanTypeInstead;
+
+  /// Scan screen subtitle: the meter's previous reading and its date.
+  ///
+  /// In en, this message translates to:
+  /// **'Last {value} · {date}'**
+  String scanLastReading(String value, String date);
+
+  /// Confirm screen: short button that opens the camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scanShort;
+
+  /// Confirm screen: button that takes the photo again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retake'**
+  String get scanRetake;
+
+  /// Confirm screen chip: the value came from the photo and digits can be tapped to fix.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognized · tap a digit to fix'**
+  String get scanRecognizedFix;
+
+  /// Confirm screen chip: the recognized value was changed by the user.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognized and corrected'**
+  String get scanRecognizedEdited;
+
+  /// Title of the reading screen after a scan.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm reading'**
+  String get readingConfirmTitle;
+
+  /// Button that saves a recognized reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get readingConfirm;
+
+  /// Confirm screen fact: the previous reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get readingFactPrevious;
+
+  /// Confirm screen fact: consumption since the previous reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage'**
+  String get readingFactUsage;
+
+  /// Confirm screen fact: what the consumption costs.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get readingFactCost;
+
+  /// Confirm screen: the meter's average consumption.
+  ///
+  /// In en, this message translates to:
+  /// **'avg {value}'**
+  String readingFactAverage(String value);
+
+  /// Confirm screen: no tariff is set for this meter, so the cost is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'no tariff'**
+  String get readingFactNoTariff;
+
+  /// A price per unit, such as ₴7.96 / m³.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} / {unit}'**
+  String readingPricePerUnit(String price, String unit);
 }
 
 class _AppLocalizationsDelegate

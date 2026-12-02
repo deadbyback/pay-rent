@@ -37,6 +37,7 @@ class DrumField extends StatefulWidget {
     this.autofocus = false,
     this.trailing,
     this.onChanged,
+    this.centered = false,
     super.key,
   });
 
@@ -64,6 +65,10 @@ class DrumField extends StatefulWidget {
   /// A button next to the label, such as scanning this zone.
   final Widget? trailing;
   final ValueChanged<String>? onChanged;
+
+  /// Centers the label and the drum, as on the confirm screen, instead of
+  /// lining them up at the start like a form field.
+  final bool centered;
 
   @override
   State<DrumField> createState() => _DrumFieldState();
@@ -380,6 +385,7 @@ class _DrumFieldState extends State<DrumField> {
             Expanded(
               child: Text(
                 widget.label,
+                textAlign: widget.centered ? TextAlign.center : null,
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: hasError
                       ? scheme.error
@@ -423,35 +429,24 @@ class _DrumFieldState extends State<DrumField> {
               value: semanticsValue,
               textField: true,
               excludeSemantics: true,
-              child: Row(
-                children: [
-                  Expanded(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerStart,
-                      child: AnimatedContainer(
-                        duration: Motion.of(context, Motion.short),
-                        padding: const EdgeInsets.all(3),
-                        decoration: BoxDecoration(
-                          color: colors.body,
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: hasError ? scheme.error : colors.body,
-                            width: 2,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            for (var i = 0; i < cells.length; i++) cell(i),
-                          ],
-                        ),
-                      ),
+              child: _layoutDrum(
+                theme: theme,
+                drum: AnimatedContainer(
+                  duration: Motion.of(context, Motion.short),
+                  padding: const EdgeInsets.all(3),
+                  decoration: BoxDecoration(
+                    color: colors.body,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(
+                      color: hasError ? scheme.error : colors.body,
+                      width: 2,
                     ),
                   ),
-                  const SizedBox(width: 12),
-                  Text(widget.unit, style: theme.textTheme.titleMedium),
-                ],
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [for (var i = 0; i < cells.length; i++) cell(i)],
+                  ),
+                ),
               ),
             ),
           ],
@@ -464,6 +459,36 @@ class _DrumFieldState extends State<DrumField> {
             maxLines: 3,
           ),
         ],
+      ],
+    );
+  }
+
+  /// The drum with its unit: centered, or at the start with the unit at
+  /// the end of the line.
+  Widget _layoutDrum({required ThemeData theme, required Widget drum}) {
+    final unit = Text(widget.unit, style: theme.textTheme.titleMedium);
+    if (widget.centered) {
+      return Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [drum, const SizedBox(width: 12), unit],
+          ),
+        ),
+      );
+    }
+    return Row(
+      children: [
+        Expanded(
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: drum,
+          ),
+        ),
+        const SizedBox(width: 12),
+        unit,
       ],
     );
   }
