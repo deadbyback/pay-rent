@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
+import 'package:pay_rent/app/theme/app_text_styles.dart';
 import 'package:pay_rent/app/theme/color_schemes.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
@@ -976,8 +977,8 @@ class _LiveReadout extends StatelessWidget {
       final sure = state == LiveState.sure;
       final partial = state == LiveState.partial;
       final background = sure
-          ? AppColorSchemes.light.primaryContainer
-          : (partial ? const Color(0xFFFFE08A) : Colors.black87);
+          ? AppColorSchemes.accent
+          : (partial ? AppColorSchemes.windowLight : Colors.black87);
       final foreground = sure || partial
           ? const Color(0xFF0B0D0C)
           : Colors.white;
@@ -987,12 +988,12 @@ class _LiveReadout extends StatelessWidget {
       child = Material(
         key: ValueKey(state),
         color: background,
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(28),
         child: InkWell(
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(28),
           onTap: sure || partial ? onTap : null,
           child: Padding(
-            padding: const EdgeInsets.fromLTRB(12, 6, 16, 8),
+            padding: const EdgeInsets.fromLTRB(14, 10, 18, 10),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -1008,15 +1009,11 @@ class _LiveReadout extends StatelessWidget {
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
+                    _FlyingDigits(
                       _digits(c),
                       key: const Key('scan.live.value'),
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: foreground,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                        letterSpacing: 1.5,
-                      ),
                     ),
+                    const SizedBox(height: 4),
                     Text(
                       caption,
                       style: theme.textTheme.bodySmall?.copyWith(
@@ -1052,7 +1049,7 @@ const _background = Color(0xFF0B0D0C);
 const _feedBackground = Color(0xFF2A2D2C);
 
 /// The frame's corners once the digits read surely.
-const _sureCorner = Color(0xFF7BE0A0);
+const Color _sureCorner = AppColorSchemes.accent;
 
 /// Secondary text on the dark screen.
 const _muted = Color(0xFFB8C2BE);
@@ -1145,11 +1142,12 @@ class _FramePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final box = RRect.fromRectAndRadius(frame, const Radius.circular(16));
+    final box = RRect.fromRectAndRadius(frame, const Radius.circular(24));
+    // Warm light while searching, the accent once the digits read surely;
+    // the same on the camera in both themes.
+    final color = sure ? _sureCorner : AppColorSchemes.windowLight;
     final corner = Paint()
-      // The light theme's primary container, as in the mockup: it stays
-      // light on the camera in both themes.
-      ..color = sure ? _sureCorner : AppColorSchemes.light.primaryContainer
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = sure ? 6 : 4
       ..strokeCap = StrokeCap.round;
@@ -1169,7 +1167,13 @@ class _FramePainter extends CustomPainter {
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1,
       );
-    const arm = 22.0;
+    final glow = Paint()
+      ..color = color.withValues(alpha: 0.35)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 10
+      ..strokeCap = StrokeCap.round
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
+    const arm = 26.0;
     for (final (point, dx, dy) in [
       (frame.topLeft, 1.0, 1.0),
       (frame.topRight, -1.0, 1.0),
@@ -1177,6 +1181,8 @@ class _FramePainter extends CustomPainter {
       (frame.bottomRight, -1.0, -1.0),
     ]) {
       canvas
+        ..drawLine(point, point + Offset(arm * dx, 0), glow)
+        ..drawLine(point, point + Offset(0, arm * dy), glow)
         ..drawLine(point, point + Offset(arm * dx, 0), corner)
         ..drawLine(point, point + Offset(0, arm * dy), corner);
     }
@@ -1185,4 +1191,76 @@ class _FramePainter extends CustomPainter {
   @override
   bool shouldRepaint(_FramePainter old) =>
       old.frame != frame || old.sure != sure;
+}
+
+/// The read value on drum cells: each digit flies up into its cell when it
+/// changes. Whole digits on dark cells, fraction digits on red ones; `_`
+/// is an empty red cell the user fills in.
+class _FlyingDigits extends StatelessWidget {
+  const new(this.text, {super.key});
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = Theme.of(context).textTheme.titleMedium?.copyWith(
+      color: Colors.white,
+      fontFamily: AppFonts.mono,
+      fontWeight: FontWeight.w600,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+    final reduce = MediaQuery.disableAnimationsOf(context);
+    final dot = text.indexOf('.');
+    return Semantics(
+      label: text.replaceAll('_', ''),
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(
+          color: const Color(0xFF16191F),
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (var i = 0; i < text.length; i++)
+              if (text[i] == '.')
+                const SizedBox(width: 3)
+              else
+                Container(
+                  width: 20,
+                  height: 28,
+                  margin: const EdgeInsets.symmetric(horizontal: 1),
+                  decoration: BoxDecoration(
+                    color: dot >= 0 && i > dot
+                        ? const Color(0xFFD0453C)
+                        : const Color(0xFF2A2F38),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  clipBehavior: Clip.hardEdge,
+                  alignment: Alignment.center,
+                  child: AnimatedSwitcher(
+                    duration: reduce
+                        ? Duration.zero
+                        : const Duration(milliseconds: 260),
+                    switchInCurve: Curves.easeOutBack,
+                    transitionBuilder: (child, animation) => SlideTransition(
+                      position: Tween(
+                        begin: const Offset(0, 1.2),
+                        end: Offset.zero,
+                      ).animate(animation),
+                      child: child,
+                    ),
+                    child: Text(
+                      text[i] == '_' ? '' : text[i],
+                      key: ValueKey('$i${text[i]}'),
+                      style: style,
+                    ),
+                  ),
+                ),
+          ],
+        ),
+      ),
+    );
+  }
 }
