@@ -4,16 +4,29 @@ import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/motion/motion.dart';
+import 'package:pay_rent/core/widgets/amount_text.dart';
 import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/presentation/widgets/status_chip.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
-/// The month total on `primaryContainer`, with its status (docs/DESIGN.md).
+/// The month total on the accent plate, with its status (docs/DESIGN.md).
 class TotalCard extends StatelessWidget {
-  const new({required this.statement, this.onTap, super.key});
+  const new({
+    required this.statement,
+    this.onTap,
+    this.corner,
+    this.footer,
+    super.key,
+  });
 
   final Statement statement;
   final VoidCallback? onTap;
+
+  /// Top right of the plate, such as the countdown drum.
+  final Widget? corner;
+
+  /// Bottom of the plate, such as the strip of days.
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -49,51 +62,67 @@ class TotalCard extends StatelessWidget {
     return Card(
       key: const Key('statement.total'),
       color: colors.primaryContainer,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       clipBehavior: Clip.antiAlias,
       margin: EdgeInsets.zero,
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.fromLTRB(20, 20, 20, 22),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(
-                    child: Text(
-                      estimate ? l10n.statementEstimate : l10n.statementTotal,
-                      style: theme.textTheme.labelLarge?.copyWith(
-                        color: onContainer,
-                      ),
+                    child: Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(
+                          estimate
+                              ? l10n.statementEstimate
+                              : l10n.statementTotal,
+                          style: theme.textTheme.labelLarge?.copyWith(
+                            color: onContainer,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        StatusChip(statement),
+                      ],
                     ),
                   ),
-                  StatusChip(statement),
+                  ?corner,
                 ],
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: corner == null ? 12 : 4),
               // Counts to the new total when it changes, for example after
               // a new reading; the first total shows as is.
               TweenAnimationBuilder<double>(
                 tween: Tween(end: statement.total.minor.toDouble()),
                 duration: Motion.of(context, Motion.extraLong),
                 curve: Motion.emphasizedDecelerate,
-                builder: (context, minor, _) => Text(
+                builder: (context, minor, _) => AmountText(
                   money.format(Money.minor(minor.round())),
                   key: const Key('statement.totalAmount'),
                   style: context.appTextStyles.amountDisplay.copyWith(
                     color: onContainer,
-                    fontFeatures: const [FontFeature.tabularFigures()],
                   ),
                 ),
               ),
+              if (footer case final footer?) ...[
+                const SizedBox(height: 16),
+                footer,
+              ],
               if (state != null) ...[
                 const SizedBox(height: 12),
                 PaymentBar(
                   statement,
                   key: const Key('statement.paymentBar'),
                   track: onContainer.withValues(alpha: 0.16),
+                  paidColor: onContainer,
                 ),
                 const SizedBox(height: 8),
                 Text(
