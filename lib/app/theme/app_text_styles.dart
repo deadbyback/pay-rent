@@ -18,9 +18,10 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
     required this.amountDisplay,
     required this.amountRow,
     required this.drumDigit,
+    required this.pageTitle,
   });
 
-  /// Month total: 40/48 w600.
+  /// Month total: big and thin, 48/52 w300 (the "L" design).
   final TextStyle amountDisplay;
 
   /// Amounts in rows: 16/24 w500.
@@ -29,15 +30,19 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
   /// Digits on a meter drum: 20/28 mono w600.
   final TextStyle drumDigit;
 
+  /// The month name above the home plates: 40/44 w800, tight.
+  final TextStyle pageTitle;
+
   static const _tabular = [FontFeature.tabularFigures()];
 
   static final standard = AppTextStyles(
     amountDisplay: TextStyle(
       fontFamily: AppFonts.ui,
-      fontSize: 40,
-      height: 48 / 40,
-      fontWeight: FontWeight.w600,
-      fontVariations: AppFonts.weight(FontWeight.w600),
+      fontSize: 48,
+      height: 52 / 48,
+      letterSpacing: -1.5,
+      fontWeight: FontWeight.w300,
+      fontVariations: AppFonts.weight(FontWeight.w300),
       fontFeatures: _tabular,
     ),
     amountRow: TextStyle(
@@ -56,6 +61,14 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
       fontVariations: AppFonts.weight(FontWeight.w600),
       fontFeatures: _tabular,
     ),
+    pageTitle: TextStyle(
+      fontFamily: AppFonts.ui,
+      fontSize: 40,
+      height: 44 / 40,
+      letterSpacing: -1.6,
+      fontWeight: FontWeight.w800,
+      fontVariations: AppFonts.weight(FontWeight.w800),
+    ),
   );
 
   @override
@@ -63,10 +76,12 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
     TextStyle? amountDisplay,
     TextStyle? amountRow,
     TextStyle? drumDigit,
+    TextStyle? pageTitle,
   }) => AppTextStyles(
     amountDisplay: amountDisplay ?? this.amountDisplay,
     amountRow: amountRow ?? this.amountRow,
     drumDigit: drumDigit ?? this.drumDigit,
+    pageTitle: pageTitle ?? this.pageTitle,
   );
 
   @override
@@ -76,6 +91,7 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
       amountDisplay: TextStyle.lerp(amountDisplay, other.amountDisplay, t)!,
       amountRow: TextStyle.lerp(amountRow, other.amountRow, t)!,
       drumDigit: TextStyle.lerp(drumDigit, other.drumDigit, t)!,
+      pageTitle: TextStyle.lerp(pageTitle, other.pageTitle, t)!,
     );
   }
 }

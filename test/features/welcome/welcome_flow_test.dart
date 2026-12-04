@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/shell/app_shell.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
@@ -22,7 +23,7 @@ void main() {
     final container = await tester.pumpApp(database: db, welcomed: false);
 
     expect(find.byKey(const Key('welcome.start')), findsOneWidget);
-    expect(find.byType(NavigationBar), findsNothing);
+    expect(find.byType(MenuCapsule), findsNothing);
 
     await tester.tapAndSettle(find.byKey(const Key('welcome.language.uk')));
     expect(container.read(languageControllerProvider), AppLanguage.uk);
@@ -33,7 +34,7 @@ void main() {
     await tester.tapAndSettle(find.byKey(const Key('onboarding.next')));
     await tester.tapAndSettle(find.byKey(const Key('onboarding.next')));
 
-    expect(find.byType(NavigationBar), findsOneWidget);
+    expect(find.byType(MenuCapsule), findsOneWidget);
     expect(container.read(welcomeStoreProvider).isDone, isTrue);
   });
 

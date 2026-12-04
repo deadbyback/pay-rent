@@ -1,0 +1,78 @@
+name: Design preview
+
+# A signed APK of a redesign branch that installs next to the regular app
+# (id app.payrent.preview.<name>, label "PayRent <NAME>"), to compare the
+# two on one phone. It never checks GitHub Releases for updates.
+
+on:
+  workflow_dispatch:
+    inputs:
+      preview:
+        description: Short preview name, part of the app id
+        default: l
+  push:
+    branches: ["claude/**-design-*"]
+
+concurrency:
+  group: design-preview-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  FLUTTER_VERSION: 3.50.1
+  PREVIEW: ${{ inputs.preview || 'l' }}
+
+jobs:
+  android:
+    name: Build preview APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      PAYRENT_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      PAYRENT_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      PAYRENT_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+      SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Without the upload key the APK is signed with a debug key, which
+      # still installs next to the regular app.
+      - name: Restore upload key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            keystore="$RUNNER_TEMP/upload-keystore.jks"
+            echo "$KEYSTORE_BASE64" | base64 --decode > "$keystore"
+            echo "PAYRENT_KEYSTORE_PATH=$keystore" >> "$GITHUB_ENV"
+          fi
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: gradle
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Build APK
+        run: >-
+          flutter build apk --release
+          --build-number=${{ github.run_number }}
+          --android-project-arg=payrentPreview=$PREVIEW
+          --dart-define=SENTRY_DSN=$SENTRY_DSN
+
+      - name: Name the APK
+        run: cp build/app/outputs/flutter-apk/app-release.apk "payrent-$PREVIEW-${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: payrent-${{ env.PREVIEW }}-${{ github.run_number }}
+          path: payrent-${{ env.PREVIEW }}-${{ github.run_number }}.apk
+          retention-days: 30

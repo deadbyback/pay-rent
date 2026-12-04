@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/shell/app_shell.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/settings/data/shared_prefs_settings_repository.dart';
@@ -26,7 +27,7 @@ void main() {
         );
 
         expect(find.text(title), findsOneWidget);
-        expect(find.widgetWithText(NavigationBar, tab), findsOneWidget);
+        expect(find.widgetWithText(MenuCapsule, tab), findsOneWidget);
       });
     }
   });
@@ -77,7 +78,7 @@ void main() {
 
     expect(container.read(languageControllerProvider), AppLanguage.uk);
     expect(find.text('Мова'), findsOneWidget);
-    expect(find.widgetWithText(NavigationBar, 'Місяць'), findsOneWidget);
+    expect(find.widgetWithText(MenuCapsule, 'Місяць'), findsOneWidget);
   });
 
   testWidgets('choosing Dark applies the dark theme', (tester) async {

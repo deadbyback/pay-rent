@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/shell/app_shell.dart';
 import 'package:pay_rent/features/updates/domain/app_update.dart';
 import 'package:pay_rent/features/updates/domain/app_version.dart';
 import 'package:pay_rent/features/updates/presentation/update_providers.dart';
@@ -42,7 +43,7 @@ void main() {
 
     final badges = tester.widgetList<Badge>(
       find.descendant(
-        of: find.byType(NavigationBar),
+        of: find.byType(MenuCapsule),
         matching: find.byType(Badge),
       ),
     );
