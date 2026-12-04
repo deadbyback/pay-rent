@@ -7,9 +7,12 @@ import 'package:pay_rent/l10n/l10n.dart';
 
 /// Draft, or how much of a closed bill is paid (docs/DESIGN.md).
 class StatusChip extends StatelessWidget {
-  const new(this.statement, {super.key});
+  const new(this.statement, {this.draftColor, super.key});
 
   final Statement statement;
+
+  /// Outline and text of the draft chip; the theme's colors by default.
+  final Color? draftColor;
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +24,13 @@ class StatusChip extends StatelessWidget {
       return Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          border: Border.all(color: colors.outline),
+          border: Border.all(color: draftColor ?? colors.outline),
           borderRadius: BorderRadius.circular(999),
         ),
-        child: Text(l10n.statementStatusDraft, style: text),
+        child: Text(
+          l10n.statementStatusDraft,
+          style: text?.copyWith(color: draftColor),
+        ),
       );
     }
     final (icon, background, foreground) = switch (state) {

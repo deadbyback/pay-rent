@@ -90,7 +90,7 @@ class TotalCard extends StatelessWidget {
                             fontWeight: FontWeight.w600,
                           ),
                         ),
-                        StatusChip(statement),
+                        StatusChip(statement, draftColor: onContainer),
                       ],
                     ),
                   ),

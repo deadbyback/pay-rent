@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
-import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/money/money_input.dart';
@@ -17,13 +16,13 @@ import 'package:pay_rent/core/widgets/empty_state.dart';
 import 'package:pay_rent/core/widgets/skeleton.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
+import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/statements/data/drift_statement_repository.dart';
 import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/presentation/statement_labels.dart';
 import 'package:pay_rent/features/statements/presentation/statements_providers.dart';
 import 'package:pay_rent/features/statements/presentation/widgets/bill_change_card.dart';
-import 'package:pay_rent/features/statements/presentation/widgets/total_card.dart';
-import 'package:pay_rent/features/tariffs/presentation/widgets/charge_icon.dart';
+import 'package:pay_rent/features/statements/presentation/widgets/receipt.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// A month's bill: its lines, adjustments, closing and payment.
@@ -94,27 +93,31 @@ class _BillScreenState extends ConsumerState<BillScreen> {
               : ListView(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
                   children: [
-                    TotalCard(statement: s),
+                    BillReceipt(
+                      statement: s,
+                      title: ref.watch(currentPropertyProvider).value?.name,
+                      onTear: () =>
+                          context.push(AppRoutes.billExport(periodKey)),
+                      lines: [
+                        for (final line in s.lines)
+                          _LineTile(
+                            statement: s,
+                            line: line,
+                            meter: meters[line.meterId],
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      s.isDraft ? l10n.statementAdjustHint : l10n.billTearHint,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                      ),
+                    ),
                     if (ref.watch(billChangeProvider(periodKey)).value
                         case final change?) ...[
-                      const SizedBox(height: 12),
+                      const SizedBox(height: 16),
                       BillChangeCard(change: change),
-                    ],
-                    const SizedBox(height: 16),
-                    for (final line in s.lines)
-                      _LineTile(
-                        statement: s,
-                        line: line,
-                        meter: meters[line.meterId],
-                      ),
-                    if (s.isDraft && s.lines.isNotEmpty) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        l10n.statementAdjustHint,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: Theme.of(context).colorScheme.onSurfaceVariant,
-                        ),
-                      ),
                     ],
                   ],
                 ),
@@ -143,62 +146,57 @@ class _LineTile extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
+    final c = ReceiptColors.of(context);
     final money = MoneyFormat(l10n.localeName);
-    final muted = theme.textTheme.bodyMedium?.copyWith(
-      color: theme.colorScheme.onSurfaceVariant,
-    );
     final issue = line.issue;
     final detail = l10n.lineDetail(line);
-    return ListTile(
+    final fix = TextButton.styleFrom(
+      foregroundColor: c.action,
+      visualDensity: VisualDensity.compact,
+    );
+    return ReceiptLine(
       key: Key('bill.line.${line.chargeId}'),
-      contentPadding: EdgeInsets.zero,
-      leading: ChargeIcon(kind: line.kind, meter: meter),
-      title: Text(line.title),
-      subtitle: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (issue != null)
-            Text(
-              l10n.lineIssueText(issue),
-              style: muted?.copyWith(color: theme.colorScheme.error),
-            )
-          else if (detail.isNotEmpty)
-            Text(detail, style: muted),
-          if (line.isAdjusted)
-            Text(
-              [
-                l10n.statementAdjustment(
-                  '${line.adjustment.isNegative ? '' : '+'}'
-                  '${money.format(line.adjustment)}',
-                ),
-                ?line.comment,
-              ].join(' · '),
-              key: Key('bill.line.${line.chargeId}.adjustment'),
-              style: muted,
-            ),
-        ],
-      ),
+      title: line.title,
+      details: [
+        if (issue != null)
+          Text(l10n.lineIssueText(issue), style: TextStyle(color: c.error))
+        else if (detail.isNotEmpty)
+          Text(detail),
+        if (line.isAdjusted)
+          Text(
+            [
+              l10n.statementAdjustment(
+                '${line.adjustment.isNegative ? '' : '+'}'
+                '${money.format(line.adjustment)}',
+              ),
+              ?line.comment,
+            ].join(' · '),
+            key: Key('bill.line.${line.chargeId}.adjustment'),
+          ),
+      ],
       trailing: switch (issue) {
         LineIssue.missingReading when line.meterId != null => TextButton(
           key: Key('bill.line.${line.chargeId}.fix'),
+          style: fix,
           onPressed: () => context.push(AppRoutes.readingNew(line.meterId!)),
           child: Text(l10n.statementEnterReading),
         ),
         LineIssue.missingArea => TextButton(
           key: Key('bill.line.${line.chargeId}.fix'),
+          style: fix,
           onPressed: () => context.push(AppRoutes.property),
           child: Text(l10n.statementSetArea),
         ),
         LineIssue.missingCapacity => TextButton(
           key: Key('bill.line.${line.chargeId}.fix'),
+          style: fix,
           onPressed: () => context.push(AppRoutes.chargeEdit(line.chargeId)),
           child: Text(l10n.statementSetCapacity),
         ),
         _ => Text(switch (line.total) {
           final total? => money.format(total),
           null => '—',
-        }, style: context.appTextStyles.amountRow),
+        }),
       },
       onTap: statement.isDraft && issue == null
           ? () => _adjust(context, ref)

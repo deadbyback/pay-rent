@@ -221,7 +221,7 @@ class UnreadMeterPlate extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  _Window(lit: false, type: meter.type.name),
+                  const _Window(lit: false),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(
@@ -332,7 +332,7 @@ class ReadMeterPlate extends ConsumerWidget {
             children: [
               Row(
                 children: [
-                  _Window(lit: true, type: meter.type.name),
+                  const _Window(lit: true),
                   const Spacer(),
                   if (item.change case final change?) _Change(change: change),
                 ],
@@ -412,18 +412,19 @@ class ReadMeterPlate extends ConsumerWidget {
   }
 }
 
-/// A small window: warm and glowing once the meter is read this month.
+/// A small window of four panes: warm and glowing once the meter is
+/// read this month.
 class _Window extends StatelessWidget {
-  const new({required this.lit, required this.type});
+  const new({required this.lit});
 
   final bool lit;
-  final String type;
 
   @override
   Widget build(BuildContext context) {
-    final off = Theme.of(context).brightness == Brightness.dark
-        ? const Color(0xFF3A3C42)
-        : const Color(0xFF2A2F38);
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final frameOff = dark ? const Color(0xFF3A3C42) : const Color(0xFF2A2F38);
+    final paneOff = dark ? const Color(0xFF4A4D55) : const Color(0xFF3B414C);
+    const frameOn = Color(0xFFE29A2E);
     const light = AppColorSchemes.windowLight;
     return TweenAnimationBuilder<double>(
       tween: Tween(end: lit ? 1 : 0),
@@ -432,53 +433,37 @@ class _Window extends StatelessWidget {
       builder: (context, t, _) => Container(
         width: 30,
         height: 30,
+        padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
-          color: Color.lerp(off, light, t),
-          borderRadius: BorderRadius.circular(9),
+          color: Color.lerp(frameOff, frameOn, t),
+          borderRadius: BorderRadius.circular(8),
           boxShadow: [
             if (t > 0)
               BoxShadow(
-                color: light.withValues(alpha: 0.45 * t),
-                blurRadius: 14 * t,
+                color: light.withValues(alpha: 0.5 * t),
+                blurRadius: 16 * t,
               ),
           ],
         ),
-        // Window bars.
-        child: CustomPaint(
-          painter: _BarsPainter(
-            Color.lerp(const Color(0x33FFFFFF), const Color(0x55111111), t)!,
-          ),
+        child: GridView.count(
+          crossAxisCount: 2,
+          mainAxisSpacing: 2,
+          crossAxisSpacing: 2,
+          physics: const NeverScrollableScrollPhysics(),
+          padding: EdgeInsets.zero,
+          children: [
+            for (var i = 0; i < 4; i++)
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  color: Color.lerp(paneOff, const Color(0xFFFFD48A), t),
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+          ],
         ),
       ),
     );
   }
-}
-
-class _BarsPainter extends CustomPainter {
-  const new(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()
-      ..color = color
-      ..strokeWidth = 2;
-    canvas
-      ..drawLine(
-        Offset(size.width / 2, 6),
-        Offset(size.width / 2, size.height - 6),
-        paint,
-      )
-      ..drawLine(
-        Offset(6, size.height / 2),
-        Offset(size.width - 6, size.height / 2),
-        paint,
-      );
-  }
-
-  @override
-  bool shouldRepaint(_BarsPainter oldDelegate) => oldDelegate.color != color;
 }
 
 /// `+12 %` against the interval before: more is shown as a warning.
