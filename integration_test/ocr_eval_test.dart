@@ -24,6 +24,10 @@
 // of the photo) to read it as if aimed with the camera frame. Without it
 // the whole photo is read, as a gallery photo is.
 //
+// A `-intN-` tag in the name, e.g. `water-dryad-01303-int5-test1.png`, says
+// the meter shows N whole digits and no fraction drums (a cropped register
+// from a public dataset), so the reading is expected without a fraction.
+//
 // Each photo is judged twice: as a first reading (no history) and with a
 // previous reading a usual month earlier, as the app always has one.
 //
@@ -88,6 +92,11 @@ void main() {
           : name.startsWith('elec')
           ? MeterType.electricity
           : MeterType.coldWater;
+      final wholeOnly = RegExp(r'-int(\d)(?:-|$)').firstMatch(name);
+      final digits = wholeOnly == null
+          ? type.digits
+          : int.parse(wholeOnly.group(1)!);
+      final fractionDigits = wholeOnly == null ? type.fractionDigits : 0;
       final frame = _frameFor(photo);
       final watch = Stopwatch()..start();
       final results = await recognizer.read(photo.path, frame: frame);
@@ -110,16 +119,16 @@ void main() {
         (
           'fresh',
           ReadingExpectation(
-            digits: type.digits,
-            fractionDigits: type.fractionDigits,
+            digits: digits,
+            fractionDigits: fractionDigits,
           ),
         ),
         if (expected != null)
           (
             'history',
             ReadingExpectation(
-              digits: type.digits,
-              fractionDigits: type.fractionDigits,
+              digits: digits,
+              fractionDigits: fractionDigits,
               previous: expected - month * Decimal.parse('0.9'),
               expectedUsage: month,
             ),
