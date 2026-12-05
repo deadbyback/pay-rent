@@ -19,6 +19,7 @@ import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/date_form_field.dart';
 import 'package:pay_rent/core/widgets/photo_viewer.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
+import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/drum_field.dart';
@@ -271,6 +272,11 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
       ReadingExpectation(
         digits: widget.meter.digits,
         fractionDigits: widget.meter.fractionDigits,
+        // Electricity displays often show a digit more than the type's 5.
+        maxDigits: widget.meter.type == MeterType.electricity
+            ? widget.meter.digits + 1
+            : null,
+        serial: widget.meter.serial,
         previous: night ? check.previous.valueNight : check.previous.value,
         expectedUsage: _expectedUsage(check, night: night),
       );
