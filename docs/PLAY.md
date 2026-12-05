@@ -97,9 +97,9 @@
 |---|---|---|---|---|---|
 | App info and performance → **Crash logs** | Yes | No | Optional (выключается в «Ещё») | Analytics, App functionality | отчёты Sentry |
 | App info and performance → **Diagnostics** | Yes | No | Optional | Analytics, App functionality | модель телефона, версия Android, размер экрана в отчётах |
-| App activity → **App interactions** | Yes | No | Optional | Analytics | цепочка последних действий (открытые экраны) в отчёте о падении |
+| App activity → **App interactions** | Yes | No | Optional | Analytics | цепочка последних действий (открытые экраны) в отчёте о падении; метрики теста дизайна по согласию (docs/EXPERIMENTS.md) |
 | App activity → **Other user-generated content** | Yes | No | Optional | App functionality | текст отзыва |
-| Device or other IDs → **Device or other IDs** | Yes | No | Optional | Analytics | случайный ID установки, который создаёт Sentry SDK |
+| Device or other IDs → **Device or other IDs** | Yes | No | Optional | Analytics | случайный ID установки, который создаёт Sentry SDK; случайный ID тестера в метриках теста дизайна |
 | Photos and videos → **Photos** | Yes | No | Optional | App functionality | фото, которое пользователь сам прикладывает к отзыву |
 | Personal info → **Email address** | Yes | No | Optional | App functionality | необязательное поле «Контакт» в отзыве |
 | Location → **Precise location** | Yes | **Yes** | Optional | App functionality | «Найти на карте»: координаты метки уходят встроенному геокодеру Android (обычно Google) и нигде не хранятся |

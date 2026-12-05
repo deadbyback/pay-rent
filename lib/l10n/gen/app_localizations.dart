@@ -3165,6 +3165,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can’t open this photo'**
   String get scanPhotoFailed;
+
+  /// Section and setting that picks the app's interface design.
+  ///
+  /// In en, this message translates to:
+  /// **'Design'**
+  String get designTitle;
+
+  /// Name of the classic interface design.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic'**
+  String get designClassic;
+
+  /// Name of the new interface design.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get designNew;
+
+  /// Design setting subtitle outside the design test.
+  ///
+  /// In en, this message translates to:
+  /// **'How the app looks'**
+  String get designSubtitle;
+
+  /// Design setting subtitle during the two-period design test.
+  ///
+  /// In en, this message translates to:
+  /// **'Design test: day {day} of {total}'**
+  String designTestDay(int day, int total);
+
+  /// Design setting subtitle after a manual switch during a test period.
+  ///
+  /// In en, this message translates to:
+  /// **'Your pick holds until this period ends'**
+  String get designTestManual;
+
+  /// Switch: send anonymous usage numbers for the design test.
+  ///
+  /// In en, this message translates to:
+  /// **'Help compare designs'**
+  String get usageStats;
+
+  /// Subtitle of the usage stats switch.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous counts and times, without your data'**
+  String get usageStatsSubtitle;
+
+  /// Subtitle of the usage stats switch while crash reports are off.
+  ///
+  /// In en, this message translates to:
+  /// **'Works together with crash reports'**
+  String get usageStatsNeedsCrashReports;
+
+  /// Title of the sheet that asks to join the design test with usage stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Help pick the design'**
+  String get designConsentTitle;
+
+  /// Body of the design test consent sheet.
+  ///
+  /// In en, this message translates to:
+  /// **'For the next few weeks you’ll try both designs of PayRent, one after the other, and then keep the one you like.\n\nIf you agree, the app sends anonymous numbers: which design is on, how long a reading takes, how often you open and share bills, and your scores. Never readings, amounts, photos or addresses. You can turn it off in More.'**
+  String get designConsentBody;
+
+  /// Consent sheet button: agree to send usage stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Help'**
+  String get designConsentAgree;
+
+  /// Consent sheet button: decline usage stats.
+  ///
+  /// In en, this message translates to:
+  /// **'No, thanks'**
+  String get designConsentDecline;
+
+  /// Title of the score dialog after a period with the classic design.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the classic design?'**
+  String get designRatingTitleClassic;
+
+  /// Title of the score dialog after a period with the new design.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the new design?'**
+  String get designRatingTitleNew;
+
+  /// Body of the design score dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'Your score for the period that just ended, from 1 to 5.'**
+  String get designRatingBody;
+
+  /// Accessibility label of one score star.
+  ///
+  /// In en, this message translates to:
+  /// **'{score} of 5'**
+  String designRatingStar(int score);
+
+  /// Score dialog: close without a score.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get designRatingSkip;
+
+  /// Score dialog: send the score.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get designRatingSend;
+
+  /// Shown when the next test period switches to the classic design.
+  ///
+  /// In en, this message translates to:
+  /// **'Now the classic design. You can switch in More.'**
+  String get designNextClassic;
+
+  /// Shown when the next test period switches to the new design.
+  ///
+  /// In en, this message translates to:
+  /// **'Now the new design. You can switch in More.'**
+  String get designNextNew;
+
+  /// Title of the dialog after both test periods.
+  ///
+  /// In en, this message translates to:
+  /// **'Which design do you keep?'**
+  String get designChoiceTitle;
+
+  /// Body of the design choice dialog.
+  ///
+  /// In en, this message translates to:
+  /// **'You’ve tried both. You can change it later in More.'**
+  String get designChoiceBody;
 }
 
 class _AppLocalizationsDelegate
