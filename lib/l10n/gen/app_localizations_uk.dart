@@ -1681,13 +1681,13 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'PayRent може зберігати на цьому телефоні фото цифр із кожного сканування разом зі збереженим значенням. Автоматично нічого не надсилається: зразки можна надіслати або видалити в розділі «Резервна копія».';
+      'PayRent може зберігати фото цифр із кожного сканування разом зі збереженим значенням і надсилати їх розробнику через Wi-Fi, щоб покращити розпізнавання. Надсилаються лише цифри: без адреси, номера лічильника та інших даних про вас. Вимкнути надсилання чи видалити зразки можна в розділі «Резервна копія».';
 
   @override
   String get samplesConsentDecline => 'Ні, дякую';
 
   @override
-  String get samplesConsentAccept => 'Зберігати';
+  String get samplesConsentAccept => 'Дозволити';
 
   @override
   String get csvTitle => 'Таблиці';
@@ -1704,10 +1704,17 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get samplesBody =>
-      'Фото цифр лічильників зі значеннями, які ви підтвердили. Вони лишаються на телефоні, доки ви не надішлете їх, щоб допомогти покращити розпізнавання.';
+      'Фото цифр лічильників зі значеннями, які ви підтвердили. Вони лишаються на телефоні, доки ви не надішлете їх або не ввімкнете надсилання, щоб допомогти покращити розпізнавання.';
 
   @override
   String get samplesKeep => 'Зберігати відскановані цифри';
+
+  @override
+  String get samplesUploadBody =>
+      'Лише через Wi-Fi. Якщо вимкнути надсилання або видалити зразки, вже надіслані теж буде видалено.';
+
+  @override
+  String get samplesUpload => 'Надсилати зразки автоматично';
 
   @override
   String samplesCount(int count) {

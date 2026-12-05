@@ -2,6 +2,7 @@ import 'package:pay_rent/features/app_lock/data/app_lock.dart';
 import 'package:pay_rent/features/export/data/message_options_store.dart';
 import 'package:pay_rent/features/feedback/presentation/feedback_providers.dart';
 import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
+import 'package:pay_rent/features/ocr/data/sample_uploader.dart';
 import 'package:pay_rent/features/ocr/data/scan_frame_store.dart';
 import 'package:pay_rent/features/settings/data/shared_prefs_settings_repository.dart';
 import 'package:pay_rent/features/tariffs/data/catalog_update_store.dart';
@@ -15,6 +16,8 @@ const Set<String> preferenceKeys = {
   crashReportsKey,
   ...UpdateCheckStore.keys,
   RecognitionSamples.consentKey,
+  RecognitionSamples.uploadKey,
+  ...SampleUploader.keys,
   WelcomeStore.key,
   CatalogUpdateStore.key,
   AppLockStore.key,
