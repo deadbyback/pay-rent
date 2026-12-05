@@ -3,11 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
-import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/motion/entrance.dart';
 import 'package:pay_rent/core/motion/state_switcher.dart';
+import 'package:pay_rent/core/widgets/amount_text.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
 import 'package:pay_rent/core/widgets/skeleton.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
@@ -131,25 +131,34 @@ class _Summary extends ConsumerWidget {
     return Card(
       key: const Key('bills.summary'),
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-      color: colors.surfaceContainer,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      color: colors.primaryContainer,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(l10n.billsSummaryTitle, style: theme.textTheme.labelLarge),
+            Text(
+              l10n.billsSummaryTitle,
+              style: theme.textTheme.labelLarge?.copyWith(
+                color: colors.onPrimaryContainer,
+              ),
+            ),
             const SizedBox(height: 4),
             Text(
               l10n.statementPaidOf(money.format(paid), money.format(billed)),
-              style: theme.textTheme.titleMedium,
+              style: theme.textTheme.titleMedium?.copyWith(
+                color: colors.onPrimaryContainer,
+              ),
             ),
             const SizedBox(height: 8),
             LinearProgressIndicator(
               value: share.clamp(0, 1),
               minHeight: 8,
-              color: due > 0 ? colors.error : colors.primary,
-              backgroundColor: colors.surfaceContainerHighest,
+              color: due > 0 ? colors.error : colors.onPrimaryContainer,
+              backgroundColor: colors.onPrimaryContainer.withValues(
+                alpha: 0.16,
+              ),
               borderRadius: BorderRadius.circular(4),
             ),
             const SizedBox(height: 8),
@@ -157,7 +166,7 @@ class _Summary extends ConsumerWidget {
               l10n.billsSummaryAttention(due),
               key: const Key('bills.summary.attention'),
               style: theme.textTheme.bodyMedium?.copyWith(
-                color: due > 0 ? colors.error : colors.onSurfaceVariant,
+                color: due > 0 ? colors.error : colors.onPrimaryContainer,
                 fontWeight: due > 0 ? FontWeight.w600 : null,
               ),
             ),
@@ -179,57 +188,67 @@ class _BillTile extends ConsumerWidget {
     final statement = ref.watch(statementProvider(period.key)).value;
     final missing = statement?.lines.where((l) => l.issue != null).length ?? 0;
     final money = MoneyFormat(l10n.localeName);
-    return ListTile(
+    final theme = Theme.of(context);
+    final scheme = theme.colorScheme;
+    return Card(
       key: Key('bills.${period.key}'),
-      title: Text(l10n.periodName(period)),
-      subtitle: statement == null
-          ? null
-          : Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 4),
-                Row(
-                  children: [
-                    StatusChip(statement),
-                    if (statement.isDraft && missing > 0) ...[
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          l10n.statementLinesMissing(missing),
-                          overflow: TextOverflow.ellipsis,
-                        ),
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => context.push(AppRoutes.bill(period.key)),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(18, 16, 18, 16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.periodName(period),
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
                       ),
-                    ],
-                    if (statement.needsPayment) ...[
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(
-                          l10n.statementLeftToPay(
-                            money.format(statement.balance),
-                          ),
-                          key: Key('bills.${period.key}.balance'),
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            color: Theme.of(context).colorScheme.error,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ],
+                    ),
+                  ),
+                  if (statement != null) StatusChip(statement),
+                ],
+              ),
+              if (statement != null) ...[
+                const SizedBox(height: 6),
+                AmountText(
+                  money.format(statement.total),
+                  style: theme.textTheme.headlineMedium?.copyWith(
+                    fontWeight: FontWeight.w300,
+                    letterSpacing: -0.8,
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
                 ),
+                if (statement.isDraft && missing > 0)
+                  Text(
+                    l10n.statementLinesMissing(missing),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.onSurfaceVariant,
+                    ),
+                  ),
+                if (statement.needsPayment)
+                  Text(
+                    l10n.statementLeftToPay(money.format(statement.balance)),
+                    key: Key('bills.${period.key}.balance'),
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: scheme.error,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 if (!statement.isDraft) ...[
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 10),
                   PaymentBar(statement, height: 4),
                 ],
               ],
-            ),
-      trailing: statement == null
-          ? null
-          : Text(
-              money.format(statement.total),
-              style: context.appTextStyles.amountRow,
-            ),
-      onTap: () => context.push(AppRoutes.bill(period.key)),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }

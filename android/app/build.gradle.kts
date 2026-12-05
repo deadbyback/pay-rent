@@ -22,6 +22,11 @@ fun signingValue(
 
 val uploadStoreFile = signingValue("storeFile", "PAYRENT_KEYSTORE_PATH")
 
+// A design preview installs next to the regular app under its own id and
+// name: `flutter build apk --android-project-arg=payrentPreview=l`.
+// See .github/workflows/design-preview.yml.
+val designPreview = (project.findProperty("payrentPreview") as String?)?.takeIf { it.isNotBlank() }
+
 android {
     namespace = "app.payrent"
     // flutter_local_notifications needs API 37 to compile against.
@@ -47,6 +52,13 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        if (designPreview != null) {
+            applicationIdSuffix = ".preview.$designPreview"
+            versionNameSuffix = "-$designPreview"
+            manifestPlaceholders["appLabel"] = "PayRent ${designPreview.uppercase()}"
+        } else {
+            manifestPlaceholders["appLabel"] = "PayRent"
+        }
     }
 
     signingConfigs {

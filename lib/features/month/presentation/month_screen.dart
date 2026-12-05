@@ -1,18 +1,24 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
+import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/core/motion/state_switcher.dart';
+import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
 import 'package:pay_rent/core/widgets/skeleton.dart';
+import 'package:pay_rent/features/month/domain/meter_round.dart';
 import 'package:pay_rent/features/month/presentation/month_providers.dart';
-import 'package:pay_rent/features/month/presentation/widgets/meter_round_cards.dart';
+import 'package:pay_rent/features/month/presentation/widgets/month_plates.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/statements/domain/billing_period.dart';
+import 'package:pay_rent/features/statements/domain/statement.dart';
 import 'package:pay_rent/features/statements/presentation/statement_labels.dart';
 import 'package:pay_rent/features/statements/presentation/statements_providers.dart';
 import 'package:pay_rent/features/statements/presentation/widgets/total_card.dart';
+import 'package:pay_rent/features/suppliers/presentation/suppliers_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Home tab: a month of the current property, the current one first.
@@ -67,15 +73,15 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
                     ? () => setState(() => _selected = period.next)
                     : null,
               ),
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
               if (s.lines.isEmpty)
                 _NoCharges()
               else ...[
-                TotalCard(
+                _TotalPlate(
                   statement: s,
-                  onTap: () => context.push(AppRoutes.bill(period.key)),
+                  period: period,
+                  current: period == current,
                 ),
-                const SizedBox(height: 8),
                 Align(
                   alignment: AlignmentDirectional.centerEnd,
                   child: TextButton.icon(
@@ -96,6 +102,7 @@ class _MonthScreenState extends ConsumerState<MonthScreen> {
   }
 }
 
+/// The month name, big and heavy, with arrows to the months around it.
 class _PeriodSwitcher extends StatelessWidget {
   const new({required this.period, this.onPrevious, this.onNext});
 
@@ -106,29 +113,90 @@ class _PeriodSwitcher extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return Row(
-      children: [
-        IconButton(
-          key: const Key('month.previous'),
-          tooltip: l10n.monthPrevious,
-          onPressed: onPrevious,
-          icon: const Icon(Symbols.chevron_left_rounded),
-        ),
-        Expanded(
-          child: Text(
-            l10n.periodName(period),
-            key: const Key('month.period'),
-            textAlign: TextAlign.center,
-            style: Theme.of(context).textTheme.titleMedium,
+    final theme = Theme.of(context);
+    final month = DateFormat.LLLL(l10n.localeName).format(period.start);
+    final name = month.isEmpty
+        ? month
+        : month[0].toUpperCase() + month.substring(1);
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 4),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          Expanded(
+            child: Semantics(
+              label: l10n.periodName(period),
+              excludeSemantics: true,
+              child: Text.rich(
+                TextSpan(
+                  text: name,
+                  children: [
+                    TextSpan(
+                      text: ' ${period.year}',
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ),
+                key: const Key('month.period'),
+                style: context.appTextStyles.pageTitle.copyWith(
+                  color: theme.colorScheme.onSurface,
+                ),
+                maxLines: 1,
+                softWrap: false,
+                overflow: TextOverflow.fade,
+              ),
+            ),
           ),
-        ),
-        IconButton(
-          key: const Key('month.next'),
-          tooltip: l10n.monthNext,
-          onPressed: onNext,
-          icon: const Icon(Symbols.chevron_right_rounded),
-        ),
-      ],
+          IconButton.filledTonal(
+            key: const Key('month.previous'),
+            tooltip: l10n.monthPrevious,
+            onPressed: onPrevious,
+            icon: const Icon(Symbols.chevron_left_rounded),
+          ),
+          IconButton.filledTonal(
+            key: const Key('month.next'),
+            tooltip: l10n.monthNext,
+            onPressed: onNext,
+            icon: const Icon(Symbols.chevron_right_rounded),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The total on the accent plate; this month with the countdown to
+/// submitting readings.
+class _TotalPlate extends ConsumerWidget {
+  const new({
+    required this.statement,
+    required this.period,
+    required this.current,
+  });
+
+  final Statement statement;
+  final BillingPeriod period;
+  final bool current;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    void open() => context.push(AppRoutes.bill(period.key));
+    if (!current) return TotalCard(statement: statement, onTap: open);
+    final today = ref.watch(clockProvider).now();
+    final round = ref.watch(meterRoundOfProvider(period.key)).value;
+    final statuses = [
+      for (final item in round?.meters ?? const <MeterMonth>[])
+        if (item.meter.supplier != null)
+          ref.watch(submissionStatusProvider(item.meter.id)).value,
+    ];
+    final days = daysToSubmit(today: today, period: period, statuses: statuses);
+    return TotalCard(
+      statement: statement,
+      onTap: open,
+      corner: CountdownDrum(days: days),
+      footer: DaysStrip(period: period, today: today, due: today.day + days),
     );
   }
 }
@@ -154,7 +222,8 @@ class _NoCharges extends StatelessWidget {
   }
 }
 
-/// The month's meter round: progress, then a card for each meter.
+/// The month's meter round: progress, then the meters not read on dark
+/// plates and the ones read on small plates with a lit window.
 class _Round extends ConsumerWidget {
   const new({required this.period, required this.current});
 
@@ -165,14 +234,37 @@ class _Round extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final round = ref.watch(meterRoundOfProvider(period.key)).value;
     if (round == null || round.total == 0) return const SizedBox.shrink();
+    final unread = round.meters.where((m) => !m.isRead).toList();
+    final read = round.meters.where((m) => m.isRead).toList();
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        const SizedBox(height: 8),
-        MeterRoundCard(round: round),
+        const SizedBox(height: 4),
+        RoundStrip(round: round),
         const SizedBox(height: 12),
-        for (final item in round.meters)
-          MeterMonthCard(item: item, current: current),
+        for (final item in unread) ...[
+          UnreadMeterPlate(item: item, period: period),
+          const SizedBox(height: 10),
+        ],
+        for (var i = 0; i < read.length; i += 2) ...[
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Expanded(
+                  child: ReadMeterPlate(item: read[i], current: current),
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: i + 1 < read.length
+                      ? ReadMeterPlate(item: read[i + 1], current: current)
+                      : const SizedBox.shrink(),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
+        ],
       ],
     );
   }

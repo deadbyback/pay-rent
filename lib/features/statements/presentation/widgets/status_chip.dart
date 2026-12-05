@@ -7,9 +7,12 @@ import 'package:pay_rent/l10n/l10n.dart';
 
 /// Draft, or how much of a closed bill is paid (docs/DESIGN.md).
 class StatusChip extends StatelessWidget {
-  const new(this.statement, {super.key});
+  const new(this.statement, {this.draftColor, super.key});
 
   final Statement statement;
+
+  /// Outline and text of the draft chip; the theme's colors by default.
+  final Color? draftColor;
 
   @override
   Widget build(BuildContext context) {
@@ -19,12 +22,15 @@ class StatusChip extends StatelessWidget {
     final state = statement.paymentState;
     if (state == null) {
       return Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
         decoration: BoxDecoration(
-          border: Border.all(color: colors.outline),
-          borderRadius: BorderRadius.circular(8),
+          border: Border.all(color: draftColor ?? colors.outline),
+          borderRadius: BorderRadius.circular(999),
         ),
-        child: Text(l10n.statementStatusDraft, style: text),
+        child: Text(
+          l10n.statementStatusDraft,
+          style: text?.copyWith(color: draftColor),
+        ),
       );
     }
     final (icon, background, foreground) = switch (state) {
@@ -54,10 +60,10 @@ class StatusChip extends StatelessWidget {
       key: Key('statement.payment.${state.name}'),
       duration: Motion.of(context, Motion.medium),
       curve: Motion.standard,
-      padding: const EdgeInsets.fromLTRB(6, 2, 8, 2),
+      padding: const EdgeInsets.fromLTRB(8, 4, 10, 4),
       decoration: BoxDecoration(
         color: background,
-        borderRadius: BorderRadius.circular(8),
+        borderRadius: BorderRadius.circular(999),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
@@ -77,11 +83,20 @@ class StatusChip extends StatelessWidget {
 /// Paid share of a closed bill as a bar: the error color while something
 /// is left to pay.
 class PaymentBar extends StatelessWidget {
-  const new(this.statement, {this.height = 8, this.track, super.key});
+  const new(
+    this.statement, {
+    this.height = 8,
+    this.track,
+    this.paidColor,
+    super.key,
+  });
 
   final Statement statement;
   final double height;
   final Color? track;
+
+  /// Fill once nothing is left to pay; the theme's ink by default.
+  final Color? paidColor;
 
   @override
   Widget build(BuildContext context) {
@@ -89,7 +104,7 @@ class PaymentBar extends StatelessWidget {
     final color = switch (statement.paymentState) {
       PaymentState.unpaid || PaymentState.underpaid => colors.error,
       PaymentState.overpaid => colors.tertiary,
-      _ => colors.primary,
+      _ => paidColor ?? colors.primary,
     };
     // Fills from empty when it first appears, then glides to each new
     // share as payments are added.

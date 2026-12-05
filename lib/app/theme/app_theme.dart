@@ -5,7 +5,7 @@ import 'package:pay_rent/app/theme/drum_colors.dart';
 import 'package:pay_rent/app/theme/utility_colors.dart';
 import 'package:pay_rent/core/motion/page_transitions.dart';
 
-/// Light and dark themes from docs/DESIGN.md.
+/// Light and dark themes of the "L" design (docs/DESIGN.md).
 abstract final class AppTheme {
   static ThemeData get light =>
       _build(AppColorSchemes.light, UtilityColors.light);
@@ -18,38 +18,189 @@ abstract final class AppTheme {
       colorScheme: scheme,
       fontFamily: AppFonts.ui,
     );
+    final dark = scheme.brightness == Brightness.dark;
+    final textTheme = _withVariableWeights(base.textTheme);
+    const pill = StadiumBorder();
+    const plate = RoundedRectangleBorder(
+      borderRadius: BorderRadius.all(Radius.circular(24)),
+    );
+    const buttonSize = Size(64, 52);
+    final buttonText = textTheme.labelLarge?.copyWith(
+      fontSize: 15,
+      fontWeight: FontWeight.w700,
+      fontVariations: AppFonts.weight(FontWeight.w700),
+    );
     return base.copyWith(
-      textTheme: _withVariableWeights(base.textTheme),
+      textTheme: textTheme,
       scaffoldBackgroundColor: scheme.surface,
+      canvasColor: scheme.surface,
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {TargetPlatform.android: AppPageTransitionsBuilder()},
       ),
       extensions: [utilities, DrumColors.standard, AppTextStyles.standard],
-      cardTheme: const CardThemeData(
+      // Big, heavy titles on the bare background, no tint when scrolled.
+      appBarTheme: AppBarTheme(
+        backgroundColor: scheme.surface,
+        foregroundColor: scheme.onSurface,
+        surfaceTintColor: Colors.transparent,
+        scrolledUnderElevation: 0,
+        elevation: 0,
+        centerTitle: false,
+        titleTextStyle: textTheme.titleLarge?.copyWith(
+          color: scheme.onSurface,
+          fontSize: 24,
+          letterSpacing: -0.5,
+          fontWeight: FontWeight.w800,
+          fontVariations: AppFonts.weight(FontWeight.w800),
+        ),
+      ),
+      // Plates: white on the warm base (light), graphite on black (dark),
+      // no outlines.
+      cardTheme: CardThemeData(
         elevation: 0,
         margin: EdgeInsets.zero,
+        color: scheme.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+        shape: plate,
+      ),
+      listTileTheme: const ListTileThemeData(
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
+          borderRadius: BorderRadius.all(Radius.circular(20)),
         ),
       ),
-      inputDecorationTheme: const InputDecorationTheme(
-        border: OutlineInputBorder(
-          borderRadius: BorderRadius.all(Radius.circular(12)),
+      dividerTheme: DividerThemeData(color: scheme.outlineVariant, space: 1),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          shape: pill,
+          minimumSize: buttonSize,
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          textStyle: buttonText,
         ),
       ),
-      chipTheme: const ChipThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(8)),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          shape: pill,
+          minimumSize: buttonSize,
+          padding: const EdgeInsets.symmetric(horizontal: 24),
+          side: BorderSide(color: scheme.outlineVariant, width: 1.5),
+          textStyle: buttonText,
         ),
       ),
-      floatingActionButtonTheme: const FloatingActionButtonThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(16)),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          shape: pill,
+          minimumSize: buttonSize,
+          elevation: 0,
+          textStyle: buttonText,
         ),
       ),
-      bottomSheetTheme: const BottomSheetThemeData(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          shape: pill,
+          textStyle: buttonText?.copyWith(fontSize: 14),
+        ),
+      ),
+      segmentedButtonTheme: SegmentedButtonThemeData(
+        style: SegmentedButton.styleFrom(
+          selectedBackgroundColor: scheme.primary,
+          selectedForegroundColor: scheme.onPrimary,
+          side: BorderSide(color: scheme.outlineVariant),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: scheme.surfaceContainerLow,
+        border: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(18)),
+          borderSide: BorderSide.none,
+        ),
+        enabledBorder: const OutlineInputBorder(
+          borderRadius: BorderRadius.all(Radius.circular(18)),
+          borderSide: BorderSide.none,
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(18)),
+          borderSide: BorderSide(color: scheme.onSurface, width: 1.5),
+        ),
+        errorBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(18)),
+          borderSide: BorderSide(color: scheme.error, width: 1.5),
+        ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(18)),
+          borderSide: BorderSide(color: scheme.error, width: 2),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        shape: pill,
+        side: BorderSide.none,
+        backgroundColor: scheme.surfaceContainerHigh,
+        selectedColor: scheme.primary,
+        checkmarkColor: scheme.onPrimary,
+        secondaryLabelStyle: TextStyle(color: scheme.onPrimary),
+      ),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        shape: pill,
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
+        backgroundColor: scheme.primary,
+        foregroundColor: scheme.onPrimary,
+        extendedTextStyle: buttonText,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
+        ),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: dark ? scheme.surfaceContainerLow : scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(32)),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: scheme.inverseSurface,
+        contentTextStyle: TextStyle(color: scheme.onInverseSurface),
+        actionTextColor: AppColorSchemes.accent,
+        shape: pill,
+      ),
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: scheme.onSurface,
+        linearTrackColor: scheme.surfaceContainerHigh,
+        circularTrackColor: Colors.transparent,
+      ),
+      switchTheme: SwitchThemeData(
+        trackColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? AppColorSchemes.accent
+              : scheme.surfaceContainerHigh,
+        ),
+        thumbColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? const Color(0xFF111111)
+              : scheme.outline,
+        ),
+        trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+      ),
+      popupMenuTheme: PopupMenuThemeData(
+        color: scheme.surfaceContainerLow,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(20)),
+        ),
+      ),
+      datePickerTheme: DatePickerThemeData(
+        backgroundColor: dark ? scheme.surfaceContainerLow : scheme.surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.all(Radius.circular(32)),
         ),
       ),
     );
