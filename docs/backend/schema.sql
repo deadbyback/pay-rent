@@ -248,11 +248,11 @@ CREATE INDEX tariff_rates_pull ON tariff_rates (property_id, version);
 CREATE UNIQUE INDEX tariff_rates_natural ON tariff_rates (charge_id, valid_from) WHERE deleted_at IS NULL;
 
 CREATE TABLE statements (
-  id              uuid PRIMARY KEY,          -- UUID v5(property_id, period), BACKEND.md §7.5
+  id              uuid PRIMARY KEY,          -- UUID v5(property_id/period), BACKEND.md §7.5
   property_id     uuid NOT NULL REFERENCES properties ON DELETE CASCADE,
   version         bigint NOT NULL,
   period          char(7) NOT NULL,          -- YYYY-MM
-  status          text NOT NULL CHECK (status IN ('draft', 'closed', 'paid')),
+  status          text NOT NULL CHECK (status IN ('draft', 'closed')),  -- «оплачен» считается из payments
   total_minor     bigint,
   closed_at       timestamptz,
   published_at    timestamptz,               -- этап 4: видна арендодателю

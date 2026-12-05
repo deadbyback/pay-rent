@@ -215,7 +215,10 @@ class BackupService {
         for (final table in tables.reversed) {
           await _db.customStatement('DELETE FROM "${table.actualTableName}"');
         }
+        // The sync queue is not copied: the triggers queue every restored
+        // row, since a restore is a bulk edit (BACKEND.md §7.8).
         for (final table in tables) {
+          if (AppDatabase.localTables.contains(table.actualTableName)) continue;
           final columns = [for (final c in table.$columns) '"${c.name}"']
               .join(', ');
           await _db.customStatement(

@@ -110,13 +110,16 @@ Charge          id, property_id, kind(per_unit|per_area|fixed|per_person|per_cap
                 meter_id?, zone(day|night|any), title, active_months(bitmask),
                 annual_capacity?                         -- м³/год для per_capacity, Decimal TEXT
 TariffRate      id, charge_id, price, valid_from                        -- история цен; price — Decimal TEXT
-Statement       id, property_id, period(YYYY-MM), status(draft|closed|paid),
-                total_minor, closed_at, paid_at, paid_minor
+Statement       id, property_id, period(YYYY-MM), status(draft|closed),
+                total_minor, closed_at                  -- id = UUID v5(property_id/period)
+Payment         id, statement_id, paid_at, amount_minor, note?
+                -- «оплачен» и сумма оплат считаются из payments
 StatementLine   id, statement_id, charge_id, position, title, kind, unit, meter_id?,
                 quantity?, unit_price?, amount_minor?, prev_value?, curr_value?,
                 prev_reading_id?, curr_reading_id?, adjustment_minor, comment?
                 -- в черновике хранится только корректировка, при закрытии — полный снимок
 Reminder        id, property_id, type(readings|payment), day_of_month(1–28), time_minutes, enabled
+SyncOutbox      seq, table_name, row_id                 -- локальная очередь на отправку, заполняют триггеры
 ```
 
 Ключевые решения:

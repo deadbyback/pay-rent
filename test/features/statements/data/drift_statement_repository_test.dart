@@ -1,6 +1,7 @@
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pay_rent/core/db/app_database.dart';
+import 'package:pay_rent/core/ids/statement_ids.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/features/properties/data/drift_property_repository.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
@@ -190,5 +191,48 @@ void main() {
       ),
       throwsStateError,
     );
+  });
+
+  test('a statement id is derived from the property and month', () async {
+    await statements.setAdjustment(
+      propertyId: property.id,
+      period: november,
+      line: rent,
+      amount: const Money.minor(100),
+    );
+    expect((await stored())!.id, StatementIds.of(property.id, '2026-11'));
+    expect(
+      StatementIds.of(property.id, '2026-11'),
+      isNot(StatementIds.of(property.id, '2026-12')),
+    );
+  });
+
+  test('a payment is a new row and the open bill updates', () async {
+    await statements.close(
+      propertyId: property.id,
+      period: november,
+      lines: [rent],
+      closedAt: testNow,
+    );
+    final id = (await stored())!.id!;
+    final before = await db.select(db.statements).getSingle();
+    final states = statements
+        .watchByProperty(property.id)
+        .map((list) => list.single.paymentState);
+    final expectation = expectLater(
+      states,
+      emitsInOrder([PaymentState.unpaid, PaymentState.underpaid]),
+    );
+    await Future<void>.delayed(Duration.zero);
+    await statements.addPayment(
+      id,
+      paidAt: DateTime.utc(2026, 12, 5),
+      amount: const Money.minor(100),
+    );
+    await expectation;
+
+    expect(await db.select(db.statements).getSingle(), before);
+    final payment = await db.select(db.payments).getSingle();
+    expect((payment.statementId, payment.amountMinor), (id, 100));
   });
 }

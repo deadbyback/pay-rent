@@ -1,0 +1,185 @@
+-- Queue every change of a synchronizable table in sync_outbox (BACKEND.md
+-- §7.7). Rows applied from the server are skipped while sync_applying
+-- holds a row. Keep the list in step with AppDatabase.syncedTables.
+
+import 'tables/properties.dart';
+import 'tables/meters.dart';
+import 'tables/meter_schemes.dart';
+import 'tables/photos.dart';
+import 'tables/readings.dart';
+import 'tables/charges.dart';
+import 'tables/tariff_rates.dart';
+import 'tables/statements.dart';
+import 'tables/statement_lines.dart';
+import 'tables/payments.dart';
+import 'tables/reminders.dart';
+import 'tables/submissions.dart';
+import 'tables/sync_outbox.dart';
+
+CREATE TRIGGER properties_outbox_insert AFTER INSERT ON properties
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('properties', NEW.id);
+END;
+
+CREATE TRIGGER properties_outbox_update AFTER UPDATE ON properties
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('properties', NEW.id);
+END;
+
+CREATE TRIGGER meters_outbox_insert AFTER INSERT ON meters
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('meters', NEW.id);
+END;
+
+CREATE TRIGGER meters_outbox_update AFTER UPDATE ON meters
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('meters', NEW.id);
+END;
+
+CREATE TRIGGER meter_schemes_outbox_insert AFTER INSERT ON meter_schemes
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('meter_schemes', NEW.id);
+END;
+
+CREATE TRIGGER meter_schemes_outbox_update AFTER UPDATE ON meter_schemes
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('meter_schemes', NEW.id);
+END;
+
+CREATE TRIGGER photos_outbox_insert AFTER INSERT ON photos
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('photos', NEW.id);
+END;
+
+CREATE TRIGGER photos_outbox_update AFTER UPDATE ON photos
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('photos', NEW.id);
+END;
+
+CREATE TRIGGER readings_outbox_insert AFTER INSERT ON readings
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('readings', NEW.id);
+END;
+
+CREATE TRIGGER readings_outbox_update AFTER UPDATE ON readings
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('readings', NEW.id);
+END;
+
+CREATE TRIGGER charges_outbox_insert AFTER INSERT ON charges
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('charges', NEW.id);
+END;
+
+CREATE TRIGGER charges_outbox_update AFTER UPDATE ON charges
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('charges', NEW.id);
+END;
+
+CREATE TRIGGER tariff_rates_outbox_insert AFTER INSERT ON tariff_rates
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('tariff_rates', NEW.id);
+END;
+
+CREATE TRIGGER tariff_rates_outbox_update AFTER UPDATE ON tariff_rates
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('tariff_rates', NEW.id);
+END;
+
+CREATE TRIGGER statements_outbox_insert AFTER INSERT ON statements
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('statements', NEW.id);
+END;
+
+CREATE TRIGGER statements_outbox_update AFTER UPDATE ON statements
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('statements', NEW.id);
+END;
+
+CREATE TRIGGER statement_lines_outbox_insert AFTER INSERT ON statement_lines
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('statement_lines', NEW.id);
+END;
+
+CREATE TRIGGER statement_lines_outbox_update AFTER UPDATE ON statement_lines
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('statement_lines', NEW.id);
+END;
+
+CREATE TRIGGER payments_outbox_insert AFTER INSERT ON payments
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('payments', NEW.id);
+END;
+
+CREATE TRIGGER payments_outbox_update AFTER UPDATE ON payments
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('payments', NEW.id);
+END;
+
+CREATE TRIGGER reminders_outbox_insert AFTER INSERT ON reminders
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('reminders', NEW.id);
+END;
+
+CREATE TRIGGER reminders_outbox_update AFTER UPDATE ON reminders
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('reminders', NEW.id);
+END;
+
+CREATE TRIGGER submissions_outbox_insert AFTER INSERT ON submissions
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('submissions', NEW.id);
+END;
+
+CREATE TRIGGER submissions_outbox_update AFTER UPDATE ON submissions
+  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)
+BEGIN
+  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)
+    VALUES ('submissions', NEW.id);
+END;
