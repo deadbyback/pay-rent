@@ -9,6 +9,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
+import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
 import 'package:pay_rent/features/export/data/message_options_store.dart';
 import 'package:pay_rent/features/export/data/share_service.dart';
 import 'package:pay_rent/features/export/domain/bill_document.dart';
@@ -299,6 +300,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     final messenger = ScaffoldMessenger.of(context);
     final copied = context.l10n.exportCopied;
     await Clipboard.setData(ClipboardData(text: _message(doc, _texts)));
+    ref.read(designMetricsProvider).billShared('copy');
     messenger.showSnackBar(SnackBar(content: Text(copied)));
   }
 
@@ -310,6 +312,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
           _message(doc, texts),
           subject: '${texts.l10n.docSubtitle} · ${texts.period(doc.statement)}',
         );
+    ref.read(designMetricsProvider).billShared('text');
   }
 
   Future<void> _share(BillDocument doc) async {
@@ -348,6 +351,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
             subject:
                 '${texts.l10n.docSubtitle} · ${texts.period(doc.statement)}',
           );
+      ref.read(designMetricsProvider).billShared(_format.name);
     } on Object catch (error, stack) {
       FlutterError.reportError(
         FlutterErrorDetails(exception: error, stack: stack),
