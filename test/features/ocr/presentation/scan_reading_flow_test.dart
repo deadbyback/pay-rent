@@ -531,4 +531,38 @@ void main() {
     expect(saved.value, Decimal.parse('104.465'));
     expect(saved.source, ReadingSource.ocrEdited);
   });
+
+  testWidgets('a scan below the previous reading warns instead of filling', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    // The previous reading was typed with a wrong digit: 6557 for 6357.
+    final typo = await readings.create(
+      ReadingDraft(
+        meterId: meter.id,
+        takenAt: DateTime.utc(2026, 11, 5),
+        value: Decimal.parse('6557'),
+      ),
+    );
+    recognizer.words = [('06357000', 250, 110, 480, 80)];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    expect(fieldText(tester, 'reading.value'), isEmpty);
+    expect(find.byKey(const Key('reading.ocr.below')), findsOneWidget);
+    expect(
+      find.textContaining('was read: lower than the previous reading'),
+      findsOneWidget,
+    );
+
+    await tester.tapKey('reading.ocr.below.edit');
+    expect(find.byKey(const Key('reading.value')), findsOneWidget);
+    expect(fieldText(tester, 'reading.value'), typo.value.toString());
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+
+    await tester.tapKey('reading.ocr.below.use');
+    expect(fieldText(tester, 'reading.value'), '6357');
+    expect(find.byKey(const Key('reading.ocr.below')), findsNothing);
+  });
 }
