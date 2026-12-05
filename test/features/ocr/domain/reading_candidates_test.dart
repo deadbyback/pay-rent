@@ -508,4 +508,39 @@ void main() {
       expect(result.first.isConfident, isFalse, reason: '$result');
     });
   });
+
+  group('against a mistyped previous reading', () {
+    final typo = ReadingExpectation(
+      digits: 5,
+      fractionDigits: 3,
+      previous: d('6557'),
+    );
+
+    test('the register below it leads over a wild number above it', () {
+      final result = pickReadingCandidates([
+        picture([
+          ('06357,000', 150, 110, 500, 80),
+          ('41200,600', 150, 200, 500, 80),
+        ]),
+      ], typo);
+      expect(result.first.value, d('6357'), reason: '$result');
+      expect(result.first.belowPrevious, isTrue);
+      expect(result.first.isConfident, isFalse);
+      final wild = result.firstWhere((c) => c.value == d('41200.6'));
+      expect(wild.isConfident, isFalse);
+    });
+
+    test('small label text never leads over the register', () {
+      final result = pickReadingCandidates([
+        picture([
+          ('06357,000', 150, 110, 500, 80),
+          ('8612,300', 700, 20, 160, 24),
+        ]),
+      ], typo);
+      expect(result.first.value, d('6357'), reason: '$result');
+      final label = result.firstWhere((c) => c.value == d('8612.3'));
+      expect(label.fromLabel, isTrue);
+      expect(label.isConfident, isFalse);
+    });
+  });
 }

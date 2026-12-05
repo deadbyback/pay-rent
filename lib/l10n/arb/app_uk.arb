@@ -511,5 +511,9 @@
   "scanPhotoHint": "Наведіть рамку на цифри. Фото рухається одним пальцем, масштаб — двома.",
   "scanUsePhoto": "Використати фото",
   "scanBackToCamera": "Назад до камери",
-  "scanPhotoFailed": "Не вдалося відкрити фото"
+  "scanPhotoFailed": "Не вдалося відкрити фото",
+  "scanLiveBelowPrevious": "Менше за попереднє показання {previous}. Помилка в попередньому?",
+  "readingOcrBelowPrevious": "Розпізнано {value}: менше за попереднє показання {previous}. Помилка в попередньому показанні?",
+  "readingOcrUseAnyway": "Підставити",
+  "readingEditPrevious": "Виправити попереднє"
 }

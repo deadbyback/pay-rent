@@ -510,5 +510,9 @@
   "scanPhotoHint": "Наведите рамку на цифры. Фото двигается одним пальцем, масштаб — двумя.",
   "scanUsePhoto": "Использовать фото",
   "scanBackToCamera": "Вернуться к камере",
-  "scanPhotoFailed": "Не удалось открыть фото"
+  "scanPhotoFailed": "Не удалось открыть фото",
+  "scanLiveBelowPrevious": "Меньше прошлого показания {previous}. Ошибка в прошлом?",
+  "readingOcrBelowPrevious": "Распознано {value}: меньше прошлого показания {previous}. Ошибка в прошлом показании?",
+  "readingOcrUseAnyway": "Подставить",
+  "readingEditPrevious": "Исправить прошлое"
 }

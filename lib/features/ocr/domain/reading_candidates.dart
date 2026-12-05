@@ -13,6 +13,8 @@ class ReadingCandidate {
     this.doubtful = false,
     this.contested = false,
     this.wholeContested = false,
+    this.belowPrevious = false,
+    this.fromLabel = false,
   });
 
   final Decimal value;
@@ -37,6 +39,14 @@ class ReadingCandidate {
 
   /// Another value with a different whole part scored nearly as well.
   final bool wholeContested;
+
+  /// Less than the previous reading: offered with a warning, never filled
+  /// in (the previous reading may be a typo, or the digits misread).
+  final bool belowPrevious;
+
+  /// Read from small print or next to a label word: likely a serial,
+  /// type or rating rather than the register.
+  final bool fromLabel;
 
   /// Good enough to fill the field without asking.
   bool get isConfident =>
@@ -69,6 +79,8 @@ class ReadingCandidate {
     doubtful: doubtful ?? this.doubtful,
     contested: contested ?? this.contested,
     wholeContested: wholeContested ?? this.wholeContested,
+    belowPrevious: belowPrevious,
+    fromLabel: fromLabel,
   );
 }
 
@@ -415,19 +427,29 @@ Iterable<(Decimal, double, int)> _interpret(
 }
 
 /// How well [value] follows the previous reading and the usual usage.
+///
+/// A value below the previous one ranks low but above a wild one: the
+/// previous reading may itself be a typo, and the register's own digits
+/// must still be offered rather than a stray label far above it.
 double _plausibility(Decimal value, ReadingExpectation e) {
   final previous = e.previous;
   if (previous == null) return 0;
-  if (value < previous) return -4;
+  if (value < previous) return -2.5;
   final usage = (value - previous).toDouble();
   final expected = e.expectedUsage?.toDouble();
   if (expected != null && expected > 0) {
     final ratio = usage / expected;
-    return ratio <= 3 ? 3 - ratio / 2 : -1;
+    if (ratio <= 3) return 3 - ratio / 2;
+    return ratio > _wildUsage && usage > previous.toDouble() ? -5 : -1;
   }
   // No history yet: anything not far beyond the previous value.
-  return usage <= previous.toDouble() * 0.5 + 100 ? 1.5 : -1;
+  if (usage <= previous.toDouble() * 0.5 + 100) return 1.5;
+  return usage > previous.toDouble() * 2 + 100 ? -5 : -1;
 }
+
+/// Months of the usual usage beyond which a value is wild, not just high,
+/// when it also more than doubles the previous reading.
+const _wildUsage = 12;
 
 /// Most digits a run may have before it looks like a serial number
 /// rather than the reading. A meter counted in whole units may still show
@@ -460,6 +482,10 @@ const _steady = 0.3;
 /// Score difference within which two whole parts are too close to call,
 /// once the usual usage has scored them.
 const _wholeMargin = 1.0;
+
+/// How far below label text the register's best value may score and
+/// still be offered first.
+const _labelLead = 2.0;
 
 /// Score difference within which two values are too close to call.
 const _margin = 1.5;
@@ -557,6 +583,9 @@ List<ReadingCandidate> pickReadingCandidates(
           text: run.digits,
           score: score,
           sure: !fractionGuessed && !fractionShort,
+          belowPrevious:
+              expectation.previous != null && value < expectation.previous!,
+          fromLabel: run.labeled || share < _smallPrint,
           doubtful:
               ambiguous ||
               _countsUp(run.digits) ||
@@ -592,6 +621,14 @@ List<ReadingCandidate> pickReadingCandidates(
         doubtful: c.doubtful || undecided.contains(value),
       ),
   ]..sort((a, b) => b.score.compareTo(a.score));
+  // Label text never leads while the register itself offers a value
+  // that scored not far below it.
+  if (ranked.firstOrNull case final first? when first.fromLabel) {
+    final register = ranked.indexWhere(
+      (c) => !c.fromLabel && c.score > first.score - _labelLead,
+    );
+    if (register > 0) ranked.insert(0, ranked.removeAt(register));
+  }
   // Another value, not just another view of the same reading, scored
   // within [margin] of [c].
   bool rivaled(ReadingCandidate c, double margin, {bool whole = false}) =>

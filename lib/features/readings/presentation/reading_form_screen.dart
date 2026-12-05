@@ -8,6 +8,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
@@ -658,6 +659,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
                   selected: _value.text,
                   onPick: (c) => setState(() => _useCandidate(c, night: false)),
                 ),
+                ?_belowPreviousBanner(check, night: false),
                 if (check.needsNight) ...[
                   const SizedBox(height: 20),
                   _SourceChip(
@@ -694,6 +696,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
                     onPick: (c) =>
                         setState(() => _useCandidate(c, night: true)),
                   ),
+                  ?_belowPreviousBanner(check, night: true),
                 ],
                 const SizedBox(height: 20),
                 _Facts(
@@ -838,6 +841,53 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
               ),
             )
           : null,
+    );
+  }
+
+  /// The recognizer's best value is below the previous reading, so it
+  /// wasn't filled in: the previous reading may be a typo. Offers to use
+  /// the value anyway or to fix the previous reading.
+  Widget? _belowPreviousBanner(ReadingCheck check, {required bool night}) {
+    final best = (night ? _nightCandidates : _candidates).firstOrNull;
+    final previous = night ? check.previous.valueNight : check.previous.value;
+    final field = night ? _night : _value;
+    if (best == null || !best.belowPrevious || previous == null) return null;
+    if (field.text == best.value.toString()) return null;
+    final l10n = context.l10n;
+    final locale = l10n.localeName;
+    final previousReading = _others
+        .where((r) => r.takenAt == check.previous.takenAt)
+        .firstOrNull;
+    final prefix = night ? 'reading.ocr.night.below' : 'reading.ocr.below';
+    return Padding(
+      padding: const EdgeInsets.only(top: 12),
+      child: _Banner(
+        key: Key(prefix),
+        tone: _BannerTone.warning,
+        text: l10n.readingOcrBelowPrevious(
+          formatDecimal(best.value, locale),
+          formatDecimal(previous, locale),
+        ),
+        action: Wrap(
+          alignment: WrapAlignment.end,
+          children: [
+            if (previousReading != null)
+              TextButton(
+                key: Key('$prefix.edit'),
+                onPressed: () => context.push(
+                  AppRoutes.readingEdit(widget.meter.id, previousReading.id),
+                ),
+                child: Text(l10n.readingEditPrevious),
+              ),
+            TextButton(
+              key: Key('$prefix.use'),
+              onPressed: () =>
+                  setState(() => _useCandidate(best, night: night)),
+              child: Text(l10n.readingOcrUseAnyway),
+            ),
+          ],
+        ),
+      ),
     );
   }
 

@@ -7,6 +7,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:pay_rent/app/theme/color_schemes.dart';
+import 'package:pay_rent/core/numbers/decimal_format.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
 import 'package:pay_rent/features/ocr/data/preview_prep.dart';
@@ -975,6 +976,10 @@ class _LiveReadout extends StatelessWidget {
     } else {
       final sure = state == LiveState.sure;
       final partial = state == LiveState.partial;
+      // The register read below the previous reading: shown with a
+      // warning, never filled in; a shot takes it to the form to decide.
+      final previous = expectation.previous;
+      final below = !sure && !partial && c.belowPrevious && previous != null;
       final background = sure
           ? AppColorSchemes.light.primaryContainer
           : (partial ? const Color(0xFFFFE08A) : Colors.black87);
@@ -983,14 +988,18 @@ class _LiveReadout extends StatelessWidget {
           : Colors.white;
       final caption = sure
           ? l10n.scanLiveSure
-          : (partial ? l10n.scanLivePartial : l10n.scanLiveUnsure);
+          : partial
+          ? l10n.scanLivePartial
+          : below
+          ? l10n.scanLiveBelowPrevious(formatDecimal(previous, l10n.localeName))
+          : l10n.scanLiveUnsure;
       child = Material(
         key: ValueKey(state),
         color: background,
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: sure || partial ? onTap : null,
+          onTap: sure || partial || below ? onTap : null,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 6, 16, 8),
             child: Row(
@@ -999,8 +1008,13 @@ class _LiveReadout extends StatelessWidget {
                 Icon(
                   sure
                       ? Symbols.check_circle_rounded
-                      : (partial ? Symbols.edit_rounded : Symbols.help_rounded),
-                  color: foreground,
+                      : partial
+                      ? Symbols.edit_rounded
+                      : below
+                      ? Symbols.warning_rounded
+                      : Symbols.help_rounded,
+                  key: below ? const Key('scan.live.below') : null,
+                  color: below ? _warning : foreground,
                   size: 22,
                 ),
                 const SizedBox(width: 10),
@@ -1044,6 +1058,9 @@ class _LiveReadout extends StatelessWidget {
     );
   }
 }
+
+/// The warning icon on the dark readout.
+const _warning = Color(0xFFFFB74D);
 
 /// The screen behind the camera, as in the mockup.
 const _background = Color(0xFF0B0D0C);
