@@ -1,6 +1,6 @@
 # PayRent — Privacy Policy
 
-Effective: 2026-12-05
+Effective: 2026-12-06
 
 PayRent is a personal app for tracking utility meter readings and monthly bills. It is local-first: there are no accounts, and your data stays on your phone.
 
@@ -20,11 +20,13 @@ Meter photos are recognized on the device (Google ML Kit on-device text recognit
 
 **Feedback you send.** When you use **More → Send feedback**, your message, the contact you optionally enter, the photo you optionally attach, the app version and the phone model are sent to Sentry. With crash reports turned off, feedback opens in the share menu instead and goes to the app you pick.
 
+**Design test (only if you agree).** While the developer compares the classic and the new design, testers use each one for a period and then keep the one they prefer. The design switches on the phone; joining the test sends nothing. Only if you tap **Help** when asked, or turn on **More → Help compare designs**, the app sends anonymous usage numbers to Sentry, together with crash reports: which design is on and why (scheduled or picked by you), the test period and day, whether a reading was typed, recognized or recognized and corrected, how many seconds entering it took, when a bill is opened or shared and in which format, one mark per day the app is used, design switches, the 1–5 scores you give and the design you keep. Each number carries a random tester ID created for the test, so that both designs can be compared for the same person; it is not linked to the crash-report installation ID, your name or anything else. No readings, amounts, photos, addresses, names or other content you entered are sent. It works only while crash reports are on, and you can turn it off at any time. The app reads whether the test is running from a small file on the project's GitHub Pages site (`deadbyback.github.io`); that request contains nothing about you.
+
 **Update checks.** Builds installed from GitHub ask the GitHub Releases page once a day whether a new version exists. The request contains no information about you or your data. You can turn it off in **More → Check for updates**.
 
 Like any internet request, these reach the server together with your IP address. The developer has turned off storing IP addresses in Sentry.
 
-Crash reports and feedback are kept for up to 90 days, used only to fix bugs and improve the app, and never sold or shared with third parties for advertising. The app has no ads and no analytics.
+Crash reports, feedback and design-test numbers are kept for up to 90 days, used only to fix bugs and improve the app, and never sold or shared with third parties for advertising. The app has no ads and no advertising or tracking analytics; the design-test numbers above are the only usage statistics, and only with your consent.
 
 ## Permissions
 
@@ -35,7 +37,7 @@ Crash reports and feedback are kept for up to 90 days, used only to fix bugs and
 
 ## Deleting your data
 
-Uninstalling the app deletes everything stored on the phone. Recognition samples you sent are deleted when you turn sending off or delete the samples in **More → Backup**, as described above. To have crash reports or feedback deleted, open an issue at <https://github.com/deadbyback/pay-rent/issues> or write to the contact in the Google Play listing.
+Uninstalling the app deletes everything stored on the phone. Recognition samples you sent are deleted when you turn sending off or delete the samples in **More → Backup**, as described above. To have crash reports, feedback or design-test numbers deleted, open an issue at <https://github.com/deadbyback/pay-rent/issues> or write to the contact in the Google Play listing.
 
 ## Children
 
@@ -56,8 +58,9 @@ PayRent зберігає житло, лічильники, показники, �
 - **звіти про збої** до Sentry (сервери в ЄС): помилка, версія застосунку, модель телефону, версія Android і випадковий ідентифікатор встановлення, без ваших показників, фото й сум. Вимикається в **Ще → Надсилати звіти про збої**;
 - **відгуки**, які ви надсилаєте самі: текст, контакт і фото за бажанням;
 - **зразки для розпізнавання**, якщо ви дозволили: вирізана частина фото лише з цифрами лічильника, збережене значення, те, що розпізнав застосунок, і тип лічильника, без адреси, номера лічильника й інших даних про вас. Надсилаються самі, лише через Wi-Fi, до окремого проєкту Sentry (ЄС). Вимкнути надсилання й видалити вже надіслані зразки можна в **Ще → Резервна копія**;
+- **тест дизайну, лише за вашою згодою**: анонімні цифри (який дизайн увімкнено, скільки секунд займає показник, відкриття й надсилання рахунків, ваші оцінки 1–5 і обраний дизайн) з випадковим ідентифікатором тестера, без показників, сум, фото й адрес. Працює лише разом зі звітами про збої, вимикається в **Ще → Допомагати порівнювати дизайни**;
 - **перевірка оновлень** у збірках із GitHub: раз на добу, без жодних даних про вас.
 
 **Пошук адреси на мапі** працює лише після натискання «Знайти на мапі»: мапа завантажується з OpenStreetMap, місцезнаходження зчитується один раз (якщо ви дозволили), а координати обраної точки йдуть лише до вбудованого геокодера телефона (зазвичай Google), щоб визначити адресу. Координати не зберігаються, на телефоні лишаються тільки адреса й область.
 
-Реклами й аналітики немає. Щоб видалити надіслані звіти чи відгуки, створіть issue на <https://github.com/deadbyback/pay-rent/issues>.
+Реклами й рекламної аналітики немає; цифри тесту дизайну надсилаються лише за згодою. Щоб видалити надіслані звіти чи відгуки, створіть issue на <https://github.com/deadbyback/pay-rent/issues>.

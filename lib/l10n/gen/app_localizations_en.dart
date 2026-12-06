@@ -1914,4 +1914,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readingEditPrevious => 'Fix the previous one';
+
+  @override
+  String get designTitle => 'Design';
+
+  @override
+  String get designClassic => 'Classic';
+
+  @override
+  String get designNew => 'New';
+
+  @override
+  String get designSubtitle => 'How the app looks';
+
+  @override
+  String designTestDay(int day, int total) {
+    return 'Design test: day $day of $total';
+  }
+
+  @override
+  String get designTestManual => 'Your pick holds until this period ends';
+
+  @override
+  String get usageStats => 'Help compare designs';
+
+  @override
+  String get usageStatsSubtitle =>
+      'Anonymous counts and times, without your data';
+
+  @override
+  String get usageStatsNeedsCrashReports => 'Works together with crash reports';
+
+  @override
+  String get designConsentTitle => 'Help pick the design';
+
+  @override
+  String get designConsentBody =>
+      'For the next few weeks you’ll try both designs of PayRent, one after the other, and then keep the one you like.\n\nIf you agree, the app sends anonymous numbers: which design is on, how long a reading takes, how often you open and share bills, and your scores. Never readings, amounts, photos or addresses. You can turn it off in More.';
+
+  @override
+  String get designConsentAgree => 'Help';
+
+  @override
+  String get designConsentDecline => 'No, thanks';
+
+  @override
+  String get designRatingTitleClassic => 'How was the classic design?';
+
+  @override
+  String get designRatingTitleNew => 'How was the new design?';
+
+  @override
+  String get designRatingBody =>
+      'Your score for the period that just ended, from 1 to 5.';
+
+  @override
+  String designRatingStar(int score) {
+    return '$score of 5';
+  }
+
+  @override
+  String get designRatingSkip => 'Skip';
+
+  @override
+  String get designRatingSend => 'Send';
+
+  @override
+  String get designNextClassic =>
+      'Now the classic design. You can switch in More.';
+
+  @override
+  String get designNextNew => 'Now the new design. You can switch in More.';
+
+  @override
+  String get designChoiceTitle => 'Which design do you keep?';
+
+  @override
+  String get designChoiceBody =>
+      'You’ve tried both. You can change it later in More.';
 }

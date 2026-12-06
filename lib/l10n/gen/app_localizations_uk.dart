@@ -1948,4 +1948,80 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get readingEditPrevious => 'Виправити попереднє';
+
+  @override
+  String get designTitle => 'Дизайн';
+
+  @override
+  String get designClassic => 'Класичний';
+
+  @override
+  String get designNew => 'Новий';
+
+  @override
+  String get designSubtitle => 'Як виглядає застосунок';
+
+  @override
+  String designTestDay(int day, int total) {
+    return 'Тест дизайну: день $day з $total';
+  }
+
+  @override
+  String get designTestManual => 'Ваш вибір діє до кінця періоду';
+
+  @override
+  String get usageStats => 'Допомагати порівнювати дизайни';
+
+  @override
+  String get usageStatsSubtitle => 'Анонімні лічильники й час, без ваших даних';
+
+  @override
+  String get usageStatsNeedsCrashReports => 'Працює разом зі звітами про збої';
+
+  @override
+  String get designConsentTitle => 'Допоможіть обрати дизайн';
+
+  @override
+  String get designConsentBody =>
+      'Найближчими тижнями ви спробуєте обидва дизайни PayRent, один за одним, а потім залишите той, що сподобається.\n\nЯкщо погодитеся, застосунок надсилатиме анонімні цифри: який дизайн увімкнено, скільки часу займає показник, як часто ви відкриваєте й надсилаєте рахунки, ваші оцінки. Жодних показників, сум, фото й адрес. Вимкнути можна в «Ще».';
+
+  @override
+  String get designConsentAgree => 'Допомогти';
+
+  @override
+  String get designConsentDecline => 'Ні, дякую';
+
+  @override
+  String get designRatingTitleClassic => 'Як вам класичний дизайн?';
+
+  @override
+  String get designRatingTitleNew => 'Як вам новий дизайн?';
+
+  @override
+  String get designRatingBody => 'Оцінка за минулий період, від 1 до 5.';
+
+  @override
+  String designRatingStar(int score) {
+    return '$score з 5';
+  }
+
+  @override
+  String get designRatingSkip => 'Пропустити';
+
+  @override
+  String get designRatingSend => 'Надіслати';
+
+  @override
+  String get designNextClassic =>
+      'Тепер класичний дизайн. Перемкнути можна в «Ще».';
+
+  @override
+  String get designNextNew => 'Тепер новий дизайн. Перемкнути можна в «Ще».';
+
+  @override
+  String get designChoiceTitle => 'Який дизайн залишити?';
+
+  @override
+  String get designChoiceBody =>
+      'Ви спробували обидва. Змінити можна згодом у «Ще».';
 }
