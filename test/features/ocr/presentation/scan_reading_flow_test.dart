@@ -565,4 +565,33 @@ void main() {
     expect(fieldText(tester, 'reading.value'), '6357');
     expect(find.byKey(const Key('reading.ocr.below')), findsNothing);
   });
+
+  testWidgets(
+    'the below-previous banner fits a 360 dp phone with a large font',
+    (tester) async {
+      tester.view
+        ..physicalSize = const Size(360, 800)
+        ..devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.3;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearAllTestValues);
+
+      final meter = await addMeter();
+      await readings.create(
+        ReadingDraft(
+          meterId: meter.id,
+          takenAt: DateTime.utc(2026, 11, 5),
+          value: Decimal.parse('6557'),
+        ),
+      );
+      recognizer.words = [('06357000', 250, 110, 480, 80)];
+      await openForm(tester, meter);
+
+      await tester.tapKey('reading.scan');
+      expect(find.byKey(const Key('reading.ocr.below')), findsOneWidget);
+      expect(find.byKey(const Key('reading.ocr.below.edit')), findsOneWidget);
+      expect(find.byKey(const Key('reading.ocr.below.use')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

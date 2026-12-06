@@ -885,7 +885,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                   _placeReadout(
                     frame,
                     view,
-                    _LiveReadout(
+                    LiveReadout(
                       state: _liveState,
                       candidate: _candidates.firstOrNull,
                       expectation: expectation,
@@ -914,7 +914,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
 /// no room below.
 Widget _placeReadout(Rect frame, Size view, Widget readout) {
   const gap = 12.0;
-  const height = 64.0;
+  const height = 96.0;
   final below = frame.bottom + gap + height <= view.height - 60;
   return Positioned(
     left: 16,
@@ -927,7 +927,8 @@ Widget _placeReadout(Rect frame, Size view, Widget readout) {
 
 /// What the frame reads right now: a pill with the value and how sure it
 /// is, or a quiet note while nothing reads.
-class _LiveReadout extends StatelessWidget {
+@visibleForTesting
+class LiveReadout extends StatelessWidget {
   const new({
     required this.state,
     required this.candidate,
@@ -1018,26 +1019,34 @@ class _LiveReadout extends StatelessWidget {
                   size: 22,
                 ),
                 const SizedBox(width: 10),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _digits(c),
-                      key: const Key('scan.live.value'),
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: foreground,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                        letterSpacing: 1.5,
+                // Flexible: on a narrow phone or a large font the caption
+                // wraps (a warning is long) instead of overflowing.
+                Flexible(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _digits(c),
+                        key: const Key('scan.live.value'),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: foreground,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                          letterSpacing: 1.5,
+                        ),
                       ),
-                    ),
-                    Text(
-                      caption,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: foreground.withValues(alpha: 0.8),
+                      Text(
+                        caption,
+                        key: const Key('scan.live.caption'),
+                        softWrap: true,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: foreground.withValues(alpha: 0.8),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),

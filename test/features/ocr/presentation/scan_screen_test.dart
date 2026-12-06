@@ -1,9 +1,15 @@
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:decimal/decimal.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/data/preview_prep.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
+import 'package:pay_rent/features/ocr/domain/live_readings.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
 import 'package:pay_rent/features/ocr/presentation/scan_screen.dart';
@@ -115,5 +121,76 @@ void main() {
     await tester.tap(find.byKey(const Key('scan.type')));
     await tester.pumpAndSettle();
     expect(results.single, isA<ScanTypeInstead>());
+  });
+
+  group('the live readout below the previous reading', () {
+    for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets('wraps its warning on a 360 dp phone with a large font '
+          '(${locale.languageCode})', (tester) async {
+        tester.view
+          ..physicalSize = const Size(360, 800)
+          ..devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+
+        await tester.pumpWidget(
+          MaterialApp(
+            theme: AppTheme.light,
+            locale: locale,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              GlobalMaterialLocalizations.delegate,
+              GlobalWidgetsLocalizations.delegate,
+              GlobalCupertinoLocalizations.delegate,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context)
+                  .copyWith(textScaler: const TextScaler.linear(1.3)),
+              child: child!,
+            ),
+            home: Scaffold(
+              body: Stack(
+                children: [
+                  Positioned(
+                    left: 16,
+                    right: 16,
+                    top: 300,
+                    child: Center(
+                      child: LiveReadout(
+                        state: LiveState.unsure,
+                        candidate: ReadingCandidate(
+                          value: Decimal.parse('5455'),
+                          text: '05455',
+                          score: 0.5,
+                          belowPrevious: true,
+                        ),
+                        expectation: ReadingExpectation(
+                          digits: 5,
+                          fractionDigits: 0,
+                          previous: Decimal.parse('5555'),
+                        ),
+                        onTap: () {},
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+        await tester.pump();
+
+        expect(tester.takeException(), isNull);
+        expect(find.byKey(const Key('scan.live.below')), findsOneWidget);
+        final caption = tester.renderObject<RenderParagraph>(
+          find.byKey(const Key('scan.live.caption')),
+        );
+        // The warning spans more than one line, within the screen.
+        expect(caption.size.height, greaterThan(caption.text.style!.fontSize!));
+        final pill = tester.getRect(find.byKey(const Key('scan.live')));
+        expect(pill.left, greaterThanOrEqualTo(16));
+        expect(pill.right, lessThanOrEqualTo(360 - 16));
+      });
+    }
   });
 }
