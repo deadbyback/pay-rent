@@ -3,10 +3,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/shell/app_shell.dart';
 import 'package:pay_rent/features/backup/presentation/backup_screen.dart';
+import 'package:pay_rent/features/experiments/presentation/design_switch.dart';
 import 'package:pay_rent/features/export/presentation/export_screen.dart';
 import 'package:pay_rent/features/feedback/presentation/feedback_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meter_form_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meters_screen.dart';
+import 'package:pay_rent/features/month/presentation/fresh_month_screen.dart';
 import 'package:pay_rent/features/month/presentation/month_screen.dart';
 import 'package:pay_rent/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:pay_rent/features/properties/presentation/property_screen.dart';
@@ -18,6 +20,8 @@ import 'package:pay_rent/features/report/presentation/report_screen.dart';
 import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
 import 'package:pay_rent/features/statements/presentation/bill_screen.dart';
 import 'package:pay_rent/features/statements/presentation/bills_screen.dart';
+import 'package:pay_rent/features/statements/presentation/fresh_bill_screen.dart';
+import 'package:pay_rent/features/statements/presentation/fresh_bills_screen.dart';
 import 'package:pay_rent/features/suppliers/presentation/supplier_form_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/charge_form_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/tariffs_screen.dart';
@@ -50,7 +54,10 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.month,
-                builder: (context, state) => const MonthScreen(),
+                builder: (context, state) => const DesignSwitch(
+                  classic: MonthScreen(),
+                  fresh: FreshMonthScreen(),
+                ),
               ),
             ],
           ),
@@ -119,15 +126,28 @@ GoRouter appRouter(Ref ref) {
             routes: [
               GoRoute(
                 path: AppRoutes.bills,
-                builder: (context, state) => const BillsScreen(),
+                builder: (context, state) => const DesignSwitch(
+                  classic: BillsScreen(),
+                  fresh: FreshBillsScreen(),
+                ),
                 routes: [
                   GoRoute(
                     path: ':period',
                     parentNavigatorKey: rootKey,
-                    builder: (context, state) => BillScreen(
-                      periodKey: state.pathParameters['period']!,
-                      openPayment: state.uri.queryParameters['pay'] == '1',
-                    ),
+                    builder: (context, state) {
+                      final period = state.pathParameters['period']!;
+                      final pay = state.uri.queryParameters['pay'] == '1';
+                      return DesignSwitch(
+                        classic: BillScreen(
+                          periodKey: period,
+                          openPayment: pay,
+                        ),
+                        fresh: FreshBillScreen(
+                          periodKey: period,
+                          openPayment: pay,
+                        ),
+                      );
+                    },
                     routes: [
                       GoRoute(
                         path: 'export',

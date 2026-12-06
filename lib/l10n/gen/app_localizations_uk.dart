@@ -2001,4 +2001,79 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get designChoiceBody =>
       'Ви спробували обидва. Змінити можна згодом у «Ще».';
+
+  @override
+  String monthDaysToSubmit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'дня до здачі',
+      many: 'днів до здачі',
+      few: 'дні до здачі',
+      one: 'день до здачі',
+      zero: 'Здати сьогодні',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthDaysLeftLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня до здачі показників',
+      many: '$count днів до здачі показників',
+      few: '$count дні до здачі показників',
+      one: '$count день до здачі показників',
+      zero: 'Показники здати сьогодні',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthReadCount(int done, int total) {
+    return 'Знято $done з $total';
+  }
+
+  @override
+  String monthMeterUnread(String month) {
+    return 'Не знято за $month';
+  }
+
+  @override
+  String get monthScanShort => 'Зняти';
+
+  @override
+  String get billStubPaid => 'Корінець · сплачено';
+
+  @override
+  String billStubLeft(String amount) {
+    return 'залишилось $amount';
+  }
+
+  @override
+  String get billStubSettled => 'сплачено повністю';
+
+  @override
+  String get billTearHint =>
+      'Потягніть корінець униз: чек відірветься і відкриється «Поділитися». Корінець з оплатою залишиться в історії.';
+
+  @override
+  String get billTearOff => 'Відірвати й надіслати';
+
+  @override
+  String get billDraftStamp => 'Чернетка';
+
+  @override
+  String billsMonthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count місяця',
+      many: '$count місяців',
+      few: '$count місяці',
+      one: '$count місяць',
+    );
+    return '$_temp0';
+  }
 }

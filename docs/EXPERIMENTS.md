@@ -6,7 +6,8 @@
 
 ## Как это работает
 
-- **Сборка.** Пока экраны нового дизайна не перенесены в приложение, `newDesignAvailableProvider` возвращает `false`: все видят классический дизайн, тест не начинается, переключателя нет.
+- **Сборка.** Оба дизайна живут в одном приложении. Классический — прежние файлы; новый («L», из превью PR #47) — файлы `fresh_*`: `app/shell/fresh_app_shell.dart` (капсула меню с камерой), `month/presentation/fresh_month_screen.dart` + `widgets/month_plates.dart`, `statements/presentation/fresh_bills_screen.dart`, `fresh_bill_screen.dart` + `widgets/receipt.dart`, `widgets/fresh_total_card.dart`; темы `AppTheme.freshLight/freshDark`. Маршруты выбирают экран через `DesignSwitch`, мелкие общие виджеты (статус счёта, камера) смотрят на `context.isFreshDesign`. Чтобы выпустить сборку только с классическим дизайном, переопределите `newDesignAvailableProvider` на `false`: тест не начнётся, переключатель скроется.
+- **По умолчанию** у всех классический дизайн, пока тест не включён или человек сам не выбрал новый в «Ещё».
 - **Включение без релиза.** Приложение раз в 12 часов читает `site/experiments.json` с GitHub Pages (`https://deadbyback.github.io/pay-rent/experiments.json`). Файл публикует workflow Pages при пуше в `main`.
 
   ```json

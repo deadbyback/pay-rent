@@ -1,6 +1,4 @@
-import 'package:pay_rent/features/experiments/data/remote_experiment_source.dart';
 import 'package:pay_rent/features/experiments/data/usage_metrics.dart';
-import 'package:pay_rent/features/experiments/domain/design_experiment.dart';
 
 typedef RecordedMetric = ({
   String name,
@@ -25,17 +23,4 @@ class RecordingUsageMetrics implements UsageMetrics {
     String? unit,
     Map<String, Object> attributes = const {},
   }) => sent.add((name: name, value: value, attributes: attributes));
-}
-
-class FakeConfigSource implements ExperimentConfigSource {
-  new(this.config);
-
-  ExperimentConfig? config;
-  int fetches = 0;
-
-  @override
-  Future<ExperimentConfig?> fetch() async {
-    fetches++;
-    return config;
-  }
 }

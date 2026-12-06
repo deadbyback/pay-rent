@@ -6,23 +6,44 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_router.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/features/app_lock/presentation/app_lock_gate.dart';
+import 'package:pay_rent/features/experiments/domain/design_experiment.dart';
+import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
 import 'package:pay_rent/features/reminders/presentation/reminder_sync.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
-class PayRentApp extends ConsumerWidget {
+class PayRentApp extends ConsumerStatefulWidget {
   const new({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<PayRentApp> createState() => _PayRentAppState();
+}
+
+class _PayRentAppState extends ConsumerState<PayRentApp> {
+  UiDesign? _shownDesign;
+
+  @override
+  Widget build(BuildContext context) {
     final language = ref.watch(languageControllerProvider);
     final themeMode = ref.watch(themeModeControllerProvider);
+    final design = ref.watch(
+      designControllerProvider.select((state) => state.design),
+    );
+    final fresh = design == UiDesign.fresh;
+    // The two designs' themes can't be blended (their text styles differ in
+    // structure), so a design switch applies at once; light and dark still
+    // cross-fade.
+    final designChanged = _shownDesign != null && _shownDesign != design;
+    _shownDesign = design;
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
+      theme: fresh ? AppTheme.freshLight : AppTheme.light,
+      darkTheme: fresh ? AppTheme.freshDark : AppTheme.dark,
+      themeAnimationDuration: designChanged
+          ? Duration.zero
+          : kThemeAnimationDuration,
       themeMode: switch (themeMode) {
         AppThemeMode.system => ThemeMode.system,
         AppThemeMode.light => ThemeMode.light,

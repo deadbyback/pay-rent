@@ -14,10 +14,11 @@ import 'package:uuid/uuid.dart';
 
 part 'experiment_providers.g.dart';
 
-/// Whether this build has the new design. Until its screens move into the
-/// app, everyone sees the classic design and the test can't start.
+/// Whether this build has the new design. Override with `false` to ship a
+/// build with the classic design only: the test then can't start and the
+/// switch in More is hidden.
 @Riverpod(keepAlive: true)
-bool newDesignAvailable(Ref ref) => false;
+bool newDesignAvailable(Ref ref) => true;
 
 @Riverpod(keepAlive: true)
 ExperimentStore experimentStore(Ref ref) =>
