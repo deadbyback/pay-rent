@@ -12,6 +12,7 @@ import 'package:pay_rent/features/export/data/share_service.dart';
 import 'package:pay_rent/features/export/domain/csv_export.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
+import 'package:pay_rent/features/ocr/data/sample_uploader.dart';
 import 'package:pay_rent/features/statements/presentation/statements_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
@@ -91,10 +92,26 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
             onChanged: _busy
                 ? null
                 : (on) async {
-                    await _samples.setConsent(granted: on);
+                    final wasSending = _samples.uploads;
+                    await _samples.setConsent(granted: on, upload: false);
+                    if (!on && wasSending) await _uploader.revoke();
                     setState(() {});
                   },
           ),
+          if (_uploader.available)
+            SwitchListTile(
+              key: const Key('samples.upload'),
+              contentPadding: EdgeInsets.zero,
+              title: Text(l10n.samplesUpload),
+              subtitle: Text(l10n.samplesUploadBody),
+              value: _samples.uploads,
+              onChanged: _busy || _samples.consent != SampleConsent.granted
+                  ? null
+                  : (on) async {
+                      await _uploader.setEnabled(on: on);
+                      setState(() {});
+                    },
+            ),
           Text(
             l10n.samplesCount(_sampleCount ?? 0),
             key: const Key('samples.count'),
@@ -129,6 +146,7 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
   }
 
   RecognitionSamples get _samples => ref.read(recognitionSamplesProvider);
+  SampleUploader get _uploader => ref.read(sampleUploaderProvider);
 
   /// Readings, bill lines and payments of the current property as CSV
   /// tables in one zip, for a spreadsheet.
@@ -182,6 +200,8 @@ class _BackupScreenState extends ConsumerState<BackupScreen> {
     final l10n = context.l10n;
     final done = await _run<bool>(() async {
       await _samples.clear();
+      // Deleting here deletes what was sent, too.
+      await _uploader.revoke();
       return true;
     });
     await _countSamples();

@@ -314,7 +314,11 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     try {
       results = await ref
           .read(meterTextRecognizerProvider)
-          .read(path, frame: frame);
+          .readThoroughly(
+            path,
+            frame: frame,
+            expectation: _expectation(_check, night: night),
+          );
     } on Object {
       results = const [];
     }

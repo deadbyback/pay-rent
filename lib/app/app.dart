@@ -8,6 +8,7 @@ import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/features/app_lock/presentation/app_lock_gate.dart';
 import 'package:pay_rent/features/experiments/domain/design_experiment.dart';
 import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
+import 'package:pay_rent/features/ocr/presentation/sample_upload_starter.dart';
 import 'package:pay_rent/features/reminders/presentation/reminder_sync.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
@@ -59,7 +60,9 @@ class _PayRentAppState extends ConsumerState<PayRentApp> {
       ],
       routerConfig: ref.watch(appRouterProvider),
       builder: (context, child) => AppLockGate(
-        child: ReminderSync(child: child ?? const SizedBox.shrink()),
+        child: ReminderSync(
+          child: SampleUploadStarter(child: child ?? const SizedBox.shrink()),
+        ),
       ),
     );
   }
