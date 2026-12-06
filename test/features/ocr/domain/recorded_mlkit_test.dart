@@ -39,6 +39,19 @@ void main() {
     expect(result.first.isConfident, isTrue);
   });
 
+  test('gas far above a wrong previous reading: still the register read', () {
+    // The previous reading was typed as 1011 while the meter shows 6357:
+    // the whole register leads, doubtful, instead of a fragment of it
+    // that lies below the previous reading.
+    final result = pickReadingCandidates(
+      recorded('gas-elster-06357.000'),
+      month('1011', '30'),
+    );
+    expect(result.first.value, d('6357'));
+    expect(result.first.isConfident, isFalse);
+    expect(result.first.belowPrevious, isFalse);
+  });
+
   group('water with half-turned red drums', () {
     for (final name in [
       'water-gross-01124.465-a-upright-glare',

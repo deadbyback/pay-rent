@@ -16,6 +16,7 @@ class ReadingCandidate {
     this.belowPrevious = false,
     this.fromLabel = false,
     this.guessed = false,
+    this.farAbove = false,
   });
 
   final Decimal value;
@@ -53,6 +54,13 @@ class ReadingCandidate {
   /// Only offered; never disputes a digit that was read.
   final bool guessed;
 
+  /// Every drum read in the register's layout, yet far above what the
+  /// previous reading and the usual usage lead to. Of no use against a
+  /// stray label (that is why such a value is scored low), but it beats a
+  /// fragment of its own digits below the previous reading when that
+  /// reading is the one that is wrong.
+  final bool farAbove;
+
   /// Good enough to fill the field without asking.
   bool get isConfident =>
       sure && !doubtful && !contested && score >= confidentScore;
@@ -87,6 +95,7 @@ class ReadingCandidate {
     belowPrevious: belowPrevious,
     fromLabel: fromLabel,
     guessed: guessed,
+    farAbove: farAbove,
   );
 }
 
@@ -601,6 +610,10 @@ double _plausibility(Decimal value, ReadingExpectation e) {
   return usage > previous.toDouble() * 2 + 100 ? -5 : -1;
 }
 
+/// How much worse a value far above the previous reading scores than one
+/// below it (see [_plausibility]).
+const _wildPenaltyGap = 2.5;
+
 /// Months of the usual usage beyond which a value is wild, not just high,
 /// when it also more than doubles the previous reading.
 const _wildUsage = 12;
@@ -753,6 +766,7 @@ List<ReadingCandidate> pickReadingCandidates(
               expectation.previous != null && value < expectation.previous!,
           fromLabel: run.labeled || share < _smallPrint,
           guessed: guessedLast,
+          farAbove: plausibility <= -5 && layout >= 3 && !run.labeled,
           doubtful:
               ambiguous ||
               guessedLast ||
@@ -798,6 +812,15 @@ List<ReadingCandidate> pickReadingCandidates(
         doubtful: c.doubtful || undecided.contains(value),
       ),
   ]..sort((a, b) => b.score.compareTo(a.score));
+  // A previous reading far under what the meter shows: the whole register
+  // read in full leads, doubtful, rather than a fragment of its digits
+  // that happens to lie below the previous reading.
+  if (ranked.firstOrNull case final first? when first.belowPrevious) {
+    final register = ranked.indexWhere(
+      (c) => c.farAbove && c.score + _wildPenaltyGap > first.score,
+    );
+    if (register > 0) ranked.insert(0, ranked.removeAt(register));
+  }
   // Label text never leads while the register itself offers a value
   // that scored not far below it.
   if (ranked.firstOrNull case final first? when first.fromLabel) {
