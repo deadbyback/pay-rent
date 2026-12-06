@@ -46,25 +46,36 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
       ),
     );
     try {
-      final images = await prepareForOcr(
-        photoPath,
-        outDir: dir.path,
-        frame: frame,
-      );
       final recognizer = _recognizer ??= TextRecognizer();
-      return [
-        for (final image in images)
-          await _withRedness(
-            _convert(
-              await recognizer.processImage(
-                InputImage.fromFilePath(image.path),
+      Future<List<OcrResult>> look({bool closer = false}) async {
+        final images = await prepareForOcr(
+          photoPath,
+          outDir: dir.path,
+          frame: frame,
+          closer: closer,
+        );
+        return [
+          for (final image in images)
+            await _withRedness(
+              _convert(
+                await recognizer.processImage(
+                  InputImage.fromFilePath(image.path),
+                ),
+                width: image.width,
+                height: image.height,
               ),
-              width: image.width,
-              height: image.height,
+              (boxes) => measureRedness(image.colorPath, boxes),
             ),
-            (boxes) => measureRedness(image.colorPath, boxes),
-          ),
-      ];
+        ];
+      }
+
+      final results = await look();
+      // Nothing like a reading inside the frame: look closer, as the
+      // register may be too small in the photo for its digits to read.
+      if (frame != null && !results.any(_hasNumber)) {
+        return [...results, ...await look(closer: true)];
+      }
+      return results;
     } finally {
       if (dir.existsSync()) await dir.delete(recursive: true);
     }
@@ -106,6 +117,12 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
         ),
     ];
   }
+
+  /// Whether [result] holds a word of at least four digits.
+  static bool _hasNumber(OcrResult result) => result.lines.any(
+    (line) =>
+        line.elements.any((e) => RegExp(r'\d').allMatches(e.text).length >= 4),
+  );
 
   static OcrBox _box(Rect r) => OcrBox(r.left, r.top, r.width, r.height);
 

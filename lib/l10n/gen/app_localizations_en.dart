@@ -1960,4 +1960,20 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String scanLiveBelowPrevious(String previous) {
+    return 'Lower than the previous reading $previous. A typo in it?';
+  }
+
+  @override
+  String readingOcrBelowPrevious(String value, String previous) {
+    return '$value was read: lower than the previous reading $previous. Is the previous one a typo?';
+  }
+
+  @override
+  String get readingOcrUseAnyway => 'Use it';
+
+  @override
+  String get readingEditPrevious => 'Fix the previous one';
 }

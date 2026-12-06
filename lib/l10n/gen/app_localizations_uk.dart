@@ -2000,4 +2000,20 @@ class AppLocalizationsUk extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String scanLiveBelowPrevious(String previous) {
+    return 'Менше за попереднє показання $previous. Помилка в попередньому?';
+  }
+
+  @override
+  String readingOcrBelowPrevious(String value, String previous) {
+    return 'Розпізнано $value: менше за попереднє показання $previous. Помилка в попередньому показанні?';
+  }
+
+  @override
+  String get readingOcrUseAnyway => 'Підставити';
+
+  @override
+  String get readingEditPrevious => 'Виправити попереднє';
 }

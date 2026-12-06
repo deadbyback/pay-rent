@@ -522,5 +522,9 @@
   "billTearHint": "Потяните корешок вниз: чек оторвётся и откроется «Поделиться». Корешок с оплатой останется в истории.",
   "billTearOff": "Оторвать и отправить",
   "billDraftStamp": "Черновик",
-  "billsMonthCount": "{count, plural, one{{count} месяц} few{{count} месяца} many{{count} месяцев} other{{count} месяца}}"
+  "billsMonthCount": "{count, plural, one{{count} месяц} few{{count} месяца} many{{count} месяцев} other{{count} месяца}}",
+  "scanLiveBelowPrevious": "Меньше прошлого показания {previous}. Ошибка в прошлом?",
+  "readingOcrBelowPrevious": "Распознано {value}: меньше прошлого показания {previous}. Ошибка в прошлом показании?",
+  "readingOcrUseAnyway": "Подставить",
+  "readingEditPrevious": "Исправить прошлое"
 }

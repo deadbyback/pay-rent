@@ -523,5 +523,9 @@
   "billTearHint": "Потягніть корінець униз: чек відірветься і відкриється «Поділитися». Корінець з оплатою залишиться в історії.",
   "billTearOff": "Відірвати й надіслати",
   "billDraftStamp": "Чернетка",
-  "billsMonthCount": "{count, plural, one{{count} місяць} few{{count} місяці} many{{count} місяців} other{{count} місяця}}"
+  "billsMonthCount": "{count, plural, one{{count} місяць} few{{count} місяці} many{{count} місяців} other{{count} місяця}}",
+  "scanLiveBelowPrevious": "Менше за попереднє показання {previous}. Помилка в попередньому?",
+  "readingOcrBelowPrevious": "Розпізнано {value}: менше за попереднє показання {previous}. Помилка в попередньому показанні?",
+  "readingOcrUseAnyway": "Підставити",
+  "readingEditPrevious": "Виправити попереднє"
 }
