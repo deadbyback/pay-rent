@@ -207,7 +207,7 @@ void main() {
           body: LiveReadout(
             state: LiveState.searching,
             candidate: null,
-            expectation: ReadingExpectation(digits: 5, fractionDigits: 0),
+            expectation: const ReadingExpectation(digits: 5, fractionDigits: 0),
             failed: failed,
             onTap: () {},
           ),
