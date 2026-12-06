@@ -3165,6 +3165,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Can’t open this photo'**
   String get scanPhotoFailed;
+
+  /// Meter form: the attached photo that proves the initial reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo of the initial reading'**
+  String get meterInitialPhoto;
+
+  /// Meter form: button that opens the camera (or a gallery photo) to read the initial reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Read from a photo'**
+  String get meterInitialPhotoScan;
+
+  /// Meter form: hint under the initial reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a photo of the meter from move-in day? Tap the scan icon, then pick it from the gallery: the reading and its date are filled in.'**
+  String get meterInitialPhotoHint;
+
+  /// Meter form: recognition found values but none sure enough.
+  ///
+  /// In en, this message translates to:
+  /// **'Not sure about these digits. Pick a value below or type it in.'**
+  String get meterInitialPhotoPick;
+
+  /// Helper under a date set from a gallery photo's EXIF date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date from the photo'**
+  String get readingDateFromPhoto;
 }
 
 class _AppLocalizationsDelegate

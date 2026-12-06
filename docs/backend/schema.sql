@@ -125,6 +125,21 @@ ALTER TABLE property_members ADD FOREIGN KEY (property_id) REFERENCES properties
 ALTER TABLE property_clocks  ADD FOREIGN KEY (property_id) REFERENCES properties ON DELETE CASCADE;
 ALTER TABLE invites          ADD FOREIGN KEY (property_id) REFERENCES properties ON DELETE CASCADE;
 
+CREATE TABLE photos (
+  id              uuid PRIMARY KEY,
+  property_id     uuid NOT NULL REFERENCES properties ON DELETE CASCADE,
+  version         bigint NOT NULL,
+  sha256          char(64) NOT NULL,
+  taken_at        timestamptz NOT NULL,
+  -- path клиента не хранится: он свой на каждом телефоне
+  created_at      timestamptz NOT NULL,
+  updated_at      timestamptz NOT NULL,
+  deleted_at      timestamptz,
+  updated_by      uuid,
+  updated_session uuid
+);
+CREATE INDEX photos_pull ON photos (property_id, version);
+
 CREATE TABLE meters (
   id                  uuid PRIMARY KEY,
   property_id         uuid NOT NULL REFERENCES properties ON DELETE CASCADE,
@@ -137,6 +152,7 @@ CREATE TABLE meters (
   installed_at        timestamptz NOT NULL,
   initial_value       numeric(14, 4) NOT NULL,
   initial_value_night numeric(14, 4),
+  initial_photo_id    uuid REFERENCES photos,
   replaced_by_id      uuid REFERENCES meters,
   supplier_id         text,
   supplier_name       text,
@@ -167,21 +183,6 @@ CREATE TABLE meter_schemes (
 );
 CREATE INDEX meter_schemes_pull ON meter_schemes (property_id, version);
 CREATE UNIQUE INDEX meter_schemes_natural ON meter_schemes (meter_id, valid_from) WHERE deleted_at IS NULL;
-
-CREATE TABLE photos (
-  id              uuid PRIMARY KEY,
-  property_id     uuid NOT NULL REFERENCES properties ON DELETE CASCADE,
-  version         bigint NOT NULL,
-  sha256          char(64) NOT NULL,
-  taken_at        timestamptz NOT NULL,
-  -- path клиента не хранится: он свой на каждом телефоне
-  created_at      timestamptz NOT NULL,
-  updated_at      timestamptz NOT NULL,
-  deleted_at      timestamptz,
-  updated_by      uuid,
-  updated_session uuid
-);
-CREATE INDEX photos_pull ON photos (property_id, version);
 
 CREATE TABLE photo_objects (
   photo_id      uuid PRIMARY KEY REFERENCES photos ON DELETE CASCADE,

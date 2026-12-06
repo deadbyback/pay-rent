@@ -19,6 +19,9 @@ abstract class Meter with _$Meter {
     required DateTime installedAt,
     required Decimal initialValue,
     Decimal? initialValueNight,
+
+    /// A photo showing [initialValue] on the meter, as proof.
+    String? initialPhotoId,
     String? serial,
     String? replacedById,
 
@@ -63,6 +66,7 @@ abstract class MeterDraft with _$MeterDraft {
     required DateTime installedAt,
     required Decimal initialValue,
     Decimal? initialValueNight,
+    String? initialPhotoId,
     String? serial,
     @Default(MeterScheme.single) MeterScheme scheme,
   }) = _MeterDraft;

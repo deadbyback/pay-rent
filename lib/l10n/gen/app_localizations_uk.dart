@@ -1925,4 +1925,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get scanPhotoFailed => 'Не вдалося відкрити фото';
+
+  @override
+  String get meterInitialPhoto => 'Фото початкового показання';
+
+  @override
+  String get meterInitialPhotoScan => 'Зчитати з фото';
+
+  @override
+  String get meterInitialPhotoHint =>
+      'Є фото лічильника з дня заїзду? Торкніться значка сканування й оберіть його в галереї: показання і дата заповняться самі.';
+
+  @override
+  String get meterInitialPhotoPick =>
+      'Цифри розпізнано неточно. Оберіть значення нижче або введіть його.';
+
+  @override
+  String get readingDateFromPhoto => 'Дата з фото';
 }

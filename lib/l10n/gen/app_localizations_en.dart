@@ -1891,4 +1891,21 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get scanPhotoFailed => 'Can’t open this photo';
+
+  @override
+  String get meterInitialPhoto => 'Photo of the initial reading';
+
+  @override
+  String get meterInitialPhotoScan => 'Read from a photo';
+
+  @override
+  String get meterInitialPhotoHint =>
+      'Have a photo of the meter from move-in day? Tap the scan icon, then pick it from the gallery: the reading and its date are filled in.';
+
+  @override
+  String get meterInitialPhotoPick =>
+      'Not sure about these digits. Pick a value below or type it in.';
+
+  @override
+  String get readingDateFromPhoto => 'Date from the photo';
 }

@@ -877,5 +877,15 @@
   "scanBackToCamera": "Back to the camera",
   "@scanBackToCamera": {"description": "Scan screen with a gallery photo: button that returns to the camera."},
   "scanPhotoFailed": "Can’t open this photo",
-  "@scanPhotoFailed": {"description": "Scan screen: a gallery photo failed to load."}
+  "@scanPhotoFailed": {"description": "Scan screen: a gallery photo failed to load."},
+  "meterInitialPhoto": "Photo of the initial reading",
+  "@meterInitialPhoto": {"description": "Meter form: the attached photo that proves the initial reading."},
+  "meterInitialPhotoScan": "Read from a photo",
+  "@meterInitialPhotoScan": {"description": "Meter form: button that opens the camera (or a gallery photo) to read the initial reading."},
+  "meterInitialPhotoHint": "Have a photo of the meter from move-in day? Tap the scan icon, then pick it from the gallery: the reading and its date are filled in.",
+  "@meterInitialPhotoHint": {"description": "Meter form: hint under the initial reading."},
+  "meterInitialPhotoPick": "Not sure about these digits. Pick a value below or type it in.",
+  "@meterInitialPhotoPick": {"description": "Meter form: recognition found values but none sure enough."},
+  "readingDateFromPhoto": "Date from the photo",
+  "@readingDateFromPhoto": {"description": "Helper under a date set from a gallery photo's EXIF date."}
 }

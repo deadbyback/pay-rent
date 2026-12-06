@@ -1,4 +1,5 @@
 import 'package:drift/drift.dart';
+import 'package:pay_rent/core/db/tables/photos.dart';
 import 'package:pay_rent/core/db/tables/properties.dart';
 import 'package:pay_rent/core/db/tables/sync_columns.dart';
 
@@ -29,6 +30,9 @@ class Meters extends Table with SyncColumns {
 
   /// Night-zone reading at installation for day/night meters.
   TextColumn get initialValueNight => text().nullable()();
+
+  /// A photo of the meter showing the initial reading, as proof.
+  TextColumn get initialPhotoId => text().nullable().references(Photos, #id)();
 
   /// The meter that replaced this one, if any.
   TextColumn get replacedById => text().nullable().references(Meters, #id)();

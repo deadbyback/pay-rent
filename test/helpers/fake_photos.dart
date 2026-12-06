@@ -1,4 +1,5 @@
 import 'package:pay_rent/core/db/app_database.dart';
+import 'package:pay_rent/features/readings/data/photo_date.dart';
 import 'package:pay_rent/features/readings/data/photo_picker.dart';
 import 'package:pay_rent/features/readings/domain/photo.dart';
 import 'package:pay_rent/features/readings/domain/photo_repository.dart';
@@ -52,4 +53,17 @@ class FakePhotoRepository implements PhotoRepository {
 
   @override
   Future<String> absolutePath(Photo photo) async => photo.path;
+}
+
+/// Answers with a fixed camera date for every picture.
+class FakePhotoDateReader implements PhotoDateReader {
+  /// What the camera wrote into the next pictures.
+  DateTime? date;
+  final paths = <String>[];
+
+  @override
+  Future<DateTime?> takenAt(String path) async {
+    paths.add(path);
+    return date;
+  }
 }

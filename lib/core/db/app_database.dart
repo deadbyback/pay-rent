@@ -66,9 +66,9 @@ class AppDatabase extends _$AppDatabase {
   /// order rows are pushed and applied in (BACKEND.md §7.3).
   static const syncedTables = [
     'properties',
+    'photos',
     'meters',
     'meter_schemes',
-    'photos',
     'readings',
     'charges',
     'tariff_rates',
@@ -83,7 +83,7 @@ class AppDatabase extends _$AppDatabase {
   static const localTables = {'sync_outbox', 'sync_applying'};
 
   @override
-  int get schemaVersion => 10;
+  int get schemaVersion => 11;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -184,6 +184,9 @@ class AppDatabase extends _$AppDatabase {
             "SELECT '$table', id FROM \"$table\"",
           );
         }
+      },
+      from10To11: (m, schema) async {
+        await m.addColumn(schema.meters, schema.meters.initialPhotoId);
       },
     ),
     beforeOpen: (details) async {

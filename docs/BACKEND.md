@@ -143,7 +143,7 @@ pay-rent-server/
 
 Зеркалят клиентские (ARCHITECTURE.md §4) с теми же именами колонок в `snake_case`:
 
-`properties, meters, meter_schemes, readings, photos, charges, tariff_rates, statements, statement_lines, payments, reminders, submissions`.
+`properties, photos, meters, meter_schemes, readings, charges, tariff_rates, statements, statement_lines, payments, reminders, submissions`.
 
 Отличия от клиента:
 
@@ -235,7 +235,7 @@ pay-rent-server/
 }
 ```
 
-Строки внутри страницы упорядочены так, чтобы родитель шёл раньше ребёнка (порядок таблиц: properties → meters → meter_schemes → photos → readings → charges → tariff_rates → statements → statement_lines → payments → reminders → submissions). Клиент применяет страницу одной транзакцией.
+Строки внутри страницы упорядочены так, чтобы родитель шёл раньше ребёнка (порядок таблиц: properties → photos → meters → meter_schemes → readings → charges → tariff_rates → statements → statement_lines → payments → reminders → submissions). Клиент применяет страницу одной транзакцией.
 
 ### 7.4. Push
 
