@@ -362,16 +362,20 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   }
 
   /// Every other look reads the frame upside down: a tall frame can't tell
-  /// which way the digits run.
+  /// which way the digits run. While nothing has been found, every third
+  /// pair of looks reads the frame turned a quarter instead, for a meter
+  /// on its side under the default wide frame.
   var _looks = 0;
 
   Future<void> _look(PreviewFrame preview, ViewFrame frame) async {
     final generation = _generation;
     try {
+      final look = _looks++;
+      final turned = (_live?.candidates.isEmpty ?? true) && look ~/ 2 % 3 == 2;
       final results = await widget.recognizer.readPreview(
         preview,
-        frame,
-        turn: (_looks++).isEven ? 0 : 180,
+        turned ? frame.turned : frame,
+        turn: look.isEven ? 0 : 180,
       );
       final live = _live;
       if (!mounted || live == null || generation != _generation) return;

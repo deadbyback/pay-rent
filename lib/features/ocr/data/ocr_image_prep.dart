@@ -16,6 +16,7 @@ typedef OcrImage = ({
   int width,
   int height,
   String variant,
+  int turn,
 });
 
 /// Ways to prepare a picture. The app reads [base]; the others exist for
@@ -97,6 +98,10 @@ const _maxSide = 1600;
 /// (see [_closerHeight]): a second look when the first found no number,
 /// as the small drums of a flat's water meter often give.
 ///
+/// With [deskew] (degrees clockwise, see `deskewOf`), the crop is first
+/// turned by that angle, to level digits that run slanted or sideways. A
+/// framed crop only.
+///
 /// [variants] (for the bench; the app reads [PrepVariant.base] only) add
 /// other preparations of the same picture, each tagged with its name.
 /// Crop heights apply to a framed crop only; the closer look is always
@@ -106,6 +111,7 @@ Future<List<OcrImage>> prepareForOcr(
   required String outDir,
   ViewFrame? frame,
   bool closer = false,
+  double deskew = 0,
   List<PrepVariant> variants = const [PrepVariant.base],
 }) => Isolate.run(() {
   final bytes = File(photoPath).readAsBytesSync();
@@ -129,6 +135,13 @@ Future<List<OcrImage>> prepareForOcr(
     );
     if (picture.height > picture.width) {
       picture = img.copyRotate(picture, angle: 90);
+    }
+    if (deskew != 0) {
+      picture = img.copyRotate(
+        picture,
+        angle: deskew,
+        interpolation: img.Interpolation.cubic,
+      );
     }
     cropped = picture;
     if (closer) {
@@ -169,7 +182,11 @@ Future<List<OcrImage>> prepareForOcr(
     return path;
   }
 
-  final prefix = closer ? 'closer-' : '';
+  final prefix = closer
+      ? 'closer-'
+      : deskew != 0
+      ? 'deskew-'
+      : '';
   final images = <OcrImage>[];
   for (final variant in closer ? const [PrepVariant.base] : variants) {
     // Crop heights need a framed crop; a gallery photo has none.
@@ -194,6 +211,7 @@ Future<List<OcrImage>> prepareForOcr(
         width: color.width,
         height: color.height,
         variant: variant.name,
+        turn: turn,
       );
       final enhanced = img.normalize(
         img.grayscale(img.Image.from(color)),
