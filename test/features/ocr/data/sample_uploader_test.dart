@@ -35,6 +35,29 @@ class _FakeSink implements SampleSink {
   }
 }
 
+/// Holds every send until its gate opens.
+class _BlockingSink implements SampleSink {
+  new(this._inner, this._gate);
+
+  final _FakeSink _inner;
+  final Future<void> _gate;
+  int started = 0;
+
+  @override
+  bool get configured => true;
+
+  @override
+  Future<SendResult> send(SampleUpload upload) async {
+    started++;
+    await _gate;
+    return await _inner.send(upload);
+  }
+
+  @override
+  Future<SendResult> requestDeletion(String installId) =>
+      _inner.requestDeletion(installId);
+}
+
 void main() {
   late Directory root;
   late SharedPreferencesWithCache prefs;
@@ -267,7 +290,29 @@ void main() {
     keep('1');
     wifi = true;
     returns.add(null);
-    await pumpEventQueue();
+    // Waits for the run the event started, however far it got.
+    await listening.drain();
     expect(sink.sent, hasLength(1));
+  });
+
+  test('a call during a run makes one more run follow', () async {
+    await samples.setConsent(granted: true);
+    keep('1');
+    final gate = Completer<void>();
+    final blocking = _BlockingSink(sink, gate.future);
+    final slow = SampleUploader(
+      samples: samples,
+      prefs: prefs,
+      sink: blocking,
+      onWifi: () async => wifi,
+    );
+    final first = slow.drain();
+    await pumpEventQueue();
+    expect(blocking.started, 1, reason: 'the first run is sending 1');
+    keep('2');
+    final second = slow.drain();
+    gate.complete();
+    await Future.wait([first, second]);
+    expect(sink.sent.map((u) => u.id), ['1', '2']);
   });
 }
