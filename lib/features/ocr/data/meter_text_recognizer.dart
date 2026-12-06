@@ -38,7 +38,17 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
   TextRecognizer? _recognizer;
 
   @override
-  Future<List<OcrResult>> read(String photoPath, {ViewFrame? frame}) async {
+  Future<List<OcrResult>> read(String photoPath, {ViewFrame? frame}) =>
+      readVariants(photoPath, frame: frame);
+
+  /// Like [read], with each of [variants] of the picture's preparation
+  /// (each result carries its variant's name). The bench compares them;
+  /// the app reads [PrepVariant.base] only.
+  Future<List<OcrResult>> readVariants(
+    String photoPath, {
+    ViewFrame? frame,
+    List<PrepVariant> variants = const [PrepVariant.base],
+  }) async {
     final dir = Directory(
       p.join(
         (await _work()).path,
@@ -53,6 +63,7 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
           outDir: dir.path,
           frame: frame,
           closer: closer,
+          variants: variants,
         );
         return [
           for (final image in images)
@@ -63,6 +74,9 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
                 ),
                 width: image.width,
                 height: image.height,
+                variant: image.variant == PrepVariant.base.name
+                    ? ''
+                    : image.variant,
               ),
               (boxes) => measureRedness(image.colorPath, boxes),
             ),
@@ -130,9 +144,11 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
     RecognizedText text, {
     required int width,
     required int height,
+    String variant = '',
   }) => OcrResult(
     width: width.toDouble(),
     height: height.toDouble(),
+    variant: variant,
     lines: [
       for (final block in text.blocks)
         for (final line in block.lines)
@@ -169,6 +185,7 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
     return OcrResult(
       width: result.width,
       height: result.height,
+      variant: result.variant,
       lines: [
         for (final line in result.lines)
           OcrLine(

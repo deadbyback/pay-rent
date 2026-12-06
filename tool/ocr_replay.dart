@@ -52,9 +52,23 @@ void main(List<String> args) {
     final name = json['name']! as String;
     final truth = json['truth'] as String?;
     final type = json['type']! as String;
-    final results = [
+    final base = [
       for (final r in json['results']! as List<Object?>)
         OcrResult.fromJson(r! as Map<String, Object?>),
+    ];
+    // Recordings of a bench that compared preparations also hold the
+    // variants' output: each is read alone and together with the base.
+    final variants = <String, List<OcrResult>>{};
+    for (final r in (json['variantResults'] as List<Object?>?) ?? const []) {
+      final result = OcrResult.fromJson(r! as Map<String, Object?>);
+      variants.putIfAbsent(result.variant, () => []).add(result);
+    }
+    final sets = <(String, List<OcrResult>)>[
+      ('', base),
+      for (final MapEntry(key: tag, value: own) in variants.entries) ...[
+        (' [$tag]', own),
+        (' [base+$tag]', [...base, ...own]),
+      ],
     ];
     final wholeOnly = RegExp(r'-int(\d)(?:-|$)').firstMatch(name);
     final digits = wholeOnly == null ? 5 : int.parse(wholeOnly.group(1)!);
@@ -65,77 +79,84 @@ void main(List<String> args) {
         ? null
         : Decimal.parse(truth.replaceAll(',', '.'));
     final month = Decimal.fromInt(type == 'gas' ? 30 : 3);
-    final subset = subsetOf(name);
-    for (final (mode, expectation) in [
-      (
-        'fresh',
-        ReadingExpectation(
-          digits: digits,
-          fractionDigits: fractionDigits,
-          maxDigits: maxDigits,
-        ),
-      ),
-      if (expected != null)
+    final baseSubset = subsetOf(name);
+    for (final (label, results) in sets) {
+      final subset = '$baseSubset$label';
+      for (final (mode, expectation) in [
         (
-          'history',
+          'fresh',
           ReadingExpectation(
             digits: digits,
             fractionDigits: fractionDigits,
             maxDigits: maxDigits,
-            previous: expected - month * Decimal.parse('0.9'),
-            expectedUsage: month,
           ),
         ),
-    ]) {
-      final candidates = pickReadingCandidates(results, expectation, limit: 3);
-      final best = candidates.firstOrNull;
-      final ok = best != null && best.value == expected;
-      // A drum caught between two digits may be labeled with either: the
-      // last drum a step off still counts for the "±1" columns.
-      final step = Decimal.parse(
-        fractionDigits == 0 ? '1' : '0.${'0' * (fractionDigits - 1)}1',
-      );
-      final near =
-          best != null &&
-          expected != null &&
-          (best.value - expected).abs() <= step;
-      for (final key in [subset, 'all']) {
-        final tally = stats
-            .putIfAbsent(key, () => {})
-            .putIfAbsent(mode, () => [0, 0, 0, 0, 0, 0, 0, 0, 0]);
-        tally[0]++;
-        if (ok) tally[1]++;
-        if (near) tally[7]++;
-        if (best != null && best.isConfident) ok ? tally[2]++ : tally[3]++;
-        if (best != null && best.isConfident && !near) tally[8]++;
-        if (best != null &&
-            expected != null &&
-            best.value.truncate() == expected.truncate()) {
-          tally[4]++;
-        }
-        if (best != null && best.isWholeConfident) {
-          best.value.truncate() == expected?.truncate()
-              ? tally[5]++
-              : tally[6]++;
-        }
-      }
-      {
-        final how = best == null
-            ? ''
-            : best.isConfident
-            ? 'FILLED'
-            : best.isWholeConfident
-            ? 'WHOLE'
-            : 'chip';
-        // ? unsure fraction, D doubtful, C contested.
-        String describe(ReadingCandidate c) =>
-            '${c.value} "${c.text}" ${c.score.toStringAsFixed(1)}'
-            '${c.sure ? '' : '?'}${c.doubtful ? 'D' : ''}'
-            '${c.contested ? 'C' : ''}';
-        log.writeln(
-          '${ok ? 'OK ' : 'BAD'} $mode $name: truth $expected, '
-          'got ${best?.value} $how | ${candidates.map(describe).join(' | ')}',
+        if (expected != null)
+          (
+            'history',
+            ReadingExpectation(
+              digits: digits,
+              fractionDigits: fractionDigits,
+              maxDigits: maxDigits,
+              previous: expected - month * Decimal.parse('0.9'),
+              expectedUsage: month,
+            ),
+          ),
+      ]) {
+        final candidates = pickReadingCandidates(
+          results,
+          expectation,
+          limit: 3,
         );
+        final best = candidates.firstOrNull;
+        final ok = best != null && best.value == expected;
+        // A drum caught between two digits may be labeled with either: the
+        // last drum a step off still counts for the "±1" columns.
+        final step = Decimal.parse(
+          fractionDigits == 0 ? '1' : '0.${'0' * (fractionDigits - 1)}1',
+        );
+        final near =
+            best != null &&
+            expected != null &&
+            (best.value - expected).abs() <= step;
+        for (final key in [subset, 'all$label']) {
+          final tally = stats
+              .putIfAbsent(key, () => {})
+              .putIfAbsent(mode, () => [0, 0, 0, 0, 0, 0, 0, 0, 0]);
+          tally[0]++;
+          if (ok) tally[1]++;
+          if (near) tally[7]++;
+          if (best != null && best.isConfident) ok ? tally[2]++ : tally[3]++;
+          if (best != null && best.isConfident && !near) tally[8]++;
+          if (best != null &&
+              expected != null &&
+              best.value.truncate() == expected.truncate()) {
+            tally[4]++;
+          }
+          if (best != null && best.isWholeConfident) {
+            best.value.truncate() == expected?.truncate()
+                ? tally[5]++
+                : tally[6]++;
+          }
+        }
+        {
+          final how = best == null
+              ? ''
+              : best.isConfident
+              ? 'FILLED'
+              : best.isWholeConfident
+              ? 'WHOLE'
+              : 'chip';
+          // ? unsure fraction, D doubtful, C contested.
+          String describe(ReadingCandidate c) =>
+              '${c.value} "${c.text}" ${c.score.toStringAsFixed(1)}'
+              '${c.sure ? '' : '?'}${c.doubtful ? 'D' : ''}'
+              '${c.contested ? 'C' : ''}';
+          log.writeln(
+            '${ok ? 'OK ' : 'BAD'} $mode$label $name: truth $expected, '
+            'got ${best?.value} $how | ${candidates.map(describe).join(' | ')}',
+          );
+        }
       }
     }
   }
@@ -146,14 +167,15 @@ void main(List<String> args) {
       '| within ±1 step | filled beyond ±1 |',
     )
     ..writeln('|---|---|---|---|---|---|---|---|---|---|---|');
-  final keys = stats.keys.where((k) => k != 'all').toList()..sort();
-  for (final key in [...keys, 'all']) {
+  final keys = stats.keys.where((k) => !k.startsWith('all')).toList()..sort();
+  final totals = stats.keys.where((k) => k.startsWith('all')).toList()..sort();
+  for (final key in [...keys, ...totals]) {
     for (final mode in ['fresh', 'history']) {
       final t = stats[key]![mode];
       if (t == null) continue;
       String pct(int n) => '$n (${(100 * n / t[0]).floor()}%)';
       out.writeln(
-        '| ${key == 'all' ? '**all**' : key} | $mode | ${t[0]} | '
+        '| ${key.startsWith('all') ? '**$key**' : key} | $mode | ${t[0]} | '
         '${pct(t[1])} | ${t[2]} | ${t[3]} | ${pct(t[4])} | ${t[5]} | ${t[6]} | '
         '${pct(t[7])} | ${t[8]} |',
       );
