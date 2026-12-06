@@ -543,4 +543,99 @@ void main() {
       expect(label.isConfident, isFalse);
     });
   });
+
+  group('a last drum caught between two digits', () {
+    /// "01124102" read drum by drum: [lastBox] and [lastText] describe the
+    /// last, red, drum; [tilt] moves each drum lower along the line.
+    OcrResult drums({String lastText = '2', OcrBox? lastBox, double tilt = 0}) {
+      const text = '0112410';
+      final symbols = [
+        for (var i = 0; i < text.length; i++)
+          OcrSymbol(
+            text[i],
+            OcrBox(100.0 + 70 * i, 110 + tilt * i, 60, 80),
+            redness: i < 5 ? 0 : 0.3,
+          ),
+        OcrSymbol(
+          lastText,
+          lastBox ?? OcrBox(100.0 + 70 * 7, 110 + tilt * 7, 60, 80),
+          redness: 0.3,
+        ),
+      ];
+      final box = OcrBox(100, 110, 70 * 8 - 10, 80 + tilt * 7);
+      final word = '$text$lastText';
+      return OcrResult(
+        width: 1000,
+        height: 300,
+        lines: [
+          OcrLine(
+            word,
+            box,
+            elements: [OcrElement(word, box, symbols: symbols)],
+          ),
+        ],
+      );
+    }
+
+    test('a steady drum fills the value, tilted text included', () {
+      for (final tilt in [0.0, 6.0]) {
+        final result = pickReadingCandidates([drums(tilt: tilt)], water);
+        expect(result.first.value, d('1124.102'), reason: '$result');
+        expect(result.first.isConfident, isTrue, reason: '$result');
+      }
+    });
+
+    test('two digits stacked in one box read as the lower, as a chip', () {
+      final result = pickReadingCandidates([drums(lastText: '23')], water);
+      expect(result.first.value, d('1124.102'), reason: '$result');
+      expect(result[1].value, d('1124.103'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+      // The whole part still fills; the user checks the red drum.
+      expect(result.first.isWholeConfident, isTrue);
+    });
+
+    test('a 9 stacked on a 0 reads as 9 and the carry is the other chip', () {
+      final result = pickReadingCandidates([drums(lastText: '90')], water);
+      expect(result.first.value, d('1124.109'), reason: '$result');
+      expect(result[1].value, d('1124.110'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+    });
+
+    test('a last digit taller than the others offers the lower first', () {
+      final result = pickReadingCandidates([
+        drums(lastText: '3', lastBox: const OcrBox(590, 70, 60, 160)),
+      ], water);
+      expect(result.first.value, d('1124.102'), reason: '$result');
+      expect(result[1].value, d('1124.103'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+      expect(result.first.isWholeConfident, isTrue);
+    });
+
+    test('a last digit off the line offers the lower first', () {
+      final result = pickReadingCandidates([
+        drums(lastText: '3', lastBox: const OcrBox(590, 150, 60, 80)),
+      ], water);
+      expect(result.first.value, d('1124.102'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+    });
+
+    test('versions that differ by one in the last drum offer the lower', () {
+      final result = pickReadingCandidates([
+        picture([('01124', 250, 110, 300, 80), ('103', 570, 110, 150, 80)]),
+        picture([('01124', 250, 110, 300, 80), ('102', 570, 110, 150, 80)]),
+      ], water);
+      expect(result.first.value, d('1124.102'), reason: '$result');
+      expect(result[1].value, d('1124.103'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+      expect(result[1].isConfident, isFalse);
+    });
+
+    test('a short fraction is no step of the drum', () {
+      final result = pickReadingCandidates([
+        picture([('01124', 250, 110, 300, 80), ('10', 570, 110, 100, 80)]),
+        picture([('01124', 250, 110, 300, 80), ('101', 570, 110, 150, 80)]),
+      ], water);
+      expect(result.first.value, d('1124.101'), reason: '$result');
+    });
+  });
 }

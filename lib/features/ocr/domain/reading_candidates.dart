@@ -170,9 +170,20 @@ class _Digits {
     this.guessed, {
     required this.glyph,
     this.labeled = false,
+    this.rollStep,
+    this.lastBox,
   });
 
   final String digits;
+
+  /// The last drum looks caught between two digits: what to add to
+  /// [digits] to get the other value it may be (-1: the digit read may be
+  /// the upper one, so the lower is the one before; +1: the lower digit
+  /// was taken, the upper is the one after). `null` for a steady drum.
+  final int? rollStep;
+
+  /// Box of the last digit, to see another digit stacked on it.
+  final OcrBox? lastBox;
 
   /// Position of a decimal point among [digits], if one was read.
   final int? separator;
@@ -211,8 +222,47 @@ class _Digits {
         guessed,
         glyph: glyph,
         labeled: labeled,
+        rollStep: rollStep,
+        lastBox: lastBox,
       ),
   ];
+
+  /// The same run with the last drum's other possible digit: [digits]
+  /// moved by [rollStep], carrying into the drums before it. `null` for a
+  /// steady drum or when it would run out of drums.
+  _Digits? get otherRoll {
+    final step = rollStep;
+    if (step == null) return null;
+    final moved = BigInt.parse(digits) + BigInt.from(step);
+    final text = moved.toString();
+    if (moved.isNegative || text.length > digits.length) return null;
+    return _Digits(
+      text.padLeft(digits.length, '0'),
+      separator,
+      substitutions,
+      box,
+      reds,
+      guessed,
+      glyph: glyph,
+      labeled: labeled,
+      rollStep: -step,
+      lastBox: lastBox,
+    );
+  }
+
+  /// This run marked as caught mid-roll.
+  _Digits rolling(int step) => _Digits(
+    digits,
+    separator,
+    substitutions,
+    box,
+    reds,
+    guessed,
+    glyph: glyph,
+    labeled: labeled,
+    rollStep: step,
+    lastBox: lastBox,
+  );
 
   /// Where black digits turn red, if the colors are known and split
   /// cleanly into black then red.
@@ -227,13 +277,36 @@ class _Digits {
 
 _Digits? _readElement(OcrElement element, {String? before, String? after}) {
   // Characters with their color, when the recognizer gave them one by one.
+  // A drum caught between two digits comes out as both stacked in one
+  // character ("23"): by the metering rule it reads as the lower one.
+  var rollStep = 0;
+  String symbolText(OcrSymbol s, bool last) {
+    final pair = RegExp(r'^(\d)(\d)$').firstMatch(s.text);
+    if (!last || pair == null) return s.text;
+    final a = int.parse(pair.group(1)!);
+    final b = int.parse(pair.group(2)!);
+    if ((a + 1) % 10 == b) {
+      rollStep = 1;
+      return '$a';
+    }
+    if ((b + 1) % 10 == a) {
+      rollStep = 1;
+      return '$b';
+    }
+    return s.text;
+  }
+
   var chars = element.symbols.isNotEmpty
       ? [
-          for (final s in element.symbols)
-            for (final c in s.text.split(''))
+          for (final (i, s) in element.symbols.indexed)
+            for (final c in symbolText(
+              s,
+              i == element.symbols.length - 1,
+            ).split(''))
               (c, s.redness == null ? null : s.redness! >= redShare, s.box),
         ]
       : [for (final c in element.text.split('')) (c, null, null)];
+  if (rollStep == 0 && _lastDrumRolls(element)) rollStep = -1;
   // A unit glued to the number (12345kWh) is no label.
   final unit = _unitSuffix.firstMatch(chars.map((c) => c.$1).join());
   if (unit != null && unit.start > 0) {
@@ -296,8 +369,58 @@ _Digits? _readElement(OcrElement element, {String? before, String? after}) {
         other > 0 ||
         matches(_labelBefore, before) ||
         matches(_labelAfter, after),
+    rollStep: rollStep == 0 ? null : rollStep,
+    lastBox: [
+      for (final (c, _, b) in chars)
+        if (b != null && RegExp(r'\d').hasMatch(c)) b,
+    ].lastOrNull,
   );
 }
+
+/// Whether the last digit of [element] is bigger than the others or off
+/// their line: two digits stacked in one box, as a drum between two
+/// digits shows. The line is fitted to the other digits, so tilted text
+/// doesn't count as off it.
+bool _lastDrumRolls(OcrElement element) {
+  final digit = RegExp(r'^\d$');
+  final boxes = [
+    for (final s in element.symbols)
+      if (digit.hasMatch(s.text)) s.box,
+  ];
+  if (boxes.length < 5 || !digit.hasMatch(element.symbols.last.text)) {
+    return false;
+  }
+  double size(OcrBox b) => math.max(b.width, b.height);
+  // Text running across the picture's height has its line along y.
+  final vertical = element.box.height > element.box.width;
+  double along(OcrBox b) => vertical ? b.centerY : b.centerX;
+  double across(OcrBox b) => vertical ? b.centerX : b.centerY;
+  final others = boxes.take(boxes.length - 1).toList();
+  final sizes = [for (final b in others) size(b)]..sort();
+  final height = sizes[sizes.length ~/ 2];
+  final n = others.length;
+  final meanAlong = others.map(along).reduce((a, b) => a + b) / n;
+  final meanAcross = others.map(across).reduce((a, b) => a + b) / n;
+  var spread = 0.0;
+  var pull = 0.0;
+  for (final b in others) {
+    spread += math.pow(along(b) - meanAlong, 2);
+    pull += (along(b) - meanAlong) * (across(b) - meanAcross);
+  }
+  final slope = spread > 0 ? pull / spread : 0;
+  final last = boxes.last;
+  final expected = meanAcross + slope * (along(last) - meanAlong);
+  return height > 0 &&
+      (size(last) > _stackedSize * height ||
+          (across(last) - expected).abs() > _offLine * height);
+}
+
+/// A last digit this much taller than the others holds two digits.
+const _stackedSize = 1.35;
+
+/// A last digit off the line by this much of the digits' height sits
+/// between two digits.
+const _offLine = 0.3;
 
 /// Numbers in one picture: elements on a row next to each other are
 /// joined, since drums are often read one by one.
@@ -351,6 +474,8 @@ List<_Digits> _runs(OcrResult result) {
         [...current.guessed, ...next.guessed],
         glyph: math.max(current.glyph, next.glyph),
         labeled: current.labeled || next.labeled,
+        rollStep: next.rollStep,
+        lastBox: next.lastBox,
       );
       runs.add(joined);
       current = joined;
@@ -524,13 +649,20 @@ List<ReadingCandidate> pickReadingCandidates(
     if (runs.isEmpty) continue;
     versions++;
     ReadingCandidate? lead;
+    // Values tied for the lead: a drum caught between two digits.
+    final tied = <Decimal>{};
     final upright = runs.where((r) => !r.sideways);
     final tallest = (upright.isEmpty ? runs : upright)
         .map((r) => r.glyph)
         .reduce(math.max);
     final seen = <Decimal>{};
     for (final run in [
-      for (final r in runs) ...r.withLeadingZero(expectation.digits),
+      for (final r in runs)
+        for (final z in r.withLeadingZero(expectation.digits)) ...<_Digits>[
+          z,
+          // A last drum caught between two digits may be either.
+          if (expectation.fractionDigits > 0) ?z.otherRoll,
+        ],
     ]) {
       final share = tallest <= 0
           ? 0.0
@@ -603,10 +735,19 @@ List<ReadingCandidate> pickReadingCandidates(
         }
         if (ambiguous) undecided.add(value);
         if (seen.add(value)) votes[value] = (votes[value] ?? 0) + 1;
-        if (lead == null || score > lead.score) lead = candidate;
+        if (lead == null || score > lead.score + 1e-9) {
+          lead = candidate;
+          tied
+            ..clear()
+            ..add(value);
+        } else if ((score - lead.score).abs() <= 1e-9) {
+          tied.add(value);
+        }
       }
     }
-    if (lead != null) leads[lead.value] = (leads[lead.value] ?? 0) + 1;
+    for (final value in tied) {
+      leads[value] = (leads[value] ?? 0) + 1;
+    }
   }
   // Without a usual usage to check against, a value that led only a few
   // versions of the picture is a guess the recognizer itself disputes.
@@ -629,6 +770,7 @@ List<ReadingCandidate> pickReadingCandidates(
     );
     if (register > 0) ranked.insert(0, ranked.removeAt(register));
   }
+  if (expectation.fractionDigits > 0) _preferLowerDrum(ranked, expectation);
   // Another value, not just another view of the same reading, scored
   // within [margin] of [c].
   bool rivaled(ReadingCandidate c, double margin, {bool whole = false}) =>
@@ -663,6 +805,27 @@ List<ReadingCandidate> pickReadingCandidates(
               ),
         ),
   ];
+}
+
+/// A drum caught between two digits reads as the lower one: the next
+/// hasn't arrived yet (9 before 0 reads as 9). Where two values differ by
+/// one step of the last red drum and scored about the same, the lower
+/// goes first; both stay close in score, so neither fills the fraction.
+void _preferLowerDrum(List<ReadingCandidate> ranked, ReadingExpectation e) {
+  final step = Decimal.parse('0.${'0' * (e.fractionDigits - 1)}1');
+  for (var i = 0; i < ranked.length; i++) {
+    final higher = ranked[i];
+    final j = ranked.indexWhere(
+      (c) =>
+          higher.value - c.value == step &&
+          !_agree(higher, c) &&
+          c.score <= higher.score &&
+          higher.score - c.score < _margin,
+      i + 1,
+    );
+    if (j < 0) continue;
+    ranked.insert(i, ranked.removeAt(j));
+  }
 }
 
 /// Digits as they read upside down.
