@@ -1,5 +1,7 @@
 import 'package:pay_rent/core/ids/id_generator.dart';
 import 'package:pay_rent/core/time/clock.dart';
+import 'package:pay_rent/features/experiments/data/remote_experiment_source.dart';
+import 'package:pay_rent/features/experiments/domain/design_experiment.dart';
 import 'package:pay_rent/features/export/data/share_service.dart';
 import 'package:pay_rent/features/feedback/domain/feedback.dart';
 import 'package:pay_rent/features/reminders/data/notification_service.dart';
@@ -94,4 +96,18 @@ class FakeCrashReporter implements CrashReporter {
 
   @override
   Future<void> sendFeedback(FeedbackDraft draft) async => feedback.add(draft);
+}
+
+/// The design-test config the app reads; none published by default.
+class FakeConfigSource implements ExperimentConfigSource {
+  new([this.config]);
+
+  ExperimentConfig? config;
+  int fetches = 0;
+
+  @override
+  Future<ExperimentConfig?> fetch() async {
+    fetches++;
+    return config;
+  }
 }

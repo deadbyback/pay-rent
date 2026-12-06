@@ -87,7 +87,7 @@ void main() {
 
     await tester.tapAndSettle(find.text('Dark'));
 
-    final context = tester.element(find.text('Language'));
+    final context = tester.element(find.text('Theme'));
     expect(Theme.of(context).brightness, Brightness.dark);
   });
 }

@@ -18,9 +18,10 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
     required this.amountDisplay,
     required this.amountRow,
     required this.drumDigit,
+    required this.pageTitle,
   });
 
-  /// Month total: 40/48 w600.
+  /// Month total: 40/48 w600; big and thin, 48/52 w300, in the new design.
   final TextStyle amountDisplay;
 
   /// Amounts in rows: 16/24 w500.
@@ -29,8 +30,12 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
   /// Digits on a meter drum: 20/28 mono w600.
   final TextStyle drumDigit;
 
+  /// The month name above the home plates: 40/44 w800, tight.
+  final TextStyle pageTitle;
+
   static const _tabular = [FontFeature.tabularFigures()];
 
+  /// The classic design.
   static final standard = AppTextStyles(
     amountDisplay: TextStyle(
       fontFamily: AppFonts.ui,
@@ -56,6 +61,51 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
       fontVariations: AppFonts.weight(FontWeight.w600),
       fontFeatures: _tabular,
     ),
+    pageTitle: TextStyle(
+      fontFamily: AppFonts.ui,
+      fontSize: 40,
+      height: 44 / 40,
+      letterSpacing: -1.6,
+      fontWeight: FontWeight.w800,
+      fontVariations: AppFonts.weight(FontWeight.w800),
+    ),
+  );
+
+  /// The new ("L") design: a big, thin month total.
+  static final fresh = AppTextStyles(
+    amountDisplay: TextStyle(
+      fontFamily: AppFonts.ui,
+      fontSize: 48,
+      height: 52 / 48,
+      letterSpacing: -1.5,
+      fontWeight: FontWeight.w300,
+      fontVariations: AppFonts.weight(FontWeight.w300),
+      fontFeatures: _tabular,
+    ),
+    amountRow: TextStyle(
+      fontFamily: AppFonts.ui,
+      fontSize: 16,
+      height: 24 / 16,
+      fontWeight: FontWeight.w500,
+      fontVariations: AppFonts.weight(FontWeight.w500),
+      fontFeatures: _tabular,
+    ),
+    drumDigit: TextStyle(
+      fontFamily: AppFonts.mono,
+      fontSize: 20,
+      height: 28 / 20,
+      fontWeight: FontWeight.w600,
+      fontVariations: AppFonts.weight(FontWeight.w600),
+      fontFeatures: _tabular,
+    ),
+    pageTitle: TextStyle(
+      fontFamily: AppFonts.ui,
+      fontSize: 40,
+      height: 44 / 40,
+      letterSpacing: -1.6,
+      fontWeight: FontWeight.w800,
+      fontVariations: AppFonts.weight(FontWeight.w800),
+    ),
   );
 
   @override
@@ -63,10 +113,12 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
     TextStyle? amountDisplay,
     TextStyle? amountRow,
     TextStyle? drumDigit,
+    TextStyle? pageTitle,
   }) => AppTextStyles(
     amountDisplay: amountDisplay ?? this.amountDisplay,
     amountRow: amountRow ?? this.amountRow,
     drumDigit: drumDigit ?? this.drumDigit,
+    pageTitle: pageTitle ?? this.pageTitle,
   );
 
   @override
@@ -76,6 +128,7 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
       amountDisplay: TextStyle.lerp(amountDisplay, other.amountDisplay, t)!,
       amountRow: TextStyle.lerp(amountRow, other.amountRow, t)!,
       drumDigit: TextStyle.lerp(drumDigit, other.drumDigit, t)!,
+      pageTitle: TextStyle.lerp(pageTitle, other.pageTitle, t)!,
     );
   }
 }
