@@ -72,4 +72,18 @@ void main() {
     );
     expect(result.first.value.floor(), d('1124'), reason: '$result');
   });
+
+  test('gas below a mistyped previous reading: offered first, not filled', () {
+    // The previous reading was typed as 6557: the drums' own value still
+    // leads, with a warning, rather than a stray number above it.
+    final result = pickReadingCandidates(
+      recorded('gas-elster-06357.000'),
+      month('6557', '30'),
+    );
+    final best = result.first;
+    expect(best.value, d('6357'), reason: '$result');
+    expect(best.belowPrevious, isTrue);
+    expect(best.isConfident, isFalse);
+    expect(best.isWholeConfident, isFalse);
+  });
 }

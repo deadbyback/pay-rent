@@ -3166,6 +3166,30 @@ abstract class AppLocalizations {
   /// **'Can’t open this photo'**
   String get scanPhotoFailed;
 
+  /// Scan screen: under a value read that is lower than the previous reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower than the previous reading {previous}. A typo in it?'**
+  String scanLiveBelowPrevious(String previous);
+
+  /// Reading form: a recognized value is below the previous reading, so it was not filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} was read: lower than the previous reading {previous}. Is the previous one a typo?'**
+  String readingOcrBelowPrevious(String value, String previous);
+
+  /// Reading form: fill in a recognized value lower than the previous reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it'**
+  String get readingOcrUseAnyway;
+
+  /// Reading form: open the previous reading to correct it.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the previous one'**
+  String get readingEditPrevious;
+
   /// Section and setting that picks the app's interface design.
   ///
   /// In en, this message translates to:

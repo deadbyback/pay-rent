@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:path/path.dart' as p;
 import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
@@ -42,13 +43,41 @@ void main() {
       expect(File(image.path).existsSync(), isTrue);
     }
     // Upright and upside down, each in color and enhanced.
-    expect(images.map((i) => i.path.split('/').last), [
+    expect(images.map((i) => p.basename(i.path)), [
       'color-0.jpg',
       'enhanced-0.jpg',
       'color-180.jpg',
       'enhanced-180.jpg',
     ]);
     expect(images[1].colorPath, images[0].path);
+  });
+
+  test('a closer look enlarges a small register', () async {
+    final photo = writePhoto(1200, 1600);
+    // A wide, low frame: the register of a flat's water meter.
+    const frame = ViewFrame(
+      viewWidth: 300,
+      viewHeight: 400,
+      left: 100,
+      top: 190,
+      width: 80,
+      height: 20,
+    );
+    final first = await prepareForOcr(
+      photo,
+      outDir: '${dir.path}/out',
+      frame: frame,
+    );
+    final closer = await prepareForOcr(
+      photo,
+      outDir: '${dir.path}/out',
+      frame: frame,
+      closer: true,
+    );
+    expect(closer, hasLength(4));
+    expect(closer.first.height, greaterThanOrEqualTo(480));
+    expect(closer.first.height, greaterThan(first.first.height));
+    expect(p.basename(closer.first.path), 'closer-color-0.jpg');
   });
 
   test('a photo without a frame is read in all four turns', () async {
