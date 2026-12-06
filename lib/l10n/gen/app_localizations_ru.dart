@@ -1681,13 +1681,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'PayRent может хранить на этом телефоне фото цифр с каждого сканирования вместе с сохранённым значением. Автоматически ничего не отправляется: образцы можно отправить или удалить в разделе «Резервная копия».';
+      'PayRent может хранить фото цифр с каждого сканирования вместе с сохранённым значением и отправлять их разработчику по Wi-Fi, чтобы улучшить распознавание. Отправляются только цифры: без адреса, номера счётчика и других данных о вас. Выключить отправку или удалить образцы можно в разделе «Резервная копия».';
 
   @override
   String get samplesConsentDecline => 'Нет, спасибо';
 
   @override
-  String get samplesConsentAccept => 'Сохранять';
+  String get samplesConsentAccept => 'Разрешить';
 
   @override
   String get csvTitle => 'Таблицы';
@@ -1704,10 +1704,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get samplesBody =>
-      'Фото цифр счётчиков со значениями, которые вы подтвердили. Они остаются на телефоне, пока вы не отправите их, чтобы помочь улучшить распознавание.';
+      'Фото цифр счётчиков со значениями, которые вы подтвердили. Они остаются на телефоне, пока вы не отправите их или не включите отправку, чтобы помочь улучшить распознавание.';
 
   @override
   String get samplesKeep => 'Сохранять отсканированные цифры';
+
+  @override
+  String get samplesUploadBody =>
+      'Только по Wi-Fi. Если выключить отправку или удалить образцы, уже отправленные тоже удалятся.';
+
+  @override
+  String get samplesUpload => 'Отправлять образцы автоматически';
 
   @override
   String samplesCount(int count) {
@@ -2015,4 +2022,82 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get readingEditPrevious => 'Исправить прошлое';
+
+  @override
+  String get designTitle => 'Дизайн';
+
+  @override
+  String get designClassic => 'Классический';
+
+  @override
+  String get designNew => 'Новый';
+
+  @override
+  String get designSubtitle => 'Как выглядит приложение';
+
+  @override
+  String designTestDay(int day, int total) {
+    return 'Тест дизайна: день $day из $total';
+  }
+
+  @override
+  String get designTestManual => 'Ваш выбор действует до конца периода';
+
+  @override
+  String get usageStats => 'Помогать сравнивать дизайны';
+
+  @override
+  String get usageStatsSubtitle =>
+      'Анонимные счётчики и время, без ваших данных';
+
+  @override
+  String get usageStatsNeedsCrashReports =>
+      'Работает вместе с отчётами о сбоях';
+
+  @override
+  String get designConsentTitle => 'Помогите выбрать дизайн';
+
+  @override
+  String get designConsentBody =>
+      'В ближайшие недели вы попробуете оба дизайна PayRent, один за другим, а потом оставите тот, что понравится.\n\nЕсли согласитесь, приложение будет отправлять анонимные цифры: какой дизайн включён, сколько времени занимает показание, как часто вы открываете и отправляете счета, ваши оценки. Никаких показаний, сумм, фото и адресов. Выключить можно в «Ещё».';
+
+  @override
+  String get designConsentAgree => 'Помочь';
+
+  @override
+  String get designConsentDecline => 'Нет, спасибо';
+
+  @override
+  String get designRatingTitleClassic => 'Как вам классический дизайн?';
+
+  @override
+  String get designRatingTitleNew => 'Как вам новый дизайн?';
+
+  @override
+  String get designRatingBody => 'Оценка за прошедший период, от 1 до 5.';
+
+  @override
+  String designRatingStar(int score) {
+    return '$score из 5';
+  }
+
+  @override
+  String get designRatingSkip => 'Пропустить';
+
+  @override
+  String get designRatingSend => 'Отправить';
+
+  @override
+  String get designNextClassic =>
+      'Теперь классический дизайн. Переключить можно в «Ещё».';
+
+  @override
+  String get designNextNew => 'Теперь новый дизайн. Переключить можно в «Ещё».';
+
+  @override
+  String get designChoiceTitle => 'Какой дизайн оставить?';
+
+  @override
+  String get designChoiceBody =>
+      'Вы попробовали оба. Поменять можно потом в «Ещё».';
 }

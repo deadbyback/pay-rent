@@ -19,6 +19,7 @@ import 'package:pay_rent/core/time/calendar_date.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/date_form_field.dart';
 import 'package:pay_rent/core/widgets/photo_viewer.dart';
+import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
@@ -114,6 +115,9 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
   }
 
   late final DateTime _today = ref.read(clockProvider).now().toCalendarDate();
+
+  /// When the screen opened, for the design test's entry time.
+  final _opened = Stopwatch()..start();
   late DateTime _takenAt = widget.reading?.takenAt ?? _today;
   late final _value = TextEditingController(
     text: widget.reading?.value.toString() ?? '',
@@ -310,7 +314,11 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     try {
       results = await ref
           .read(meterTextRecognizerProvider)
-          .read(path, frame: frame);
+          .readThoroughly(
+            path,
+            frame: frame,
+            expectation: _expectation(_check, night: night),
+          );
     } on Object {
       results = const [];
     }
@@ -453,6 +461,12 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
           );
         }
       });
+      ref
+          .read(designMetricsProvider)
+          .readingSaved(
+            source: source,
+            elapsed: widget.reading == null ? _opened.elapsed : null,
+          );
       await _keepSamples(value: value, night: night);
       unawaited(HapticFeedback.lightImpact());
       if (mounted) context.pop();

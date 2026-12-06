@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:pay_rent/core/preferences/shared_preferences_provider.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
+import 'package:pay_rent/features/ocr/data/sample_uploader.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -63,12 +64,19 @@ class RecognitionSample {
 }
 
 /// Scanned meter digits kept on this phone, with the confirmed value, so
-/// the user can send them to improve recognition (stage 2 dataset). Nothing
-/// leaves the phone unless the user shares the zip.
+/// the user can send them to improve recognition (stage 2 dataset). They
+/// leave the phone only when the user shares the zip, or by themselves
+/// when the user also turned on [uploads] (see `SampleUploader`).
 class RecognitionSamples {
-  new(this._prefs, this._directory, this._clock);
+  new(this._prefs, this._directory, this._clock, {this.onAdded});
 
   static const consentKey = 'ocr.sample_consent';
+
+  /// Whether kept samples are also sent to the developer by themselves.
+  static const uploadKey = 'ocr.sample_upload';
+
+  /// Called after a sample is kept, to send it on.
+  final void Function()? onAdded;
 
   final SharedPreferencesWithCache _prefs;
   final Future<Directory> Function() _directory;
@@ -80,8 +88,31 @@ class RecognitionSamples {
     _ => SampleConsent.notAsked,
   };
 
-  Future<void> setConsent({required bool granted}) =>
-      _prefs.setString(consentKey, granted ? 'granted' : 'declined');
+  /// Whether samples are sent on by themselves. Off for users who agreed
+  /// before sending existed: they agreed to keep samples on the phone only.
+  bool get uploads =>
+      consent == SampleConsent.granted && (_prefs.getBool(uploadKey) ?? false);
+
+  /// Records the user's answer. Agreeing in the first-scan question covers
+  /// sending too, as its text says; [upload] overrides that.
+  Future<void> setConsent({required bool granted, bool? upload}) async {
+    await _prefs.setString(consentKey, granted ? 'granted' : 'declined');
+    await _prefs.setBool(uploadKey, granted && (upload ?? true));
+  }
+
+  /// Turns sending on or off without changing the consent to keep.
+  Future<void> setUploads({required bool on}) =>
+      _prefs.setBool(uploadKey, on && consent == SampleConsent.granted);
+
+  /// Every kept sample's folder, oldest first.
+  Future<List<Directory>> folders() async {
+    final dir = await _directory();
+    if (!dir.existsSync()) return const [];
+    return dir.listSync().whereType<Directory>().toList()
+      ..sort((a, b) => _order(a).compareTo(_order(b)));
+  }
+
+  static int _order(Directory d) => int.tryParse(p.basename(d.path)) ?? 0;
 
   /// Keeps the framed part of [photoPath] with [sample].
   Future<void> add({
@@ -97,6 +128,7 @@ class RecognitionSamples {
     await File(p.join(dir.path, 'sample.json')).writeAsString(
       const JsonEncoder.withIndent('  ').convert(sample.toJson(now)),
     );
+    onAdded?.call();
   }
 
   Future<int> count() async {
@@ -113,6 +145,8 @@ class RecognitionSamples {
       if (dir.existsSync()) {
         for (final sample in dir.listSync().whereType<Directory>()) {
           for (final file in sample.listSync().whereType<File>()) {
+            // Service marks such as `.sent` are not part of the sample.
+            if (p.basename(file.path).startsWith('.')) continue;
             await encoder.addFile(
               file,
               '${p.basename(sample.path)}/${p.basename(file.path)}',
@@ -139,4 +173,6 @@ RecognitionSamples recognitionSamples(Ref ref) => RecognitionSamples(
     p.join((await getApplicationSupportDirectory()).path, 'recognition'),
   ),
   ref.watch(clockProvider),
+  // Read when a sample is added, not now: the uploader reads this provider.
+  onAdded: () => ref.read(sampleUploaderProvider).drain().ignore(),
 );

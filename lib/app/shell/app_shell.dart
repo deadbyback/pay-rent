@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/theme/color_schemes.dart';
 import 'package:pay_rent/core/motion/page_transitions.dart';
+import 'package:pay_rent/features/experiments/presentation/design_experiment_host.dart';
 import 'package:pay_rent/features/month/presentation/month_providers.dart';
 import 'package:pay_rent/features/statements/presentation/statements_providers.dart';
 import 'package:pay_rent/features/updates/presentation/update_providers.dart';
@@ -30,44 +31,46 @@ class AppShell extends ConsumerWidget {
       // Tapping the active tab returns to its first screen.
       initialLocation: i == index,
     );
-    return Scaffold(
-      body: FadeThroughOnChange(index: index, child: navigationShell),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
-          child: MenuCapsule(
-            children: [
-              _Tab(
-                key: const Key('nav.month'),
-                icon: Symbols.calendar_month_rounded,
-                label: l10n.navMonth,
-                selected: index == 0,
-                onTap: () => go(0),
-              ),
-              _Tab(
-                key: const Key('nav.meters'),
-                icon: Symbols.speed_rounded,
-                label: l10n.navMeters,
-                selected: index == 1,
-                onTap: () => go(1),
-              ),
-              const _CameraButton(),
-              _Tab(
-                key: const Key('nav.bills'),
-                icon: Symbols.receipt_long_rounded,
-                label: l10n.navBills,
-                selected: index == 2,
-                onTap: () => go(2),
-              ),
-              _Tab(
-                key: const Key('nav.more'),
-                icon: Symbols.more_horiz_rounded,
-                label: l10n.navMore,
-                selected: index == 3,
-                badge: hasUpdate,
-                onTap: () => go(3),
-              ),
-            ],
+    return DesignExperimentHost(
+      child: Scaffold(
+        body: FadeThroughOnChange(index: index, child: navigationShell),
+        bottomNavigationBar: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+            child: MenuCapsule(
+              children: [
+                _Tab(
+                  key: const Key('nav.month'),
+                  icon: Symbols.calendar_month_rounded,
+                  label: l10n.navMonth,
+                  selected: index == 0,
+                  onTap: () => go(0),
+                ),
+                _Tab(
+                  key: const Key('nav.meters'),
+                  icon: Symbols.speed_rounded,
+                  label: l10n.navMeters,
+                  selected: index == 1,
+                  onTap: () => go(1),
+                ),
+                const _CameraButton(),
+                _Tab(
+                  key: const Key('nav.bills'),
+                  icon: Symbols.receipt_long_rounded,
+                  label: l10n.navBills,
+                  selected: index == 2,
+                  onTap: () => go(2),
+                ),
+                _Tab(
+                  key: const Key('nav.more'),
+                  icon: Symbols.more_horiz_rounded,
+                  label: l10n.navMore,
+                  selected: index == 3,
+                  badge: hasUpdate,
+                  onTap: () => go(3),
+                ),
+              ],
+            ),
           ),
         ),
       ),

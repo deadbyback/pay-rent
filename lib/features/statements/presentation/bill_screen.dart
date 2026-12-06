@@ -14,6 +14,7 @@ import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/date_form_field.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
 import 'package:pay_rent/core/widgets/skeleton.dart';
+import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
@@ -41,6 +42,12 @@ class BillScreen extends ConsumerStatefulWidget {
 
 class _BillScreenState extends ConsumerState<BillScreen> {
   late bool _paymentPending = widget.openPayment;
+
+  @override
+  void initState() {
+    super.initState();
+    ref.read(designMetricsProvider).billOpened();
+  }
 
   String get periodKey => widget.periodKey;
 

@@ -124,11 +124,17 @@ class OcrLine {
 
 /// What the recognizer saw in one picture.
 class OcrResult {
-  const new({required this.lines, required this.width, required this.height});
+  const new({
+    required this.lines,
+    required this.width,
+    required this.height,
+    this.variant = '',
+  });
 
   factory fromJson(Map<String, Object?> json) => OcrResult(
     width: (json['w']! as num).toDouble(),
     height: (json['h']! as num).toDouble(),
+    variant: (json['v'] as String?) ?? '',
     lines: [
       for (final l in json['l']! as List<Object?>)
         OcrLine.fromJson(l! as Map<String, Object?>),
@@ -141,10 +147,15 @@ class OcrResult {
   final double width;
   final double height;
 
+  /// How the picture was prepared when the bench compares preparations
+  /// (see `PrepVariant`); empty for the app's own.
+  final String variant;
+
   /// Compact JSON, for recording real recognizer output as test data.
   Map<String, Object?> toJson() => {
     'w': width,
     'h': height,
+    if (variant.isNotEmpty) 'v': variant,
     'l': [for (final l in lines) l.toJson()],
   };
 }

@@ -15,6 +15,7 @@ class ReadingCandidate {
     this.wholeContested = false,
     this.belowPrevious = false,
     this.fromLabel = false,
+    this.guessed = false,
   });
 
   final Decimal value;
@@ -47,6 +48,10 @@ class ReadingCandidate {
   /// Read from small print or next to a label word: likely a serial,
   /// type or rating rather than the register.
   final bool fromLabel;
+
+  /// The last drum wasn't read: its digit was guessed from the history.
+  /// Only offered; never disputes a digit that was read.
+  final bool guessed;
 
   /// Good enough to fill the field without asking.
   bool get isConfident =>
@@ -81,6 +86,7 @@ class ReadingCandidate {
     wholeContested: wholeContested ?? this.wholeContested,
     belowPrevious: belowPrevious,
     fromLabel: fromLabel,
+    guessed: guessed,
   );
 }
 
@@ -487,7 +493,7 @@ List<_Digits> _runs(OcrResult result) {
 /// Ways to read [run] as a value of a meter with [e]'s drums, with how
 /// well each fits the drum layout and where among the run's digits the
 /// fraction starts.
-Iterable<(Decimal, double, int)> _interpret(
+Iterable<(Decimal, double, int, bool)> _interpret(
   _Digits run,
   ReadingExpectation e,
 ) sync* {
@@ -504,7 +510,12 @@ Iterable<(Decimal, double, int)> _interpret(
     final integer = d.substring(0, split);
     final frac = d.substring(split);
     if (integer.length <= most && frac.length <= fraction) {
-      yield (parse(integer, frac), frac.length == fraction ? 3.5 : 2.5, split);
+      yield (
+        parse(integer, frac),
+        frac.length == fraction ? 3.5 : 2.5,
+        split,
+        false,
+      );
       return;
     }
   }
@@ -515,24 +526,40 @@ Iterable<(Decimal, double, int)> _interpret(
     var frac = d.substring(sep);
     if (frac.length > fraction) frac = frac.substring(0, fraction);
     if (integer.length <= most) {
-      yield (parse(integer, frac), integer.length >= whole ? 3 : 2, sep);
+      yield (parse(integer, frac), integer.length >= whole ? 3 : 2, sep, false);
     }
     return;
   }
   if (fraction == 0 && d.length > whole && d.length <= most) {
     // More digits than the meter type expects, as many as it may show:
     // all of them whole, or the last one a tenth the meter doesn't count.
-    yield (parse(d, ''), 2, d.length);
-    yield (parse(d.substring(0, d.length - 1), ''), 2, d.length - 1);
+    yield (parse(d, ''), 2, d.length, false);
+    yield (parse(d.substring(0, d.length - 1), ''), 2, d.length - 1, false);
   } else if (d.length == whole + fraction) {
-    yield (parse(d.substring(0, whole), d.substring(whole)), 3, whole);
+    yield (parse(d.substring(0, whole), d.substring(whole)), 3, whole, false);
   } else if (d.length > whole && d.length < whole + fraction) {
-    yield (parse(d.substring(0, whole), d.substring(whole)), 2.5, whole);
+    yield (parse(d.substring(0, whole), d.substring(whole)), 2.5, whole, false);
   } else if (d.length == whole) {
-    yield (parse(d, ''), 2, d.length);
+    yield (parse(d, ''), 2, d.length, false);
   } else if (d.length < whole) {
     // Short numbers are labels (Qn 1,5, 10 bar), not readings.
-    yield (parse(d, ''), d.length >= whole - 1 ? 1 : -3, d.length);
+    yield (parse(d, ''), d.length >= whole - 1 ? 1 : -3, d.length, false);
+    // One drum short with the history at hand: the last drum, the one that
+    // is turning, may be the one that's missing. Its digit is a guess: the
+    // values nearest to where the usual usage leads from the previous
+    // reading, the lower first on a tie. Worth less than any digit read.
+    if (fraction == 0 && d.length == whole - 1 && e.previous != null) {
+      final target = e.previous! + (e.expectedUsage ?? Decimal.zero);
+      final guesses = [for (var k = 0; k < 10; k++) (parse('$d$k', ''), k)]
+        ..removeWhere((g) => g.$1 < e.previous!)
+        ..sort((a, b) {
+          final byFit = (a.$1 - target).abs().compareTo((b.$1 - target).abs());
+          return byFit != 0 ? byFit : a.$2.compareTo(b.$2);
+        });
+      for (final (value, _) in guesses.take(2)) {
+        yield (value, 0.5, d.length + 1, true);
+      }
+    }
   } else if (fraction == 0) {
     // Too long: a red drum the meter doesn't count, a stray mark at the
     // end, or a serial number.
@@ -540,6 +567,7 @@ Iterable<(Decimal, double, int)> _interpret(
       parse(d.substring(0, most), ''),
       d.length <= _longest(e) ? 2 : 0,
       most,
+      false,
     );
   } else {
     // Too long: a stray mark at the end, or a serial number.
@@ -547,6 +575,7 @@ Iterable<(Decimal, double, int)> _interpret(
       parse(d.substring(0, whole), d.substring(whole, whole + fraction)),
       d.length == whole + fraction + 1 ? 0.5 : -1,
       whole,
+      false,
     );
   }
 }
@@ -684,7 +713,10 @@ List<ReadingCandidate> pickReadingCandidates(
           run.colorSplit == null &&
           run.digits.length > expectation.digits &&
           run.digits.length <= expectation.maxDigits;
-      for (final (value, layout, fracStart) in _interpret(run, expectation)) {
+      for (final (value, layout, fracStart, guessedLast) in _interpret(
+        run,
+        expectation,
+      )) {
         final fractionGuessed = run.guessed
             .skip(fracStart)
             .take(expectation.fractionDigits)
@@ -712,14 +744,18 @@ List<ReadingCandidate> pickReadingCandidates(
             (run.sideways ? 0.5 : 0);
         final candidate = ReadingCandidate(
           value: value,
-          text: run.digits,
+          text: guessedLast
+              ? value.toString().padLeft(run.digits.length + 1, '0')
+              : run.digits,
           score: score,
-          sure: !fractionGuessed && !fractionShort,
+          sure: !fractionGuessed && !fractionShort && !guessedLast,
           belowPrevious:
               expectation.previous != null && value < expectation.previous!,
           fromLabel: run.labeled || share < _smallPrint,
+          guessed: guessedLast,
           doubtful:
               ambiguous ||
+              guessedLast ||
               _countsUp(run.digits) ||
               run.labeled ||
               tooLong ||
@@ -777,6 +813,7 @@ List<ReadingCandidate> pickReadingCandidates(
       ranked.any(
         (o) =>
             !identical(o, c) &&
+            !o.guessed &&
             o.score > c.score - margin &&
             (!whole || o.value.truncate() != c.value.truncate()) &&
             !_agree(o, c),

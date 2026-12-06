@@ -1653,13 +1653,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'PayRent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.';
+      'PayRent can keep the photo of the digits from each scan, together with the value you saved, and send them to the developer over Wi-Fi to improve recognition. Only the digits are sent: no address, meter number or anything else about you. You can stop sending or delete the samples in Backup.';
 
   @override
   String get samplesConsentDecline => 'No, thanks';
 
   @override
-  String get samplesConsentAccept => 'Keep';
+  String get samplesConsentAccept => 'Allow';
 
   @override
   String get csvTitle => 'Spreadsheet';
@@ -1676,10 +1676,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get samplesBody =>
-      'Photos of meter digits with the values you confirmed. They stay on this phone until you share them to help improve recognition.';
+      'Photos of meter digits with the values you confirmed. They stay on this phone until you share them or turn on sending, to help improve recognition.';
 
   @override
   String get samplesKeep => 'Keep scanned digits';
+
+  @override
+  String get samplesUploadBody =>
+      'Over Wi-Fi only. Turning this off or deleting the samples also deletes the ones already sent.';
+
+  @override
+  String get samplesUpload => 'Send samples automatically';
 
   @override
   String samplesCount(int count) {
@@ -1976,4 +1983,82 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get readingEditPrevious => 'Fix the previous one';
+
+  @override
+  String get designTitle => 'Design';
+
+  @override
+  String get designClassic => 'Classic';
+
+  @override
+  String get designNew => 'New';
+
+  @override
+  String get designSubtitle => 'How the app looks';
+
+  @override
+  String designTestDay(int day, int total) {
+    return 'Design test: day $day of $total';
+  }
+
+  @override
+  String get designTestManual => 'Your pick holds until this period ends';
+
+  @override
+  String get usageStats => 'Help compare designs';
+
+  @override
+  String get usageStatsSubtitle =>
+      'Anonymous counts and times, without your data';
+
+  @override
+  String get usageStatsNeedsCrashReports => 'Works together with crash reports';
+
+  @override
+  String get designConsentTitle => 'Help pick the design';
+
+  @override
+  String get designConsentBody =>
+      'For the next few weeks you’ll try both designs of PayRent, one after the other, and then keep the one you like.\n\nIf you agree, the app sends anonymous numbers: which design is on, how long a reading takes, how often you open and share bills, and your scores. Never readings, amounts, photos or addresses. You can turn it off in More.';
+
+  @override
+  String get designConsentAgree => 'Help';
+
+  @override
+  String get designConsentDecline => 'No, thanks';
+
+  @override
+  String get designRatingTitleClassic => 'How was the classic design?';
+
+  @override
+  String get designRatingTitleNew => 'How was the new design?';
+
+  @override
+  String get designRatingBody =>
+      'Your score for the period that just ended, from 1 to 5.';
+
+  @override
+  String designRatingStar(int score) {
+    return '$score of 5';
+  }
+
+  @override
+  String get designRatingSkip => 'Skip';
+
+  @override
+  String get designRatingSend => 'Send';
+
+  @override
+  String get designNextClassic =>
+      'Now the classic design. You can switch in More.';
+
+  @override
+  String get designNextNew => 'Now the new design. You can switch in More.';
+
+  @override
+  String get designChoiceTitle => 'Which design do you keep?';
+
+  @override
+  String get designChoiceBody =>
+      'You’ve tried both. You can change it later in More.';
 }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:decimal/decimal.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -110,8 +112,22 @@ class _FakeSamples implements RecognitionSamples {
   final added = <RecognitionSample>[];
 
   @override
-  Future<void> setConsent({required bool granted}) async =>
-      consent = granted ? SampleConsent.granted : SampleConsent.declined;
+  bool uploads = false;
+
+  @override
+  void Function()? get onAdded => null;
+
+  @override
+  Future<void> setConsent({required bool granted, bool? upload}) async {
+    consent = granted ? SampleConsent.granted : SampleConsent.declined;
+    uploads = granted && (upload ?? true);
+  }
+
+  @override
+  Future<void> setUploads({required bool on}) async => uploads = on;
+
+  @override
+  Future<List<Directory>> folders() async => const [];
 
   @override
   Future<void> add({

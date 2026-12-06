@@ -497,7 +497,11 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     List<ReadingCandidate> candidates;
     try {
       candidates = pickReadingCandidates(
-        await widget.recognizer.read(photo.path, frame: frame),
+        await widget.recognizer.readThoroughly(
+          photo.path,
+          frame: frame,
+          expectation: expectation,
+        ),
         expectation,
         limit: 3,
       );
