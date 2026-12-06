@@ -19,6 +19,11 @@ import 'package:decimal/decimal.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
 
+/// Names of the variants the app reads when its own preparation falls
+/// short (`fallbackVariants` in meter_text_recognizer.dart, which needs
+/// Flutter and so can't be imported here).
+const fallbackNames = {'crop120', 'crop320', 'inverted'};
+
 void main(List<String> args) {
   final logAt = args.indexOf('--log');
   final logPath = logAt >= 0 ? args[logAt + 1] : null;
@@ -69,6 +74,9 @@ void main(List<String> args) {
         (' [$tag]', own),
         (' [base+$tag]', [...base, ...own]),
       ],
+      // What the app does: the fallback variants only where the base
+      // gave no value sure enough (decided per mode, below).
+      if (variants.isNotEmpty) (' [as app]', const <OcrResult>[]),
     ];
     final wholeOnly = RegExp(r'-int(\d)(?:-|$)').firstMatch(name);
     final digits = wholeOnly == null ? 5 : int.parse(wholeOnly.group(1)!);
@@ -103,11 +111,24 @@ void main(List<String> args) {
             ),
           ),
       ]) {
-        final candidates = pickReadingCandidates(
-          results,
-          expectation,
-          limit: 3,
-        );
+        var used = results;
+        if (label == ' [as app]') {
+          used = base;
+          final first = pickReadingCandidates(
+            base,
+            expectation,
+            limit: 3,
+          ).firstOrNull;
+          // Only with a previous reading to check against.
+          if (expectation.previous != null && !(first?.isConfident ?? false)) {
+            used = [
+              ...base,
+              for (final v in variants.values.expand((r) => r))
+                if (fallbackNames.contains(v.variant)) v,
+            ];
+          }
+        }
+        final candidates = pickReadingCandidates(used, expectation, limit: 3);
         final best = candidates.firstOrNull;
         final ok = best != null && best.value == expected;
         // A drum caught between two digits may be labeled with either: the

@@ -8,6 +8,7 @@ import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
 import 'package:pay_rent/features/ocr/data/preview_prep.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
+import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 part 'meter_text_recognizer.g.dart';
@@ -29,9 +30,68 @@ abstract interface class MeterTextRecognizer {
   });
 }
 
+/// A recognizer that can prepare a picture several ways (see
+/// [PrepVariant]) and read each.
+abstract interface class VariantTextRecognizer {
+  /// Text in [photoPath] (inside [frame], if given), one result per
+  /// prepared picture, each tagged with its variant's name.
+  Future<List<OcrResult>> readVariants(
+    String photoPath, {
+    ViewFrame? frame,
+    List<PrepVariant> variants,
+  });
+}
+
+/// The preparations a photo is read with when the app's own gave no
+/// value sure enough to fill in: the register at two other sizes, and
+/// light on dark. On a bench of 200 framed photos of flat water meters
+/// they found the whole part of the reading in a third of the photos
+/// instead of a fifth, and filled in more values, none wrong.
+const List<PrepVariant> fallbackVariants = [
+  PrepVariant.crop120,
+  PrepVariant.crop320,
+  PrepVariant.inverted,
+];
+
+extension ThoroughRead on MeterTextRecognizer {
+  /// Reads the photo at [path] in the frame, for a shot or a gallery
+  /// photo (not the live preview: it is too slow for that). When the
+  /// app's own preparation gives no value [expectation] is sure of, the
+  /// photo is also read prepared the [fallbackVariants] ways, and all the
+  /// versions are returned together. Only with a previous reading to check
+  /// against: without one, the extra versions filled in wrong values as
+  /// often as right ones on the bench.
+  Future<List<OcrResult>> readThoroughly(
+    String path, {
+    required ReadingExpectation expectation,
+    ViewFrame? frame,
+  }) async {
+    final results = await read(path, frame: frame);
+    final self = this;
+    if (frame == null ||
+        expectation.previous == null ||
+        self is! VariantTextRecognizer) {
+      return results;
+    }
+    final sure = pickReadingCandidates(
+      results,
+      expectation,
+      limit: 3,
+    ).firstOrNull?.isConfident;
+    if (sure ?? false) return results;
+    final more = await (self as VariantTextRecognizer).readVariants(
+      path,
+      frame: frame,
+      variants: fallbackVariants,
+    );
+    return [...results, ...more];
+  }
+}
+
 /// Google ML Kit text recognition (Latin script, bundled model: works
 /// offline).
-class MlKitMeterTextRecognizer implements MeterTextRecognizer {
+class MlKitMeterTextRecognizer
+    implements MeterTextRecognizer, VariantTextRecognizer {
   new(this._work);
 
   final Future<Directory> Function() _work;
@@ -43,7 +103,8 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
 
   /// Like [read], with each of [variants] of the picture's preparation
   /// (each result carries its variant's name). The bench compares them;
-  /// the app reads [PrepVariant.base] only.
+  /// without [PrepVariant.base] among them, no closer look follows.
+  @override
   Future<List<OcrResult>> readVariants(
     String photoPath, {
     ViewFrame? frame,
@@ -86,7 +147,9 @@ class MlKitMeterTextRecognizer implements MeterTextRecognizer {
       final results = await look();
       // Nothing like a reading inside the frame: look closer, as the
       // register may be too small in the photo for its digits to read.
-      if (frame != null && !results.any(_hasNumber)) {
+      if (frame != null &&
+          variants.contains(PrepVariant.base) &&
+          !results.any(_hasNumber)) {
         return [...results, ...await look(closer: true)];
       }
       return results;
