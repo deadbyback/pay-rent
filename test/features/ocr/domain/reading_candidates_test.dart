@@ -638,4 +638,55 @@ void main() {
       expect(result.first.value, d('1124.101'), reason: '$result');
     });
   });
+
+  group('a whole-number meter with its last drum missing', () {
+    final expectation = ReadingExpectation(
+      digits: 5,
+      fractionDigits: 0,
+      previous: d('1241'),
+      expectedUsage: d('3'),
+    );
+
+    test('guesses the last digit from the history, as a chip', () {
+      final result = pickReadingCandidates([
+        picture([('0124', 250, 110, 240, 80)]),
+      ], expectation);
+      // The two nearest to where the usual usage leads (1244).
+      expect(result.where((c) => c.guessed).map((c) => c.value).toSet(), {
+        d('1243'),
+        d('1244'),
+      }, reason: '$result');
+      expect(result.first.guessed, isTrue);
+      expect(result.first.isConfident, isFalse);
+      expect(result.first.isWholeConfident, isFalse);
+    });
+
+    test('never guesses below the previous reading', () {
+      final result = pickReadingCandidates([
+        picture([('0124', 250, 110, 240, 80)]),
+      ], expectation);
+      expect(
+        result.where((c) => c.guessed).every((c) => c.value >= d('1241')),
+        isTrue,
+        reason: '$result',
+      );
+    });
+
+    test('a guess does not dispute a digit that was read', () {
+      final result = pickReadingCandidates([
+        picture([('01244', 250, 110, 300, 80)]),
+        picture([('0124', 250, 110, 240, 80)]),
+      ], expectation);
+      expect(result.first.value, d('1244'), reason: '$result');
+      expect(result.first.guessed, isFalse);
+      expect(result.first.isConfident, isTrue, reason: '$result');
+    });
+
+    test('no history, no guess', () {
+      final result = pickReadingCandidates([
+        picture([('0124', 250, 110, 240, 80)]),
+      ], const ReadingExpectation(digits: 5, fractionDigits: 0));
+      expect(result.any((c) => c.guessed), isFalse);
+    });
+  });
 }
