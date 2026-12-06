@@ -43,7 +43,8 @@ void main(List<String> args) {
         ..sort((a, b) => a.path.compareTo(b.path));
 
   // subset -> mode -> [photos, right, filled right, filled wrong, whole
-  // part right, whole filled right, whole filled wrong].
+  // part right, whole filled right, whole filled wrong, within one step of
+  // the last drum, filled and beyond one step].
   final stats = <String, Map<String, List<int>>>{};
   final log = StringBuffer();
   for (final file in files) {
@@ -89,13 +90,24 @@ void main(List<String> args) {
       final candidates = pickReadingCandidates(results, expectation, limit: 3);
       final best = candidates.firstOrNull;
       final ok = best != null && best.value == expected;
+      // A drum caught between two digits may be labeled with either: the
+      // last drum a step off still counts for the "±1" columns.
+      final step = Decimal.parse(
+        fractionDigits == 0 ? '1' : '0.${'0' * (fractionDigits - 1)}1',
+      );
+      final near =
+          best != null &&
+          expected != null &&
+          (best.value - expected).abs() <= step;
       for (final key in [subset, 'all']) {
         final tally = stats
             .putIfAbsent(key, () => {})
-            .putIfAbsent(mode, () => [0, 0, 0, 0, 0, 0, 0]);
+            .putIfAbsent(mode, () => [0, 0, 0, 0, 0, 0, 0, 0, 0]);
         tally[0]++;
         if (ok) tally[1]++;
+        if (near) tally[7]++;
         if (best != null && best.isConfident) ok ? tally[2]++ : tally[3]++;
+        if (best != null && best.isConfident && !near) tally[8]++;
         if (best != null &&
             expected != null &&
             best.value.truncate() == expected.truncate()) {
@@ -130,9 +142,10 @@ void main(List<String> args) {
   final out = StringBuffer()
     ..writeln(
       '| subset | mode | photos | right first | filled right | filled wrong '
-      '| whole part right | whole filled right | whole filled wrong |',
+      '| whole part right | whole filled right | whole filled wrong '
+      '| within ±1 step | filled beyond ±1 |',
     )
-    ..writeln('|---|---|---|---|---|---|---|---|---|');
+    ..writeln('|---|---|---|---|---|---|---|---|---|---|---|');
   final keys = stats.keys.where((k) => k != 'all').toList()..sort();
   for (final key in [...keys, 'all']) {
     for (final mode in ['fresh', 'history']) {
@@ -141,7 +154,8 @@ void main(List<String> args) {
       String pct(int n) => '$n (${(100 * n / t[0]).floor()}%)';
       out.writeln(
         '| ${key == 'all' ? '**all**' : key} | $mode | ${t[0]} | '
-        '${pct(t[1])} | ${t[2]} | ${t[3]} | ${pct(t[4])} | ${t[5]} | ${t[6]} |',
+        '${pct(t[1])} | ${t[2]} | ${t[3]} | ${pct(t[4])} | ${t[5]} | ${t[6]} | '
+        '${pct(t[7])} | ${t[8]} |',
       );
     }
   }
