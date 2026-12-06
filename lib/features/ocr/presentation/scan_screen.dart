@@ -212,6 +212,11 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   _Photo? _photo;
   var _photoCandidates = const <ReadingCandidate>[];
   var _photoReading = false;
+
+  /// The recognizer itself failed (not "found nothing"): the screen says
+  /// so, instead of looking for digits forever.
+  var _photoFailed = false;
+  var _liveFailures = 0;
   var _picking = false;
   Timer? _photoTimer;
 
@@ -370,6 +375,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       );
       final live = _live;
       if (!mounted || live == null || generation != _generation) return;
+      _liveFailures = 0;
       final before = live.state;
       live.add(results);
       final after = live.state;
@@ -380,7 +386,11 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       }
       setState(() {});
     } on Object {
-      // A missed look; the next one tries again.
+      // A missed look; the next one tries again. Several in a row mean the
+      // recognizer is broken, which the screen says.
+      if (mounted && generation == _generation && ++_liveFailures == 3) {
+        setState(() {});
+      }
     } finally {
       _liveBusy = false;
     }
@@ -460,6 +470,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       _photo = null;
       _photoCandidates = const [];
       _photoReading = false;
+      _photoFailed = false;
     });
     _stale();
     await _startLive();
@@ -494,8 +505,12 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     if (photo == null || expectation == null || frame == null) return;
     if (_drag != _Drag.none) return _schedulePhotoRead();
     final generation = ++_generation;
-    setState(() => _photoReading = true);
+    setState(() {
+      _photoReading = true;
+      _photoFailed = false;
+    });
     List<ReadingCandidate> candidates;
+    var failed = false;
     try {
       candidates = pickReadingCandidates(
         await widget.recognizer.readThoroughly(
@@ -508,12 +523,14 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       );
     } on Object {
       candidates = const [];
+      failed = true;
     }
     if (!mounted || generation != _generation || _photo != photo) return;
     final before = liveStateOf(_photoCandidates);
     setState(() {
       _photoCandidates = candidates;
       _photoReading = false;
+      _photoFailed = failed;
     });
     final after = liveStateOf(candidates);
     if (after != before &&
@@ -896,6 +913,9 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                       state: _liveState,
                       candidate: _candidates.firstOrNull,
                       expectation: expectation,
+                      failed: _photo != null
+                          ? _photoFailed
+                          : _liveFailures >= 3,
                       onTap: _photo != null ? _usePhoto : _shoot,
                     ),
                   ),
@@ -941,7 +961,11 @@ class LiveReadout extends StatelessWidget {
     required this.candidate,
     required this.expectation,
     required this.onTap,
+    this.failed = false,
   });
+
+  /// The recognizer broke down, which is not the same as finding nothing.
+  final bool failed;
 
   final LiveState state;
   final ReadingCandidate? candidate;
@@ -977,7 +1001,7 @@ class LiveReadout extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
         ),
         child: Text(
-          l10n.scanLiveSearching,
+          failed ? l10n.scanLiveFailed : l10n.scanLiveSearching,
           style: theme.textTheme.bodyMedium?.copyWith(color: _muted),
         ),
       );

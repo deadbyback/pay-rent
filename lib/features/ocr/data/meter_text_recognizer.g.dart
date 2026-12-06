@@ -55,4 +55,4 @@ final class MeterTextRecognizerProvider
 }
 
 String _$meterTextRecognizerHash() =>
-    r'c3dd44ae76b090dff3f6f0436a1faad72424098a';
+    r'755094babeb06b33f9b77477d78d3e04c5cb7d46';

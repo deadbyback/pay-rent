@@ -866,6 +866,8 @@
   "@readingPricePerUnit": {"description": "A price per unit, such as ₴7.96 / m³.", "placeholders": {"price": {"type": "String"}, "unit": {"type": "String"}}},
   "scanLiveSearching": "Looking for the digits…",
   "@scanLiveSearching": {"description": "Scan screen: shown under the frame while nothing reads yet."},
+  "scanLiveFailed": "Recognition isn’t working. Type the reading in",
+  "@scanLiveFailed": {"description": "Scan screen: the recognizer failed, so the user types the value."},
   "scanLiveSure": "Read. Take the photo",
   "@scanLiveSure": {"description": "Scan screen: under a value read surely before the shot."},
   "scanLivePartial": "You’ll type the red digits",

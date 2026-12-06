@@ -1911,6 +1911,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanLiveSearching => 'Ищу цифры…';
 
   @override
+  String get scanLiveFailed =>
+      'Распознавание не работает. Введите показание вручную';
+
+  @override
   String get scanLiveSure => 'Распознано. Можно снимать';
 
   @override

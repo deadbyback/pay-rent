@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 import 'dart:ui' show Rect, Size;
 
@@ -10,6 +11,7 @@ import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 
 part 'meter_text_recognizer.g.dart';
 
@@ -92,10 +94,24 @@ extension ThoroughRead on MeterTextRecognizer {
 /// offline).
 class MlKitMeterTextRecognizer
     implements MeterTextRecognizer, VariantTextRecognizer {
-  new(this._work);
+  new(this._work, {this.onError});
 
   final Future<Directory> Function() _work;
+
+  /// Told about every failure before it is thrown on, so a recognizer that
+  /// fails on a phone is noticed instead of showing "searching" forever.
+  final FutureOr<void> Function(Object error, StackTrace stack, String where)?
+  onError;
   TextRecognizer? _recognizer;
+
+  Future<T> _reported<T>(String where, Future<T> Function() body) async {
+    try {
+      return await body();
+    } on Object catch (error, stack) {
+      unawaited(Future.sync(() => onError?.call(error, stack, where)));
+      rethrow;
+    }
+  }
 
   @override
   Future<List<OcrResult>> read(String photoPath, {ViewFrame? frame}) =>
@@ -106,6 +122,15 @@ class MlKitMeterTextRecognizer
   /// without [PrepVariant.base] among them, no closer look follows.
   @override
   Future<List<OcrResult>> readVariants(
+    String photoPath, {
+    ViewFrame? frame,
+    List<PrepVariant> variants = const [PrepVariant.base],
+  }) => _reported(
+    'photo',
+    () => _readVariants(photoPath, frame: frame, variants: variants),
+  );
+
+  Future<List<OcrResult>> _readVariants(
     String photoPath, {
     ViewFrame? frame,
     List<PrepVariant> variants = const [PrepVariant.base],
@@ -160,6 +185,12 @@ class MlKitMeterTextRecognizer
 
   @override
   Future<List<OcrResult>> readPreview(
+    PreviewFrame preview,
+    ViewFrame frame, {
+    int turn = 0,
+  }) => _reported('preview', () => _readPreview(preview, frame, turn: turn));
+
+  Future<List<OcrResult>> _readPreview(
     PreviewFrame preview,
     ViewFrame frame, {
     int turn = 0,
@@ -276,7 +307,31 @@ class MlKitMeterTextRecognizer
 MeterTextRecognizer meterTextRecognizer(Ref ref) {
   final recognizer = MlKitMeterTextRecognizer(
     () async => Directory(p.join((await getTemporaryDirectory()).path, 'ocr')),
+    onError: reportRecognitionFailure,
   );
   ref.onDispose(recognizer.close);
   return recognizer;
+}
+
+/// Where recognition failures went already: one report of each kind per
+/// run is enough to see what is wrong.
+final _reportedFailures = <String>{};
+
+/// Sends a recognition failure to Sentry (when reporting runs), once per
+/// place and error type per run. Never the photo, only the error.
+Future<void> reportRecognitionFailure(
+  Object error,
+  StackTrace stack,
+  String where,
+) async {
+  if (!Sentry.isEnabled) return;
+  if (!_reportedFailures.add('$where/${error.runtimeType}')) return;
+  await Sentry.captureException(
+    error,
+    stackTrace: stack,
+    withScope: (scope) async {
+      await scope.setTag('ocr_where', where);
+      scope.fingerprint = ['ocr-failure', where, '${error.runtimeType}'];
+    },
+  );
 }

@@ -3136,6 +3136,12 @@ abstract class AppLocalizations {
   /// **'Looking for the digits…'**
   String get scanLiveSearching;
 
+  /// Scan screen: the recognizer failed, so the user types the value.
+  ///
+  /// In en, this message translates to:
+  /// **'Recognition isn’t working. Type the reading in'**
+  String get scanLiveFailed;
+
   /// Scan screen: under a value read surely before the shot.
   ///
   /// In en, this message translates to:
