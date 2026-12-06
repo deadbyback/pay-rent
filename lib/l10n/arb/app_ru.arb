@@ -539,5 +539,17 @@
   "designNextClassic": "Теперь классический дизайн. Переключить можно в «Ещё».",
   "designNextNew": "Теперь новый дизайн. Переключить можно в «Ещё».",
   "designChoiceTitle": "Какой дизайн оставить?",
-  "designChoiceBody": "Вы попробовали оба. Поменять можно потом в «Ещё»."
+  "designChoiceBody": "Вы попробовали оба. Поменять можно потом в «Ещё».",
+  "monthDaysToSubmit": "{count, plural, =0{Сдать сегодня} one{день до сдачи} few{дня до сдачи} many{дней до сдачи} other{дня до сдачи}}",
+  "monthDaysLeftLabel": "{count, plural, =0{Показания сдать сегодня} one{{count} день до сдачи показаний} few{{count} дня до сдачи показаний} many{{count} дней до сдачи показаний} other{{count} дня до сдачи показаний}}",
+  "monthReadCount": "Снято {done} из {total}",
+  "monthMeterUnread": "Не снят за {month}",
+  "monthScanShort": "Снять",
+  "billStubPaid": "Корешок · оплачено",
+  "billStubLeft": "осталось {amount}",
+  "billStubSettled": "оплачено полностью",
+  "billTearHint": "Потяните корешок вниз: чек оторвётся и откроется «Поделиться». Корешок с оплатой останется в истории.",
+  "billTearOff": "Оторвать и отправить",
+  "billDraftStamp": "Черновик",
+  "billsMonthCount": "{count, plural, one{{count} месяц} few{{count} месяца} many{{count} месяцев} other{{count} месяца}}"
 }

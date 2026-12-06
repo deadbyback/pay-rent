@@ -8,20 +8,23 @@ part of 'experiment_providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// Whether this build has the new design. Until its screens move into the
-/// app, everyone sees the classic design and the test can't start.
+/// Whether this build has the new design. Override with `false` to ship a
+/// build with the classic design only: the test then can't start and the
+/// switch in More is hidden.
 
 @ProviderFor(newDesignAvailable)
 final newDesignAvailableProvider = NewDesignAvailableProvider._();
 
-/// Whether this build has the new design. Until its screens move into the
-/// app, everyone sees the classic design and the test can't start.
+/// Whether this build has the new design. Override with `false` to ship a
+/// build with the classic design only: the test then can't start and the
+/// switch in More is hidden.
 
 final class NewDesignAvailableProvider
     extends $FunctionalProvider<bool, bool, bool>
     with $Provider<bool> {
-  /// Whether this build has the new design. Until its screens move into the
-  /// app, everyone sees the classic design and the test can't start.
+  /// Whether this build has the new design. Override with `false` to ship a
+  /// build with the classic design only: the test then can't start and the
+  /// switch in More is hidden.
   NewDesignAvailableProvider._()
     : super(
         from: null,
@@ -56,7 +59,7 @@ final class NewDesignAvailableProvider
 }
 
 String _$newDesignAvailableHash() =>
-    r'f2b229209e0f5fc85e9fae6f3d3f6927a62c014e';
+    r'7f1f5ab14012fb6bce8d4c5008839276ffac0e2b';
 
 @ProviderFor(experimentStore)
 final experimentStoreProvider = ExperimentStoreProvider._();

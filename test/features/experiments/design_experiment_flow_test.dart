@@ -20,9 +20,9 @@ void main() {
     );
     return tester.pumpApp(
       crashReporter: FakeCrashReporter(configured: true, running: true),
+      experimentConfig: source,
       overrides: [
         newDesignAvailableProvider.overrideWithValue(available),
-        experimentConfigSourceProvider.overrideWithValue(source),
         usageMetricsProvider.overrideWithValue(metrics),
       ],
     );
