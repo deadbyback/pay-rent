@@ -29,8 +29,10 @@ import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
 import 'package:pay_rent/features/ocr/presentation/scan_screen.dart';
+import 'package:pay_rent/features/ocr/presentation/widgets/reading_alternatives.dart';
 import 'package:pay_rent/features/readings/data/drift_photo_repository.dart';
 import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
+import 'package:pay_rent/features/readings/data/photo_date.dart';
 import 'package:pay_rent/features/readings/data/photo_picker.dart';
 import 'package:pay_rent/features/readings/domain/reading.dart';
 import 'package:pay_rent/features/readings/domain/reading_rules.dart';
@@ -132,6 +134,10 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
   /// When [_pendingPhoto] was taken or picked.
   DateTime? _pendingPhotoAt;
 
+  /// The date the user had before a gallery photo set its own; `null`
+  /// when the date is not the photo's.
+  DateTime? _dateBeforePhoto;
+
   /// Recognized values offered for each zone (FR-12).
   var _candidates = const <ReadingCandidate>[];
   var _nightCandidates = const <ReadingCandidate>[];
@@ -195,8 +201,28 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
       _pendingPhoto = path;
       _pendingPhotoAt = ref.read(clockProvider).now();
     });
+    if (source == PhotoSource.gallery) await _usePhotoDate(path);
+    if (!mounted) return;
     final empty = (night ? _night : _value).text.trim().isEmpty;
     if (empty) await _recognize(path, night: night);
+  }
+
+  /// A gallery photo may be an old one: the camera's date in it becomes
+  /// the photo's time and, for a new reading, the reading's date.
+  Future<void> _usePhotoDate(String path) async {
+    final at = await ref.read(photoDateReaderProvider).takenAt(path);
+    if (at == null || !mounted || _pendingPhoto != path) return;
+    final day = at.toCalendarDate();
+    final fits =
+        _isNew &&
+        !day.isAfter(_today) &&
+        !day.isBefore(widget.meter.installedAt);
+    setState(() {
+      _pendingPhotoAt = at;
+      if (!fits || day == _takenAt) return;
+      _dateBeforePhoto ??= _takenAt;
+      _takenAt = day;
+    });
   }
 
   /// The meter's name for the camera, with the zone on day/night meters.
@@ -253,6 +279,10 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
         _dayScan = capture;
       }
     });
+    if (capture.fromGallery) {
+      await _usePhotoDate(capture.originalPath);
+      if (!mounted) return;
+    }
     // The gallery photo was read with this very frame while it was aimed:
     // reading it again would give the same.
     if (capture.fromGallery && capture.candidates.isNotEmpty) {
@@ -398,6 +428,9 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     _pendingPhoto = null;
     _pendingPhotoAt = null;
     _photoId = null;
+    // The date came with the photo, so it goes with it.
+    if (_dateBeforePhoto case final before?) _takenAt = before;
+    _dateBeforePhoto = null;
   });
 
   Future<void> _save() async {
@@ -418,7 +451,10 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
         if (_pendingPhoto case final path?) {
           final photo = await ref
               .read(photoRepositoryProvider)
-              .import(path, takenAt: ref.read(clockProvider).now());
+              .import(
+                path,
+                takenAt: _pendingPhotoAt ?? ref.read(clockProvider).now(),
+              );
           photoId = photo.id;
         }
         if (widget.reading case final reading?) {
@@ -646,7 +682,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
                   errorText: valueError(check.valueError, night: false),
                   onChanged: (_) => setState(() {}),
                 ),
-                _Alternatives(
+                ReadingAlternatives(
                   keyPrefix: 'reading.ocr',
                   candidates: _candidates,
                   selected: _value.text,
@@ -681,7 +717,7 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
                     ),
                     onChanged: (_) => setState(() {}),
                   ),
-                  _Alternatives(
+                  ReadingAlternatives(
                     keyPrefix: 'reading.ocr.night',
                     candidates: _nightCandidates,
                     selected: _night.text,
@@ -725,10 +761,16 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
                   value: _takenAt,
                   firstDate: meter.installedAt,
                   lastDate: _today,
+                  helperText: _dateBeforePhoto != null
+                      ? l10n.readingDateFromPhoto
+                      : null,
                   errorText: _submitted && check.dateError != null
                       ? l10n.readingDateErrorMessage(check.dateError!)
                       : null,
-                  onChanged: (date) => setState(() => _takenAt = date),
+                  onChanged: (date) => setState(() {
+                    _takenAt = date;
+                    _dateBeforePhoto = null;
+                  }),
                 ),
                 if (!hasPhoto) ...[
                   const SizedBox(height: 24),
@@ -955,56 +997,6 @@ class _SourceChip extends StatelessWidget {
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-/// Other values the recognizer found, to swap in with a tap. Hidden when
-/// it found just one: the drum already shows it.
-class _Alternatives extends StatelessWidget {
-  const new({
-    required this.keyPrefix,
-    required this.candidates,
-    required this.selected,
-    required this.onPick,
-  });
-
-  final String keyPrefix;
-  final List<ReadingCandidate> candidates;
-
-  /// The field's text: its chip shows as chosen.
-  final String selected;
-  final ValueChanged<ReadingCandidate> onPick;
-
-  @override
-  Widget build(BuildContext context) {
-    if (candidates.length < 2) return const SizedBox.shrink();
-    final l10n = context.l10n;
-    final theme = Theme.of(context);
-    final locale = l10n.localeName;
-    return Padding(
-      padding: const EdgeInsets.only(top: 8),
-      child: Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 8,
-        runSpacing: 4,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(
-            l10n.scanRecognized,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-          for (final (i, c) in candidates.indexed)
-            ChoiceChip(
-              key: Key('$keyPrefix.$i'),
-              label: Text(formatDecimal(c.value, locale)),
-              selected: c.value.toString() == selected,
-              onSelected: (_) => onPick(c),
-            ),
-        ],
       ),
     );
   }

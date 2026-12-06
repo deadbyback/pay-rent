@@ -20,6 +20,7 @@ extension MeterRowMapper on MeterRow {
     initialValueNight: initialValueNight == null
         ? null
         : Decimal.parse(initialValueNight!),
+    initialPhotoId: initialPhotoId,
     serial: serial,
     replacedById: replacedById,
     supplier: switch ((submitFromDay, submitToDay)) {
@@ -54,6 +55,7 @@ extension MeterCompanionMapper on Meter {
     installedAt: Value(installedAt),
     initialValue: Value(initialValue.toString()),
     initialValueNight: Value(initialValueNight?.toString()),
+    initialPhotoId: Value(initialPhotoId),
     serial: Value(serial),
     replacedById: Value(replacedById),
     supplierId: Value(supplier?.supplierId),

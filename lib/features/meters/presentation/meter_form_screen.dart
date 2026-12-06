@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
@@ -8,6 +9,7 @@ import 'package:pay_rent/core/numbers/decimal_input.dart';
 import 'package:pay_rent/core/time/calendar_date.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/date_form_field.dart';
+import 'package:pay_rent/core/widgets/photo_viewer.dart';
 import 'package:pay_rent/features/meters/data/drift_meter_repository.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
@@ -17,7 +19,15 @@ import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/drum_field.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/utility_icon.dart';
+import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
+import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
+import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
+import 'package:pay_rent/features/ocr/presentation/scan_screen.dart';
+import 'package:pay_rent/features/ocr/presentation/widgets/reading_alternatives.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
+import 'package:pay_rent/features/readings/data/drift_photo_repository.dart';
+import 'package:pay_rent/features/readings/data/photo_date.dart';
+import 'package:pay_rent/features/readings/presentation/readings_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Adds a meter to the current property, or edits [meterId].
@@ -94,7 +104,30 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
 
   var _saving = false;
 
+  /// A picture of the meter showing the initial reading, not saved yet:
+  /// a fresh shot or an old photo from the gallery (FR-11).
+  String? _pendingPhoto;
+
+  /// When [_pendingPhoto] was taken.
+  DateTime? _pendingPhotoAt;
+
+  /// The saved photo, until the user removes or replaces it.
+  late String? _photoId = widget.meter?.initialPhotoId;
+
+  /// The start date the user had before a gallery photo set its own;
+  /// `null` when the date is not the photo's.
+  DateTime? _dateBeforePhoto;
+
+  /// Which zone is being recognized; `null` when idle.
+  bool? _recognizingNight;
+
+  /// Recognized values offered for each zone.
+  var _candidates = const <ReadingCandidate>[];
+  var _nightCandidates = const <ReadingCandidate>[];
+
   bool get _isNew => widget.meter == null;
+
+  bool get _hasPhoto => _pendingPhoto != null || _photoId != null;
 
   /// Editing a meter switched its scheme; the change needs a start date.
   bool get _schemeChanged =>
@@ -146,6 +179,98 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
           );
   }
 
+  /// Reads the initial reading off a photo of the meter: one taken now,
+  /// or one from the gallery taken when the user moved in.
+  Future<void> _scan({required bool night}) async {
+    final l10n = context.l10n;
+    final name = l10n.meterTypeName(_type);
+    final zone = night ? l10n.readingValueNight : l10n.readingValueDay;
+    final expectation = ReadingExpectation(
+      digits: _digits,
+      fractionDigits: _fractionDigits,
+    );
+    final outcome = await ref
+        .read(meterCameraProvider)
+        .capture(
+          context,
+          title: _hasNightInitial ? '$name · $zone' : name,
+          expectation: expectation,
+        );
+    if (outcome is! ScanCapture || !mounted) return;
+    setState(() {
+      _pendingPhoto = outcome.photoPath;
+      _pendingPhotoAt = ref.read(clockProvider).now();
+      _recognizingNight = night;
+    });
+    if (outcome.fromGallery) await _usePhotoDate(outcome.originalPath);
+    // A gallery photo was already read under the frame it was aimed with.
+    var candidates = outcome.candidates;
+    if (!outcome.fromGallery || candidates.isEmpty) {
+      List<OcrResult> results;
+      try {
+        results = await ref
+            .read(meterTextRecognizerProvider)
+            .read(outcome.originalPath, frame: outcome.frame);
+      } on Object {
+        results = const [];
+      }
+      candidates = mergeCandidates(
+        pickReadingCandidates(results, expectation, limit: 3),
+        outcome.candidates,
+      );
+    }
+    if (!mounted) return;
+    final controller = night ? _initialNight : _initial;
+    final best = candidates.firstOrNull;
+    String? hint;
+    setState(() {
+      _recognizingNight = null;
+      if (night) {
+        _nightCandidates = candidates;
+      } else {
+        _candidates = candidates;
+      }
+      if (best == null) {
+        hint = l10n.scanNothingFound;
+      } else if (best.isConfident) {
+        controller.text = best.value.toString();
+      } else if (best.isWholeConfident) {
+        controller.text = '${best.value.truncate()}.';
+        hint = l10n.scanTypeFraction;
+      } else {
+        hint = l10n.meterInitialPhotoPick;
+      }
+    });
+    if (hint case final text?) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(SnackBar(content: Text(text)));
+    }
+  }
+
+  /// An old gallery photo carries the day it was taken: for a new meter
+  /// that is the day the initial reading was true.
+  Future<void> _usePhotoDate(String path) async {
+    final at = await ref.read(photoDateReaderProvider).takenAt(path);
+    if (at == null || !mounted || _pendingPhoto != path) return;
+    final day = at.toCalendarDate();
+    setState(() {
+      _pendingPhotoAt = at;
+      if (!_isNew || day.isAfter(_today) || day == _installedAt) return;
+      _dateBeforePhoto ??= _installedAt;
+      _installedAt = day;
+    });
+  }
+
+  void _removePhoto() => setState(() {
+    _pendingPhoto = null;
+    _pendingPhotoAt = null;
+    _photoId = null;
+    // The date came with the photo, so it goes with it.
+    if (_dateBeforePhoto case final before?) _installedAt = before;
+    _dateBeforePhoto = null;
+  });
+
   String? get _serialValue {
     final text = _serial.text.trim();
     return text.isEmpty ? null : text;
@@ -160,6 +285,16 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
         : null;
     final repository = ref.read(meterRepositoryProvider);
     try {
+      var photoId = _photoId;
+      if (_pendingPhoto case final path?) {
+        final photo = await ref
+            .read(photoRepositoryProvider)
+            .import(
+              path,
+              takenAt: _pendingPhotoAt ?? ref.read(clockProvider).now(),
+            );
+        photoId = photo.id;
+      }
       if (widget.meter case final meter?) {
         await ref.read(transactionRunnerProvider).run(() async {
           await repository.update(
@@ -170,6 +305,7 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
               installedAt: _installedAt,
               initialValue: initial,
               initialValueNight: night,
+              initialPhotoId: photoId,
               serial: _serialValue,
             ),
           );
@@ -192,6 +328,7 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
             installedAt: _installedAt,
             initialValue: initial,
             initialValueNight: night,
+            initialPhotoId: photoId,
             serial: _serialValue,
             scheme: _scheme,
           ),
@@ -324,6 +461,18 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
               fractionDigits: _fractionDigits,
               validator: _validateReading,
               onChanged: (_) => setState(() {}),
+              trailing: _ScanButton(
+                buttonKey: const Key('meter.initial.scan'),
+                busy: _recognizingNight == false,
+                enabled: _recognizingNight == null,
+                onPressed: () => _scan(night: false),
+              ),
+            ),
+            ReadingAlternatives(
+              keyPrefix: 'meter.initial.ocr',
+              candidates: _candidates,
+              selected: _initial.text,
+              onPick: (c) => setState(() => _initial.text = c.value.toString()),
             ),
             if (_hasNightInitial) ...[
               const SizedBox(height: 16),
@@ -335,17 +484,53 @@ class _MeterEditorState extends ConsumerState<_MeterEditor> {
                 digits: _digits,
                 fractionDigits: _fractionDigits,
                 validator: _validateReading,
+                onChanged: (_) => setState(() {}),
+                trailing: _ScanButton(
+                  buttonKey: const Key('meter.initialNight.scan'),
+                  busy: _recognizingNight ?? false,
+                  enabled: _recognizingNight == null,
+                  onPressed: () => _scan(night: true),
+                ),
+              ),
+              ReadingAlternatives(
+                keyPrefix: 'meter.initialNight.ocr',
+                candidates: _nightCandidates,
+                selected: _initialNight.text,
+                onPick: (c) =>
+                    setState(() => _initialNight.text = c.value.toString()),
+              ),
+            ],
+            if (_hasPhoto) ...[
+              const SizedBox(height: 12),
+              _InitialPhoto(
+                pendingPath: _pendingPhoto,
+                photoId: _photoId,
+                takenAt: _pendingPhotoAt,
+                onRemove: _removePhoto,
+              ),
+            ] else ...[
+              const SizedBox(height: 4),
+              Text(
+                l10n.meterInitialPhotoHint,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
               ),
             ],
             const SizedBox(height: 16),
             DateFormField(
               key: const Key('meter.installedAt'),
               label: l10n.meterInstalledAt,
-              helperText: l10n.meterInstalledAtHelper,
+              helperText: _dateBeforePhoto != null
+                  ? l10n.readingDateFromPhoto
+                  : l10n.meterInstalledAtHelper,
               value: _installedAt,
               firstDate: firstDate,
               lastDate: _today,
-              onChanged: (date) => setState(() => _installedAt = date),
+              onChanged: (date) => setState(() {
+                _installedAt = date;
+                _dateBeforePhoto = null;
+              }),
             ),
             const SizedBox(height: 16),
             TextFormField(
@@ -413,6 +598,7 @@ class _ReadingField extends StatelessWidget {
     required this.digits,
     required this.fractionDigits,
     this.onChanged,
+    this.trailing,
   });
 
   final Key fieldKey;
@@ -423,6 +609,7 @@ class _ReadingField extends StatelessWidget {
   final int digits;
   final int fractionDigits;
   final ValueChanged<String>? onChanged;
+  final Widget? trailing;
 
   @override
   Widget build(BuildContext context) => DrumField(
@@ -434,7 +621,100 @@ class _ReadingField extends StatelessWidget {
     unit: unit,
     validator: validator,
     onChanged: onChanged,
+    trailing: trailing,
   );
+}
+
+/// Opens the camera, with the gallery a tap away, to read the reading.
+class _ScanButton extends StatelessWidget {
+  const new({
+    required this.buttonKey,
+    required this.busy,
+    required this.enabled,
+    required this.onPressed,
+  });
+
+  final Key buttonKey;
+
+  /// This zone is being read right now.
+  final bool busy;
+  final bool enabled;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    key: buttonKey,
+    tooltip: context.l10n.meterInitialPhotoScan,
+    onPressed: enabled ? onPressed : null,
+    icon: busy
+        ? const SizedBox.square(
+            dimension: 20,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : const Icon(Symbols.document_scanner_rounded),
+  );
+}
+
+/// The photo that proves the initial reading, with a way to drop it.
+class _InitialPhoto extends ConsumerWidget {
+  const new({
+    required this.pendingPath,
+    required this.photoId,
+    required this.takenAt,
+    required this.onRemove,
+  });
+
+  final String? pendingPath;
+  final String? photoId;
+  final DateTime? takenAt;
+  final VoidCallback onRemove;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final path =
+        pendingPath ??
+        switch (photoId) {
+          null => null,
+          final id => ref.watch(photoPathProvider(id)).value,
+        };
+    return Row(
+      key: const Key('meter.initial.photo'),
+      children: [
+        if (path == null)
+          const SizedBox.square(dimension: 56)
+        else
+          PhotoThumbnail(
+            path: path,
+            size: 56,
+            semanticLabel: l10n.readingPhoto,
+          ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(l10n.meterInitialPhoto, style: theme.textTheme.bodyLarge),
+              if (takenAt case final at?)
+                Text(
+                  DateFormat.yMMMd(l10n.localeName).add_Hm().format(at),
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          ),
+        ),
+        IconButton(
+          key: const Key('meter.initial.photo.remove'),
+          tooltip: l10n.readingPhotoRemove,
+          onPressed: onRemove,
+          icon: const Icon(Symbols.close_rounded),
+        ),
+      ],
+    );
+  }
 }
 
 /// Unit and drum layout. Collapsed, since the type's defaults usually fit.

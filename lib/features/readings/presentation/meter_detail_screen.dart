@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/app/theme/utility_colors.dart';
 import 'package:pay_rent/core/motion/state_switcher.dart';
+import 'package:pay_rent/core/widgets/photo_viewer.dart';
 import 'package:pay_rent/core/widgets/skeleton.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
@@ -337,16 +338,21 @@ class _ReadingRow extends StatelessWidget {
   }
 }
 
-/// The meter's starting values, the first point of its history.
-class _StartRow extends StatelessWidget {
+/// The meter's starting values, the first point of its history, with the
+/// photo that proves them if there is one.
+class _StartRow extends ConsumerWidget {
   const new({required this.meter});
 
   final Meter meter;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final photoPath = switch (meter.initialPhotoId) {
+      null => null,
+      final id => ref.watch(photoPathProvider(id)).value,
+    };
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 10),
       child: Row(
@@ -368,6 +374,15 @@ class _StartRow extends StatelessWidget {
               ],
             ),
           ),
+          if (photoPath != null) ...[
+            PhotoThumbnail(
+              key: const Key('meter.start.photo'),
+              path: photoPath,
+              size: 40,
+              semanticLabel: l10n.meterInitialPhoto,
+            ),
+            const SizedBox(width: 12),
+          ],
           MeterDrum(
             value: meter.initialValue,
             digits: meter.digits,

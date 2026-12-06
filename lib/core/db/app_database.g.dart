@@ -1107,6 +1107,463 @@ class SyncOutboxCompanion extends UpdateCompanion<SyncOutboxRow> {
   }
 }
 
+class $PhotosTable extends Photos with TableInfo<$PhotosTable, PhotoRow> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PhotosTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
+    'updatedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
+    'updated_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
+    'deletedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
+    'deleted_at',
+    aliasedName,
+    true,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _pathMeta = const VerificationMeta('path');
+  @override
+  late final GeneratedColumn<String> path = GeneratedColumn<String>(
+    'path',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sha256Meta = const VerificationMeta('sha256');
+  @override
+  late final GeneratedColumn<String> sha256 = GeneratedColumn<String>(
+    'sha256',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _takenAtMeta = const VerificationMeta(
+    'takenAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
+    'taken_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    createdAt,
+    updatedAt,
+    deletedAt,
+    path,
+    sha256,
+    takenAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'photos';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<PhotoRow> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    if (data.containsKey('updated_at')) {
+      context.handle(
+        _updatedAtMeta,
+        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_updatedAtMeta);
+    }
+    if (data.containsKey('deleted_at')) {
+      context.handle(
+        _deletedAtMeta,
+        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
+      );
+    }
+    if (data.containsKey('path')) {
+      context.handle(
+        _pathMeta,
+        path.isAcceptableOrUnknown(data['path']!, _pathMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pathMeta);
+    }
+    if (data.containsKey('sha256')) {
+      context.handle(
+        _sha256Meta,
+        sha256.isAcceptableOrUnknown(data['sha256']!, _sha256Meta),
+      );
+    } else if (isInserting) {
+      context.missing(_sha256Meta);
+    }
+    if (data.containsKey('taken_at')) {
+      context.handle(
+        _takenAtMeta,
+        takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_takenAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  PhotoRow map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return PhotoRow(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+      updatedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}updated_at'],
+      )!,
+      deletedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}deleted_at'],
+      ),
+      path: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}path'],
+      )!,
+      sha256: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sha256'],
+      )!,
+      takenAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}taken_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PhotosTable createAlias(String alias) {
+    return $PhotosTable(attachedDatabase, alias);
+  }
+}
+
+class PhotoRow extends DataClass implements Insertable<PhotoRow> {
+  final String id;
+  final DateTime createdAt;
+  final DateTime updatedAt;
+  final DateTime? deletedAt;
+
+  /// Path relative to the app's photo directory, so backups can move it.
+  final String path;
+
+  /// SHA-256 of the file in hex: proves the photo was not changed.
+  final String sha256;
+  final DateTime takenAt;
+  const PhotoRow({
+    required this.id,
+    required this.createdAt,
+    required this.updatedAt,
+    this.deletedAt,
+    required this.path,
+    required this.sha256,
+    required this.takenAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    map['updated_at'] = Variable<DateTime>(updatedAt);
+    if (!nullToAbsent || deletedAt != null) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt);
+    }
+    map['path'] = Variable<String>(path);
+    map['sha256'] = Variable<String>(sha256);
+    map['taken_at'] = Variable<DateTime>(takenAt);
+    return map;
+  }
+
+  PhotosCompanion toCompanion(bool nullToAbsent) {
+    return PhotosCompanion(
+      id: Value(id),
+      createdAt: Value(createdAt),
+      updatedAt: Value(updatedAt),
+      deletedAt: deletedAt == null && nullToAbsent
+          ? const Value.absent()
+          : Value(deletedAt),
+      path: Value(path),
+      sha256: Value(sha256),
+      takenAt: Value(takenAt),
+    );
+  }
+
+  factory PhotoRow.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return PhotoRow(
+      id: serializer.fromJson<String>(json['id']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
+      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
+      path: serializer.fromJson<String>(json['path']),
+      sha256: serializer.fromJson<String>(json['sha256']),
+      takenAt: serializer.fromJson<DateTime>(json['takenAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+      'updatedAt': serializer.toJson<DateTime>(updatedAt),
+      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
+      'path': serializer.toJson<String>(path),
+      'sha256': serializer.toJson<String>(sha256),
+      'takenAt': serializer.toJson<DateTime>(takenAt),
+    };
+  }
+
+  PhotoRow copyWith({
+    String? id,
+    DateTime? createdAt,
+    DateTime? updatedAt,
+    Value<DateTime?> deletedAt = const Value.absent(),
+    String? path,
+    String? sha256,
+    DateTime? takenAt,
+  }) => PhotoRow(
+    id: id ?? this.id,
+    createdAt: createdAt ?? this.createdAt,
+    updatedAt: updatedAt ?? this.updatedAt,
+    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
+    path: path ?? this.path,
+    sha256: sha256 ?? this.sha256,
+    takenAt: takenAt ?? this.takenAt,
+  );
+  PhotoRow copyWithCompanion(PhotosCompanion data) {
+    return PhotoRow(
+      id: data.id.present ? data.id.value : this.id,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
+      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
+      path: data.path.present ? data.path.value : this.path,
+      sha256: data.sha256.present ? data.sha256.value : this.sha256,
+      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotoRow(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('path: $path, ')
+          ..write('sha256: $sha256, ')
+          ..write('takenAt: $takenAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(id, createdAt, updatedAt, deletedAt, path, sha256, takenAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is PhotoRow &&
+          other.id == this.id &&
+          other.createdAt == this.createdAt &&
+          other.updatedAt == this.updatedAt &&
+          other.deletedAt == this.deletedAt &&
+          other.path == this.path &&
+          other.sha256 == this.sha256 &&
+          other.takenAt == this.takenAt);
+}
+
+class PhotosCompanion extends UpdateCompanion<PhotoRow> {
+  final Value<String> id;
+  final Value<DateTime> createdAt;
+  final Value<DateTime> updatedAt;
+  final Value<DateTime?> deletedAt;
+  final Value<String> path;
+  final Value<String> sha256;
+  final Value<DateTime> takenAt;
+  final Value<int> rowid;
+  const PhotosCompanion({
+    this.id = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.updatedAt = const Value.absent(),
+    this.deletedAt = const Value.absent(),
+    this.path = const Value.absent(),
+    this.sha256 = const Value.absent(),
+    this.takenAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PhotosCompanion.insert({
+    required String id,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    this.deletedAt = const Value.absent(),
+    required String path,
+    required String sha256,
+    required DateTime takenAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       createdAt = Value(createdAt),
+       updatedAt = Value(updatedAt),
+       path = Value(path),
+       sha256 = Value(sha256),
+       takenAt = Value(takenAt);
+  static Insertable<PhotoRow> custom({
+    Expression<String>? id,
+    Expression<DateTime>? createdAt,
+    Expression<DateTime>? updatedAt,
+    Expression<DateTime>? deletedAt,
+    Expression<String>? path,
+    Expression<String>? sha256,
+    Expression<DateTime>? takenAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (createdAt != null) 'created_at': createdAt,
+      if (updatedAt != null) 'updated_at': updatedAt,
+      if (deletedAt != null) 'deleted_at': deletedAt,
+      if (path != null) 'path': path,
+      if (sha256 != null) 'sha256': sha256,
+      if (takenAt != null) 'taken_at': takenAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PhotosCompanion copyWith({
+    Value<String>? id,
+    Value<DateTime>? createdAt,
+    Value<DateTime>? updatedAt,
+    Value<DateTime?>? deletedAt,
+    Value<String>? path,
+    Value<String>? sha256,
+    Value<DateTime>? takenAt,
+    Value<int>? rowid,
+  }) {
+    return PhotosCompanion(
+      id: id ?? this.id,
+      createdAt: createdAt ?? this.createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+      deletedAt: deletedAt ?? this.deletedAt,
+      path: path ?? this.path,
+      sha256: sha256 ?? this.sha256,
+      takenAt: takenAt ?? this.takenAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (updatedAt.present) {
+      map['updated_at'] = Variable<DateTime>(updatedAt.value);
+    }
+    if (deletedAt.present) {
+      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
+    }
+    if (path.present) {
+      map['path'] = Variable<String>(path.value);
+    }
+    if (sha256.present) {
+      map['sha256'] = Variable<String>(sha256.value);
+    }
+    if (takenAt.present) {
+      map['taken_at'] = Variable<DateTime>(takenAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PhotosCompanion(')
+          ..write('id: $id, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('updatedAt: $updatedAt, ')
+          ..write('deletedAt: $deletedAt, ')
+          ..write('path: $path, ')
+          ..write('sha256: $sha256, ')
+          ..write('takenAt: $takenAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
   @override
   final GeneratedDatabase attachedDatabase;
@@ -1250,6 +1707,20 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
         type: DriftSqlType.string,
         requiredDuringInsert: false,
       );
+  static const VerificationMeta _initialPhotoIdMeta = const VerificationMeta(
+    'initialPhotoId',
+  );
+  @override
+  late final GeneratedColumn<String> initialPhotoId = GeneratedColumn<String>(
+    'initial_photo_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES photos (id)',
+    ),
+  );
   static const VerificationMeta _replacedByIdMeta = const VerificationMeta(
     'replacedById',
   );
@@ -1345,6 +1816,7 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
     installedAt,
     initialValue,
     initialValueNight,
+    initialPhotoId,
     replacedById,
     supplierId,
     supplierName,
@@ -1470,6 +1942,15 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
         ),
       );
     }
+    if (data.containsKey('initial_photo_id')) {
+      context.handle(
+        _initialPhotoIdMeta,
+        initialPhotoId.isAcceptableOrUnknown(
+          data['initial_photo_id']!,
+          _initialPhotoIdMeta,
+        ),
+      );
+    }
     if (data.containsKey('replaced_by_id')) {
       context.handle(
         _replacedByIdMeta,
@@ -1591,6 +2072,10 @@ class $MetersTable extends Meters with TableInfo<$MetersTable, MeterRow> {
         DriftSqlType.string,
         data['${effectivePrefix}initial_value_night'],
       ),
+      initialPhotoId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}initial_photo_id'],
+      ),
       replacedById: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}replaced_by_id'],
@@ -1655,6 +2140,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
   /// Night-zone reading at installation for day/night meters.
   final String? initialValueNight;
 
+  /// A photo of the meter showing the initial reading, as proof.
+  final String? initialPhotoId;
+
   /// The meter that replaced this one, if any.
   final String? replacedById;
 
@@ -1690,6 +2178,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     required this.installedAt,
     required this.initialValue,
     this.initialValueNight,
+    this.initialPhotoId,
     this.replacedById,
     this.supplierId,
     this.supplierName,
@@ -1719,6 +2208,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     map['initial_value'] = Variable<String>(initialValue);
     if (!nullToAbsent || initialValueNight != null) {
       map['initial_value_night'] = Variable<String>(initialValueNight);
+    }
+    if (!nullToAbsent || initialPhotoId != null) {
+      map['initial_photo_id'] = Variable<String>(initialPhotoId);
     }
     if (!nullToAbsent || replacedById != null) {
       map['replaced_by_id'] = Variable<String>(replacedById);
@@ -1765,6 +2257,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       initialValueNight: initialValueNight == null && nullToAbsent
           ? const Value.absent()
           : Value(initialValueNight),
+      initialPhotoId: initialPhotoId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(initialPhotoId),
       replacedById: replacedById == null && nullToAbsent
           ? const Value.absent()
           : Value(replacedById),
@@ -1810,6 +2305,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       initialValueNight: serializer.fromJson<String?>(
         json['initialValueNight'],
       ),
+      initialPhotoId: serializer.fromJson<String?>(json['initialPhotoId']),
       replacedById: serializer.fromJson<String?>(json['replacedById']),
       supplierId: serializer.fromJson<String?>(json['supplierId']),
       supplierName: serializer.fromJson<String?>(json['supplierName']),
@@ -1836,6 +2332,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       'installedAt': serializer.toJson<DateTime>(installedAt),
       'initialValue': serializer.toJson<String>(initialValue),
       'initialValueNight': serializer.toJson<String?>(initialValueNight),
+      'initialPhotoId': serializer.toJson<String?>(initialPhotoId),
       'replacedById': serializer.toJson<String?>(replacedById),
       'supplierId': serializer.toJson<String?>(supplierId),
       'supplierName': serializer.toJson<String?>(supplierName),
@@ -1860,6 +2357,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     DateTime? installedAt,
     String? initialValue,
     Value<String?> initialValueNight = const Value.absent(),
+    Value<String?> initialPhotoId = const Value.absent(),
     Value<String?> replacedById = const Value.absent(),
     Value<String?> supplierId = const Value.absent(),
     Value<String?> supplierName = const Value.absent(),
@@ -1883,6 +2381,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     initialValueNight: initialValueNight.present
         ? initialValueNight.value
         : this.initialValueNight,
+    initialPhotoId: initialPhotoId.present
+        ? initialPhotoId.value
+        : this.initialPhotoId,
     replacedById: replacedById.present ? replacedById.value : this.replacedById,
     supplierId: supplierId.present ? supplierId.value : this.supplierId,
     supplierName: supplierName.present ? supplierName.value : this.supplierName,
@@ -1920,6 +2421,9 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
       initialValueNight: data.initialValueNight.present
           ? data.initialValueNight.value
           : this.initialValueNight,
+      initialPhotoId: data.initialPhotoId.present
+          ? data.initialPhotoId.value
+          : this.initialPhotoId,
       replacedById: data.replacedById.present
           ? data.replacedById.value
           : this.replacedById,
@@ -1960,6 +2464,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
           ..write('installedAt: $installedAt, ')
           ..write('initialValue: $initialValue, ')
           ..write('initialValueNight: $initialValueNight, ')
+          ..write('initialPhotoId: $initialPhotoId, ')
           ..write('replacedById: $replacedById, ')
           ..write('supplierId: $supplierId, ')
           ..write('supplierName: $supplierName, ')
@@ -1972,7 +2477,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
   }
 
   @override
-  int get hashCode => Object.hash(
+  int get hashCode => Object.hashAll([
     id,
     createdAt,
     updatedAt,
@@ -1986,6 +2491,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     installedAt,
     initialValue,
     initialValueNight,
+    initialPhotoId,
     replacedById,
     supplierId,
     supplierName,
@@ -1993,7 +2499,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
     supplierLink,
     submitFromDay,
     submitToDay,
-  );
+  ]);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -2011,6 +2517,7 @@ class MeterRow extends DataClass implements Insertable<MeterRow> {
           other.installedAt == this.installedAt &&
           other.initialValue == this.initialValue &&
           other.initialValueNight == this.initialValueNight &&
+          other.initialPhotoId == this.initialPhotoId &&
           other.replacedById == this.replacedById &&
           other.supplierId == this.supplierId &&
           other.supplierName == this.supplierName &&
@@ -2034,6 +2541,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
   final Value<DateTime> installedAt;
   final Value<String> initialValue;
   final Value<String?> initialValueNight;
+  final Value<String?> initialPhotoId;
   final Value<String?> replacedById;
   final Value<String?> supplierId;
   final Value<String?> supplierName;
@@ -2056,6 +2564,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     this.installedAt = const Value.absent(),
     this.initialValue = const Value.absent(),
     this.initialValueNight = const Value.absent(),
+    this.initialPhotoId = const Value.absent(),
     this.replacedById = const Value.absent(),
     this.supplierId = const Value.absent(),
     this.supplierName = const Value.absent(),
@@ -2079,6 +2588,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     required DateTime installedAt,
     required String initialValue,
     this.initialValueNight = const Value.absent(),
+    this.initialPhotoId = const Value.absent(),
     this.replacedById = const Value.absent(),
     this.supplierId = const Value.absent(),
     this.supplierName = const Value.absent(),
@@ -2110,6 +2620,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     Expression<DateTime>? installedAt,
     Expression<String>? initialValue,
     Expression<String>? initialValueNight,
+    Expression<String>? initialPhotoId,
     Expression<String>? replacedById,
     Expression<String>? supplierId,
     Expression<String>? supplierName,
@@ -2133,6 +2644,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
       if (installedAt != null) 'installed_at': installedAt,
       if (initialValue != null) 'initial_value': initialValue,
       if (initialValueNight != null) 'initial_value_night': initialValueNight,
+      if (initialPhotoId != null) 'initial_photo_id': initialPhotoId,
       if (replacedById != null) 'replaced_by_id': replacedById,
       if (supplierId != null) 'supplier_id': supplierId,
       if (supplierName != null) 'supplier_name': supplierName,
@@ -2158,6 +2670,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     Value<DateTime>? installedAt,
     Value<String>? initialValue,
     Value<String?>? initialValueNight,
+    Value<String?>? initialPhotoId,
     Value<String?>? replacedById,
     Value<String?>? supplierId,
     Value<String?>? supplierName,
@@ -2181,6 +2694,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
       installedAt: installedAt ?? this.installedAt,
       initialValue: initialValue ?? this.initialValue,
       initialValueNight: initialValueNight ?? this.initialValueNight,
+      initialPhotoId: initialPhotoId ?? this.initialPhotoId,
       replacedById: replacedById ?? this.replacedById,
       supplierId: supplierId ?? this.supplierId,
       supplierName: supplierName ?? this.supplierName,
@@ -2234,6 +2748,9 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
     if (initialValueNight.present) {
       map['initial_value_night'] = Variable<String>(initialValueNight.value);
     }
+    if (initialPhotoId.present) {
+      map['initial_photo_id'] = Variable<String>(initialPhotoId.value);
+    }
     if (replacedById.present) {
       map['replaced_by_id'] = Variable<String>(replacedById.value);
     }
@@ -2277,6 +2794,7 @@ class MetersCompanion extends UpdateCompanion<MeterRow> {
           ..write('installedAt: $installedAt, ')
           ..write('initialValue: $initialValue, ')
           ..write('initialValueNight: $initialValueNight, ')
+          ..write('initialPhotoId: $initialPhotoId, ')
           ..write('replacedById: $replacedById, ')
           ..write('supplierId: $supplierId, ')
           ..write('supplierName: $supplierName, ')
@@ -2752,463 +3270,6 @@ class MeterSchemesCompanion extends UpdateCompanion<MeterSchemeRow> {
           ..write('meterId: $meterId, ')
           ..write('scheme: $scheme, ')
           ..write('validFrom: $validFrom, ')
-          ..write('rowid: $rowid')
-          ..write(')'))
-        .toString();
-  }
-}
-
-class $PhotosTable extends Photos with TableInfo<$PhotosTable, PhotoRow> {
-  @override
-  final GeneratedDatabase attachedDatabase;
-  final String? _alias;
-  $PhotosTable(this.attachedDatabase, [this._alias]);
-  static const VerificationMeta _idMeta = const VerificationMeta('id');
-  @override
-  late final GeneratedColumn<String> id = GeneratedColumn<String>(
-    'id',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _createdAtMeta = const VerificationMeta(
-    'createdAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
-    'created_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _updatedAtMeta = const VerificationMeta(
-    'updatedAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> updatedAt = GeneratedColumn<DateTime>(
-    'updated_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _deletedAtMeta = const VerificationMeta(
-    'deletedAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> deletedAt = GeneratedColumn<DateTime>(
-    'deleted_at',
-    aliasedName,
-    true,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
-  );
-  static const VerificationMeta _pathMeta = const VerificationMeta('path');
-  @override
-  late final GeneratedColumn<String> path = GeneratedColumn<String>(
-    'path',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _sha256Meta = const VerificationMeta('sha256');
-  @override
-  late final GeneratedColumn<String> sha256 = GeneratedColumn<String>(
-    'sha256',
-    aliasedName,
-    false,
-    type: DriftSqlType.string,
-    requiredDuringInsert: true,
-  );
-  static const VerificationMeta _takenAtMeta = const VerificationMeta(
-    'takenAt',
-  );
-  @override
-  late final GeneratedColumn<DateTime> takenAt = GeneratedColumn<DateTime>(
-    'taken_at',
-    aliasedName,
-    false,
-    type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
-  );
-  @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    createdAt,
-    updatedAt,
-    deletedAt,
-    path,
-    sha256,
-    takenAt,
-  ];
-  @override
-  String get aliasedName => _alias ?? actualTableName;
-  @override
-  String get actualTableName => $name;
-  static const String $name = 'photos';
-  @override
-  VerificationContext validateIntegrity(
-    Insertable<PhotoRow> instance, {
-    bool isInserting = false,
-  }) {
-    final context = VerificationContext();
-    final data = instance.toColumns(true);
-    if (data.containsKey('id')) {
-      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
-    } else if (isInserting) {
-      context.missing(_idMeta);
-    }
-    if (data.containsKey('created_at')) {
-      context.handle(
-        _createdAtMeta,
-        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_createdAtMeta);
-    }
-    if (data.containsKey('updated_at')) {
-      context.handle(
-        _updatedAtMeta,
-        updatedAt.isAcceptableOrUnknown(data['updated_at']!, _updatedAtMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_updatedAtMeta);
-    }
-    if (data.containsKey('deleted_at')) {
-      context.handle(
-        _deletedAtMeta,
-        deletedAt.isAcceptableOrUnknown(data['deleted_at']!, _deletedAtMeta),
-      );
-    }
-    if (data.containsKey('path')) {
-      context.handle(
-        _pathMeta,
-        path.isAcceptableOrUnknown(data['path']!, _pathMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_pathMeta);
-    }
-    if (data.containsKey('sha256')) {
-      context.handle(
-        _sha256Meta,
-        sha256.isAcceptableOrUnknown(data['sha256']!, _sha256Meta),
-      );
-    } else if (isInserting) {
-      context.missing(_sha256Meta);
-    }
-    if (data.containsKey('taken_at')) {
-      context.handle(
-        _takenAtMeta,
-        takenAt.isAcceptableOrUnknown(data['taken_at']!, _takenAtMeta),
-      );
-    } else if (isInserting) {
-      context.missing(_takenAtMeta);
-    }
-    return context;
-  }
-
-  @override
-  Set<GeneratedColumn> get $primaryKey => {id};
-  @override
-  PhotoRow map(Map<String, dynamic> data, {String? tablePrefix}) {
-    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return PhotoRow(
-      id: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}id'],
-      )!,
-      createdAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}created_at'],
-      )!,
-      updatedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}updated_at'],
-      )!,
-      deletedAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}deleted_at'],
-      ),
-      path: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}path'],
-      )!,
-      sha256: attachedDatabase.typeMapping.read(
-        DriftSqlType.string,
-        data['${effectivePrefix}sha256'],
-      )!,
-      takenAt: attachedDatabase.typeMapping.read(
-        DriftSqlType.dateTime,
-        data['${effectivePrefix}taken_at'],
-      )!,
-    );
-  }
-
-  @override
-  $PhotosTable createAlias(String alias) {
-    return $PhotosTable(attachedDatabase, alias);
-  }
-}
-
-class PhotoRow extends DataClass implements Insertable<PhotoRow> {
-  final String id;
-  final DateTime createdAt;
-  final DateTime updatedAt;
-  final DateTime? deletedAt;
-
-  /// Path relative to the app's photo directory, so backups can move it.
-  final String path;
-
-  /// SHA-256 of the file in hex: proves the photo was not changed.
-  final String sha256;
-  final DateTime takenAt;
-  const PhotoRow({
-    required this.id,
-    required this.createdAt,
-    required this.updatedAt,
-    this.deletedAt,
-    required this.path,
-    required this.sha256,
-    required this.takenAt,
-  });
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['id'] = Variable<String>(id);
-    map['created_at'] = Variable<DateTime>(createdAt);
-    map['updated_at'] = Variable<DateTime>(updatedAt);
-    if (!nullToAbsent || deletedAt != null) {
-      map['deleted_at'] = Variable<DateTime>(deletedAt);
-    }
-    map['path'] = Variable<String>(path);
-    map['sha256'] = Variable<String>(sha256);
-    map['taken_at'] = Variable<DateTime>(takenAt);
-    return map;
-  }
-
-  PhotosCompanion toCompanion(bool nullToAbsent) {
-    return PhotosCompanion(
-      id: Value(id),
-      createdAt: Value(createdAt),
-      updatedAt: Value(updatedAt),
-      deletedAt: deletedAt == null && nullToAbsent
-          ? const Value.absent()
-          : Value(deletedAt),
-      path: Value(path),
-      sha256: Value(sha256),
-      takenAt: Value(takenAt),
-    );
-  }
-
-  factory PhotoRow.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return PhotoRow(
-      id: serializer.fromJson<String>(json['id']),
-      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
-      updatedAt: serializer.fromJson<DateTime>(json['updatedAt']),
-      deletedAt: serializer.fromJson<DateTime?>(json['deletedAt']),
-      path: serializer.fromJson<String>(json['path']),
-      sha256: serializer.fromJson<String>(json['sha256']),
-      takenAt: serializer.fromJson<DateTime>(json['takenAt']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'id': serializer.toJson<String>(id),
-      'createdAt': serializer.toJson<DateTime>(createdAt),
-      'updatedAt': serializer.toJson<DateTime>(updatedAt),
-      'deletedAt': serializer.toJson<DateTime?>(deletedAt),
-      'path': serializer.toJson<String>(path),
-      'sha256': serializer.toJson<String>(sha256),
-      'takenAt': serializer.toJson<DateTime>(takenAt),
-    };
-  }
-
-  PhotoRow copyWith({
-    String? id,
-    DateTime? createdAt,
-    DateTime? updatedAt,
-    Value<DateTime?> deletedAt = const Value.absent(),
-    String? path,
-    String? sha256,
-    DateTime? takenAt,
-  }) => PhotoRow(
-    id: id ?? this.id,
-    createdAt: createdAt ?? this.createdAt,
-    updatedAt: updatedAt ?? this.updatedAt,
-    deletedAt: deletedAt.present ? deletedAt.value : this.deletedAt,
-    path: path ?? this.path,
-    sha256: sha256 ?? this.sha256,
-    takenAt: takenAt ?? this.takenAt,
-  );
-  PhotoRow copyWithCompanion(PhotosCompanion data) {
-    return PhotoRow(
-      id: data.id.present ? data.id.value : this.id,
-      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
-      updatedAt: data.updatedAt.present ? data.updatedAt.value : this.updatedAt,
-      deletedAt: data.deletedAt.present ? data.deletedAt.value : this.deletedAt,
-      path: data.path.present ? data.path.value : this.path,
-      sha256: data.sha256.present ? data.sha256.value : this.sha256,
-      takenAt: data.takenAt.present ? data.takenAt.value : this.takenAt,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('PhotoRow(')
-          ..write('id: $id, ')
-          ..write('createdAt: $createdAt, ')
-          ..write('updatedAt: $updatedAt, ')
-          ..write('deletedAt: $deletedAt, ')
-          ..write('path: $path, ')
-          ..write('sha256: $sha256, ')
-          ..write('takenAt: $takenAt')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(id, createdAt, updatedAt, deletedAt, path, sha256, takenAt);
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is PhotoRow &&
-          other.id == this.id &&
-          other.createdAt == this.createdAt &&
-          other.updatedAt == this.updatedAt &&
-          other.deletedAt == this.deletedAt &&
-          other.path == this.path &&
-          other.sha256 == this.sha256 &&
-          other.takenAt == this.takenAt);
-}
-
-class PhotosCompanion extends UpdateCompanion<PhotoRow> {
-  final Value<String> id;
-  final Value<DateTime> createdAt;
-  final Value<DateTime> updatedAt;
-  final Value<DateTime?> deletedAt;
-  final Value<String> path;
-  final Value<String> sha256;
-  final Value<DateTime> takenAt;
-  final Value<int> rowid;
-  const PhotosCompanion({
-    this.id = const Value.absent(),
-    this.createdAt = const Value.absent(),
-    this.updatedAt = const Value.absent(),
-    this.deletedAt = const Value.absent(),
-    this.path = const Value.absent(),
-    this.sha256 = const Value.absent(),
-    this.takenAt = const Value.absent(),
-    this.rowid = const Value.absent(),
-  });
-  PhotosCompanion.insert({
-    required String id,
-    required DateTime createdAt,
-    required DateTime updatedAt,
-    this.deletedAt = const Value.absent(),
-    required String path,
-    required String sha256,
-    required DateTime takenAt,
-    this.rowid = const Value.absent(),
-  }) : id = Value(id),
-       createdAt = Value(createdAt),
-       updatedAt = Value(updatedAt),
-       path = Value(path),
-       sha256 = Value(sha256),
-       takenAt = Value(takenAt);
-  static Insertable<PhotoRow> custom({
-    Expression<String>? id,
-    Expression<DateTime>? createdAt,
-    Expression<DateTime>? updatedAt,
-    Expression<DateTime>? deletedAt,
-    Expression<String>? path,
-    Expression<String>? sha256,
-    Expression<DateTime>? takenAt,
-    Expression<int>? rowid,
-  }) {
-    return RawValuesInsertable({
-      if (id != null) 'id': id,
-      if (createdAt != null) 'created_at': createdAt,
-      if (updatedAt != null) 'updated_at': updatedAt,
-      if (deletedAt != null) 'deleted_at': deletedAt,
-      if (path != null) 'path': path,
-      if (sha256 != null) 'sha256': sha256,
-      if (takenAt != null) 'taken_at': takenAt,
-      if (rowid != null) 'rowid': rowid,
-    });
-  }
-
-  PhotosCompanion copyWith({
-    Value<String>? id,
-    Value<DateTime>? createdAt,
-    Value<DateTime>? updatedAt,
-    Value<DateTime?>? deletedAt,
-    Value<String>? path,
-    Value<String>? sha256,
-    Value<DateTime>? takenAt,
-    Value<int>? rowid,
-  }) {
-    return PhotosCompanion(
-      id: id ?? this.id,
-      createdAt: createdAt ?? this.createdAt,
-      updatedAt: updatedAt ?? this.updatedAt,
-      deletedAt: deletedAt ?? this.deletedAt,
-      path: path ?? this.path,
-      sha256: sha256 ?? this.sha256,
-      takenAt: takenAt ?? this.takenAt,
-      rowid: rowid ?? this.rowid,
-    );
-  }
-
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    if (id.present) {
-      map['id'] = Variable<String>(id.value);
-    }
-    if (createdAt.present) {
-      map['created_at'] = Variable<DateTime>(createdAt.value);
-    }
-    if (updatedAt.present) {
-      map['updated_at'] = Variable<DateTime>(updatedAt.value);
-    }
-    if (deletedAt.present) {
-      map['deleted_at'] = Variable<DateTime>(deletedAt.value);
-    }
-    if (path.present) {
-      map['path'] = Variable<String>(path.value);
-    }
-    if (sha256.present) {
-      map['sha256'] = Variable<String>(sha256.value);
-    }
-    if (takenAt.present) {
-      map['taken_at'] = Variable<DateTime>(takenAt.value);
-    }
-    if (rowid.present) {
-      map['rowid'] = Variable<int>(rowid.value);
-    }
-    return map;
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('PhotosCompanion(')
-          ..write('id: $id, ')
-          ..write('createdAt: $createdAt, ')
-          ..write('updatedAt: $updatedAt, ')
-          ..write('deletedAt: $deletedAt, ')
-          ..write('path: $path, ')
-          ..write('sha256: $sha256, ')
-          ..write('takenAt: $takenAt, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -8514,6 +8575,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'CREATE TRIGGER properties_outbox_update AFTER UPDATE ON properties WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'properties\', NEW.id);END',
     'properties_outbox_update',
   );
+  late final $PhotosTable photos = $PhotosTable(this);
   late final $MetersTable meters = $MetersTable(this);
   late final Trigger metersOutboxInsert = Trigger(
     'CREATE TRIGGER meters_outbox_insert AFTER INSERT ON meters WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meters\', NEW.id);END',
@@ -8532,7 +8594,6 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     'CREATE TRIGGER meter_schemes_outbox_update AFTER UPDATE ON meter_schemes WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meter_schemes\', NEW.id);END',
     'meter_schemes_outbox_update',
   );
-  late final $PhotosTable photos = $PhotosTable(this);
   late final Trigger photosOutboxInsert = Trigger(
     'CREATE TRIGGER photos_outbox_insert AFTER INSERT ON photos WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'photos\', NEW.id);END',
     'photos_outbox_insert',
@@ -8663,13 +8724,13 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     syncOutbox,
     propertiesOutboxInsert,
     propertiesOutboxUpdate,
+    photos,
     meters,
     metersOutboxInsert,
     metersOutboxUpdate,
     meterSchemes,
     meterSchemesOutboxInsert,
     meterSchemesOutboxUpdate,
-    photos,
     photosOutboxInsert,
     photosOutboxUpdate,
     readings,
@@ -9885,6 +9946,534 @@ typedef $$SyncOutboxTableProcessedTableManager =
       SyncOutboxRow,
       PrefetchHooks Function()
     >;
+typedef $$PhotosTableCreateCompanionBuilder = PhotosCompanion Function({
+  required String id,
+  required DateTime createdAt,
+  required DateTime updatedAt,
+  Value<DateTime?> deletedAt,
+  required String path,
+  required String sha256,
+  required DateTime takenAt,
+  Value<int> rowid,
+});
+typedef $$PhotosTableUpdateCompanionBuilder = PhotosCompanion Function({
+  Value<String> id,
+  Value<DateTime> createdAt,
+  Value<DateTime> updatedAt,
+  Value<DateTime?> deletedAt,
+  Value<String> path,
+  Value<String> sha256,
+  Value<DateTime> takenAt,
+  Value<int> rowid,
+});
+
+final class $$PhotosTableReferences
+    extends BaseReferences<_$AppDatabase, $PhotosTable, PhotoRow> {
+  $$PhotosTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static MultiTypedResultKey<$MetersTable, List<MeterRow>> _metersRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.meters,
+    aliasName: 'photos__id__meters__initial_photo_id',
+  );
+
+  $$MetersTableProcessedTableManager get metersRefs {
+    final manager = $$MetersTableTableManager(
+      $_db,
+      $_db.meters,
+    ).filter((f) => f.initialPhotoId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_metersRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$ReadingsTable, List<ReadingRow>>
+  _readingsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.readings,
+    aliasName: 'photos__id__readings__photo_id',
+  );
+
+  $$ReadingsTableProcessedTableManager get readingsRefs {
+    final manager = $$ReadingsTableTableManager(
+      $_db,
+      $_db.readings,
+    ).filter((f) => f.photoId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_readingsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$SubmissionsTable, List<SubmissionRow>>
+  _submissionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.submissions,
+    aliasName: 'photos__id__submissions__photo_id',
+  );
+
+  $$SubmissionsTableProcessedTableManager get submissionsRefs {
+    final manager = $$SubmissionsTableTableManager(
+      $_db,
+      $_db.submissions,
+    ).filter((f) => f.photoId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_submissionsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$PhotosTableFilterComposer
+    extends Composer<_$AppDatabase, $PhotosTable> {
+  $$PhotosTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sha256 => $composableBuilder(
+    column: $table.sha256,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  Expression<bool> metersRefs(
+    Expression<bool> Function($$MetersTableFilterComposer f) f,
+  ) {
+    final $$MetersTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.initialPhotoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableFilterComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> readingsRefs(
+    Expression<bool> Function($$ReadingsTableFilterComposer f) f,
+  ) {
+    final $$ReadingsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.readings,
+      getReferencedColumn: (t) => t.photoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReadingsTableFilterComposer(
+            $db: $db,
+            $table: $db.readings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> submissionsRefs(
+    Expression<bool> Function($$SubmissionsTableFilterComposer f) f,
+  ) {
+    final $$SubmissionsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.submissions,
+      getReferencedColumn: (t) => t.photoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SubmissionsTableFilterComposer(
+            $db: $db,
+            $table: $db.submissions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PhotosTableOrderingComposer
+    extends Composer<_$AppDatabase, $PhotosTable> {
+  $$PhotosTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
+    column: $table.updatedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
+    column: $table.deletedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get path => $composableBuilder(
+    column: $table.path,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sha256 => $composableBuilder(
+    column: $table.sha256,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
+    column: $table.takenAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$PhotosTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PhotosTable> {
+  $$PhotosTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get updatedAt =>
+      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get deletedAt =>
+      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
+
+  GeneratedColumn<String> get path =>
+      $composableBuilder(column: $table.path, builder: (column) => column);
+
+  GeneratedColumn<String> get sha256 =>
+      $composableBuilder(column: $table.sha256, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get takenAt =>
+      $composableBuilder(column: $table.takenAt, builder: (column) => column);
+
+  Expression<T> metersRefs<T extends Object>(
+    Expression<T> Function($$MetersTableAnnotationComposer a) f,
+  ) {
+    final $$MetersTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.meters,
+      getReferencedColumn: (t) => t.initialPhotoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$MetersTableAnnotationComposer(
+            $db: $db,
+            $table: $db.meters,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> readingsRefs<T extends Object>(
+    Expression<T> Function($$ReadingsTableAnnotationComposer a) f,
+  ) {
+    final $$ReadingsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.readings,
+      getReferencedColumn: (t) => t.photoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ReadingsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.readings,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> submissionsRefs<T extends Object>(
+    Expression<T> Function($$SubmissionsTableAnnotationComposer a) f,
+  ) {
+    final $$SubmissionsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.submissions,
+      getReferencedColumn: (t) => t.photoId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SubmissionsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.submissions,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$PhotosTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PhotosTable,
+          PhotoRow,
+          $$PhotosTableFilterComposer,
+          $$PhotosTableOrderingComposer,
+          $$PhotosTableAnnotationComposer,
+          $$PhotosTableCreateCompanionBuilder,
+          $$PhotosTableUpdateCompanionBuilder,
+          (PhotoRow, $$PhotosTableReferences),
+          PhotoRow,
+          PrefetchHooks Function({
+            bool metersRefs,
+            bool readingsRefs,
+            bool submissionsRefs,
+          })
+        > {
+  $$PhotosTableTableManager(_$AppDatabase db, $PhotosTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PhotosTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PhotosTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PhotosTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<DateTime> updatedAt = const Value.absent(),
+                Value<DateTime?> deletedAt = const Value.absent(),
+                Value<String> path = const Value.absent(),
+                Value<String> sha256 = const Value.absent(),
+                Value<DateTime> takenAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PhotosCompanion(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                path: path,
+                sha256: sha256,
+                takenAt: takenAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required DateTime createdAt,
+                required DateTime updatedAt,
+                Value<DateTime?> deletedAt = const Value.absent(),
+                required String path,
+                required String sha256,
+                required DateTime takenAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PhotosCompanion.insert(
+                id: id,
+                createdAt: createdAt,
+                updatedAt: updatedAt,
+                deletedAt: deletedAt,
+                path: path,
+                sha256: sha256,
+                takenAt: takenAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$PhotosTable, PhotoRow>(table),
+                  $$PhotosTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({
+                metersRefs = false,
+                readingsRefs = false,
+                submissionsRefs = false,
+              }) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (metersRefs) db.meters,
+                    if (readingsRefs) db.readings,
+                    if (submissionsRefs) db.submissions,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (metersRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PhotoRow,
+                          $PhotosTable,
+                          MeterRow,
+                          $MetersTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PhotosTableReferences
+                              ._metersRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PhotosTableReferences(db, table, p0).metersRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'initial_photo_id',
+                          typedResults: items,
+                        ),
+                      if (readingsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PhotoRow,
+                          $PhotosTable,
+                          ReadingRow,
+                          $ReadingsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PhotosTableReferences
+                              ._readingsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PhotosTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).readingsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'photo_id',
+                          typedResults: items,
+                        ),
+                      if (submissionsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          PhotoRow,
+                          $PhotosTable,
+                          SubmissionRow,
+                          $SubmissionsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$PhotosTableReferences
+                              ._submissionsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$PhotosTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).submissionsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'photo_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$PhotosTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PhotosTable,
+      PhotoRow,
+      $$PhotosTableFilterComposer,
+      $$PhotosTableOrderingComposer,
+      $$PhotosTableAnnotationComposer,
+      $$PhotosTableCreateCompanionBuilder,
+      $$PhotosTableUpdateCompanionBuilder,
+      (PhotoRow, $$PhotosTableReferences),
+      PhotoRow,
+      PrefetchHooks Function({
+        bool metersRefs,
+        bool readingsRefs,
+        bool submissionsRefs,
+      })
+    >;
 typedef $$MetersTableCreateCompanionBuilder = MetersCompanion Function({
   required String id,
   required DateTime createdAt,
@@ -9899,6 +10488,7 @@ typedef $$MetersTableCreateCompanionBuilder = MetersCompanion Function({
   required DateTime installedAt,
   required String initialValue,
   Value<String?> initialValueNight,
+  Value<String?> initialPhotoId,
   Value<String?> replacedById,
   Value<String?> supplierId,
   Value<String?> supplierName,
@@ -9922,6 +10512,7 @@ typedef $$MetersTableUpdateCompanionBuilder = MetersCompanion Function({
   Value<DateTime> installedAt,
   Value<String> initialValue,
   Value<String?> initialValueNight,
+  Value<String?> initialPhotoId,
   Value<String?> replacedById,
   Value<String?> supplierId,
   Value<String?> supplierName,
@@ -9947,6 +10538,23 @@ final class $$MetersTableReferences
       $_db.properties,
     ).filter((f) => f.id.sqlEquals($_column));
     final item = $_typedResult.readTableOrNull(_propertyIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $PhotosTable _initialPhotoIdTable(_$AppDatabase db) =>
+      db.photos.createAlias('meters__initial_photo_id__photos__id');
+
+  $$PhotosTableProcessedTableManager? get initialPhotoId {
+    final $_column = $_itemColumn<String>('initial_photo_id');
+    if ($_column == null) return null;
+    final manager = $$PhotosTableTableManager(
+      $_db,
+      $_db.photos,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_initialPhotoIdTable($_db));
     if (item == null) return manager;
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: [item]),
@@ -10157,6 +10765,29 @@ class $$MetersTableFilterComposer
           }) => $$PropertiesTableFilterComposer(
             $db: $db,
             $table: $db.properties,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PhotosTableFilterComposer get initialPhotoId {
+    final $$PhotosTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.initialPhotoId,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableFilterComposer(
+            $db: $db,
+            $table: $db.photos,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -10412,6 +11043,29 @@ class $$MetersTableOrderingComposer
     return composer;
   }
 
+  $$PhotosTableOrderingComposer get initialPhotoId {
+    final $$PhotosTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.initialPhotoId,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableOrderingComposer(
+            $db: $db,
+            $table: $db.photos,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
   $$MetersTableOrderingComposer get replacedById {
     final $$MetersTableOrderingComposer composer = $composerBuilder(
       composer: this,
@@ -10533,6 +11187,29 @@ class $$MetersTableAnnotationComposer
           }) => $$PropertiesTableAnnotationComposer(
             $db: $db,
             $table: $db.properties,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$PhotosTableAnnotationComposer get initialPhotoId {
+    final $$PhotosTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.initialPhotoId,
+      referencedTable: $db.photos,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PhotosTableAnnotationComposer(
+            $db: $db,
+            $table: $db.photos,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -10681,6 +11358,7 @@ class $$MetersTableTableManager
           MeterRow,
           PrefetchHooks Function({
             bool propertyId,
+            bool initialPhotoId,
             bool replacedById,
             bool meterSchemesRefs,
             bool readingsRefs,
@@ -10714,6 +11392,7 @@ class $$MetersTableTableManager
                 Value<DateTime> installedAt = const Value.absent(),
                 Value<String> initialValue = const Value.absent(),
                 Value<String?> initialValueNight = const Value.absent(),
+                Value<String?> initialPhotoId = const Value.absent(),
                 Value<String?> replacedById = const Value.absent(),
                 Value<String?> supplierId = const Value.absent(),
                 Value<String?> supplierName = const Value.absent(),
@@ -10736,6 +11415,7 @@ class $$MetersTableTableManager
                 installedAt: installedAt,
                 initialValue: initialValue,
                 initialValueNight: initialValueNight,
+                initialPhotoId: initialPhotoId,
                 replacedById: replacedById,
                 supplierId: supplierId,
                 supplierName: supplierName,
@@ -10760,6 +11440,7 @@ class $$MetersTableTableManager
                 required DateTime installedAt,
                 required String initialValue,
                 Value<String?> initialValueNight = const Value.absent(),
+                Value<String?> initialPhotoId = const Value.absent(),
                 Value<String?> replacedById = const Value.absent(),
                 Value<String?> supplierId = const Value.absent(),
                 Value<String?> supplierName = const Value.absent(),
@@ -10782,6 +11463,7 @@ class $$MetersTableTableManager
                 installedAt: installedAt,
                 initialValue: initialValue,
                 initialValueNight: initialValueNight,
+                initialPhotoId: initialPhotoId,
                 replacedById: replacedById,
                 supplierId: supplierId,
                 supplierName: supplierName,
@@ -10802,6 +11484,7 @@ class $$MetersTableTableManager
           prefetchHooksCallback:
               ({
                 propertyId = false,
+                initialPhotoId = false,
                 replacedById = false,
                 meterSchemesRefs = false,
                 readingsRefs = false,
@@ -10840,6 +11523,17 @@ class $$MetersTableTableManager
                                 ._propertyIdTable(db),
                             referencedColumn: $$MetersTableReferences
                                 ._propertyIdTable(db)
+                                .id,
+                          ) as T;
+                        }
+                        if (initialPhotoId) {
+                          state = state.withJoin(
+                            currentTable: table,
+                            currentColumn: table.initialPhotoId,
+                            referencedTable: $$MetersTableReferences
+                                ._initialPhotoIdTable(db),
+                            referencedColumn: $$MetersTableReferences
+                                ._initialPhotoIdTable(db)
                                 .id,
                           ) as T;
                         }
@@ -10961,6 +11655,7 @@ typedef $$MetersTableProcessedTableManager =
       MeterRow,
       PrefetchHooks Function({
         bool propertyId,
+        bool initialPhotoId,
         bool replacedById,
         bool meterSchemesRefs,
         bool readingsRefs,
@@ -11320,436 +12015,6 @@ typedef $$MeterSchemesTableProcessedTableManager =
       (MeterSchemeRow, $$MeterSchemesTableReferences),
       MeterSchemeRow,
       PrefetchHooks Function({bool meterId})
-    >;
-typedef $$PhotosTableCreateCompanionBuilder = PhotosCompanion Function({
-  required String id,
-  required DateTime createdAt,
-  required DateTime updatedAt,
-  Value<DateTime?> deletedAt,
-  required String path,
-  required String sha256,
-  required DateTime takenAt,
-  Value<int> rowid,
-});
-typedef $$PhotosTableUpdateCompanionBuilder = PhotosCompanion Function({
-  Value<String> id,
-  Value<DateTime> createdAt,
-  Value<DateTime> updatedAt,
-  Value<DateTime?> deletedAt,
-  Value<String> path,
-  Value<String> sha256,
-  Value<DateTime> takenAt,
-  Value<int> rowid,
-});
-
-final class $$PhotosTableReferences
-    extends BaseReferences<_$AppDatabase, $PhotosTable, PhotoRow> {
-  $$PhotosTableReferences(super.$_db, super.$_table, super.$_typedResult);
-
-  static MultiTypedResultKey<$ReadingsTable, List<ReadingRow>>
-  _readingsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.readings,
-    aliasName: 'photos__id__readings__photo_id',
-  );
-
-  $$ReadingsTableProcessedTableManager get readingsRefs {
-    final manager = $$ReadingsTableTableManager(
-      $_db,
-      $_db.readings,
-    ).filter((f) => f.photoId.id.sqlEquals($_itemColumn<String>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(_readingsRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-
-  static MultiTypedResultKey<$SubmissionsTable, List<SubmissionRow>>
-  _submissionsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
-    db.submissions,
-    aliasName: 'photos__id__submissions__photo_id',
-  );
-
-  $$SubmissionsTableProcessedTableManager get submissionsRefs {
-    final manager = $$SubmissionsTableTableManager(
-      $_db,
-      $_db.submissions,
-    ).filter((f) => f.photoId.id.sqlEquals($_itemColumn<String>('id')!));
-
-    final cache = $_typedResult.readTableOrNull(_submissionsRefsTable($_db));
-    return ProcessedTableManager(
-      manager.$state.copyWith(prefetchedData: cache),
-    );
-  }
-}
-
-class $$PhotosTableFilterComposer
-    extends Composer<_$AppDatabase, $PhotosTable> {
-  $$PhotosTableFilterComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnFilters<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get path => $composableBuilder(
-    column: $table.path,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<String> get sha256 => $composableBuilder(
-    column: $table.sha256,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  ColumnFilters<DateTime> get takenAt => $composableBuilder(
-    column: $table.takenAt,
-    builder: (column) => ColumnFilters(column),
-  );
-
-  Expression<bool> readingsRefs(
-    Expression<bool> Function($$ReadingsTableFilterComposer f) f,
-  ) {
-    final $$ReadingsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.readings,
-      getReferencedColumn: (t) => t.photoId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$ReadingsTableFilterComposer(
-            $db: $db,
-            $table: $db.readings,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
-  Expression<bool> submissionsRefs(
-    Expression<bool> Function($$SubmissionsTableFilterComposer f) f,
-  ) {
-    final $$SubmissionsTableFilterComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.submissions,
-      getReferencedColumn: (t) => t.photoId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$SubmissionsTableFilterComposer(
-            $db: $db,
-            $table: $db.submissions,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-}
-
-class $$PhotosTableOrderingComposer
-    extends Composer<_$AppDatabase, $PhotosTable> {
-  $$PhotosTableOrderingComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  ColumnOrderings<String> get id => $composableBuilder(
-    column: $table.id,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
-    column: $table.createdAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get updatedAt => $composableBuilder(
-    column: $table.updatedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get deletedAt => $composableBuilder(
-    column: $table.deletedAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get path => $composableBuilder(
-    column: $table.path,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<String> get sha256 => $composableBuilder(
-    column: $table.sha256,
-    builder: (column) => ColumnOrderings(column),
-  );
-
-  ColumnOrderings<DateTime> get takenAt => $composableBuilder(
-    column: $table.takenAt,
-    builder: (column) => ColumnOrderings(column),
-  );
-}
-
-class $$PhotosTableAnnotationComposer
-    extends Composer<_$AppDatabase, $PhotosTable> {
-  $$PhotosTableAnnotationComposer({
-    required super.$db,
-    required super.$table,
-    super.joinBuilder,
-    super.$addJoinBuilderToRootComposer,
-    super.$removeJoinBuilderFromRootComposer,
-  });
-  GeneratedColumn<String> get id =>
-      $composableBuilder(column: $table.id, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get createdAt =>
-      $composableBuilder(column: $table.createdAt, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get updatedAt =>
-      $composableBuilder(column: $table.updatedAt, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get deletedAt =>
-      $composableBuilder(column: $table.deletedAt, builder: (column) => column);
-
-  GeneratedColumn<String> get path =>
-      $composableBuilder(column: $table.path, builder: (column) => column);
-
-  GeneratedColumn<String> get sha256 =>
-      $composableBuilder(column: $table.sha256, builder: (column) => column);
-
-  GeneratedColumn<DateTime> get takenAt =>
-      $composableBuilder(column: $table.takenAt, builder: (column) => column);
-
-  Expression<T> readingsRefs<T extends Object>(
-    Expression<T> Function($$ReadingsTableAnnotationComposer a) f,
-  ) {
-    final $$ReadingsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.readings,
-      getReferencedColumn: (t) => t.photoId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$ReadingsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.readings,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-
-  Expression<T> submissionsRefs<T extends Object>(
-    Expression<T> Function($$SubmissionsTableAnnotationComposer a) f,
-  ) {
-    final $$SubmissionsTableAnnotationComposer composer = $composerBuilder(
-      composer: this,
-      getCurrentColumn: (t) => t.id,
-      referencedTable: $db.submissions,
-      getReferencedColumn: (t) => t.photoId,
-      builder:
-          (
-            joinBuilder, {
-            $addJoinBuilderToRootComposer,
-            $removeJoinBuilderFromRootComposer,
-          }) => $$SubmissionsTableAnnotationComposer(
-            $db: $db,
-            $table: $db.submissions,
-            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
-            joinBuilder: joinBuilder,
-            $removeJoinBuilderFromRootComposer:
-                $removeJoinBuilderFromRootComposer,
-          ),
-    );
-    return f(composer);
-  }
-}
-
-class $$PhotosTableTableManager
-    extends
-        RootTableManager<
-          _$AppDatabase,
-          $PhotosTable,
-          PhotoRow,
-          $$PhotosTableFilterComposer,
-          $$PhotosTableOrderingComposer,
-          $$PhotosTableAnnotationComposer,
-          $$PhotosTableCreateCompanionBuilder,
-          $$PhotosTableUpdateCompanionBuilder,
-          (PhotoRow, $$PhotosTableReferences),
-          PhotoRow,
-          PrefetchHooks Function({bool readingsRefs, bool submissionsRefs})
-        > {
-  $$PhotosTableTableManager(_$AppDatabase db, $PhotosTable table)
-    : super(
-        TableManagerState(
-          db: db,
-          table: table,
-          createFilteringComposer: () =>
-              $$PhotosTableFilterComposer($db: db, $table: table),
-          createOrderingComposer: () =>
-              $$PhotosTableOrderingComposer($db: db, $table: table),
-          createComputedFieldComposer: () =>
-              $$PhotosTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback:
-              ({
-                Value<String> id = const Value.absent(),
-                Value<DateTime> createdAt = const Value.absent(),
-                Value<DateTime> updatedAt = const Value.absent(),
-                Value<DateTime?> deletedAt = const Value.absent(),
-                Value<String> path = const Value.absent(),
-                Value<String> sha256 = const Value.absent(),
-                Value<DateTime> takenAt = const Value.absent(),
-                Value<int> rowid = const Value.absent(),
-              }) => PhotosCompanion(
-                id: id,
-                createdAt: createdAt,
-                updatedAt: updatedAt,
-                deletedAt: deletedAt,
-                path: path,
-                sha256: sha256,
-                takenAt: takenAt,
-                rowid: rowid,
-              ),
-          createCompanionCallback:
-              ({
-                required String id,
-                required DateTime createdAt,
-                required DateTime updatedAt,
-                Value<DateTime?> deletedAt = const Value.absent(),
-                required String path,
-                required String sha256,
-                required DateTime takenAt,
-                Value<int> rowid = const Value.absent(),
-              }) => PhotosCompanion.insert(
-                id: id,
-                createdAt: createdAt,
-                updatedAt: updatedAt,
-                deletedAt: deletedAt,
-                path: path,
-                sha256: sha256,
-                takenAt: takenAt,
-                rowid: rowid,
-              ),
-          withReferenceMapper: (p0) => p0
-              .map(
-                (e) => (
-                  e.readTable<$PhotosTable, PhotoRow>(table),
-                  $$PhotosTableReferences(db, table, e),
-                ),
-              )
-              .toList(),
-          prefetchHooksCallback:
-              ({readingsRefs = false, submissionsRefs = false}) {
-                return PrefetchHooks(
-                  db: db,
-                  explicitlyWatchedTables: [
-                    if (readingsRefs) db.readings,
-                    if (submissionsRefs) db.submissions,
-                  ],
-                  addJoins: null,
-                  getPrefetchedDataCallback: (items) async {
-                    return [
-                      if (readingsRefs)
-                        await $_getPrefetchedDataByColumns<
-                          PhotoRow,
-                          $PhotosTable,
-                          ReadingRow,
-                          $ReadingsTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$PhotosTableReferences
-                              ._readingsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$PhotosTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).readingsRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'photo_id',
-                          typedResults: items,
-                        ),
-                      if (submissionsRefs)
-                        await $_getPrefetchedDataByColumns<
-                          PhotoRow,
-                          $PhotosTable,
-                          SubmissionRow,
-                          $SubmissionsTable
-                        >(
-                          currentTable: table,
-                          referencedTable: $$PhotosTableReferences
-                              ._submissionsRefsTable(db),
-                          managerFromTypedResult: (p0) =>
-                              $$PhotosTableReferences(
-                                db,
-                                table,
-                                p0,
-                              ).submissionsRefs,
-                          currentColumn: 'id',
-                          referencedColumn: 'photo_id',
-                          typedResults: items,
-                        ),
-                    ];
-                  },
-                );
-              },
-        ),
-      );
-}
-
-typedef $$PhotosTableProcessedTableManager =
-    ProcessedTableManager<
-      _$AppDatabase,
-      $PhotosTable,
-      PhotoRow,
-      $$PhotosTableFilterComposer,
-      $$PhotosTableOrderingComposer,
-      $$PhotosTableAnnotationComposer,
-      $$PhotosTableCreateCompanionBuilder,
-      $$PhotosTableUpdateCompanionBuilder,
-      (PhotoRow, $$PhotosTableReferences),
-      PhotoRow,
-      PrefetchHooks Function({bool readingsRefs, bool submissionsRefs})
     >;
 typedef $$ReadingsTableCreateCompanionBuilder = ReadingsCompanion Function({
   required String id,
@@ -16065,12 +16330,12 @@ class $AppDatabaseManager {
       $$SyncApplyingTableTableManager(_db, _db.syncApplying);
   $$SyncOutboxTableTableManager get syncOutbox =>
       $$SyncOutboxTableTableManager(_db, _db.syncOutbox);
+  $$PhotosTableTableManager get photos =>
+      $$PhotosTableTableManager(_db, _db.photos);
   $$MetersTableTableManager get meters =>
       $$MetersTableTableManager(_db, _db.meters);
   $$MeterSchemesTableTableManager get meterSchemes =>
       $$MeterSchemesTableTableManager(_db, _db.meterSchemes);
-  $$PhotosTableTableManager get photos =>
-      $$PhotosTableTableManager(_db, _db.photos);
   $$ReadingsTableTableManager get readings =>
       $$ReadingsTableTableManager(_db, _db.readings);
   $$ChargesTableTableManager get charges =>
