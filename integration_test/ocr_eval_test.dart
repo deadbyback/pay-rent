@@ -31,6 +31,10 @@
 // Each photo is judged twice: as a first reading (no history) and with a
 // previous reading a usual month earlier, as the app always has one.
 //
+// `--dart-define=OCR_EVAL_ONLY=-tm-,gross` reads only the photos whose
+// names hold one of the comma-separated parts, for a quicker look at one
+// subset.
+//
 // The recognizer output of each photo is saved as JSON in the app's
 // documents folder (`app_flutter/ocr-eval-out`), to replay in unit tests
 // while tuning the candidate picker.
@@ -48,6 +52,9 @@ import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
 
+/// Parts of photo names to read; empty reads every photo.
+const _only = String.fromEnvironment('OCR_EVAL_ONLY');
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -63,6 +70,11 @@ void main() {
                 '.jpeg',
                 '.png',
               }.contains(p.extension(f.path).toLowerCase()),
+            )
+            .where(
+              (f) =>
+                  _only.isEmpty ||
+                  _only.split(',').any(p.basename(f.path).contains),
             )
             .toList()
           ..sort((a, b) => a.path.compareTo(b.path));
@@ -97,6 +109,11 @@ void main() {
           ? type.digits
           : int.parse(wholeOnly.group(1)!);
       final fractionDigits = wholeOnly == null ? type.fractionDigits : 0;
+      // Electricity displays often show a digit more than the type's 5,
+      // as the reading form allows.
+      final maxDigits = wholeOnly == null && type == MeterType.electricity
+          ? digits + 1
+          : digits;
       final frame = _frameFor(photo);
       final watch = Stopwatch()..start();
       final results = await recognizer.read(photo.path, frame: frame);
@@ -121,6 +138,7 @@ void main() {
           ReadingExpectation(
             digits: digits,
             fractionDigits: fractionDigits,
+            maxDigits: maxDigits,
           ),
         ),
         if (expected != null)
@@ -129,6 +147,7 @@ void main() {
             ReadingExpectation(
               digits: digits,
               fractionDigits: fractionDigits,
+              maxDigits: maxDigits,
               previous: expected - month * Decimal.parse('0.9'),
               expectedUsage: month,
             ),
@@ -154,6 +173,8 @@ void main() {
             ? ''
             : best.isConfident
             ? '(filled)'
+            : best.isWholeConfident
+            ? '(whole filled)'
             : '(chip)';
         report
           ..writeln(

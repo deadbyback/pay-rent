@@ -7,6 +7,7 @@ import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:pay_rent/app/theme/color_schemes.dart';
+import 'package:pay_rent/core/numbers/decimal_format.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
 import 'package:pay_rent/features/ocr/data/preview_prep.dart';
@@ -884,7 +885,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                   _placeReadout(
                     frame,
                     view,
-                    _LiveReadout(
+                    LiveReadout(
                       state: _liveState,
                       candidate: _candidates.firstOrNull,
                       expectation: expectation,
@@ -913,7 +914,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
 /// no room below.
 Widget _placeReadout(Rect frame, Size view, Widget readout) {
   const gap = 12.0;
-  const height = 64.0;
+  const height = 96.0;
   final below = frame.bottom + gap + height <= view.height - 60;
   return Positioned(
     left: 16,
@@ -926,7 +927,8 @@ Widget _placeReadout(Rect frame, Size view, Widget readout) {
 
 /// What the frame reads right now: a pill with the value and how sure it
 /// is, or a quiet note while nothing reads.
-class _LiveReadout extends StatelessWidget {
+@visibleForTesting
+class LiveReadout extends StatelessWidget {
   const new({
     required this.state,
     required this.candidate,
@@ -975,6 +977,10 @@ class _LiveReadout extends StatelessWidget {
     } else {
       final sure = state == LiveState.sure;
       final partial = state == LiveState.partial;
+      // The register read below the previous reading: shown with a
+      // warning, never filled in; a shot takes it to the form to decide.
+      final previous = expectation.previous;
+      final below = !sure && !partial && c.belowPrevious && previous != null;
       final background = sure
           ? AppColorSchemes.light.primaryContainer
           : (partial ? const Color(0xFFFFE08A) : Colors.black87);
@@ -983,14 +989,18 @@ class _LiveReadout extends StatelessWidget {
           : Colors.white;
       final caption = sure
           ? l10n.scanLiveSure
-          : (partial ? l10n.scanLivePartial : l10n.scanLiveUnsure);
+          : partial
+          ? l10n.scanLivePartial
+          : below
+          ? l10n.scanLiveBelowPrevious(formatDecimal(previous, l10n.localeName))
+          : l10n.scanLiveUnsure;
       child = Material(
         key: ValueKey(state),
         color: background,
         borderRadius: BorderRadius.circular(16),
         child: InkWell(
           borderRadius: BorderRadius.circular(16),
-          onTap: sure || partial ? onTap : null,
+          onTap: sure || partial || below ? onTap : null,
           child: Padding(
             padding: const EdgeInsets.fromLTRB(12, 6, 16, 8),
             child: Row(
@@ -999,31 +1009,44 @@ class _LiveReadout extends StatelessWidget {
                 Icon(
                   sure
                       ? Symbols.check_circle_rounded
-                      : (partial ? Symbols.edit_rounded : Symbols.help_rounded),
-                  color: foreground,
+                      : partial
+                      ? Symbols.edit_rounded
+                      : below
+                      ? Symbols.warning_rounded
+                      : Symbols.help_rounded,
+                  key: below ? const Key('scan.live.below') : null,
+                  color: below ? _warning : foreground,
                   size: 22,
                 ),
                 const SizedBox(width: 10),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _digits(c),
-                      key: const Key('scan.live.value'),
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: foreground,
-                        fontFeatures: const [FontFeature.tabularFigures()],
-                        letterSpacing: 1.5,
+                // Flexible: on a narrow phone or a large font the caption
+                // wraps (a warning is long) instead of overflowing.
+                Flexible(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        _digits(c),
+                        key: const Key('scan.live.value'),
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: foreground,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                          letterSpacing: 1.5,
+                        ),
                       ),
-                    ),
-                    Text(
-                      caption,
-                      style: theme.textTheme.bodySmall?.copyWith(
-                        color: foreground.withValues(alpha: 0.8),
+                      Text(
+                        caption,
+                        key: const Key('scan.live.caption'),
+                        softWrap: true,
+                        maxLines: 3,
+                        overflow: TextOverflow.ellipsis,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: foreground.withValues(alpha: 0.8),
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ],
             ),
@@ -1044,6 +1067,9 @@ class _LiveReadout extends StatelessWidget {
     );
   }
 }
+
+/// The warning icon on the dark readout.
+const _warning = Color(0xFFFFB74D);
 
 /// The screen behind the camera, as in the mockup.
 const _background = Color(0xFF0B0D0C);
