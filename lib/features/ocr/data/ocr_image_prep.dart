@@ -16,6 +16,18 @@ typedef OcrImage = ({String path, String colorPath, int width, int height});
 const _maxWidth = 1600;
 const _minWidth = 900;
 
+/// Margin around the camera frame, as a share of its size: a frame drawn
+/// a little tight still holds the digits.
+const _margin = 0.08;
+
+/// The closer look: a thinner margin, and the register enlarged to at
+/// least this width and height (drum digits behind their windows read
+/// best a few hundred pixels tall), up to [_closerMaxWidth].
+const _closerMargin = 0.06;
+const _closerWidth = 1280;
+const _closerHeight = 480;
+const _closerMaxWidth = 2400;
+
 /// Longest side of a whole photo (no frame) given to the recognizer.
 const _maxSide = 1600;
 
@@ -30,10 +42,15 @@ const _maxSide = 1600;
 ///
 /// Each turn comes as is and in grayscale with stretched contrast, which
 /// reads better on dim or glossy dials.
+///
+/// With [closer], the frame is cropped with a thinner margin and enlarged
+/// (see [_closerHeight]): a second look when the first found no number,
+/// as the small drums of a flat's water meter often give.
 Future<List<OcrImage>> prepareForOcr(
   String photoPath, {
   required String outDir,
   ViewFrame? frame,
+  bool closer = false,
 }) => Isolate.run(() {
   final bytes = File(photoPath).readAsBytesSync();
   final decoded = img.decodeImage(bytes);
@@ -43,7 +60,7 @@ Future<List<OcrImage>> prepareForOcr(
   if (frame != null) {
     final area = frame
         .onPicture(picture.width.toDouble(), picture.height.toDouble())
-        .inflate(0.08);
+        .inflate(closer ? _closerMargin : _margin);
     picture = img.copyCrop(
       picture,
       x: (area.left * picture.width).round(),
@@ -54,7 +71,20 @@ Future<List<OcrImage>> prepareForOcr(
     if (picture.height > picture.width) {
       picture = img.copyRotate(picture, angle: 90);
     }
-    if (picture.width > _maxWidth) {
+    if (closer) {
+      final scale = math.min(
+        math.max(_closerWidth / picture.width, _closerHeight / picture.height),
+        _closerMaxWidth / picture.width,
+      );
+      if (scale > 1) {
+        picture = img.copyResize(
+          picture,
+          width: (picture.width * scale).round(),
+          height: (picture.height * scale).round(),
+          interpolation: img.Interpolation.cubic,
+        );
+      }
+    } else if (picture.width > _maxWidth) {
       picture = img.copyResize(picture, width: _maxWidth);
     } else if (picture.width < _minWidth) {
       picture = img.copyResize(
@@ -85,7 +115,8 @@ Future<List<OcrImage>> prepareForOcr(
         final color = turn == 0
             ? picture
             : img.copyRotate(picture, angle: turn);
-        final colorPath = write('color-$turn.jpg', color);
+        final prefix = closer ? 'closer-' : '';
+        final colorPath = write('${prefix}color-$turn.jpg', color);
         final enhanced = img.normalize(
           img.grayscale(img.Image.from(color)),
           min: 0,
@@ -99,7 +130,7 @@ Future<List<OcrImage>> prepareForOcr(
             height: color.height,
           ),
           (
-            path: write('enhanced-$turn.jpg', enhanced),
+            path: write('${prefix}enhanced-$turn.jpg', enhanced),
             colorPath: colorPath,
             width: color.width,
             height: color.height,

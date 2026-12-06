@@ -1926,6 +1926,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanPhotoFailed => 'Не удалось открыть фото';
 
   @override
+  String scanLiveBelowPrevious(String previous) {
+    return 'Меньше прошлого показания $previous. Ошибка в прошлом?';
+  }
+
+  @override
+  String readingOcrBelowPrevious(String value, String previous) {
+    return 'Распознано $value: меньше прошлого показания $previous. Ошибка в прошлом показании?';
+  }
+
+  @override
+  String get readingOcrUseAnyway => 'Подставить';
+
+  @override
+  String get readingEditPrevious => 'Исправить прошлое';
+
+  @override
   String get designTitle => 'Дизайн';
 
   @override
