@@ -1681,13 +1681,13 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get samplesConsentBody =>
-      'PayRent может хранить на этом телефоне фото цифр с каждого сканирования вместе с сохранённым значением. Автоматически ничего не отправляется: образцы можно отправить или удалить в разделе «Резервная копия».';
+      'PayRent может хранить фото цифр с каждого сканирования вместе с сохранённым значением и отправлять их разработчику по Wi-Fi, чтобы улучшить распознавание. Отправляются только цифры: без адреса, номера счётчика и других данных о вас. Выключить отправку или удалить образцы можно в разделе «Резервная копия».';
 
   @override
   String get samplesConsentDecline => 'Нет, спасибо';
 
   @override
-  String get samplesConsentAccept => 'Сохранять';
+  String get samplesConsentAccept => 'Разрешить';
 
   @override
   String get csvTitle => 'Таблицы';
@@ -1704,10 +1704,17 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get samplesBody =>
-      'Фото цифр счётчиков со значениями, которые вы подтвердили. Они остаются на телефоне, пока вы не отправите их, чтобы помочь улучшить распознавание.';
+      'Фото цифр счётчиков со значениями, которые вы подтвердили. Они остаются на телефоне, пока вы не отправите их или не включите отправку, чтобы помочь улучшить распознавание.';
 
   @override
   String get samplesKeep => 'Сохранять отсканированные цифры';
+
+  @override
+  String get samplesUploadBody =>
+      'Только по Wi-Fi. Если выключить отправку или удалить образцы, уже отправленные тоже удалятся.';
+
+  @override
+  String get samplesUpload => 'Отправлять образцы автоматически';
 
   @override
   String samplesCount(int count) {
@@ -1941,4 +1948,20 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get readingDateFromPhoto => 'Дата с фото';
+
+  @override
+  String scanLiveBelowPrevious(String previous) {
+    return 'Меньше прошлого показания $previous. Ошибка в прошлом?';
+  }
+
+  @override
+  String readingOcrBelowPrevious(String value, String previous) {
+    return 'Распознано $value: меньше прошлого показания $previous. Ошибка в прошлом показании?';
+  }
+
+  @override
+  String get readingOcrUseAnyway => 'Подставить';
+
+  @override
+  String get readingEditPrevious => 'Исправить прошлое';
 }

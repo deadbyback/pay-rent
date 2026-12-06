@@ -2791,7 +2791,7 @@ abstract class AppLocalizations {
   /// No description provided for @samplesConsentBody.
   ///
   /// In en, this message translates to:
-  /// **'PayRent can keep the photo of the digits from each scan on this phone, together with the value you saved. Nothing is sent by itself: you can share the samples from Backup or delete them there.'**
+  /// **'PayRent can keep the photo of the digits from each scan, together with the value you saved, and send them to the developer over Wi-Fi to improve recognition. Only the digits are sent: no address, meter number or anything else about you. You can stop sending or delete the samples in Backup.'**
   String get samplesConsentBody;
 
   /// No description provided for @samplesConsentDecline.
@@ -2803,7 +2803,7 @@ abstract class AppLocalizations {
   /// No description provided for @samplesConsentAccept.
   ///
   /// In en, this message translates to:
-  /// **'Keep'**
+  /// **'Allow'**
   String get samplesConsentAccept;
 
   /// Backup screen: CSV export section.
@@ -2833,7 +2833,7 @@ abstract class AppLocalizations {
   /// No description provided for @samplesBody.
   ///
   /// In en, this message translates to:
-  /// **'Photos of meter digits with the values you confirmed. They stay on this phone until you share them to help improve recognition.'**
+  /// **'Photos of meter digits with the values you confirmed. They stay on this phone until you share them or turn on sending, to help improve recognition.'**
   String get samplesBody;
 
   /// No description provided for @samplesKeep.
@@ -2841,6 +2841,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Keep scanned digits'**
   String get samplesKeep;
+
+  /// No description provided for @samplesUploadBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Over Wi-Fi only. Turning this off or deleting the samples also deletes the ones already sent.'**
+  String get samplesUploadBody;
+
+  /// No description provided for @samplesUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Send samples automatically'**
+  String get samplesUpload;
 
   /// No description provided for @samplesCount.
   ///
@@ -3195,6 +3207,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Date from the photo'**
   String get readingDateFromPhoto;
+
+  /// Scan screen: under a value read that is lower than the previous reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Lower than the previous reading {previous}. A typo in it?'**
+  String scanLiveBelowPrevious(String previous);
+
+  /// Reading form: a recognized value is below the previous reading, so it was not filled in.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} was read: lower than the previous reading {previous}. Is the previous one a typo?'**
+  String readingOcrBelowPrevious(String value, String previous);
+
+  /// Reading form: fill in a recognized value lower than the previous reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it'**
+  String get readingOcrUseAnyway;
+
+  /// Reading form: open the previous reading to correct it.
+  ///
+  /// In en, this message translates to:
+  /// **'Fix the previous one'**
+  String get readingEditPrevious;
 }
 
 class _AppLocalizationsDelegate

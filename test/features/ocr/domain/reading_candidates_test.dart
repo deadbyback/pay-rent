@@ -333,4 +333,360 @@ void main() {
       expect(result.where((c) => c.isConfident), isEmpty, reason: '$result');
     });
   });
+
+  group('nothing doubtful is filled in', () {
+    /// One line of words side by side: (text, left, width); all [height]
+    /// px tall at [top].
+    OcrLine line(
+      List<(String, double, double)> words, {
+      double top = 110,
+      double height = 80,
+    }) {
+      final elements = [
+        for (final (text, left, width) in words)
+          OcrElement(text, OcrBox(left, top, width, height)),
+      ];
+      return OcrLine(
+        words.map((w) => w.$1).join(' '),
+        elements.first.box.union(elements.last.box),
+        elements: elements,
+      );
+    }
+
+    OcrResult lines(List<OcrLine> lines) =>
+        OcrResult(width: 1000, height: 300, lines: lines);
+
+    const power = ReadingExpectation(
+      digits: 5,
+      fractionDigits: 0,
+      maxDigits: 6,
+    );
+
+    test('a number after a serial label is offered, not filled in', () {
+      final result = pickReadingCandidates([
+        lines([
+          line([('Nr.', 300, 80), ('48213', 400, 300)]),
+        ]),
+      ], water);
+      expect(result.first.value, d('48213'));
+      expect(result.first.isConfident, isFalse);
+      expect(result.first.doubtful, isTrue);
+    });
+
+    test('letters glued to the digits make a label', () {
+      final result = pickReadingCandidates([
+        lines([
+          line([('SN48213', 300, 400)]),
+        ]),
+      ], water);
+      expect(result.where((c) => c.isConfident), isEmpty, reason: '$result');
+    });
+
+    test('a unit glued to the digits is no label', () {
+      final result = pickReadingCandidates([
+        lines([
+          line([('04821kWh', 300, 400)]),
+        ]),
+      ], power);
+      expect(result.first.value, d('4821'));
+      expect(result.first.isConfident, isTrue, reason: '$result');
+    });
+
+    test('small print far from the register is never filled in', () {
+      final result = pickReadingCandidates([
+        lines([
+          line([('00352', 300, 300)], top: 40, height: 30),
+          line([('817', 300, 200)], top: 150, height: 90),
+        ]),
+      ], water);
+      final small = result.firstWhere((c) => c.value == d('352'));
+      expect(small.doubtful, isTrue, reason: '$result');
+      expect(small.isConfident, isFalse);
+    });
+
+    test('a number far longer than the drums is a serial', () {
+      final result = pickReadingCandidates([
+        lines([
+          line([('85941540', 250, 500)]),
+        ]),
+      ], power);
+      expect(result.where((c) => c.isConfident), isEmpty, reason: '$result');
+    });
+
+    test('two different values scored alike are left to the user', () {
+      final result = pickReadingCandidates([
+        lines([
+          line([('04821', 100, 300)]),
+          line([('07316', 600, 300)]),
+        ]),
+      ], power);
+      expect(result.first.contested, isTrue, reason: '$result');
+      expect(result.first.isConfident, isFalse);
+      // Without fraction drums, the whole part is the value: not filled
+      // in either.
+      expect(result.first.isWholeConfident, isFalse);
+    });
+
+    test('a value read upside down too doesn’t dispute itself', () {
+      final result = pickReadingCandidates([
+        picture([('00169', 300, 120, 300, 80)]),
+        picture([('00169', 300, 120, 300, 80)]),
+        picture([('69100', 300, 120, 300, 80)]),
+      ], const ReadingExpectation(digits: 5, fractionDigits: 0));
+      expect(result.first.value, d('169'));
+      expect(result.first.isConfident, isTrue, reason: '$result');
+    });
+
+    test('a value far from the history is offered, not filled in', () {
+      final result = pickReadingCandidates(
+        [
+          picture([('00823', 300, 120, 300, 80)]),
+        ],
+        ReadingExpectation(
+          digits: 5,
+          fractionDigits: 3,
+          previous: d('120.5'),
+          expectedUsage: d('3'),
+        ),
+      );
+      expect(result.first.value, d('823'));
+      expect(result.first.isConfident, isFalse);
+    });
+
+    test('the meter’s own serial number is never a candidate', () {
+      final result = pickReadingCandidates(
+        [
+          picture([('48213', 300, 20, 300, 80), ('00352', 300, 150, 300, 80)]),
+        ],
+        const ReadingExpectation(digits: 5, fractionDigits: 3, serial: '48213'),
+      );
+      expect(result.map((c) => c.value), isNot(contains(d('48213'))));
+      expect(result.first.value, d('352'));
+    });
+  });
+
+  group('electricity with a sixth digit', () {
+    const power = ReadingExpectation(
+      digits: 5,
+      fractionDigits: 0,
+      maxDigits: 6,
+    );
+
+    test('six whole digits are kept, not cut to five', () {
+      final result = pickReadingCandidates(
+        [
+          picture([('168535', 250, 110, 480, 80)]),
+        ],
+        ReadingExpectation(
+          digits: 5,
+          fractionDigits: 0,
+          maxDigits: 6,
+          previous: d('168500'),
+          expectedUsage: d('40'),
+        ),
+      );
+      expect(result.first.value, d('168535'));
+      expect(result.first.isConfident, isTrue, reason: '$result');
+    });
+
+    test('a point after the sixth digit marks a tenth', () {
+      final result = pickReadingCandidates([
+        picture([('168535,3', 250, 110, 560, 80)]),
+      ], power);
+      expect(result.first.value, d('168535'));
+      expect(result.first.isConfident, isTrue, reason: '$result');
+    });
+
+    test('without history a sixth digit may be a tenth: both offered', () {
+      final result = pickReadingCandidates([
+        picture([('168535', 250, 110, 480, 80)]),
+      ], power);
+      expect(
+        result.map((c) => c.value),
+        containsAll([d('168535'), d('16853')]),
+      );
+      expect(result.first.isConfident, isFalse, reason: '$result');
+    });
+  });
+
+  group('against a mistyped previous reading', () {
+    final typo = ReadingExpectation(
+      digits: 5,
+      fractionDigits: 3,
+      previous: d('6557'),
+    );
+
+    test('the register below it leads over a wild number above it', () {
+      final result = pickReadingCandidates([
+        picture([
+          ('06357,000', 150, 110, 500, 80),
+          ('41200,600', 150, 200, 500, 80),
+        ]),
+      ], typo);
+      expect(result.first.value, d('6357'), reason: '$result');
+      expect(result.first.belowPrevious, isTrue);
+      expect(result.first.isConfident, isFalse);
+      final wild = result.firstWhere((c) => c.value == d('41200.6'));
+      expect(wild.isConfident, isFalse);
+    });
+
+    test('small label text never leads over the register', () {
+      final result = pickReadingCandidates([
+        picture([
+          ('06357,000', 150, 110, 500, 80),
+          ('8612,300', 700, 20, 160, 24),
+        ]),
+      ], typo);
+      expect(result.first.value, d('6357'), reason: '$result');
+      final label = result.firstWhere((c) => c.value == d('8612.3'));
+      expect(label.fromLabel, isTrue);
+      expect(label.isConfident, isFalse);
+    });
+  });
+
+  group('a last drum caught between two digits', () {
+    /// "01124102" read drum by drum: [lastBox] and [lastText] describe the
+    /// last, red, drum; [tilt] moves each drum lower along the line.
+    OcrResult drums({String lastText = '2', OcrBox? lastBox, double tilt = 0}) {
+      const text = '0112410';
+      final symbols = [
+        for (var i = 0; i < text.length; i++)
+          OcrSymbol(
+            text[i],
+            OcrBox(100.0 + 70 * i, 110 + tilt * i, 60, 80),
+            redness: i < 5 ? 0 : 0.3,
+          ),
+        OcrSymbol(
+          lastText,
+          lastBox ?? OcrBox(100.0 + 70 * 7, 110 + tilt * 7, 60, 80),
+          redness: 0.3,
+        ),
+      ];
+      final box = OcrBox(100, 110, 70 * 8 - 10, 80 + tilt * 7);
+      final word = '$text$lastText';
+      return OcrResult(
+        width: 1000,
+        height: 300,
+        lines: [
+          OcrLine(
+            word,
+            box,
+            elements: [OcrElement(word, box, symbols: symbols)],
+          ),
+        ],
+      );
+    }
+
+    test('a steady drum fills the value, tilted text included', () {
+      for (final tilt in [0.0, 6.0]) {
+        final result = pickReadingCandidates([drums(tilt: tilt)], water);
+        expect(result.first.value, d('1124.102'), reason: '$result');
+        expect(result.first.isConfident, isTrue, reason: '$result');
+      }
+    });
+
+    test('two digits stacked in one box read as the lower, as a chip', () {
+      final result = pickReadingCandidates([drums(lastText: '23')], water);
+      expect(result.first.value, d('1124.102'), reason: '$result');
+      expect(result[1].value, d('1124.103'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+      // The whole part still fills; the user checks the red drum.
+      expect(result.first.isWholeConfident, isTrue);
+    });
+
+    test('a 9 stacked on a 0 reads as 9 and the carry is the other chip', () {
+      final result = pickReadingCandidates([drums(lastText: '90')], water);
+      expect(result.first.value, d('1124.109'), reason: '$result');
+      expect(result[1].value, d('1124.110'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+    });
+
+    test('a last digit taller than the others offers the lower first', () {
+      final result = pickReadingCandidates([
+        drums(lastText: '3', lastBox: const OcrBox(590, 70, 60, 160)),
+      ], water);
+      expect(result.first.value, d('1124.102'), reason: '$result');
+      expect(result[1].value, d('1124.103'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+      expect(result.first.isWholeConfident, isTrue);
+    });
+
+    test('a last digit off the line offers the lower first', () {
+      final result = pickReadingCandidates([
+        drums(lastText: '3', lastBox: const OcrBox(590, 150, 60, 80)),
+      ], water);
+      expect(result.first.value, d('1124.102'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+    });
+
+    test('versions that differ by one in the last drum offer the lower', () {
+      final result = pickReadingCandidates([
+        picture([('01124', 250, 110, 300, 80), ('103', 570, 110, 150, 80)]),
+        picture([('01124', 250, 110, 300, 80), ('102', 570, 110, 150, 80)]),
+      ], water);
+      expect(result.first.value, d('1124.102'), reason: '$result');
+      expect(result[1].value, d('1124.103'), reason: '$result');
+      expect(result.first.isConfident, isFalse);
+      expect(result[1].isConfident, isFalse);
+    });
+
+    test('a short fraction is no step of the drum', () {
+      final result = pickReadingCandidates([
+        picture([('01124', 250, 110, 300, 80), ('10', 570, 110, 100, 80)]),
+        picture([('01124', 250, 110, 300, 80), ('101', 570, 110, 150, 80)]),
+      ], water);
+      expect(result.first.value, d('1124.101'), reason: '$result');
+    });
+  });
+
+  group('a whole-number meter with its last drum missing', () {
+    final expectation = ReadingExpectation(
+      digits: 5,
+      fractionDigits: 0,
+      previous: d('1241'),
+      expectedUsage: d('3'),
+    );
+
+    test('guesses the last digit from the history, as a chip', () {
+      final result = pickReadingCandidates([
+        picture([('0124', 250, 110, 240, 80)]),
+      ], expectation);
+      // The two nearest to where the usual usage leads (1244).
+      expect(result.where((c) => c.guessed).map((c) => c.value).toSet(), {
+        d('1243'),
+        d('1244'),
+      }, reason: '$result');
+      expect(result.first.guessed, isTrue);
+      expect(result.first.isConfident, isFalse);
+      expect(result.first.isWholeConfident, isFalse);
+    });
+
+    test('never guesses below the previous reading', () {
+      final result = pickReadingCandidates([
+        picture([('0124', 250, 110, 240, 80)]),
+      ], expectation);
+      expect(
+        result.where((c) => c.guessed).every((c) => c.value >= d('1241')),
+        isTrue,
+        reason: '$result',
+      );
+    });
+
+    test('a guess does not dispute a digit that was read', () {
+      final result = pickReadingCandidates([
+        picture([('01244', 250, 110, 300, 80)]),
+        picture([('0124', 250, 110, 240, 80)]),
+      ], expectation);
+      expect(result.first.value, d('1244'), reason: '$result');
+      expect(result.first.guessed, isFalse);
+      expect(result.first.isConfident, isTrue, reason: '$result');
+    });
+
+    test('no history, no guess', () {
+      final result = pickReadingCandidates([
+        picture([('0124', 250, 110, 240, 80)]),
+      ], const ReadingExpectation(digits: 5, fractionDigits: 0));
+      expect(result.any((c) => c.guessed), isFalse);
+    });
+  });
 }
