@@ -1912,6 +1912,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get scanLiveSearching => 'Шукаю цифри…';
 
   @override
+  String get scanLiveFailed =>
+      'Розпізнавання не працює. Введіть показання вручну';
+
+  @override
   String get scanLiveSure => 'Розпізнано. Можна знімати';
 
   @override

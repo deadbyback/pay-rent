@@ -193,4 +193,32 @@ void main() {
       });
     }
   });
+
+  testWidgets('says so when the recognizer is broken, not "looking"', (
+    tester,
+  ) async {
+    Future<void> show({required bool failed}) => tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        home: Scaffold(
+          body: LiveReadout(
+            state: LiveState.searching,
+            candidate: null,
+            expectation: ReadingExpectation(digits: 5, fractionDigits: 0),
+            failed: failed,
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+
+    await show(failed: false);
+    expect(find.text('Looking for the digits…'), findsOneWidget);
+    await show(failed: true);
+    expect(find.textContaining('Recognition isn’t working'), findsOneWidget);
+    expect(find.text('Looking for the digits…'), findsNothing);
+  });
 }

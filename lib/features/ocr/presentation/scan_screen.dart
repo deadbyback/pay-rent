@@ -210,6 +210,11 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   _Photo? _photo;
   var _photoCandidates = const <ReadingCandidate>[];
   var _photoReading = false;
+
+  /// The recognizer itself failed (not "found nothing"): the screen says
+  /// so, instead of looking for digits forever.
+  var _photoFailed = false;
+  var _liveFailures = 0;
   var _picking = false;
   Timer? _photoTimer;
 
@@ -368,6 +373,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       );
       final live = _live;
       if (!mounted || live == null || generation != _generation) return;
+      _liveFailures = 0;
       final before = live.state;
       live.add(results);
       final after = live.state;
@@ -378,7 +384,11 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       }
       setState(() {});
     } on Object {
-      // A missed look; the next one tries again.
+      // A missed look; the next one tries again. Several in a row mean the
+      // recognizer is broken, which the screen says.
+      if (mounted && generation == _generation && ++_liveFailures == 3) {
+        setState(() {});
+      }
     } finally {
       _liveBusy = false;
     }
@@ -458,6 +468,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       _photo = null;
       _photoCandidates = const [];
       _photoReading = false;
+      _photoFailed = false;
     });
     _stale();
     await _startLive();
@@ -492,8 +503,12 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     if (photo == null || expectation == null || frame == null) return;
     if (_drag != _Drag.none) return _schedulePhotoRead();
     final generation = ++_generation;
-    setState(() => _photoReading = true);
+    setState(() {
+      _photoReading = true;
+      _photoFailed = false;
+    });
     List<ReadingCandidate> candidates;
+    var failed = false;
     try {
       candidates = pickReadingCandidates(
         await widget.recognizer.readThoroughly(
@@ -506,12 +521,14 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
       );
     } on Object {
       candidates = const [];
+      failed = true;
     }
     if (!mounted || generation != _generation || _photo != photo) return;
     final before = liveStateOf(_photoCandidates);
     setState(() {
       _photoCandidates = candidates;
       _photoReading = false;
+      _photoFailed = failed;
     });
     final after = liveStateOf(candidates);
     if (after != before &&
@@ -822,96 +839,96 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   }
 
   /// The camera with the frame on top; the frame is in this view's pixels.
-  Widget _feed(BuildContext context, CameraController? controller) =>
-      LayoutBuilder(
-        builder: (context, constraints) {
-          final view = constraints.biggest;
-          if (_view != view) {
-            final old = _view;
-            _frame = switch ((_frame, old)) {
-              (final frame?, final old?) => frameFromFraction(
-                frameToFraction(frame, old),
-                view,
-              ),
-              _ =>
-                widget.initialFrame == null
-                    ? scanFrame(view)
-                    : frameFromFraction(widget.initialFrame!, view),
-            };
-            _view = view;
-          }
-          final frame = _frame!;
-          return GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onScaleStart: _onScaleStart,
-            onScaleUpdate: _onScaleUpdate,
-            onScaleEnd: _onScaleEnd,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                const ColoredBox(color: _feedBackground),
-                if (_photo case final photo?)
-                  if (photo.size case final size?)
-                    Positioned.fromRect(
-                      rect: photoRect(
-                        size,
-                        view,
-                        scale: photo.scale,
-                        offset: photo.offset,
-                      ),
-                      child: Image.file(
-                        File(photo.path),
-                        key: const Key('scan.photo'),
-                        fit: BoxFit.fill,
-                        gaplessPlayback: true,
-                      ),
-                    )
-                  else
-                    const SizedBox.shrink()
-                else if (controller != null && controller.value.isInitialized)
-                  FittedBox(
-                    fit: BoxFit.cover,
-                    clipBehavior: Clip.hardEdge,
-                    child: SizedBox(
-                      width: 1000 / controller.value.aspectRatio,
-                      height: 1000,
-                      child: CameraPreview(controller),
-                    ),
-                  ),
-                CustomPaint(
-                  key: const Key('scan.frame'),
-                  painter: _FramePainter(
-                    frame,
-                    sure: _liveState == LiveState.sure,
-                  ),
-                ),
-                if (widget.expectation case final expectation?)
-                  _placeReadout(
-                    frame,
+  Widget _feed(
+    BuildContext context,
+    CameraController? controller,
+  ) => LayoutBuilder(
+    builder: (context, constraints) {
+      final view = constraints.biggest;
+      if (_view != view) {
+        final old = _view;
+        _frame = switch ((_frame, old)) {
+          (final frame?, final old?) => frameFromFraction(
+            frameToFraction(frame, old),
+            view,
+          ),
+          _ =>
+            widget.initialFrame == null
+                ? scanFrame(view)
+                : frameFromFraction(widget.initialFrame!, view),
+        };
+        _view = view;
+      }
+      final frame = _frame!;
+      return GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onScaleStart: _onScaleStart,
+        onScaleUpdate: _onScaleUpdate,
+        onScaleEnd: _onScaleEnd,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            const ColoredBox(color: _feedBackground),
+            if (_photo case final photo?)
+              if (photo.size case final size?)
+                Positioned.fromRect(
+                  rect: photoRect(
+                    size,
                     view,
-                    LiveReadout(
-                      state: _liveState,
-                      candidate: _candidates.firstOrNull,
-                      expectation: expectation,
-                      onTap: _photo != null ? _usePhoto : _shoot,
-                    ),
+                    scale: photo.scale,
+                    offset: photo.offset,
                   ),
-                PositionedDirectional(
-                  end: 12,
-                  bottom: 12,
-                  child: _SideButton(
-                    key: const Key('scan.rotate'),
-                    icon: Symbols.rotate_90_degrees_cw_rounded,
-                    tooltip: context.l10n.scanRotate,
-                    onPressed: _rotate,
-                    small: true,
+                  child: Image.file(
+                    File(photo.path),
+                    key: const Key('scan.photo'),
+                    fit: BoxFit.fill,
+                    gaplessPlayback: true,
                   ),
+                )
+              else
+                const SizedBox.shrink()
+            else if (controller != null && controller.value.isInitialized)
+              FittedBox(
+                fit: BoxFit.cover,
+                clipBehavior: Clip.hardEdge,
+                child: SizedBox(
+                  width: 1000 / controller.value.aspectRatio,
+                  height: 1000,
+                  child: CameraPreview(controller),
                 ),
-              ],
+              ),
+            CustomPaint(
+              key: const Key('scan.frame'),
+              painter: _FramePainter(frame, sure: _liveState == LiveState.sure),
             ),
-          );
-        },
+            if (widget.expectation case final expectation?)
+              _placeReadout(
+                frame,
+                view,
+                LiveReadout(
+                  state: _liveState,
+                  candidate: _candidates.firstOrNull,
+                  expectation: expectation,
+                  failed: _photo != null ? _photoFailed : _liveFailures >= 3,
+                  onTap: _photo != null ? _usePhoto : _shoot,
+                ),
+              ),
+            PositionedDirectional(
+              end: 12,
+              bottom: 12,
+              child: _SideButton(
+                key: const Key('scan.rotate'),
+                icon: Symbols.rotate_90_degrees_cw_rounded,
+                tooltip: context.l10n.scanRotate,
+                onPressed: _rotate,
+                small: true,
+              ),
+            ),
+          ],
+        ),
       );
+    },
+  );
 }
 
 /// Puts the live readout just under the frame, or above it when there's
@@ -938,7 +955,11 @@ class LiveReadout extends StatelessWidget {
     required this.candidate,
     required this.expectation,
     required this.onTap,
+    this.failed = false,
   });
+
+  /// The recognizer broke down, which is not the same as finding nothing.
+  final bool failed;
 
   final LiveState state;
   final ReadingCandidate? candidate;
@@ -974,7 +995,7 @@ class LiveReadout extends StatelessWidget {
           borderRadius: BorderRadius.circular(20),
         ),
         child: Text(
-          l10n.scanLiveSearching,
+          failed ? l10n.scanLiveFailed : l10n.scanLiveSearching,
           style: theme.textTheme.bodyMedium?.copyWith(color: _muted),
         ),
       );
