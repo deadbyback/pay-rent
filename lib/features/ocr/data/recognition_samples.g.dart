@@ -55,4 +55,4 @@ final class RecognitionSamplesProvider
 }
 
 String _$recognitionSamplesHash() =>
-    r'd79565ba40816a5a34c908f3d655ee8de10dc261';
+    r'59f6171861ae7dd71e559d83b858e80db0e4daed';
