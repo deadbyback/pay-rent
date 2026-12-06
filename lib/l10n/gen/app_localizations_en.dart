@@ -1995,4 +1995,73 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get designChoiceBody =>
       'You’ve tried both. You can change it later in More.';
+
+  @override
+  String monthDaysToSubmit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'days to submit',
+      one: 'day to submit',
+      zero: 'Submit today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthDaysLeftLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days until readings are due',
+      one: '1 day until readings are due',
+      zero: 'Readings are due today',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthReadCount(int done, int total) {
+    return 'Read $done of $total';
+  }
+
+  @override
+  String monthMeterUnread(String month) {
+    return 'Not read in $month';
+  }
+
+  @override
+  String get monthScanShort => 'Scan';
+
+  @override
+  String get billStubPaid => 'Stub · paid';
+
+  @override
+  String billStubLeft(String amount) {
+    return 'left $amount';
+  }
+
+  @override
+  String get billStubSettled => 'paid in full';
+
+  @override
+  String get billTearHint =>
+      'Pull the stub down: the receipt tears off and opens Share. The stub with the payment stays in history.';
+
+  @override
+  String get billTearOff => 'Tear off and send';
+
+  @override
+  String get billDraftStamp => 'Draft';
+
+  @override
+  String billsMonthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count months',
+      one: '1 month',
+    );
+    return '$_temp0';
+  }
 }

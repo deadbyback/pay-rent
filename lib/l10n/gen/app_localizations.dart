@@ -3345,6 +3345,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You’ve tried both. You can change it later in More.'**
   String get designChoiceBody;
+
+  /// Home total plate: label next to the countdown drum with the number of days until readings are due.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Submit today} =1{day to submit} other{days to submit}}'**
+  String monthDaysToSubmit(int count);
+
+  /// Screen reader label of the countdown on the home plate.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{Readings are due today} =1{1 day until readings are due} other{{count} days until readings are due}}'**
+  String monthDaysLeftLabel(int count);
+
+  /// Home: how many meters are read this month.
+  ///
+  /// In en, this message translates to:
+  /// **'Read {done} of {total}'**
+  String monthReadCount(int done, int total);
+
+  /// Home: dark plate of a meter without a reading this month.
+  ///
+  /// In en, this message translates to:
+  /// **'Not read in {month}'**
+  String monthMeterUnread(String month);
+
+  /// Home: short button that opens the camera for one meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get monthScanShort;
+
+  /// Bill receipt: label of the tear-off stub with the amount paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Stub · paid'**
+  String get billStubPaid;
+
+  /// Bill receipt: pill on the stub with what is left to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'left {amount}'**
+  String billStubLeft(String amount);
+
+  /// Bill receipt: pill on the stub when nothing is left to pay.
+  ///
+  /// In en, this message translates to:
+  /// **'paid in full'**
+  String get billStubSettled;
+
+  /// Bill receipt: hint under the receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull the stub down: the receipt tears off and opens Share. The stub with the payment stays in history.'**
+  String get billTearHint;
+
+  /// Bill: main button that exports the receipt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tear off and send'**
+  String get billTearOff;
+
+  /// Bill receipt: stamp of a month that is not closed yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft'**
+  String get billDraftStamp;
+
+  /// Bills tab: subtitle with the number of months.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 month} other{{count} months}}'**
+  String billsMonthCount(int count);
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,8 @@ import 'package:pay_rent/app/preference_keys.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/core/preferences/shared_preferences_provider.dart';
 import 'package:pay_rent/core/time/clock.dart';
+import 'package:pay_rent/features/experiments/data/remote_experiment_source.dart';
+import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
 import 'package:pay_rent/features/feedback/domain/feedback.dart';
 import 'package:pay_rent/features/feedback/presentation/feedback_providers.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
@@ -52,6 +54,7 @@ extension PumpApp on WidgetTester {
     NotificationService? notifications,
     CrashReporter? crashReporter,
     TariffCatalog tariffs = TariffCatalog.empty,
+    ExperimentConfigSource? experimentConfig,
   }) async {
     final prefs = await createTestPreferences({
       if (welcomed) WelcomeStore.key: '1',
@@ -67,6 +70,10 @@ extension PumpApp on WidgetTester {
           ),
           crashReporterProvider.overrideWithValue(
             crashReporter ?? FakeCrashReporter(),
+          ),
+          // No network: no design test unless a test publishes one.
+          experimentConfigSourceProvider.overrideWithValue(
+            experimentConfig ?? FakeConfigSource(),
           ),
           // The bundle loads assets with real I/O, which widget tests
           // don't wait for.

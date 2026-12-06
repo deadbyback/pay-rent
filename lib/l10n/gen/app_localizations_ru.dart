@@ -2029,4 +2029,79 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get designChoiceBody =>
       'Вы попробовали оба. Поменять можно потом в «Ещё».';
+
+  @override
+  String monthDaysToSubmit(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'дня до сдачи',
+      many: 'дней до сдачи',
+      few: 'дня до сдачи',
+      one: 'день до сдачи',
+      zero: 'Сдать сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthDaysLeftLabel(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count дня до сдачи показаний',
+      many: '$count дней до сдачи показаний',
+      few: '$count дня до сдачи показаний',
+      one: '$count день до сдачи показаний',
+      zero: 'Показания сдать сегодня',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String monthReadCount(int done, int total) {
+    return 'Снято $done из $total';
+  }
+
+  @override
+  String monthMeterUnread(String month) {
+    return 'Не снят за $month';
+  }
+
+  @override
+  String get monthScanShort => 'Снять';
+
+  @override
+  String get billStubPaid => 'Корешок · оплачено';
+
+  @override
+  String billStubLeft(String amount) {
+    return 'осталось $amount';
+  }
+
+  @override
+  String get billStubSettled => 'оплачено полностью';
+
+  @override
+  String get billTearHint =>
+      'Потяните корешок вниз: чек оторвётся и откроется «Поделиться». Корешок с оплатой останется в истории.';
+
+  @override
+  String get billTearOff => 'Оторвать и отправить';
+
+  @override
+  String get billDraftStamp => 'Черновик';
+
+  @override
+  String billsMonthCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count месяца',
+      many: '$count месяцев',
+      few: '$count месяца',
+      one: '$count месяц',
+    );
+    return '$_temp0';
+  }
 }
