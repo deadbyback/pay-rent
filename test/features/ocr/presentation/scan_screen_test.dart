@@ -221,4 +221,86 @@ void main() {
     expect(find.textContaining('Recognition isn’t working'), findsOneWidget);
     expect(find.text('Looking for the digits…'), findsNothing);
   });
+
+  group('the readout while the camera is reading', () {
+    Future<void> show(
+      WidgetTester tester, {
+      required LiveState state,
+      required bool scanning,
+      bool failed = false,
+      bool noMotion = false,
+    }) => tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: noMotion),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: LiveReadout(
+            state: state,
+            scanning: scanning,
+            failed: failed,
+            candidate: state == LiveState.searching
+                ? null
+                : ReadingCandidate(
+                    value: Decimal.parse('1124.733'),
+                    text: '01124733',
+                    score: 0.5,
+                  ),
+            expectation: const ReadingExpectation(digits: 5, fractionDigits: 3),
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+
+    testWidgets('spins next to "looking for the digits"', (tester) async {
+      await show(tester, state: LiveState.searching, scanning: true);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text('Looking for the digits…'), findsOneWidget);
+    });
+
+    testWidgets('spins in place of the icon of an unsure guess', (
+      tester,
+    ) async {
+      await show(tester, state: LiveState.unsure, scanning: true);
+      expect(find.byKey(const Key('scan.live.spinner')), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text('01124.733'), findsOneWidget);
+    });
+
+    testWidgets('does not spin once the value is sure', (tester) async {
+      await show(tester, state: LiveState.sure, scanning: true);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('does not spin when the recognizer is broken', (tester) async {
+      await show(
+        tester,
+        state: LiveState.searching,
+        scanning: true,
+        failed: true,
+      );
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('does not spin when nothing is being read', (tester) async {
+      await show(tester, state: LiveState.searching, scanning: false);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('stands still when animations are off', (tester) async {
+      await show(
+        tester,
+        state: LiveState.searching,
+        scanning: true,
+        noMotion: true,
+      );
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+  });
 }
