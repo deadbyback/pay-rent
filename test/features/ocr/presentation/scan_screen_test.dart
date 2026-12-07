@@ -270,7 +270,9 @@ void main() {
       await show(tester, state: LiveState.unsure, scanning: true);
       expect(find.byKey(const Key('scan.live.spinner')), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      expect(find.text('01124.733'), findsOneWidget);
+      // The fraction isn't sure: left for the user, not shown as read.
+      expect(find.text('01124.___'), findsOneWidget);
+      expect(find.text('01124.733'), findsNothing);
     });
 
     testWidgets('does not spin once the value is sure', (tester) async {
@@ -333,7 +335,46 @@ void main() {
       );
       expect(find.byKey(const Key('scan.live.spinner')), findsOneWidget);
       expect(find.text('Reading the photo…'), findsOneWidget);
-      expect(find.text('01124.733'), findsOneWidget);
+      expect(find.text('01124.___'), findsOneWidget);
     });
+  });
+
+  testWidgets('shows a sure value with its fraction, an unsure one without', (
+    tester,
+  ) async {
+    Future<void> show(LiveState state) => tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        home: Scaffold(
+          body: LiveReadout(
+            state: state,
+            candidate: ReadingCandidate(
+              value: Decimal.parse('1124.733'),
+              text: '01124733',
+              score: 3,
+            ),
+            expectation: const ReadingExpectation(digits: 5, fractionDigits: 3),
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+
+    // Each look takes the previous one's place after a short fade.
+    Future<void> showAndSettle(LiveState state) async {
+      await show(state);
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+
+    await showAndSettle(LiveState.sure);
+    expect(find.text('01124.733'), findsOneWidget);
+    await showAndSettle(LiveState.partial);
+    expect(find.text('01124.___'), findsOneWidget);
+    await showAndSettle(LiveState.unsure);
+    expect(find.text('01124.___'), findsOneWidget);
+    expect(find.text('01124.733'), findsNothing);
   });
 }

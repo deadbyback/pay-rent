@@ -1010,8 +1010,9 @@ class LiveReadout extends StatelessWidget {
   final ReadingExpectation expectation;
   final VoidCallback onTap;
 
-  /// The value as the drums show it: leading zeros, every fraction digit;
-  /// underscores for red digits the user will type.
+  /// The value as the drums show it: leading zeros, every fraction digit
+  /// once the reading is sure; underscores for the red digits the user
+  /// will type otherwise.
   String _digits(ReadingCandidate c) {
     final whole = c.value.truncate().toString().padLeft(
       expectation.digits,
@@ -1019,7 +1020,9 @@ class LiveReadout extends StatelessWidget {
     );
     final fd = expectation.fractionDigits;
     if (fd == 0) return whole;
-    if (state == LiveState.partial) return '$whole.${'_' * fd}';
+    // A fraction that isn't sure (the red drums are what the recognizer
+    // misreads most) is left for the user, not shown as if it were read.
+    if (state != LiveState.sure) return '$whole.${'_' * fd}';
     final fixed = c.value.toStringAsFixed(fd);
     return '$whole.${fixed.substring(fixed.indexOf('.') + 1)}';
   }
