@@ -373,7 +373,9 @@ void main() {
       ],
     );
     await tester.tapKey('reading.scan');
-    expect(recognizer.paths, ['/tmp/meter-full.jpg']);
+    // Nothing in the frame: the frame turned a quarter is read as well.
+    expect(recognizer.paths, ['/tmp/meter-full.jpg', '/tmp/meter-full.jpg']);
+    expect(recognizer.frames.last!.height, greaterThan(_frame.height));
     expect(fieldText(tester, 'reading.value'), '104.234');
   });
 

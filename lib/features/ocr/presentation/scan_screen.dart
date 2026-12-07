@@ -234,6 +234,19 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
             : liveStateOf(_photoCandidates))
       : (_live?.state ?? LiveState.searching);
 
+  /// The screen is reading right now and hasn't settled on a value: the
+  /// readout and the frame show it, so a wait doesn't look like a freeze.
+  bool get _scanning {
+    if (widget.expectation == null) return false;
+    final reading = _photo != null
+        ? _photoReading
+        : _streaming && _controller != null && !_busy;
+    final settled =
+        _liveState == LiveState.sure || _liveState == LiveState.partial;
+    final failed = _photo != null ? _photoFailed : _liveFailures >= 3;
+    return reading && !settled && !failed;
+  }
+
   @override
   void initState() {
     super.initState();
@@ -311,6 +324,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     try {
       await controller.startImageStream(_onPreview);
       _streaming = true;
+      if (mounted) setState(() {});
     } on Object {
       // No live reading on this camera: the shot is still read.
     }
@@ -362,16 +376,20 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
   }
 
   /// Every other look reads the frame upside down: a tall frame can't tell
-  /// which way the digits run.
+  /// which way the digits run. While nothing has been found, every third
+  /// pair of looks reads the frame turned a quarter instead, for a meter
+  /// on its side under the default wide frame.
   var _looks = 0;
 
   Future<void> _look(PreviewFrame preview, ViewFrame frame) async {
     final generation = _generation;
     try {
+      final look = _looks++;
+      final turned = (_live?.candidates.isEmpty ?? true) && look ~/ 2 % 3 == 2;
       final results = await widget.recognizer.readPreview(
         preview,
-        frame,
-        turn: (_looks++).isEven ? 0 : 180,
+        turned ? frame.turned : frame,
+        turn: look.isEven ? 0 : 180,
       );
       final live = _live;
       if (!mounted || live == null || generation != _generation) return;
@@ -905,6 +923,14 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                     fresh: context.isFreshDesign,
                   ),
                 ),
+                if (_scanning)
+                  Positioned.fromRect(
+                    rect: frame,
+                    child: _ScanSweep(
+                      key: const Key('scan.sweep'),
+                      radius: context.isFreshDesign ? 24 : 16,
+                    ),
+                  ),
                 if (widget.expectation case final expectation?)
                   _placeReadout(
                     frame,
@@ -916,6 +942,8 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                       failed: _photo != null
                           ? _photoFailed
                           : _liveFailures >= 3,
+                      scanning: _scanning,
+                      reading: _photo != null && _photoReading,
                       onTap: _photo != null ? _usePhoto : _shoot,
                     ),
                   ),
@@ -962,18 +990,29 @@ class LiveReadout extends StatelessWidget {
     required this.expectation,
     required this.onTap,
     this.failed = false,
+    this.scanning = false,
+    this.reading = false,
   });
 
   /// The recognizer broke down, which is not the same as finding nothing.
   final bool failed;
+
+  /// A look is under way and the readout isn't settled: a spinner stands in
+  /// for the icon, so the pill shows work in progress, not a stuck guess.
+  final bool scanning;
+
+  /// The look is at a gallery photo, which takes a while: the caption says
+  /// so, and the value on show (if any) is from before.
+  final bool reading;
 
   final LiveState state;
   final ReadingCandidate? candidate;
   final ReadingExpectation expectation;
   final VoidCallback onTap;
 
-  /// The value as the drums show it: leading zeros, every fraction digit;
-  /// underscores for red digits the user will type.
+  /// The value as the drums show it: leading zeros, every fraction digit
+  /// once the reading is sure; underscores for the red digits the user
+  /// will type otherwise.
   String _digits(ReadingCandidate c) {
     final whole = c.value.truncate().toString().padLeft(
       expectation.digits,
@@ -981,7 +1020,9 @@ class LiveReadout extends StatelessWidget {
     );
     final fd = expectation.fractionDigits;
     if (fd == 0) return whole;
-    if (state == LiveState.partial) return '$whole.${'_' * fd}';
+    // A fraction that isn't sure (the red drums are what the recognizer
+    // misreads most) is left for the user, not shown as if it were read.
+    if (state != LiveState.sure) return '$whole.${'_' * fd}';
     final fixed = c.value.toStringAsFixed(fd);
     return '$whole.${fixed.substring(fixed.indexOf('.') + 1)}';
   }
@@ -1000,9 +1041,24 @@ class LiveReadout extends StatelessWidget {
           color: Colors.black54,
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Text(
-          failed ? l10n.scanLiveFailed : l10n.scanLiveSearching,
-          style: theme.textTheme.bodyMedium?.copyWith(color: _muted),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (scanning && !failed) ...[
+              const _ScanSpinner(key: Key('scan.live.spinner'), color: _muted),
+              const SizedBox(width: 10),
+            ],
+            Flexible(
+              child: Text(
+                failed
+                    ? l10n.scanLiveFailed
+                    : reading && scanning
+                    ? l10n.scanLiveReading
+                    : l10n.scanLiveSearching,
+                style: theme.textTheme.bodyMedium?.copyWith(color: _muted),
+              ),
+            ),
+          ],
         ),
       );
     } else {
@@ -1026,7 +1082,9 @@ class LiveReadout extends StatelessWidget {
       final foreground = sure || partial
           ? const Color(0xFF0B0D0C)
           : Colors.white;
-      final caption = sure
+      final caption = reading && scanning && !sure && !partial
+          ? l10n.scanLiveReading
+          : sure
           ? l10n.scanLiveSure
           : partial
           ? l10n.scanLivePartial
@@ -1047,18 +1105,24 @@ class LiveReadout extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  sure
-                      ? Symbols.check_circle_rounded
-                      : partial
-                      ? Symbols.edit_rounded
-                      : below
-                      ? Symbols.warning_rounded
-                      : Symbols.help_rounded,
-                  key: below ? const Key('scan.live.below') : null,
-                  color: below ? _warning : foreground,
-                  size: 22,
-                ),
+                if (scanning && !sure && !partial && !below)
+                  const _ScanSpinner(
+                    key: Key('scan.live.spinner'),
+                    color: Colors.white,
+                  )
+                else
+                  Icon(
+                    sure
+                        ? Symbols.check_circle_rounded
+                        : partial
+                        ? Symbols.edit_rounded
+                        : below
+                        ? Symbols.warning_rounded
+                        : Symbols.help_rounded,
+                    key: below ? const Key('scan.live.below') : null,
+                    color: below ? _warning : foreground,
+                    size: 22,
+                  ),
                 const SizedBox(width: 10),
                 // Flexible: on a narrow phone or a large font the caption
                 // wraps (a warning is long) instead of overflowing.
@@ -1115,6 +1179,114 @@ class LiveReadout extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A small spinner for the readout; a still search icon when the system
+/// asks for no motion.
+class _ScanSpinner extends StatelessWidget {
+  const new({required this.color, super.key});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: SizedBox.square(
+      dimension: 22,
+      child: MediaQuery.disableAnimationsOf(context)
+          ? Icon(Symbols.search_rounded, color: color, size: 22)
+          : Padding(
+              padding: const EdgeInsets.all(2),
+              child: CircularProgressIndicator(strokeWidth: 2.4, color: color),
+            ),
+    ),
+  );
+}
+
+/// A soft line sweeping up and down inside the frame while the camera is
+/// reading, so it's clear the app is working and not stuck.
+class _ScanSweep extends StatefulWidget {
+  const new({required this.radius, super.key});
+
+  final double radius;
+
+  @override
+  State<_ScanSweep> createState() => _ScanSweepState();
+}
+
+class _ScanSweepState extends State<_ScanSweep>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1800),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller
+        ..stop()
+        ..value = 0.5;
+    } else if (!_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => IgnorePointer(
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(widget.radius),
+      child: AnimatedBuilder(
+        animation: _controller,
+        builder: (context, _) => CustomPaint(
+          painter: _SweepPainter(Curves.easeInOut.transform(_controller.value)),
+        ),
+      ),
+    ),
+  );
+}
+
+class _SweepPainter extends CustomPainter {
+  const new(this.t);
+
+  /// 0 at the top of the frame, 1 at the bottom.
+  final double t;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final y = size.height * t;
+    final band = Rect.fromLTWH(0, y - 28, size.width, 56);
+    canvas
+      ..drawRect(
+        band,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              Colors.white.withValues(alpha: 0),
+              Colors.white.withValues(alpha: 0.18),
+              Colors.white.withValues(alpha: 0),
+            ],
+          ).createShader(band),
+      )
+      ..drawLine(
+        Offset(0, y),
+        Offset(size.width, y),
+        Paint()
+          ..color = Colors.white.withValues(alpha: 0.75)
+          ..strokeWidth = 2,
+      );
+  }
+
+  @override
+  bool shouldRepaint(_SweepPainter old) => old.t != t;
 }
 
 /// The warning icon on the dark readout.

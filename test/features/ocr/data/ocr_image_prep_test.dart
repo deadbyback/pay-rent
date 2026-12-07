@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
@@ -216,5 +217,80 @@ void main() {
     expect(black, lessThan(0.05));
     expect(red, greaterThan(0.2));
     expect(onRed, greaterThan(0.5));
+  });
+
+  test('deskew levels a slanted crop', () async {
+    // A red bar leaning 30° down to the right (clockwise), as the digits
+    // of a meter photographed at a slant run.
+    final picture = img.Image(width: 1200, height: 800)
+      ..clear(img.ColorRgb8(255, 255, 255));
+    final dx = 700 * math.cos(30 * math.pi / 180);
+    final dy = 700 * math.sin(30 * math.pi / 180);
+    img.drawLine(
+      picture,
+      x1: 250,
+      y1: 150,
+      x2: (250 + dx).round(),
+      y2: (150 + dy).round(),
+      color: img.ColorRgb8(255, 0, 0),
+      thickness: 14,
+    );
+    final path = '${dir.path}/photo.png';
+    File(path).writeAsBytesSync(img.encodePng(picture));
+    // The whole photo as the frame.
+    const frame = ViewFrame(
+      viewWidth: 1200,
+      viewHeight: 800,
+      left: 0,
+      top: 0,
+      width: 1200,
+      height: 800,
+    );
+
+    /// How far apart, up and down, the bar's pixels lie.
+    Future<double> spread(double deskew) async {
+      final images = await prepareForOcr(
+        path,
+        outDir: '${dir.path}/out-$deskew',
+        frame: frame,
+        deskew: deskew,
+      );
+      expect(images.first.turn, 0);
+      expect(p.basename(images.first.path), startsWith('deskew-'));
+      final out = img.decodeImage(File(images.first.path).readAsBytesSync())!;
+      var top = out.height;
+      var bottom = 0;
+      for (final pixel in out) {
+        // Red, in the middle columns: the turn leaves black corners.
+        if (pixel.r - pixel.g > 100 &&
+            pixel.x > out.width * 0.45 &&
+            pixel.x < out.width * 0.55) {
+          top = math.min(top, pixel.y);
+          bottom = math.max(bottom, pixel.y);
+        }
+      }
+      return (bottom - top) / out.height;
+    }
+
+    expect(await spread(-30), lessThan(0.1));
+    expect(await spread(30), greaterThan(0.15));
+  });
+
+  test('the images say how far each was turned', () async {
+    final photo = writePhoto(1200, 800);
+    const frame = ViewFrame(
+      viewWidth: 300,
+      viewHeight: 200,
+      left: 30,
+      top: 60,
+      width: 240,
+      height: 80,
+    );
+    final images = await prepareForOcr(
+      photo,
+      outDir: '${dir.path}/out',
+      frame: frame,
+    );
+    expect(images.map((i) => i.turn), [0, 0, 180, 180]);
   });
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' show Rect, Size;
 
 import 'package:google_mlkit_text_recognition/google_mlkit_text_recognition.dart';
@@ -10,6 +11,7 @@ import 'package:pay_rent/features/ocr/data/preview_prep.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
+import 'package:pay_rent/features/ocr/domain/text_orientation.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
@@ -42,6 +44,15 @@ abstract interface class VariantTextRecognizer {
     ViewFrame? frame,
     List<PrepVariant> variants,
   });
+
+  /// Text inside [frame] of [photoPath], the crop first turned by
+  /// [degrees] clockwise (see `deskewOf`) to level slanted or sideways
+  /// digits.
+  Future<List<OcrResult>> readDeskewed(
+    String photoPath, {
+    required ViewFrame frame,
+    required double degrees,
+  });
 }
 
 /// The preparations a photo is read with when the app's own gave no
@@ -57,36 +68,60 @@ const List<PrepVariant> fallbackVariants = [
 
 extension ThoroughRead on MeterTextRecognizer {
   /// Reads the photo at [path] in the frame, for a shot or a gallery
-  /// photo (not the live preview: it is too slow for that). When the
-  /// app's own preparation gives no value [expectation] is sure of, the
-  /// photo is also read prepared the [fallbackVariants] ways, and all the
-  /// versions are returned together. Only with a previous reading to check
-  /// against: without one, the extra versions filled in wrong values as
-  /// often as right ones on the bench.
+  /// photo (not the live preview: it is too slow for that).
+  ///
+  /// When the app's own preparation gives no value [expectation] is sure
+  /// of, it looks again at what that read tells about the meter's
+  /// position, and all the versions are returned together:
+  ///
+  /// - digits that run slanted or sideways in the frame (the recognizer
+  ///   reports which way each line runs): the crop is leveled by that
+  ///   angle and read again (unless the whole part is read surely, which
+  ///   turning can't improve);
+  /// - no number in the frame at all: the frame turned a quarter, as a
+  ///   meter mounted on its side needs it and the default frame is wide;
+  /// - with a previous reading to check against, the [fallbackVariants]:
+  ///   without one, the extra versions filled in wrong values as often as
+  ///   right ones on the bench.
   Future<List<OcrResult>> readThoroughly(
     String path, {
     required ReadingExpectation expectation,
     ViewFrame? frame,
   }) async {
-    final results = await read(path, frame: frame);
+    var results = await read(path, frame: frame);
+    if (frame == null) return results;
+    ReadingCandidate? best() =>
+        pickReadingCandidates(results, expectation, limit: 3).firstOrNull;
+    bool sure() => best()?.isConfident ?? false;
+    // The whole part read surely: the meter sits right, and only the red
+    // drums, which turning doesn't help, are left.
+    bool settled() => best()?.isWholeConfident ?? false;
+    if (sure()) return results;
     final self = this;
-    if (frame == null ||
-        expectation.previous == null ||
-        self is! VariantTextRecognizer) {
-      return results;
+    final variant = self is VariantTextRecognizer
+        ? self as VariantTextRecognizer
+        : null;
+    final degrees = deskewOf(textAngle(results));
+    if (variant != null && degrees != null && !settled()) {
+      results = [
+        ...results,
+        ...await variant.readDeskewed(path, frame: frame, degrees: degrees),
+      ];
+      if (sure()) return results;
     }
-    final sure = pickReadingCandidates(
-      results,
-      expectation,
-      limit: 3,
-    ).firstOrNull?.isConfident;
-    if (sure ?? false) return results;
-    final more = await (self as VariantTextRecognizer).readVariants(
-      path,
-      frame: frame,
-      variants: fallbackVariants,
-    );
-    return [...results, ...more];
+    if (!results.any((r) => r.hasNumber) && !settled()) {
+      results = [...results, ...await read(path, frame: frame.turned)];
+      if (sure()) return results;
+    }
+    if (variant == null || expectation.previous == null) return results;
+    return [
+      ...results,
+      ...await variant.readVariants(
+        path,
+        frame: frame,
+        variants: fallbackVariants,
+      ),
+    ];
   }
 }
 
@@ -130,9 +165,20 @@ class MlKitMeterTextRecognizer
     () => _readVariants(photoPath, frame: frame, variants: variants),
   );
 
+  @override
+  Future<List<OcrResult>> readDeskewed(
+    String photoPath, {
+    required ViewFrame frame,
+    required double degrees,
+  }) => _reported(
+    'photo',
+    () => _readVariants(photoPath, frame: frame, deskew: degrees),
+  );
+
   Future<List<OcrResult>> _readVariants(
     String photoPath, {
     ViewFrame? frame,
+    double deskew = 0,
     List<PrepVariant> variants = const [PrepVariant.base],
   }) async {
     final dir = Directory(
@@ -149,6 +195,7 @@ class MlKitMeterTextRecognizer
           outDir: dir.path,
           frame: frame,
           closer: closer,
+          deskew: deskew,
           variants: variants,
         );
         return [
@@ -163,6 +210,7 @@ class MlKitMeterTextRecognizer
                 variant: image.variant == PrepVariant.base.name
                     ? ''
                     : image.variant,
+                turn: image.turn,
               ),
               (boxes) => measureRedness(image.colorPath, boxes),
             ),
@@ -173,8 +221,9 @@ class MlKitMeterTextRecognizer
       // Nothing like a reading inside the frame: look closer, as the
       // register may be too small in the photo for its digits to read.
       if (frame != null &&
+          deskew == 0 &&
           variants.contains(PrepVariant.base) &&
-          !results.any(_hasNumber)) {
+          !results.any((r) => r.hasNumber)) {
         return [...results, ...await look(closer: true)];
       }
       return results;
@@ -226,12 +275,6 @@ class MlKitMeterTextRecognizer
     ];
   }
 
-  /// Whether [result] holds a word of at least four digits.
-  static bool _hasNumber(OcrResult result) => result.lines.any(
-    (line) =>
-        line.elements.any((e) => RegExp(r'\d').allMatches(e.text).length >= 4),
-  );
-
   static OcrBox _box(Rect r) => OcrBox(r.left, r.top, r.width, r.height);
 
   static OcrResult _convert(
@@ -239,16 +282,19 @@ class MlKitMeterTextRecognizer
     required int width,
     required int height,
     String variant = '',
+    int turn = 0,
   }) => OcrResult(
     width: width.toDouble(),
     height: height.toDouble(),
     variant: variant,
+    turn: turn,
     lines: [
       for (final block in text.blocks)
         for (final line in block.lines)
           OcrLine(
             line.text,
             _box(line.boundingBox),
+            angle: _angle(line.cornerPoints),
             elements: [
               for (final e in line.elements)
                 OcrElement(
@@ -263,6 +309,16 @@ class MlKitMeterTextRecognizer
           ),
     ],
   );
+
+  /// Which way a line with these [corners] runs (clockwise from the
+  /// top-left to the top-right one), in degrees: 0 for level text, 180
+  /// upside down. `null` without corners.
+  static double? _angle(List<math.Point<int>> corners) {
+    if (corners.length < 2) return null;
+    final (a, b) = (corners[0], corners[1]);
+    if (a == b) return null;
+    return math.atan2(b.y - a.y, b.x - a.x) * 180 / math.pi;
+  }
 
   /// Measures how red each character is on the color picture.
   static Future<OcrResult> _withRedness(
@@ -280,11 +336,13 @@ class MlKitMeterTextRecognizer
       width: result.width,
       height: result.height,
       variant: result.variant,
+      turn: result.turn,
       lines: [
         for (final line in result.lines)
           OcrLine(
             line.text,
             line.box,
+            angle: line.angle,
             elements: [
               for (final e in line.elements)
                 OcrElement(

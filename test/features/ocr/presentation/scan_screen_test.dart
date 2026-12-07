@@ -221,4 +221,160 @@ void main() {
     expect(find.textContaining('Recognition isn’t working'), findsOneWidget);
     expect(find.text('Looking for the digits…'), findsNothing);
   });
+
+  group('the readout while the camera is reading', () {
+    Future<void> show(
+      WidgetTester tester, {
+      required LiveState state,
+      required bool scanning,
+      bool failed = false,
+      bool noMotion = false,
+    }) => tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(disableAnimations: noMotion),
+          child: child!,
+        ),
+        home: Scaffold(
+          body: LiveReadout(
+            state: state,
+            scanning: scanning,
+            failed: failed,
+            candidate: state == LiveState.searching
+                ? null
+                : ReadingCandidate(
+                    value: Decimal.parse('1124.733'),
+                    text: '01124733',
+                    score: 0.5,
+                  ),
+            expectation: const ReadingExpectation(digits: 5, fractionDigits: 3),
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+
+    testWidgets('spins next to "looking for the digits"', (tester) async {
+      await show(tester, state: LiveState.searching, scanning: true);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.text('Looking for the digits…'), findsOneWidget);
+    });
+
+    testWidgets('spins in place of the icon of an unsure guess', (
+      tester,
+    ) async {
+      await show(tester, state: LiveState.unsure, scanning: true);
+      expect(find.byKey(const Key('scan.live.spinner')), findsOneWidget);
+      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      // The fraction isn't sure: left for the user, not shown as read.
+      expect(find.text('01124.___'), findsOneWidget);
+      expect(find.text('01124.733'), findsNothing);
+    });
+
+    testWidgets('does not spin once the value is sure', (tester) async {
+      await show(tester, state: LiveState.sure, scanning: true);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('does not spin when the recognizer is broken', (tester) async {
+      await show(
+        tester,
+        state: LiveState.searching,
+        scanning: true,
+        failed: true,
+      );
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('does not spin when nothing is being read', (tester) async {
+      await show(tester, state: LiveState.searching, scanning: false);
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('stands still when animations are off', (tester) async {
+      await show(
+        tester,
+        state: LiveState.searching,
+        scanning: true,
+        noMotion: true,
+      );
+      expect(find.byType(CircularProgressIndicator), findsNothing);
+    });
+
+    testWidgets('says a photo is being read, over a value from before', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: const Locale('en'),
+          home: Scaffold(
+            body: LiveReadout(
+              state: LiveState.unsure,
+              scanning: true,
+              reading: true,
+              candidate: ReadingCandidate(
+                value: Decimal.parse('1124.733'),
+                text: '01124733',
+                score: 0.5,
+              ),
+              expectation: const ReadingExpectation(
+                digits: 5,
+                fractionDigits: 3,
+              ),
+              onTap: () {},
+            ),
+          ),
+        ),
+      );
+      expect(find.byKey(const Key('scan.live.spinner')), findsOneWidget);
+      expect(find.text('Reading the photo…'), findsOneWidget);
+      expect(find.text('01124.___'), findsOneWidget);
+    });
+  });
+
+  testWidgets('shows a sure value with its fraction, an unsure one without', (
+    tester,
+  ) async {
+    Future<void> show(LiveState state) => tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        home: Scaffold(
+          body: LiveReadout(
+            state: state,
+            candidate: ReadingCandidate(
+              value: Decimal.parse('1124.733'),
+              text: '01124733',
+              score: 3,
+            ),
+            expectation: const ReadingExpectation(digits: 5, fractionDigits: 3),
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+
+    // Each look takes the previous one's place after a short fade.
+    Future<void> showAndSettle(LiveState state) async {
+      await show(state);
+      await tester.pump(const Duration(milliseconds: 400));
+    }
+
+    await showAndSettle(LiveState.sure);
+    expect(find.text('01124.733'), findsOneWidget);
+    await showAndSettle(LiveState.partial);
+    expect(find.text('01124.___'), findsOneWidget);
+    await showAndSettle(LiveState.unsure);
+    expect(find.text('01124.___'), findsOneWidget);
+    expect(find.text('01124.733'), findsNothing);
+  });
 }

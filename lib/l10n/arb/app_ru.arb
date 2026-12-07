@@ -506,6 +506,7 @@
   "readingFactNoTariff": "нет тарифа",
   "readingPricePerUnit": "{price} / {unit}",
   "scanLiveSearching": "Ищу цифры…",
+  "scanLiveReading": "Читаю фото…",
   "scanLiveFailed": "Распознавание не работает. Введите показание вручную",
   "scanLiveSure": "Распознано. Можно снимать",
   "scanLivePartial": "Красные цифры введёте сами",

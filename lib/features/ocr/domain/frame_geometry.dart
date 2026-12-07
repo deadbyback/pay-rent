@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 /// A rectangle as fractions (0–1) of a picture's width and height.
 class FrameRect {
   const new(this.left, this.top, this.width, this.height);
@@ -76,6 +78,25 @@ class ViewFrame {
     width / viewWidth,
     height / viewHeight,
   );
+
+  /// The frame turned a quarter around its center, as the turn button
+  /// does for a meter mounted on its side; shrunk if it no longer fits
+  /// the view.
+  ViewFrame get turned {
+    var w = height;
+    var h = width;
+    final fit = math.min(1, math.min(viewWidth / w, viewHeight / h));
+    w *= fit;
+    h *= fit;
+    return ViewFrame(
+      viewWidth: viewWidth,
+      viewHeight: viewHeight,
+      left: (left + width / 2 - w / 2).clamp(0, viewWidth - w),
+      top: (top + height / 2 - h / 2).clamp(0, viewHeight - h),
+      width: w,
+      height: h,
+    );
+  }
 
   /// Where the frame falls on a photo of the given size.
   FrameRect onPicture(double pictureWidth, double pictureHeight) =>
