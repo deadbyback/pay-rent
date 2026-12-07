@@ -221,4 +221,55 @@ void main() {
     expect(find.textContaining('Recognition isn’t working'), findsOneWidget);
     expect(find.text('Looking for the digits…'), findsNothing);
   });
+
+  testWidgets('shows a spinner while a photo is being read', (tester) async {
+    Future<void> show({
+      required LiveState state,
+      ReadingCandidate? candidate,
+      bool reading = false,
+      bool failed = false,
+    }) => tester.pumpWidget(
+      MaterialApp(
+        theme: AppTheme.light,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: const Locale('en'),
+        home: Scaffold(
+          body: LiveReadout(
+            state: state,
+            candidate: candidate,
+            expectation: const ReadingExpectation(digits: 5, fractionDigits: 3),
+            reading: reading,
+            failed: failed,
+            onTap: () {},
+          ),
+        ),
+      ),
+    );
+    final value = ReadingCandidate(
+      value: Decimal.parse('1124.733'),
+      text: '01124733',
+      score: 3,
+    );
+    const spinner = Key('scan.live.spinner');
+
+    // Nothing read yet: the camera just looks, a photo shows it is read.
+    await show(state: LiveState.searching);
+    expect(find.byKey(spinner), findsNothing);
+    expect(find.text('Looking for the digits…'), findsOneWidget);
+    await show(state: LiveState.searching, reading: true);
+    expect(find.byKey(spinner), findsOneWidget);
+    expect(find.text('Reading the photo…'), findsOneWidget);
+    await show(state: LiveState.searching, failed: true);
+    expect(find.byKey(spinner), findsNothing);
+
+    // A value from before stays on show, marked as being read again.
+    await show(state: LiveState.unsure, candidate: value);
+    expect(find.byKey(spinner), findsNothing);
+    expect(find.text('Reading the photo…'), findsNothing);
+    await show(state: LiveState.unsure, candidate: value, reading: true);
+    expect(find.byKey(spinner), findsOneWidget);
+    expect(find.text('Reading the photo…'), findsOneWidget);
+    expect(find.byKey(const Key('scan.live.value')), findsOneWidget);
+  });
 }

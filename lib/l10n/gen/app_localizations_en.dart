@@ -1878,6 +1878,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanLiveSearching => 'Looking for the digits…';
 
   @override
+  String get scanLiveReading => 'Reading the photo…';
+
+  @override
   String get scanLiveFailed => 'Recognition isn’t working. Type the reading in';
 
   @override

@@ -182,10 +182,7 @@ void main() {
   });
 
   group('a meter that sits turned in the frame', () {
-    final slanted = _picture([
-      ('00123', 250, 110, 300, 40),
-      ('45', 570, 120, 150, 60),
-    ], angle: 30);
+    final slanted = _picture([('1234', 250, 110, 300, 40)], angle: 30);
     final leveled = _picture([('00123', 250, 110, 300, 80)]);
 
     test('slanted digits are leveled and read again', () async {
@@ -218,6 +215,18 @@ void main() {
       expect(results, hasLength(3));
       expect(results.skip(1), [sure, sure]);
       expect(recognizer.asked, isEmpty);
+    });
+
+    test('a whole part read surely is not turned or leveled', () async {
+      final wholeOnly = _picture([('00123', 250, 110, 300, 40)], angle: 30);
+      final recognizer = _Recognizer([wholeOnly], [other]);
+      await recognizer.readThoroughly(
+        '/tmp/a.jpg',
+        frame: _frame,
+        expectation: _expectation,
+      );
+      expect(recognizer.deskews, isEmpty);
+      expect(recognizer.framesRead, [_frame]);
     });
 
     test('level digits are not leveled', () async {

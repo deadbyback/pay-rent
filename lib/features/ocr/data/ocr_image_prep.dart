@@ -137,10 +137,15 @@ Future<List<OcrImage>> prepareForOcr(
       picture = img.copyRotate(picture, angle: 90);
     }
     if (deskew != 0) {
+      // Sized first and turned with plain blending: turning a crop of a
+      // 12 MP photo at full size, blended cubic, took seconds.
+      if (picture.width > _maxWidth) {
+        picture = img.copyResize(picture, width: _maxWidth);
+      }
       picture = img.copyRotate(
         picture,
         angle: deskew,
-        interpolation: img.Interpolation.cubic,
+        interpolation: img.Interpolation.linear,
       );
     }
     cropped = picture;
@@ -166,7 +171,8 @@ Future<List<OcrImage>> prepareForOcr(
         interpolation: img.Interpolation.cubic,
       );
     }
-    turns = const [0, 180];
+    // A leveled crop runs upright already.
+    turns = deskew == 0 ? const [0, 180] : const [0];
   } else {
     if (picture.width >= picture.height && picture.width > _maxSide) {
       picture = img.copyResize(picture, width: _maxSide);

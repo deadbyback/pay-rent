@@ -3136,6 +3136,12 @@ abstract class AppLocalizations {
   /// **'Looking for the digits…'**
   String get scanLiveSearching;
 
+  /// Scan screen: shown while a gallery photo is being read.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading the photo…'**
+  String get scanLiveReading;
+
   /// Scan screen: the recognizer failed, so the user types the value.
   ///
   /// In en, this message translates to:

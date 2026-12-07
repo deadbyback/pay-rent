@@ -76,7 +76,8 @@ extension ThoroughRead on MeterTextRecognizer {
   ///
   /// - digits that run slanted or sideways in the frame (the recognizer
   ///   reports which way each line runs): the crop is leveled by that
-  ///   angle and read again;
+  ///   angle and read again (unless the whole part is read surely, which
+  ///   turning can't improve);
   /// - no number in the frame at all: the frame turned a quarter, as a
   ///   meter mounted on its side needs it and the default frame is wide;
   /// - with a previous reading to check against, the [fallbackVariants]:
@@ -89,27 +90,26 @@ extension ThoroughRead on MeterTextRecognizer {
   }) async {
     var results = await read(path, frame: frame);
     if (frame == null) return results;
-    bool sure() =>
-        pickReadingCandidates(
-          results,
-          expectation,
-          limit: 3,
-        ).firstOrNull?.isConfident ??
-        false;
+    ReadingCandidate? best() =>
+        pickReadingCandidates(results, expectation, limit: 3).firstOrNull;
+    bool sure() => best()?.isConfident ?? false;
+    // The whole part read surely: the meter sits right, and only the red
+    // drums, which turning doesn't help, are left.
+    bool settled() => best()?.isWholeConfident ?? false;
     if (sure()) return results;
     final self = this;
     final variant = self is VariantTextRecognizer
         ? self as VariantTextRecognizer
         : null;
     final degrees = deskewOf(textAngle(results));
-    if (variant != null && degrees != null) {
+    if (variant != null && degrees != null && !settled()) {
       results = [
         ...results,
         ...await variant.readDeskewed(path, frame: frame, degrees: degrees),
       ];
       if (sure()) return results;
     }
-    if (!results.any((r) => r.hasNumber)) {
+    if (!results.any((r) => r.hasNumber) && !settled()) {
       results = [...results, ...await read(path, frame: frame.turned)];
       if (sure()) return results;
     }

@@ -920,6 +920,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                       failed: _photo != null
                           ? _photoFailed
                           : _liveFailures >= 3,
+                      reading: _photo != null && _photoReading,
                       onTap: _photo != null ? _usePhoto : _shoot,
                     ),
                   ),
@@ -966,10 +967,15 @@ class LiveReadout extends StatelessWidget {
     required this.expectation,
     required this.onTap,
     this.failed = false,
+    this.reading = false,
   });
 
   /// The recognizer broke down, which is not the same as finding nothing.
   final bool failed;
+
+  /// A gallery photo is being read right now: a spinner shows it, and the
+  /// value on show (if any) is from before.
+  final bool reading;
 
   final LiveState state;
   final ReadingCandidate? candidate;
@@ -1004,9 +1010,24 @@ class LiveReadout extends StatelessWidget {
           color: Colors.black54,
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Text(
-          failed ? l10n.scanLiveFailed : l10n.scanLiveSearching,
-          style: theme.textTheme.bodyMedium?.copyWith(color: _muted),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (reading && !failed) ...[
+              const _Spinner(key: Key('scan.live.spinner'), color: _muted),
+              const SizedBox(width: 10),
+            ],
+            Flexible(
+              child: Text(
+                failed
+                    ? l10n.scanLiveFailed
+                    : reading
+                    ? l10n.scanLiveReading
+                    : l10n.scanLiveSearching,
+                style: theme.textTheme.bodyMedium?.copyWith(color: _muted),
+              ),
+            ),
+          ],
         ),
       );
     } else {
@@ -1030,7 +1051,9 @@ class LiveReadout extends StatelessWidget {
       final foreground = sure || partial
           ? const Color(0xFF0B0D0C)
           : Colors.white;
-      final caption = sure
+      final caption = reading
+          ? l10n.scanLiveReading
+          : sure
           ? l10n.scanLiveSure
           : partial
           ? l10n.scanLivePartial
@@ -1051,18 +1074,24 @@ class LiveReadout extends StatelessWidget {
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Icon(
-                  sure
-                      ? Symbols.check_circle_rounded
-                      : partial
-                      ? Symbols.edit_rounded
-                      : below
-                      ? Symbols.warning_rounded
-                      : Symbols.help_rounded,
-                  key: below ? const Key('scan.live.below') : null,
-                  color: below ? _warning : foreground,
-                  size: 22,
-                ),
+                if (reading)
+                  _Spinner(
+                    key: const Key('scan.live.spinner'),
+                    color: foreground,
+                  )
+                else
+                  Icon(
+                    sure
+                        ? Symbols.check_circle_rounded
+                        : partial
+                        ? Symbols.edit_rounded
+                        : below
+                        ? Symbols.warning_rounded
+                        : Symbols.help_rounded,
+                    key: below ? const Key('scan.live.below') : null,
+                    color: below ? _warning : foreground,
+                    size: 22,
+                  ),
                 const SizedBox(width: 10),
                 // Flexible: on a narrow phone or a large font the caption
                 // wraps (a warning is long) instead of overflowing.
@@ -1119,6 +1148,22 @@ class LiveReadout extends StatelessWidget {
       ),
     );
   }
+}
+
+/// A small round progress mark, as wide as the readout's icon.
+class _Spinner extends StatelessWidget {
+  const new({required this.color, super.key});
+
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) => SizedBox.square(
+    dimension: 22,
+    child: Padding(
+      padding: const EdgeInsets.all(2),
+      child: CircularProgressIndicator(strokeWidth: 2.5, color: color),
+    ),
+  );
 }
 
 /// The warning icon on the dark readout.
