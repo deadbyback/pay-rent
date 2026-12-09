@@ -1,0 +1,3040 @@
+{
+  "_meta": {
+    "description": "This file contains a serialized version of schema entities for drift.",
+    "version": "1.3.0"
+  },
+  "options": {
+    "store_date_time_values_as_text": true
+  },
+  "entities": [
+    {
+      "id": 0,
+      "references": [],
+      "type": "table",
+      "data": {
+        "name": "properties",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "name",
+            "getter_name": "name",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "allowed-lengths": {
+                  "min": 1,
+                  "max": 100
+                }
+              }
+            ]
+          },
+          {
+            "name": "address",
+            "getter_name": "address",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "region_code",
+            "getter_name": "regionCode",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "city",
+            "getter_name": "city",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "area_m2",
+            "getter_name": "areaM2",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "residents",
+            "getter_name": "residents",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('1')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "role",
+            "getter_name": "role",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "currency",
+            "getter_name": "currency",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('\\'UAH\\'')",
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "references": [],
+      "type": "table",
+      "data": {
+        "name": "sync_applying",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "references": [],
+      "type": "table",
+      "data": {
+        "name": "sync_outbox",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "seq",
+            "getter_name": "seq",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "PRIMARY KEY AUTOINCREMENT",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "PRIMARY KEY AUTOINCREMENT"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              "auto-increment"
+            ]
+          },
+          {
+            "name": "table_name",
+            "getter_name": "sourceTable",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "row_id",
+            "getter_name": "rowId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "unique_keys": [
+          [
+            "table_name",
+            "row_id"
+          ]
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "references": [
+        0,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 0,
+        "references_in_body": [
+          0,
+          1,
+          2
+        ],
+        "name": "properties_outbox_insert",
+        "sql": "CREATE TRIGGER properties_outbox_insert AFTER INSERT ON properties\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('properties', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 4,
+      "references": [
+        0,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 0,
+        "references_in_body": [
+          0,
+          1,
+          2
+        ],
+        "name": "properties_outbox_update",
+        "sql": "CREATE TRIGGER properties_outbox_update AFTER UPDATE ON properties\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('properties', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 5,
+      "references": [],
+      "type": "table",
+      "data": {
+        "name": "photos",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "path",
+            "getter_name": "path",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "sha256",
+            "getter_name": "sha256",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "taken_at",
+            "getter_name": "takenAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "references": [
+        0,
+        5
+      ],
+      "type": "table",
+      "data": {
+        "name": "meters",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "property_id",
+            "getter_name": "propertyId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES properties (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES properties (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "properties",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "type",
+            "getter_name": "type",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "unit",
+            "getter_name": "unit",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "serial",
+            "getter_name": "serial",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "digits",
+            "getter_name": "digits",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "fraction_digits",
+            "getter_name": "fractionDigits",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('0')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "installed_at",
+            "getter_name": "installedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "initial_value",
+            "getter_name": "initialValue",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "initial_value_night",
+            "getter_name": "initialValueNight",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "initial_photo_id",
+            "getter_name": "initialPhotoId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES photos (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES photos (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "photos",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "replaced_by_id",
+            "getter_name": "replacedById",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES meters (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES meters (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "meters",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "supplier_id",
+            "getter_name": "supplierId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "supplier_name",
+            "getter_name": "supplierName",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "supplier_account",
+            "getter_name": "supplierAccount",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "supplier_link",
+            "getter_name": "supplierLink",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "submit_from_day",
+            "getter_name": "submitFromDay",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "submit_to_day",
+            "getter_name": "submitToDay",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 7,
+      "references": [
+        6,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 6,
+        "references_in_body": [
+          6,
+          1,
+          2
+        ],
+        "name": "meters_outbox_insert",
+        "sql": "CREATE TRIGGER meters_outbox_insert AFTER INSERT ON meters\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('meters', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 8,
+      "references": [
+        6,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 6,
+        "references_in_body": [
+          6,
+          1,
+          2
+        ],
+        "name": "meters_outbox_update",
+        "sql": "CREATE TRIGGER meters_outbox_update AFTER UPDATE ON meters\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('meters', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 9,
+      "references": [
+        6
+      ],
+      "type": "table",
+      "data": {
+        "name": "meter_schemes",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "meter_id",
+            "getter_name": "meterId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES meters (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES meters (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "meters",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "scheme",
+            "getter_name": "scheme",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "valid_from",
+            "getter_name": "validFrom",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 10,
+      "references": [
+        9,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 9,
+        "references_in_body": [
+          9,
+          1,
+          2
+        ],
+        "name": "meter_schemes_outbox_insert",
+        "sql": "CREATE TRIGGER meter_schemes_outbox_insert AFTER INSERT ON meter_schemes\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('meter_schemes', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 11,
+      "references": [
+        9,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 9,
+        "references_in_body": [
+          9,
+          1,
+          2
+        ],
+        "name": "meter_schemes_outbox_update",
+        "sql": "CREATE TRIGGER meter_schemes_outbox_update AFTER UPDATE ON meter_schemes\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('meter_schemes', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 12,
+      "references": [
+        5,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 5,
+        "references_in_body": [
+          5,
+          1,
+          2
+        ],
+        "name": "photos_outbox_insert",
+        "sql": "CREATE TRIGGER photos_outbox_insert AFTER INSERT ON photos\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('photos', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 13,
+      "references": [
+        5,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 5,
+        "references_in_body": [
+          5,
+          1,
+          2
+        ],
+        "name": "photos_outbox_update",
+        "sql": "CREATE TRIGGER photos_outbox_update AFTER UPDATE ON photos\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('photos', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 14,
+      "references": [
+        6,
+        5
+      ],
+      "type": "table",
+      "data": {
+        "name": "readings",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "meter_id",
+            "getter_name": "meterId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES meters (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES meters (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "meters",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "taken_at",
+            "getter_name": "takenAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "value",
+            "getter_name": "value",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "value_night",
+            "getter_name": "valueNight",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "source",
+            "getter_name": "source",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "photo_id",
+            "getter_name": "photoId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES photos (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES photos (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "photos",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "note",
+            "getter_name": "note",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 15,
+      "references": [
+        14,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 14,
+        "references_in_body": [
+          14,
+          1,
+          2
+        ],
+        "name": "readings_outbox_insert",
+        "sql": "CREATE TRIGGER readings_outbox_insert AFTER INSERT ON readings\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('readings', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 16,
+      "references": [
+        14,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 14,
+        "references_in_body": [
+          14,
+          1,
+          2
+        ],
+        "name": "readings_outbox_update",
+        "sql": "CREATE TRIGGER readings_outbox_update AFTER UPDATE ON readings\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('readings', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 17,
+      "references": [
+        0,
+        6
+      ],
+      "type": "table",
+      "data": {
+        "name": "charges",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "property_id",
+            "getter_name": "propertyId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES properties (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES properties (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "properties",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "kind",
+            "getter_name": "kind",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "meter_id",
+            "getter_name": "meterId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES meters (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES meters (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "meters",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "zone",
+            "getter_name": "zone",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('\\'any\\'')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "title",
+            "getter_name": "title",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "allowed-lengths": {
+                  "min": 1,
+                  "max": 100
+                }
+              }
+            ]
+          },
+          {
+            "name": "annual_capacity",
+            "getter_name": "annualCapacity",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "active_months",
+            "getter_name": "activeMonths",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('4095')",
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 18,
+      "references": [
+        17,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 17,
+        "references_in_body": [
+          17,
+          1,
+          2
+        ],
+        "name": "charges_outbox_insert",
+        "sql": "CREATE TRIGGER charges_outbox_insert AFTER INSERT ON charges\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('charges', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 19,
+      "references": [
+        17,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 17,
+        "references_in_body": [
+          17,
+          1,
+          2
+        ],
+        "name": "charges_outbox_update",
+        "sql": "CREATE TRIGGER charges_outbox_update AFTER UPDATE ON charges\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('charges', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 20,
+      "references": [
+        17
+      ],
+      "type": "table",
+      "data": {
+        "name": "tariff_rates",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "charge_id",
+            "getter_name": "chargeId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES charges (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES charges (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "charges",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "price",
+            "getter_name": "price",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "valid_from",
+            "getter_name": "validFrom",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 21,
+      "references": [
+        20,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 20,
+        "references_in_body": [
+          20,
+          1,
+          2
+        ],
+        "name": "tariff_rates_outbox_insert",
+        "sql": "CREATE TRIGGER tariff_rates_outbox_insert AFTER INSERT ON tariff_rates\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('tariff_rates', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 22,
+      "references": [
+        20,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 20,
+        "references_in_body": [
+          20,
+          1,
+          2
+        ],
+        "name": "tariff_rates_outbox_update",
+        "sql": "CREATE TRIGGER tariff_rates_outbox_update AFTER UPDATE ON tariff_rates\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('tariff_rates', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 23,
+      "references": [
+        0
+      ],
+      "type": "table",
+      "data": {
+        "name": "statements",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "property_id",
+            "getter_name": "propertyId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES properties (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES properties (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "properties",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "period",
+            "getter_name": "period",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "allowed-lengths": {
+                  "min": 7,
+                  "max": 7
+                }
+              }
+            ]
+          },
+          {
+            "name": "status",
+            "getter_name": "status",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "total_minor",
+            "getter_name": "totalMinor",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "closed_at",
+            "getter_name": "closedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 24,
+      "references": [
+        23,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 23,
+        "references_in_body": [
+          23,
+          1,
+          2
+        ],
+        "name": "statements_outbox_insert",
+        "sql": "CREATE TRIGGER statements_outbox_insert AFTER INSERT ON statements\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('statements', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 25,
+      "references": [
+        23,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 23,
+        "references_in_body": [
+          23,
+          1,
+          2
+        ],
+        "name": "statements_outbox_update",
+        "sql": "CREATE TRIGGER statements_outbox_update AFTER UPDATE ON statements\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('statements', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 26,
+      "references": [
+        23,
+        17
+      ],
+      "type": "table",
+      "data": {
+        "name": "statement_lines",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "statement_id",
+            "getter_name": "statementId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES statements (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES statements (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "statements",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "charge_id",
+            "getter_name": "chargeId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES charges (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES charges (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "charges",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "position",
+            "getter_name": "position",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('0')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "title",
+            "getter_name": "title",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "kind",
+            "getter_name": "kind",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "unit",
+            "getter_name": "unit",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "meter_id",
+            "getter_name": "meterId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "quantity",
+            "getter_name": "quantity",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "unit_price",
+            "getter_name": "unitPrice",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "amount_minor",
+            "getter_name": "amountMinor",
+            "moor_type": "int",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "prev_value",
+            "getter_name": "prevValue",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "curr_value",
+            "getter_name": "currValue",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "prev_reading_id",
+            "getter_name": "prevReadingId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "curr_reading_id",
+            "getter_name": "currReadingId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "adjustment_minor",
+            "getter_name": "adjustmentMinor",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('0')",
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "comment",
+            "getter_name": "comment",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 27,
+      "references": [
+        26,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 26,
+        "references_in_body": [
+          26,
+          1,
+          2
+        ],
+        "name": "statement_lines_outbox_insert",
+        "sql": "CREATE TRIGGER statement_lines_outbox_insert AFTER INSERT ON statement_lines\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('statement_lines', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 28,
+      "references": [
+        26,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 26,
+        "references_in_body": [
+          26,
+          1,
+          2
+        ],
+        "name": "statement_lines_outbox_update",
+        "sql": "CREATE TRIGGER statement_lines_outbox_update AFTER UPDATE ON statement_lines\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('statement_lines', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 29,
+      "references": [
+        23
+      ],
+      "type": "table",
+      "data": {
+        "name": "payments",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "statement_id",
+            "getter_name": "statementId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES statements (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES statements (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "statements",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "paid_at",
+            "getter_name": "paidAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "amount_minor",
+            "getter_name": "amountMinor",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "check": {
+                  "dart_expression": {
+                    "elements": [
+                      {
+                        "lexeme": "ComparableExpr",
+                        "import_uri": "package:drift/src/runtime/query_builder/query_builder.dart"
+                      },
+                      "(",
+                      {
+                        "lexeme": "amountMinor",
+                        "tag": "amountMinor"
+                      },
+                      ").isBiggerThanValue(0)"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "note",
+            "getter_name": "note",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 30,
+      "references": [
+        29,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 29,
+        "references_in_body": [
+          29,
+          1,
+          2
+        ],
+        "name": "payments_outbox_insert",
+        "sql": "CREATE TRIGGER payments_outbox_insert AFTER INSERT ON payments\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('payments', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 31,
+      "references": [
+        29,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 29,
+        "references_in_body": [
+          29,
+          1,
+          2
+        ],
+        "name": "payments_outbox_update",
+        "sql": "CREATE TRIGGER payments_outbox_update AFTER UPDATE ON payments\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('payments', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 32,
+      "references": [
+        0
+      ],
+      "type": "table",
+      "data": {
+        "name": "reminders",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "property_id",
+            "getter_name": "propertyId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES properties (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES properties (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "properties",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "type",
+            "getter_name": "type",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "day_of_month",
+            "getter_name": "dayOfMonth",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "time_minutes",
+            "getter_name": "timeMinutes",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "enabled",
+            "getter_name": "enabled",
+            "moor_type": "bool",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "CHECK (\"enabled\" IN (0, 1))",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "CHECK (\"enabled\" IN (0, 1))"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 33,
+      "references": [
+        32,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 32,
+        "references_in_body": [
+          32,
+          1,
+          2
+        ],
+        "name": "reminders_outbox_insert",
+        "sql": "CREATE TRIGGER reminders_outbox_insert AFTER INSERT ON reminders\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('reminders', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 34,
+      "references": [
+        32,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 32,
+        "references_in_body": [
+          32,
+          1,
+          2
+        ],
+        "name": "reminders_outbox_update",
+        "sql": "CREATE TRIGGER reminders_outbox_update AFTER UPDATE ON reminders\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('reminders', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 35,
+      "references": [
+        6,
+        14,
+        5
+      ],
+      "type": "table",
+      "data": {
+        "name": "submissions",
+        "was_declared_in_moor": false,
+        "columns": [
+          {
+            "name": "id",
+            "getter_name": "id",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "created_at",
+            "getter_name": "createdAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "updated_at",
+            "getter_name": "updatedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "deleted_at",
+            "getter_name": "deletedAt",
+            "moor_type": "dateTime",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "meter_id",
+            "getter_name": "meterId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES meters (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES meters (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "meters",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "reading_id",
+            "getter_name": "readingId",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES readings (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES readings (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "readings",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          },
+          {
+            "name": "submitted_at",
+            "getter_name": "submittedAt",
+            "moor_type": "dateTime",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "channel",
+            "getter_name": "channel",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "confirmation",
+            "getter_name": "confirmation",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "photo_id",
+            "getter_name": "photoId",
+            "moor_type": "string",
+            "nullable": true,
+            "customConstraints": null,
+            "defaultConstraints": "REFERENCES photos (id)",
+            "dialectAwareDefaultConstraints": {
+              "sqlite": "REFERENCES photos (id)"
+            },
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "foreign_key": {
+                  "to": {
+                    "table": "photos",
+                    "column": "id"
+                  },
+                  "initially_deferred": false,
+                  "on_update": null,
+                  "on_delete": null
+                }
+              }
+            ]
+          }
+        ],
+        "is_virtual": false,
+        "without_rowid": false,
+        "constraints": [],
+        "explicit_pk": [
+          "id"
+        ]
+      }
+    },
+    {
+      "id": 36,
+      "references": [
+        35,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 35,
+        "references_in_body": [
+          35,
+          1,
+          2
+        ],
+        "name": "submissions_outbox_insert",
+        "sql": "CREATE TRIGGER submissions_outbox_insert AFTER INSERT ON submissions\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('submissions', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 37,
+      "references": [
+        35,
+        1,
+        2
+      ],
+      "type": "trigger",
+      "data": {
+        "on": 35,
+        "references_in_body": [
+          35,
+          1,
+          2
+        ],
+        "name": "submissions_outbox_update",
+        "sql": "CREATE TRIGGER submissions_outbox_update AFTER UPDATE ON submissions\n  WHEN NOT EXISTS (SELECT 1 FROM sync_applying)\nBEGIN\n  INSERT OR REPLACE INTO sync_outbox (table_name, row_id)\n    VALUES ('submissions', NEW.id);\nEND;"
+      }
+    },
+    {
+      "id": 38,
+      "references": [
+        35
+      ],
+      "type": "index",
+      "data": {
+        "on": 35,
+        "name": "submissions_meter_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "meter_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 39,
+      "references": [
+        32
+      ],
+      "type": "index",
+      "data": {
+        "on": 32,
+        "name": "reminders_property_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "property_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 40,
+      "references": [
+        29
+      ],
+      "type": "index",
+      "data": {
+        "on": 29,
+        "name": "payments_statement_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "statement_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 41,
+      "references": [
+        26
+      ],
+      "type": "index",
+      "data": {
+        "on": 26,
+        "name": "statement_lines_statement_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "statement_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 42,
+      "references": [
+        23
+      ],
+      "type": "index",
+      "data": {
+        "on": 23,
+        "name": "statements_property_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "property_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 43,
+      "references": [
+        20
+      ],
+      "type": "index",
+      "data": {
+        "on": 20,
+        "name": "tariff_rates_charge_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "charge_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 44,
+      "references": [
+        17
+      ],
+      "type": "index",
+      "data": {
+        "on": 17,
+        "name": "charges_property_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "property_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 45,
+      "references": [
+        14
+      ],
+      "type": "index",
+      "data": {
+        "on": 14,
+        "name": "readings_meter_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "meter_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 46,
+      "references": [
+        9
+      ],
+      "type": "index",
+      "data": {
+        "on": 9,
+        "name": "meter_schemes_meter_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "meter_id",
+            "order_by": null
+          }
+        ]
+      }
+    },
+    {
+      "id": 47,
+      "references": [
+        6
+      ],
+      "type": "index",
+      "data": {
+        "on": 6,
+        "name": "meters_property_id",
+        "sql": null,
+        "unique": false,
+        "columns": [
+          {
+            "column": "property_id",
+            "order_by": null
+          }
+        ]
+      }
+    }
+  ],
+  "fixed_sql": [
+    {
+      "name": "properties",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"properties\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"name\" TEXT NOT NULL, \"address\" TEXT NULL, \"region_code\" TEXT NULL, \"city\" TEXT NULL, \"area_m2\" TEXT NULL, \"residents\" INTEGER NOT NULL DEFAULT 1, \"role\" TEXT NOT NULL, \"currency\" TEXT NOT NULL DEFAULT 'UAH', PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "sync_applying",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"sync_applying\" (\"id\" INTEGER NOT NULL, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "sync_outbox",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"sync_outbox\" (\"seq\" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, \"table_name\" TEXT NOT NULL, \"row_id\" TEXT NOT NULL, UNIQUE (\"table_name\", \"row_id\"));"
+        }
+      ]
+    },
+    {
+      "name": "properties_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER properties_outbox_insert AFTER INSERT ON properties WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('properties', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "properties_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER properties_outbox_update AFTER UPDATE ON properties WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('properties', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "photos",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"photos\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"path\" TEXT NOT NULL, \"sha256\" TEXT NOT NULL, \"taken_at\" TEXT NOT NULL, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "meters",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"meters\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"property_id\" TEXT NOT NULL REFERENCES properties (id), \"type\" TEXT NOT NULL, \"unit\" TEXT NOT NULL, \"serial\" TEXT NULL, \"digits\" INTEGER NOT NULL, \"fraction_digits\" INTEGER NOT NULL DEFAULT 0, \"installed_at\" TEXT NOT NULL, \"initial_value\" TEXT NOT NULL, \"initial_value_night\" TEXT NULL, \"initial_photo_id\" TEXT NULL REFERENCES photos (id), \"replaced_by_id\" TEXT NULL REFERENCES meters (id), \"supplier_id\" TEXT NULL, \"supplier_name\" TEXT NULL, \"supplier_account\" TEXT NULL, \"supplier_link\" TEXT NULL, \"submit_from_day\" INTEGER NULL, \"submit_to_day\" INTEGER NULL, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "meters_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER meters_outbox_insert AFTER INSERT ON meters WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('meters', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "meters_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER meters_outbox_update AFTER UPDATE ON meters WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('meters', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "meter_schemes",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"meter_schemes\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"meter_id\" TEXT NOT NULL REFERENCES meters (id), \"scheme\" TEXT NOT NULL, \"valid_from\" TEXT NOT NULL, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "meter_schemes_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER meter_schemes_outbox_insert AFTER INSERT ON meter_schemes WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('meter_schemes', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "meter_schemes_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER meter_schemes_outbox_update AFTER UPDATE ON meter_schemes WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('meter_schemes', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "photos_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER photos_outbox_insert AFTER INSERT ON photos WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('photos', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "photos_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER photos_outbox_update AFTER UPDATE ON photos WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('photos', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "readings",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"readings\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"meter_id\" TEXT NOT NULL REFERENCES meters (id), \"taken_at\" TEXT NOT NULL, \"value\" TEXT NOT NULL, \"value_night\" TEXT NULL, \"source\" TEXT NOT NULL, \"photo_id\" TEXT NULL REFERENCES photos (id), \"note\" TEXT NULL, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "readings_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER readings_outbox_insert AFTER INSERT ON readings WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('readings', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "readings_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER readings_outbox_update AFTER UPDATE ON readings WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('readings', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "charges",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"charges\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"property_id\" TEXT NOT NULL REFERENCES properties (id), \"kind\" TEXT NOT NULL, \"meter_id\" TEXT NULL REFERENCES meters (id), \"zone\" TEXT NOT NULL DEFAULT 'any', \"title\" TEXT NOT NULL, \"annual_capacity\" TEXT NULL, \"active_months\" INTEGER NOT NULL DEFAULT 4095, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "charges_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER charges_outbox_insert AFTER INSERT ON charges WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('charges', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "charges_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER charges_outbox_update AFTER UPDATE ON charges WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('charges', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "tariff_rates",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"tariff_rates\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"charge_id\" TEXT NOT NULL REFERENCES charges (id), \"price\" TEXT NOT NULL, \"valid_from\" TEXT NOT NULL, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "tariff_rates_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER tariff_rates_outbox_insert AFTER INSERT ON tariff_rates WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('tariff_rates', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "tariff_rates_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER tariff_rates_outbox_update AFTER UPDATE ON tariff_rates WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('tariff_rates', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "statements",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"statements\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"property_id\" TEXT NOT NULL REFERENCES properties (id), \"period\" TEXT NOT NULL, \"status\" TEXT NOT NULL, \"total_minor\" INTEGER NULL, \"closed_at\" TEXT NULL, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "statements_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER statements_outbox_insert AFTER INSERT ON statements WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('statements', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "statements_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER statements_outbox_update AFTER UPDATE ON statements WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('statements', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "statement_lines",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"statement_lines\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"statement_id\" TEXT NOT NULL REFERENCES statements (id), \"charge_id\" TEXT NOT NULL REFERENCES charges (id), \"position\" INTEGER NOT NULL DEFAULT 0, \"title\" TEXT NOT NULL, \"kind\" TEXT NOT NULL, \"unit\" TEXT NOT NULL, \"meter_id\" TEXT NULL, \"quantity\" TEXT NULL, \"unit_price\" TEXT NULL, \"amount_minor\" INTEGER NULL, \"prev_value\" TEXT NULL, \"curr_value\" TEXT NULL, \"prev_reading_id\" TEXT NULL, \"curr_reading_id\" TEXT NULL, \"adjustment_minor\" INTEGER NOT NULL DEFAULT 0, \"comment\" TEXT NULL, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "statement_lines_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER statement_lines_outbox_insert AFTER INSERT ON statement_lines WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('statement_lines', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "statement_lines_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER statement_lines_outbox_update AFTER UPDATE ON statement_lines WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('statement_lines', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "payments",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"payments\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"statement_id\" TEXT NOT NULL REFERENCES statements (id), \"paid_at\" TEXT NOT NULL, \"amount_minor\" INTEGER NOT NULL CHECK(\"amount_minor\" > 0), \"note\" TEXT NULL, PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "payments_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER payments_outbox_insert AFTER INSERT ON payments WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('payments', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "payments_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER payments_outbox_update AFTER UPDATE ON payments WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('payments', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "reminders",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"reminders\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"property_id\" TEXT NOT NULL REFERENCES properties (id), \"type\" TEXT NOT NULL, \"day_of_month\" INTEGER NOT NULL, \"time_minutes\" INTEGER NOT NULL, \"enabled\" INTEGER NOT NULL CHECK (\"enabled\" IN (0, 1)), PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "reminders_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER reminders_outbox_insert AFTER INSERT ON reminders WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('reminders', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "reminders_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER reminders_outbox_update AFTER UPDATE ON reminders WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('reminders', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "submissions",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TABLE IF NOT EXISTS \"submissions\" (\"id\" TEXT NOT NULL, \"created_at\" TEXT NOT NULL, \"updated_at\" TEXT NOT NULL, \"deleted_at\" TEXT NULL, \"meter_id\" TEXT NOT NULL REFERENCES meters (id), \"reading_id\" TEXT NOT NULL REFERENCES readings (id), \"submitted_at\" TEXT NOT NULL, \"channel\" TEXT NULL, \"confirmation\" TEXT NULL, \"photo_id\" TEXT NULL REFERENCES photos (id), PRIMARY KEY (\"id\"));"
+        }
+      ]
+    },
+    {
+      "name": "submissions_outbox_insert",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER submissions_outbox_insert AFTER INSERT ON submissions WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('submissions', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "submissions_outbox_update",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE TRIGGER submissions_outbox_update AFTER UPDATE ON submissions WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES ('submissions', NEW.id);END"
+        }
+      ]
+    },
+    {
+      "name": "submissions_meter_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX submissions_meter_id ON submissions (meter_id)"
+        }
+      ]
+    },
+    {
+      "name": "reminders_property_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX reminders_property_id ON reminders (property_id)"
+        }
+      ]
+    },
+    {
+      "name": "payments_statement_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX payments_statement_id ON payments (statement_id)"
+        }
+      ]
+    },
+    {
+      "name": "statement_lines_statement_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX statement_lines_statement_id ON statement_lines (statement_id)"
+        }
+      ]
+    },
+    {
+      "name": "statements_property_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX statements_property_id ON statements (property_id)"
+        }
+      ]
+    },
+    {
+      "name": "tariff_rates_charge_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX tariff_rates_charge_id ON tariff_rates (charge_id)"
+        }
+      ]
+    },
+    {
+      "name": "charges_property_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX charges_property_id ON charges (property_id)"
+        }
+      ]
+    },
+    {
+      "name": "readings_meter_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX readings_meter_id ON readings (meter_id)"
+        }
+      ]
+    },
+    {
+      "name": "meter_schemes_meter_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX meter_schemes_meter_id ON meter_schemes (meter_id)"
+        }
+      ]
+    },
+    {
+      "name": "meters_property_id",
+      "sql": [
+        {
+          "dialect": "sqlite",
+          "sql": "CREATE INDEX meters_property_id ON meters (property_id)"
+        }
+      ]
+    }
+  ]
+}

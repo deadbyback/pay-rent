@@ -2882,6 +2882,1148 @@ i1.GeneratedColumn<String> _column_71(String aliasedName) =>
       type: i1.DriftSqlType.string,
       $customConstraints: 'NULL',
     );
+
+final class Schema10 extends i0.VersionedSchema {
+  Schema10({required super.database}) : super(version: 10);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    properties,
+    syncApplying,
+    syncOutbox,
+    propertiesOutboxInsert,
+    propertiesOutboxUpdate,
+    meters,
+    metersOutboxInsert,
+    metersOutboxUpdate,
+    meterSchemes,
+    meterSchemesOutboxInsert,
+    meterSchemesOutboxUpdate,
+    photos,
+    photosOutboxInsert,
+    photosOutboxUpdate,
+    readings,
+    readingsOutboxInsert,
+    readingsOutboxUpdate,
+    charges,
+    chargesOutboxInsert,
+    chargesOutboxUpdate,
+    tariffRates,
+    tariffRatesOutboxInsert,
+    tariffRatesOutboxUpdate,
+    statements,
+    statementsOutboxInsert,
+    statementsOutboxUpdate,
+    statementLines,
+    statementLinesOutboxInsert,
+    statementLinesOutboxUpdate,
+    payments,
+    paymentsOutboxInsert,
+    paymentsOutboxUpdate,
+    reminders,
+    remindersOutboxInsert,
+    remindersOutboxUpdate,
+    submissions,
+    submissionsOutboxInsert,
+    submissionsOutboxUpdate,
+    submissionsMeterId,
+    remindersPropertyId,
+    paymentsStatementId,
+    statementLinesStatementId,
+    statementsPropertyId,
+    tariffRatesChargeId,
+    chargesPropertyId,
+    readingsMeterId,
+    meterSchemesMeterId,
+    metersPropertyId,
+  ];
+  late final Shape12 properties = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'properties',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_69,
+        _column_70,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 syncApplying = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'sync_applying',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_72],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 syncOutbox = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'sync_outbox',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE(table_name, row_id)'],
+      columns: [_column_73, _column_74, _column_75],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger propertiesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER properties_outbox_insert AFTER INSERT ON properties WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'properties\', NEW.id);END',
+    'properties_outbox_insert',
+  );
+  final i1.Trigger propertiesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER properties_outbox_update AFTER UPDATE ON properties WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'properties\', NEW.id);END',
+    'properties_outbox_update',
+  );
+  late final Shape10 meters = Shape10(
+    source: i0.VersionedTable(
+      entityName: 'meters',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_19,
+        _column_59,
+        _column_60,
+        _column_61,
+        _column_62,
+        _column_63,
+        _column_64,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger metersOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER meters_outbox_insert AFTER INSERT ON meters WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meters\', NEW.id);END',
+    'meters_outbox_insert',
+  );
+  final i1.Trigger metersOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER meters_outbox_update AFTER UPDATE ON meters WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meters\', NEW.id);END',
+    'meters_outbox_update',
+  );
+  late final Shape2 meterSchemes = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'meter_schemes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_20,
+        _column_21,
+        _column_22,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger meterSchemesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER meter_schemes_outbox_insert AFTER INSERT ON meter_schemes WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meter_schemes\', NEW.id);END',
+    'meter_schemes_outbox_insert',
+  );
+  final i1.Trigger meterSchemesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER meter_schemes_outbox_update AFTER UPDATE ON meter_schemes WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meter_schemes\', NEW.id);END',
+    'meter_schemes_outbox_update',
+  );
+  late final Shape3 photos = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'photos',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_23,
+        _column_24,
+        _column_25,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger photosOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER photos_outbox_insert AFTER INSERT ON photos WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'photos\', NEW.id);END',
+    'photos_outbox_insert',
+  );
+  final i1.Trigger photosOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER photos_outbox_update AFTER UPDATE ON photos WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'photos\', NEW.id);END',
+    'photos_outbox_update',
+  );
+  late final Shape4 readings = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'readings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_20,
+        _column_25,
+        _column_26,
+        _column_27,
+        _column_28,
+        _column_29,
+        _column_30,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger readingsOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER readings_outbox_insert AFTER INSERT ON readings WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'readings\', NEW.id);END',
+    'readings_outbox_insert',
+  );
+  final i1.Trigger readingsOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER readings_outbox_update AFTER UPDATE ON readings WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'readings\', NEW.id);END',
+    'readings_outbox_update',
+  );
+  late final Shape13 charges = Shape13(
+    source: i0.VersionedTable(
+      entityName: 'charges',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_31,
+        _column_32,
+        _column_33,
+        _column_34,
+        _column_71,
+        _column_35,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger chargesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER charges_outbox_insert AFTER INSERT ON charges WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'charges\', NEW.id);END',
+    'charges_outbox_insert',
+  );
+  final i1.Trigger chargesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER charges_outbox_update AFTER UPDATE ON charges WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'charges\', NEW.id);END',
+    'charges_outbox_update',
+  );
+  late final Shape6 tariffRates = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'tariff_rates',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_36,
+        _column_37,
+        _column_22,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger tariffRatesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER tariff_rates_outbox_insert AFTER INSERT ON tariff_rates WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'tariff_rates\', NEW.id);END',
+    'tariff_rates_outbox_insert',
+  );
+  final i1.Trigger tariffRatesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER tariff_rates_outbox_update AFTER UPDATE ON tariff_rates WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'tariff_rates\', NEW.id);END',
+    'tariff_rates_outbox_update',
+  );
+  late final Shape16 statements = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'statements',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_38,
+        _column_39,
+        _column_40,
+        _column_41,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger statementsOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER statements_outbox_insert AFTER INSERT ON statements WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'statements\', NEW.id);END',
+    'statements_outbox_insert',
+  );
+  final i1.Trigger statementsOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER statements_outbox_update AFTER UPDATE ON statements WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'statements\', NEW.id);END',
+    'statements_outbox_update',
+  );
+  late final Shape8 statementLines = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'statement_lines',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_44,
+        _column_36,
+        _column_45,
+        _column_34,
+        _column_31,
+        _column_12,
+        _column_46,
+        _column_47,
+        _column_48,
+        _column_49,
+        _column_50,
+        _column_51,
+        _column_52,
+        _column_53,
+        _column_54,
+        _column_55,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger statementLinesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER statement_lines_outbox_insert AFTER INSERT ON statement_lines WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'statement_lines\', NEW.id);END',
+    'statement_lines_outbox_insert',
+  );
+  final i1.Trigger statementLinesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER statement_lines_outbox_update AFTER UPDATE ON statement_lines WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'statement_lines\', NEW.id);END',
+    'statement_lines_outbox_update',
+  );
+  late final Shape17 payments = Shape17(
+    source: i0.VersionedTable(
+      entityName: 'payments',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_44,
+        _column_76,
+        _column_77,
+        _column_30,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger paymentsOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER payments_outbox_insert AFTER INSERT ON payments WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'payments\', NEW.id);END',
+    'payments_outbox_insert',
+  );
+  final i1.Trigger paymentsOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER payments_outbox_update AFTER UPDATE ON payments WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'payments\', NEW.id);END',
+    'payments_outbox_update',
+  );
+  late final Shape9 reminders = Shape9(
+    source: i0.VersionedTable(
+      entityName: 'reminders',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_11,
+        _column_56,
+        _column_57,
+        _column_58,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger remindersOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER reminders_outbox_insert AFTER INSERT ON reminders WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'reminders\', NEW.id);END',
+    'reminders_outbox_insert',
+  );
+  final i1.Trigger remindersOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER reminders_outbox_update AFTER UPDATE ON reminders WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'reminders\', NEW.id);END',
+    'reminders_outbox_update',
+  );
+  late final Shape11 submissions = Shape11(
+    source: i0.VersionedTable(
+      entityName: 'submissions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_20,
+        _column_65,
+        _column_66,
+        _column_67,
+        _column_68,
+        _column_29,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger submissionsOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER submissions_outbox_insert AFTER INSERT ON submissions WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'submissions\', NEW.id);END',
+    'submissions_outbox_insert',
+  );
+  final i1.Trigger submissionsOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER submissions_outbox_update AFTER UPDATE ON submissions WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'submissions\', NEW.id);END',
+    'submissions_outbox_update',
+  );
+  final i1.Index submissionsMeterId = i1.Index(
+    'submissions_meter_id',
+    'CREATE INDEX submissions_meter_id ON submissions (meter_id)',
+  );
+  final i1.Index remindersPropertyId = i1.Index(
+    'reminders_property_id',
+    'CREATE INDEX reminders_property_id ON reminders (property_id)',
+  );
+  final i1.Index paymentsStatementId = i1.Index(
+    'payments_statement_id',
+    'CREATE INDEX payments_statement_id ON payments (statement_id)',
+  );
+  final i1.Index statementLinesStatementId = i1.Index(
+    'statement_lines_statement_id',
+    'CREATE INDEX statement_lines_statement_id ON statement_lines (statement_id)',
+  );
+  final i1.Index statementsPropertyId = i1.Index(
+    'statements_property_id',
+    'CREATE INDEX statements_property_id ON statements (property_id)',
+  );
+  final i1.Index tariffRatesChargeId = i1.Index(
+    'tariff_rates_charge_id',
+    'CREATE INDEX tariff_rates_charge_id ON tariff_rates (charge_id)',
+  );
+  final i1.Index chargesPropertyId = i1.Index(
+    'charges_property_id',
+    'CREATE INDEX charges_property_id ON charges (property_id)',
+  );
+  final i1.Index readingsMeterId = i1.Index(
+    'readings_meter_id',
+    'CREATE INDEX readings_meter_id ON readings (meter_id)',
+  );
+  final i1.Index meterSchemesMeterId = i1.Index(
+    'meter_schemes_meter_id',
+    'CREATE INDEX meter_schemes_meter_id ON meter_schemes (meter_id)',
+  );
+  final i1.Index metersPropertyId = i1.Index(
+    'meters_property_id',
+    'CREATE INDEX meters_property_id ON meters (property_id)',
+  );
+}
+
+class Shape14 extends i0.VersionedTable {
+  Shape14({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<int> _column_72(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape15 extends i0.VersionedTable {
+  Shape15({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<int> get seq =>
+      columnsByName['seq']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get tableName$ =>
+      columnsByName['table_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get rowId =>
+      columnsByName['row_id']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<int> _column_73(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'seq',
+      aliasedName,
+      false,
+      hasAutoIncrement: true,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL PRIMARY KEY AUTOINCREMENT',
+    );
+i1.GeneratedColumn<String> _column_74(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'table_name',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<String> _column_75(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'row_id',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+
+class Shape16 extends i0.VersionedTable {
+  Shape16({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get propertyId =>
+      columnsByName['property_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get period =>
+      columnsByName['period']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get status =>
+      columnsByName['status']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get totalMinor =>
+      columnsByName['total_minor']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get closedAt =>
+      columnsByName['closed_at']! as i1.GeneratedColumn<String>;
+}
+
+class Shape17 extends i0.VersionedTable {
+  Shape17({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get statementId =>
+      columnsByName['statement_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get paidAt =>
+      columnsByName['paid_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get amountMinor =>
+      columnsByName['amount_minor']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get note =>
+      columnsByName['note']! as i1.GeneratedColumn<String>;
+}
+
+i1.GeneratedColumn<String> _column_76(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'paid_at',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NOT NULL',
+    );
+i1.GeneratedColumn<int> _column_77(String aliasedName) =>
+    i1.GeneratedColumn<int>(
+      'amount_minor',
+      aliasedName,
+      false,
+      type: i1.DriftSqlType.int,
+      $customConstraints: 'NOT NULL CHECK (amount_minor > 0)',
+    );
+
+final class Schema11 extends i0.VersionedSchema {
+  Schema11({required super.database}) : super(version: 11);
+  @override
+  late final List<i1.DatabaseSchemaEntity> entities = [
+    properties,
+    syncApplying,
+    syncOutbox,
+    propertiesOutboxInsert,
+    propertiesOutboxUpdate,
+    photos,
+    meters,
+    metersOutboxInsert,
+    metersOutboxUpdate,
+    meterSchemes,
+    meterSchemesOutboxInsert,
+    meterSchemesOutboxUpdate,
+    photosOutboxInsert,
+    photosOutboxUpdate,
+    readings,
+    readingsOutboxInsert,
+    readingsOutboxUpdate,
+    charges,
+    chargesOutboxInsert,
+    chargesOutboxUpdate,
+    tariffRates,
+    tariffRatesOutboxInsert,
+    tariffRatesOutboxUpdate,
+    statements,
+    statementsOutboxInsert,
+    statementsOutboxUpdate,
+    statementLines,
+    statementLinesOutboxInsert,
+    statementLinesOutboxUpdate,
+    payments,
+    paymentsOutboxInsert,
+    paymentsOutboxUpdate,
+    reminders,
+    remindersOutboxInsert,
+    remindersOutboxUpdate,
+    submissions,
+    submissionsOutboxInsert,
+    submissionsOutboxUpdate,
+    submissionsMeterId,
+    remindersPropertyId,
+    paymentsStatementId,
+    statementLinesStatementId,
+    statementsPropertyId,
+    tariffRatesChargeId,
+    chargesPropertyId,
+    readingsMeterId,
+    meterSchemesMeterId,
+    metersPropertyId,
+  ];
+  late final Shape12 properties = Shape12(
+    source: i0.VersionedTable(
+      entityName: 'properties',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_4,
+        _column_5,
+        _column_69,
+        _column_70,
+        _column_6,
+        _column_7,
+        _column_8,
+        _column_9,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape14 syncApplying = Shape14(
+    source: i0.VersionedTable(
+      entityName: 'sync_applying',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [_column_72],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape15 syncOutbox = Shape15(
+    source: i0.VersionedTable(
+      entityName: 'sync_outbox',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['UNIQUE(table_name, row_id)'],
+      columns: [_column_73, _column_74, _column_75],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger propertiesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER properties_outbox_insert AFTER INSERT ON properties WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'properties\', NEW.id);END',
+    'properties_outbox_insert',
+  );
+  final i1.Trigger propertiesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER properties_outbox_update AFTER UPDATE ON properties WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'properties\', NEW.id);END',
+    'properties_outbox_update',
+  );
+  late final Shape3 photos = Shape3(
+    source: i0.VersionedTable(
+      entityName: 'photos',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_23,
+        _column_24,
+        _column_25,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  late final Shape18 meters = Shape18(
+    source: i0.VersionedTable(
+      entityName: 'meters',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_11,
+        _column_12,
+        _column_13,
+        _column_14,
+        _column_15,
+        _column_16,
+        _column_17,
+        _column_18,
+        _column_78,
+        _column_19,
+        _column_59,
+        _column_60,
+        _column_61,
+        _column_62,
+        _column_63,
+        _column_64,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger metersOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER meters_outbox_insert AFTER INSERT ON meters WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meters\', NEW.id);END',
+    'meters_outbox_insert',
+  );
+  final i1.Trigger metersOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER meters_outbox_update AFTER UPDATE ON meters WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meters\', NEW.id);END',
+    'meters_outbox_update',
+  );
+  late final Shape2 meterSchemes = Shape2(
+    source: i0.VersionedTable(
+      entityName: 'meter_schemes',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_20,
+        _column_21,
+        _column_22,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger meterSchemesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER meter_schemes_outbox_insert AFTER INSERT ON meter_schemes WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meter_schemes\', NEW.id);END',
+    'meter_schemes_outbox_insert',
+  );
+  final i1.Trigger meterSchemesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER meter_schemes_outbox_update AFTER UPDATE ON meter_schemes WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'meter_schemes\', NEW.id);END',
+    'meter_schemes_outbox_update',
+  );
+  final i1.Trigger photosOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER photos_outbox_insert AFTER INSERT ON photos WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'photos\', NEW.id);END',
+    'photos_outbox_insert',
+  );
+  final i1.Trigger photosOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER photos_outbox_update AFTER UPDATE ON photos WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'photos\', NEW.id);END',
+    'photos_outbox_update',
+  );
+  late final Shape4 readings = Shape4(
+    source: i0.VersionedTable(
+      entityName: 'readings',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_20,
+        _column_25,
+        _column_26,
+        _column_27,
+        _column_28,
+        _column_29,
+        _column_30,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger readingsOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER readings_outbox_insert AFTER INSERT ON readings WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'readings\', NEW.id);END',
+    'readings_outbox_insert',
+  );
+  final i1.Trigger readingsOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER readings_outbox_update AFTER UPDATE ON readings WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'readings\', NEW.id);END',
+    'readings_outbox_update',
+  );
+  late final Shape13 charges = Shape13(
+    source: i0.VersionedTable(
+      entityName: 'charges',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_31,
+        _column_32,
+        _column_33,
+        _column_34,
+        _column_71,
+        _column_35,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger chargesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER charges_outbox_insert AFTER INSERT ON charges WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'charges\', NEW.id);END',
+    'charges_outbox_insert',
+  );
+  final i1.Trigger chargesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER charges_outbox_update AFTER UPDATE ON charges WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'charges\', NEW.id);END',
+    'charges_outbox_update',
+  );
+  late final Shape6 tariffRates = Shape6(
+    source: i0.VersionedTable(
+      entityName: 'tariff_rates',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_36,
+        _column_37,
+        _column_22,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger tariffRatesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER tariff_rates_outbox_insert AFTER INSERT ON tariff_rates WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'tariff_rates\', NEW.id);END',
+    'tariff_rates_outbox_insert',
+  );
+  final i1.Trigger tariffRatesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER tariff_rates_outbox_update AFTER UPDATE ON tariff_rates WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'tariff_rates\', NEW.id);END',
+    'tariff_rates_outbox_update',
+  );
+  late final Shape16 statements = Shape16(
+    source: i0.VersionedTable(
+      entityName: 'statements',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_38,
+        _column_39,
+        _column_40,
+        _column_41,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger statementsOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER statements_outbox_insert AFTER INSERT ON statements WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'statements\', NEW.id);END',
+    'statements_outbox_insert',
+  );
+  final i1.Trigger statementsOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER statements_outbox_update AFTER UPDATE ON statements WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'statements\', NEW.id);END',
+    'statements_outbox_update',
+  );
+  late final Shape8 statementLines = Shape8(
+    source: i0.VersionedTable(
+      entityName: 'statement_lines',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_44,
+        _column_36,
+        _column_45,
+        _column_34,
+        _column_31,
+        _column_12,
+        _column_46,
+        _column_47,
+        _column_48,
+        _column_49,
+        _column_50,
+        _column_51,
+        _column_52,
+        _column_53,
+        _column_54,
+        _column_55,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger statementLinesOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER statement_lines_outbox_insert AFTER INSERT ON statement_lines WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'statement_lines\', NEW.id);END',
+    'statement_lines_outbox_insert',
+  );
+  final i1.Trigger statementLinesOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER statement_lines_outbox_update AFTER UPDATE ON statement_lines WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'statement_lines\', NEW.id);END',
+    'statement_lines_outbox_update',
+  );
+  late final Shape17 payments = Shape17(
+    source: i0.VersionedTable(
+      entityName: 'payments',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_44,
+        _column_76,
+        _column_77,
+        _column_30,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger paymentsOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER payments_outbox_insert AFTER INSERT ON payments WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'payments\', NEW.id);END',
+    'payments_outbox_insert',
+  );
+  final i1.Trigger paymentsOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER payments_outbox_update AFTER UPDATE ON payments WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'payments\', NEW.id);END',
+    'payments_outbox_update',
+  );
+  late final Shape9 reminders = Shape9(
+    source: i0.VersionedTable(
+      entityName: 'reminders',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_10,
+        _column_11,
+        _column_56,
+        _column_57,
+        _column_58,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger remindersOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER reminders_outbox_insert AFTER INSERT ON reminders WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'reminders\', NEW.id);END',
+    'reminders_outbox_insert',
+  );
+  final i1.Trigger remindersOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER reminders_outbox_update AFTER UPDATE ON reminders WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'reminders\', NEW.id);END',
+    'reminders_outbox_update',
+  );
+  late final Shape11 submissions = Shape11(
+    source: i0.VersionedTable(
+      entityName: 'submissions',
+      withoutRowId: false,
+      isStrict: false,
+      tableConstraints: ['PRIMARY KEY(id)'],
+      columns: [
+        _column_0,
+        _column_1,
+        _column_2,
+        _column_3,
+        _column_20,
+        _column_65,
+        _column_66,
+        _column_67,
+        _column_68,
+        _column_29,
+      ],
+      attachedDatabase: database,
+    ),
+    alias: null,
+  );
+  final i1.Trigger submissionsOutboxInsert = i1.Trigger(
+    'CREATE TRIGGER submissions_outbox_insert AFTER INSERT ON submissions WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'submissions\', NEW.id);END',
+    'submissions_outbox_insert',
+  );
+  final i1.Trigger submissionsOutboxUpdate = i1.Trigger(
+    'CREATE TRIGGER submissions_outbox_update AFTER UPDATE ON submissions WHEN NOT EXISTS (SELECT 1 FROM sync_applying) BEGIN INSERT OR REPLACE INTO sync_outbox (table_name, row_id) VALUES (\'submissions\', NEW.id);END',
+    'submissions_outbox_update',
+  );
+  final i1.Index submissionsMeterId = i1.Index(
+    'submissions_meter_id',
+    'CREATE INDEX submissions_meter_id ON submissions (meter_id)',
+  );
+  final i1.Index remindersPropertyId = i1.Index(
+    'reminders_property_id',
+    'CREATE INDEX reminders_property_id ON reminders (property_id)',
+  );
+  final i1.Index paymentsStatementId = i1.Index(
+    'payments_statement_id',
+    'CREATE INDEX payments_statement_id ON payments (statement_id)',
+  );
+  final i1.Index statementLinesStatementId = i1.Index(
+    'statement_lines_statement_id',
+    'CREATE INDEX statement_lines_statement_id ON statement_lines (statement_id)',
+  );
+  final i1.Index statementsPropertyId = i1.Index(
+    'statements_property_id',
+    'CREATE INDEX statements_property_id ON statements (property_id)',
+  );
+  final i1.Index tariffRatesChargeId = i1.Index(
+    'tariff_rates_charge_id',
+    'CREATE INDEX tariff_rates_charge_id ON tariff_rates (charge_id)',
+  );
+  final i1.Index chargesPropertyId = i1.Index(
+    'charges_property_id',
+    'CREATE INDEX charges_property_id ON charges (property_id)',
+  );
+  final i1.Index readingsMeterId = i1.Index(
+    'readings_meter_id',
+    'CREATE INDEX readings_meter_id ON readings (meter_id)',
+  );
+  final i1.Index meterSchemesMeterId = i1.Index(
+    'meter_schemes_meter_id',
+    'CREATE INDEX meter_schemes_meter_id ON meter_schemes (meter_id)',
+  );
+  final i1.Index metersPropertyId = i1.Index(
+    'meters_property_id',
+    'CREATE INDEX meters_property_id ON meters (property_id)',
+  );
+}
+
+class Shape18 extends i0.VersionedTable {
+  Shape18({required super.source, required super.alias}) : super.aliased();
+  i1.GeneratedColumn<String> get id =>
+      columnsByName['id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get createdAt =>
+      columnsByName['created_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get updatedAt =>
+      columnsByName['updated_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get deletedAt =>
+      columnsByName['deleted_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get propertyId =>
+      columnsByName['property_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get type =>
+      columnsByName['type']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get unit =>
+      columnsByName['unit']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get serial =>
+      columnsByName['serial']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get digits =>
+      columnsByName['digits']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get fractionDigits =>
+      columnsByName['fraction_digits']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<String> get installedAt =>
+      columnsByName['installed_at']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get initialValue =>
+      columnsByName['initial_value']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get initialValueNight =>
+      columnsByName['initial_value_night']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get initialPhotoId =>
+      columnsByName['initial_photo_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get replacedById =>
+      columnsByName['replaced_by_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get supplierId =>
+      columnsByName['supplier_id']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get supplierName =>
+      columnsByName['supplier_name']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get supplierAccount =>
+      columnsByName['supplier_account']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<String> get supplierLink =>
+      columnsByName['supplier_link']! as i1.GeneratedColumn<String>;
+  i1.GeneratedColumn<int> get submitFromDay =>
+      columnsByName['submit_from_day']! as i1.GeneratedColumn<int>;
+  i1.GeneratedColumn<int> get submitToDay =>
+      columnsByName['submit_to_day']! as i1.GeneratedColumn<int>;
+}
+
+i1.GeneratedColumn<String> _column_78(String aliasedName) =>
+    i1.GeneratedColumn<String>(
+      'initial_photo_id',
+      aliasedName,
+      true,
+      type: i1.DriftSqlType.string,
+      $customConstraints: 'NULL REFERENCES photos(id)',
+    );
 i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema2 schema) from1To2,
   required Future<void> Function(i1.Migrator m, Schema3 schema) from2To3,
@@ -2891,6 +4033,8 @@ i0.MigrationStepWithVersion migrationSteps({
   required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
   required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
+  required Future<void> Function(i1.Migrator m, Schema10 schema) from9To10,
+  required Future<void> Function(i1.Migrator m, Schema11 schema) from10To11,
 }) {
   return (currentVersion, database) async {
     switch (currentVersion) {
@@ -2934,6 +4078,16 @@ i0.MigrationStepWithVersion migrationSteps({
         final migrator = i1.Migrator(database, schema);
         await from8To9(migrator, schema);
         return 9;
+      case 9:
+        final schema = Schema10(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from9To10(migrator, schema);
+        return 10;
+      case 10:
+        final schema = Schema11(database: database);
+        final migrator = i1.Migrator(database, schema);
+        await from10To11(migrator, schema);
+        return 11;
       default:
         throw ArgumentError.value('Unknown migration from $currentVersion');
     }
@@ -2949,6 +4103,8 @@ i1.OnUpgrade stepByStep({
   required Future<void> Function(i1.Migrator m, Schema7 schema) from6To7,
   required Future<void> Function(i1.Migrator m, Schema8 schema) from7To8,
   required Future<void> Function(i1.Migrator m, Schema9 schema) from8To9,
+  required Future<void> Function(i1.Migrator m, Schema10 schema) from9To10,
+  required Future<void> Function(i1.Migrator m, Schema11 schema) from10To11,
 }) => i0.VersionedSchema.stepByStepHelper(
   step: migrationSteps(
     from1To2: from1To2,
@@ -2959,5 +4115,7 @@ i1.OnUpgrade stepByStep({
     from6To7: from6To7,
     from7To8: from7To8,
     from8To9: from8To9,
+    from9To10: from9To10,
+    from10To11: from10To11,
   ),
 );

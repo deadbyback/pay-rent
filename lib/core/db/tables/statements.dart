@@ -4,6 +4,7 @@ import 'package:pay_rent/core/db/tables/sync_columns.dart';
 
 /// A month's bill of a property (FR-18, FR-19). A draft row exists only
 /// once the month has adjustments; closing stores a snapshot of its lines.
+/// The id is derived from the property and month (`StatementIds`).
 @DataClassName('StatementRow')
 @TableIndex(name: 'statements_property_id', columns: {#propertyId})
 class Statements extends Table with SyncColumns {
@@ -12,16 +13,11 @@ class Statements extends Table with SyncColumns {
   /// `YYYY-MM`.
   TextColumn get period => text().withLength(min: 7, max: 7)();
 
-  /// `draft`, `closed` or `paid`.
+  /// `draft` or `closed`. Whether it is paid follows from its payments.
   TextColumn get status => text()();
 
   /// Total in kopiykas, fixed when the month is closed.
   IntColumn get totalMinor => integer().nullable()();
 
   DateTimeColumn get closedAt => dateTime().nullable()();
-
-  /// Calendar day of the payment (UTC midnight).
-  DateTimeColumn get paidAt => dateTime().nullable()();
-
-  IntColumn get paidMinor => integer().nullable()();
 }

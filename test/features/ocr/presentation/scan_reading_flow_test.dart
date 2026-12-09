@@ -18,6 +18,7 @@ import 'package:pay_rent/features/properties/data/drift_property_repository.dart
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/readings/data/drift_photo_repository.dart';
 import 'package:pay_rent/features/readings/data/drift_reading_repository.dart';
+import 'package:pay_rent/features/readings/data/photo_date.dart';
 import 'package:pay_rent/features/readings/data/photo_picker.dart';
 import 'package:pay_rent/features/readings/domain/reading.dart';
 import 'package:pay_rent/features/tariffs/data/drift_charge_repository.dart';
@@ -155,6 +156,7 @@ void main() {
   late _FakeCamera camera;
   late _FakeRecognizer recognizer;
   late _FakeSamples samples;
+  late FakePhotoDateReader photoDates;
 
   setUp(() async {
     db = createTestDatabase();
@@ -171,6 +173,7 @@ void main() {
     camera = _FakeCamera();
     recognizer = _FakeRecognizer();
     samples = _FakeSamples();
+    photoDates = FakePhotoDateReader();
   });
 
   tearDown(() => db.close());
@@ -197,6 +200,7 @@ void main() {
         meterCameraProvider.overrideWithValue(camera),
         meterTextRecognizerProvider.overrideWithValue(recognizer),
         recognitionSamplesProvider.overrideWithValue(samples),
+        photoDateReaderProvider.overrideWithValue(photoDates),
       ],
     );
     await tester.tapAndSettle(find.text('Meters'));
@@ -350,6 +354,91 @@ void main() {
     await tester.tapKey('reading.save');
     final saved = (await readings.listByMeter(meter.id)).single;
     expect(saved.source, ReadingSource.ocr);
+  });
+
+  /// The date field sits below the fold. Jumps there rather than drags,
+  /// since a drag over the drums rolls them.
+  Future<void> scrollToDate(WidgetTester tester) async {
+    final scrollable = find
+        .ancestor(
+          of: find.byKey(const Key('reading.value')),
+          matching: find.byType(Scrollable),
+        )
+        .last;
+    final position = tester.state<ScrollableState>(scrollable).position;
+    for (var i = 0; i < 5; i++) {
+      if (find.byKey(const Key('reading.date')).evaluate().isNotEmpty) break;
+      position.jumpTo(position.maxScrollExtent);
+      await tester.pump();
+    }
+  }
+
+  ScanCapture galleryCapture(String value) => ScanCapture(
+    photoPath: '/tmp/gallery.jpg',
+    originalPath: '/tmp/gallery.jpg',
+    frame: _frame,
+    candidates: [
+      ReadingCandidate(value: Decimal.parse(value), text: value, score: 8),
+    ],
+    fromGallery: true,
+  );
+
+  testWidgets('an old gallery photo dates the new reading', (tester) async {
+    final meter = await addMeter();
+    photoDates.date = DateTime(2026, 10, 20, 9, 30);
+    await openForm(tester, meter);
+
+    camera.outcome = galleryCapture('103.5');
+    await tester.tapKey('reading.scan');
+    expect(photoDates.paths, ['/tmp/gallery.jpg']);
+    await scrollToDate(tester);
+    expect(find.text('Oct 20, 2026'), findsOneWidget);
+    expect(find.text('Date from the photo'), findsOneWidget);
+
+    await tester.tapKey('reading.save');
+    final saved = (await readings.listByMeter(meter.id)).single;
+    expect(saved.takenAt, DateTime.utc(2026, 10, 20));
+    final photo = await db.select(db.photos).getSingle();
+    expect(photo.takenAt, DateTime(2026, 10, 20, 9, 30));
+  });
+
+  testWidgets('removing the photo takes its date away too', (tester) async {
+    final meter = await addMeter();
+    photoDates.date = DateTime(2026, 10, 20, 9, 30);
+    await openForm(tester, meter);
+
+    camera.outcome = galleryCapture('103.5');
+    await tester.tapKey('reading.scan');
+    await tester.tapKey('reading.photo.remove');
+    await scrollToDate(tester);
+    expect(find.text('Nov 29, 2026'), findsOneWidget);
+    expect(find.text('Date from the photo'), findsNothing);
+  });
+
+  testWidgets('a photo date before the meter was installed is ignored', (
+    tester,
+  ) async {
+    final meter = await addMeter();
+    photoDates.date = DateTime(2026, 5, 2);
+    await openForm(tester, meter);
+
+    camera.outcome = galleryCapture('103.5');
+    await tester.tapKey('reading.scan');
+    await scrollToDate(tester);
+    expect(find.text('Nov 29, 2026'), findsOneWidget);
+    expect(find.text('Date from the photo'), findsNothing);
+  });
+
+  testWidgets('a camera shot keeps today as the date', (tester) async {
+    final meter = await addMeter();
+    photoDates.date = DateTime(2026, 10, 20);
+    recognizer.words = [('00104', 250, 110, 300, 80)];
+    await openForm(tester, meter);
+
+    await tester.tapKey('reading.scan');
+    expect(photoDates.paths, isEmpty);
+    await scrollToDate(tester);
+    expect(find.text('Nov 29, 2026'), findsOneWidget);
   });
 
   testWidgets('what the camera read live stands in for a blurred shot', (

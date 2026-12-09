@@ -2,6 +2,7 @@ import 'package:decimal/decimal.dart';
 import 'package:drift/drift.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/core/ids/id_generator.dart';
+import 'package:pay_rent/core/ids/statement_ids.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/statements/domain/billing_period.dart';
@@ -31,6 +32,7 @@ class DriftStatementRepository implements StatementRepository {
                   lines.deletedAt.isNull(),
             ),
           ])
+          ..addColumns([_paidSum, _lastPaid])
           ..where(
             statements.propertyId.equals(propertyId) &
                 statements.deletedAt.isNull(),
@@ -42,12 +44,34 @@ class DriftStatementRepository implements StatementRepository {
     return query.watch().map(_group);
   }
 
+  Expression<T> _payments<T extends Object>(
+    Expression<T> Function($PaymentsTable p) aggregate,
+  ) {
+    final p = _db.payments;
+    return subqueryExpression<T>(
+      _db.selectOnly(p)
+        ..addColumns([aggregate(p)])
+        ..where(
+          p.statementId.equalsExp(_db.statements.id) & p.deletedAt.isNull(),
+        ),
+    );
+  }
+
+  late final Expression<int> _paidSum = _payments((p) => p.amountMinor.sum());
+
+  late final Expression<DateTime> _lastPaid = _payments((p) => p.paidAt.max());
+
   List<Statement> _group(List<TypedResult> rows) {
     final statements = <String, StatementRow>{};
+    final paid = <String, (int?, DateTime?)>{};
     final lines = <String, List<StatementLine>>{};
     for (final row in rows) {
       final statement = row.readTable(_db.statements);
       statements.putIfAbsent(statement.id, () => statement);
+      paid.putIfAbsent(
+        statement.id,
+        () => (row.read(_paidSum), row.read(_lastPaid)),
+      );
       final list = lines.putIfAbsent(statement.id, () => []);
       if (row.readTableOrNull(_db.statementLines) case final line?) {
         list.add(_line(line));
@@ -55,17 +79,25 @@ class DriftStatementRepository implements StatementRepository {
     }
     return [
       for (final row in statements.values)
-        Statement(
-          id: row.id,
-          propertyId: row.propertyId,
-          period: BillingPeriod.tryParse(row.period)!,
-          status: StatementStatus.fromDbName(row.status),
-          lines: lines[row.id]!,
-          closedAt: row.closedAt,
-          paidAt: row.paidAt,
-          paid: row.paidMinor == null ? null : Money.minor(row.paidMinor!),
-        ),
+        if (paid[row.id]! case (final sum, final last))
+          Statement(
+            id: row.id,
+            propertyId: row.propertyId,
+            period: BillingPeriod.tryParse(row.period)!,
+            status: _status(row, sum),
+            lines: lines[row.id]!,
+            closedAt: row.closedAt,
+            paidAt: last,
+            paid: sum == null ? null : Money.minor(sum),
+          ),
     ];
+  }
+
+  /// A closed statement counts as paid once its payments cover the total.
+  static StatementStatus _status(StatementRow row, int? paid) {
+    final status = StatementStatus.fromDbName(row.status);
+    if (status != StatementStatus.closed || paid == null) return status;
+    return paid >= (row.totalMinor ?? 0) ? StatementStatus.paid : status;
   }
 
   static Decimal? _decimal(String? value) =>
@@ -131,17 +163,26 @@ class DriftStatementRepository implements StatementRepository {
     DateTime now,
   ) async {
     if (await _find(propertyId, period) case final row?) return row;
-    final id = _ids.newId();
+    final draft = StatementsCompanion.insert(
+      id: StatementIds.of(propertyId, period.key),
+      propertyId: propertyId,
+      period: period.key,
+      status: StatementStatus.draft.dbName,
+      createdAt: now,
+      updatedAt: now,
+    );
+    // A deleted row of the month comes back as a fresh draft.
     await _db
         .into(_db.statements)
         .insert(
-          StatementsCompanion.insert(
-            id: id,
-            propertyId: propertyId,
-            period: period.key,
-            status: StatementStatus.draft.dbName,
-            createdAt: now,
-            updatedAt: now,
+          draft,
+          onConflict: DoUpdate(
+            (_) => draft.copyWith(
+              createdAt: const Value.absent(),
+              totalMinor: const Value(null),
+              closedAt: const Value(null),
+              deletedAt: const Value(null),
+            ),
           ),
         );
     return (await _find(propertyId, period))!;
@@ -284,11 +325,10 @@ class DriftStatementRepository implements StatementRepository {
         status: Value(StatementStatus.draft.dbName),
         totalMinor: const Value(null),
         closedAt: const Value(null),
-        paidAt: const Value(null),
-        paidMinor: const Value(null),
         updatedAt: Value(now),
       ),
     );
+    await _deletePayments(statementId, now);
   });
 
   @override
@@ -306,42 +346,34 @@ class DriftStatementRepository implements StatementRepository {
     if (row == null || row.status == StatementStatus.draft.dbName) {
       throw StateError('Only a closed statement can be paid');
     }
-    final paid = (row.paidMinor ?? 0) + amount.minor;
-    final latest = row.paidAt;
-    await (_db.update(
-      _db.statements,
-    )..where((s) => s.id.equals(statementId))).write(
-      StatementsCompanion(
-        status: Value(
-          paid >= (row.totalMinor ?? 0)
-              ? StatementStatus.paid.dbName
-              : StatementStatus.closed.dbName,
-        ),
-        paidAt: Value(
-          latest != null && latest.isAfter(paidAt) ? latest : paidAt,
-        ),
-        paidMinor: Value(paid),
-        updatedAt: Value(_clock.now()),
-      ),
-    );
+    // Only a new row: the statement itself is not touched, so payments
+    // made on two devices add up after sync.
+    final now = _clock.now();
+    await _db
+        .into(_db.payments)
+        .insert(
+          PaymentsCompanion.insert(
+            id: _ids.newId(),
+            statementId: statementId,
+            paidAt: paidAt,
+            amountMinor: amount.minor,
+            createdAt: now,
+            updatedAt: now,
+          ),
+        );
   });
 
   @override
-  Future<void> clearPayments(String statementId) async {
-    await (_db.update(_db.statements)..where(
-          (s) =>
-              s.id.equals(statementId) &
-              s.status.equals(StatementStatus.draft.dbName).not(),
-        ))
-        .write(
-          StatementsCompanion(
-            status: Value(StatementStatus.closed.dbName),
-            paidAt: const Value(null),
-            paidMinor: const Value(null),
-            updatedAt: Value(_clock.now()),
-          ),
-        );
-  }
+  Future<void> clearPayments(String statementId) =>
+      _deletePayments(statementId, _clock.now());
+
+  Future<void> _deletePayments(String statementId, DateTime now) =>
+      (_db.update(_db.payments)..where(
+            (p) => p.statementId.equals(statementId) & p.deletedAt.isNull(),
+          ))
+          .write(
+            PaymentsCompanion(deletedAt: Value(now), updatedAt: Value(now)),
+          );
 }
 
 @Riverpod(keepAlive: true)

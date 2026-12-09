@@ -93,6 +93,7 @@ class DriftMeterRepository implements MeterRepository {
       installedAt: draft.installedAt,
       initialValue: draft.initialValue,
       initialValueNight: hasNight ? draft.initialValueNight : null,
+      initialPhotoId: draft.initialPhotoId,
       serial: draft.serial,
       schemes: schemes,
     );
