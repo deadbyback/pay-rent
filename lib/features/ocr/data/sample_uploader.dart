@@ -228,6 +228,10 @@ class SampleUploader {
   StreamSubscription<void>? _subscription;
   Future<void>? _running;
 
+  /// Set when [drain] is called during a run: that run may have read the
+  /// folder or the network before the call, so one more run follows.
+  bool _again = false;
+
   bool get available => _sink.configured;
 
   /// Random ID that groups this installation's samples on the server, so
@@ -272,14 +276,26 @@ class SampleUploader {
       final marker = File(p.join(folder.path, sentMarker));
       if (marker.existsSync()) await marker.delete();
     }
-    // A run already going may have read the old state: start a fresh one.
-    await _running;
     await drain();
   }
 
-  /// Sends what is waiting; does nothing while a run is on.
-  Future<void> drain() =>
-      _running ??= _drain().whenComplete(() => _running = null);
+  /// Sends what is waiting. A call during a run makes one more run follow
+  /// it, and returns when that one ends.
+  Future<void> drain() {
+    if (_running != null) _again = true;
+    return _running ??= _loop();
+  }
+
+  Future<void> _loop() async {
+    try {
+      do {
+        _again = false;
+        await _drain();
+      } while (_again);
+    } finally {
+      _running = null;
+    }
+  }
 
   Future<void> _drain() async {
     if (!available) return;
