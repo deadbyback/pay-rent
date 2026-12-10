@@ -17,6 +17,7 @@ void main() {
       'en': ('No place yet', 'Month'),
       'uk': ('Ще немає житла', 'Місяць'),
       'ru': ('Пока нет жилья', 'Месяц'),
+      'pl': ('Brak mieszkania', 'Miesiąc'),
     };
 
     for (final MapEntry(key: code, value: (title, tab)) in cases.entries) {

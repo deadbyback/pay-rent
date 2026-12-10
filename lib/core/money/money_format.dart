@@ -4,7 +4,8 @@ import 'package:pay_rent/core/money/money.dart';
 
 /// Formats [Money] for display according to the app locale.
 ///
-/// en: `₴19,384.34`, uk/ru: `19 384,34 ₴` (narrow no-break spaces).
+/// en: `₴19,384.34`, uk/ru: `19 384,34 ₴` (narrow no-break spaces),
+/// pl: `19 384,34 zł`.
 class MoneyFormat {
   new(String locale, {this.currency = 'UAH'})
     : _format = NumberFormat.currency(
@@ -29,7 +30,7 @@ class MoneyFormat {
   final NumberFormat _format;
   final NumberFormat _priceFormat;
 
-  static const _symbols = {'UAH': '₴'};
+  static const _symbols = {'UAH': '₴', 'PLN': 'zł', 'EUR': '€'};
 
   /// U+00A0 no-break space, which intl uses for grouping and before the
   /// symbol in uk/ru, is replaced with U+202F narrow no-break space as the

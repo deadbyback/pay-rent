@@ -40,7 +40,7 @@ Local-first мобильное приложение на Flutter. На этап�
 | Изображение сметы | рендер виджета в PNG (RepaintBoundary) |
 | Уведомления | flutter_local_notifications + timezone |
 | Поделиться | share_plus |
-| Локализация | flutter_localizations + ARB (en, uk, ru) |
+| Локализация | flutter_localizations + ARB (en, uk, ru, pl) |
 | ID | uuid (v7) |
 | Тесты | flutter_test, mocktail, drift in-memory |
 | Линт | very_good_analysis (без `public_member_api_docs`), `flutter analyze --fatal-infos` в CI |

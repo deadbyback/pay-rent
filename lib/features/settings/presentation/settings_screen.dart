@@ -118,22 +118,26 @@ class SettingsScreen extends ConsumerWidget {
       context: context,
       showDragHandle: true,
       builder: (context) => SafeArea(
-        child: RadioGroup<AppLanguage?>(
-          groupValue: current,
-          onChanged: (value) => Navigator.of(context).pop((language: value)),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              RadioListTile<AppLanguage?>(
-                value: null,
-                title: Text(l10n.languageSystem),
-              ),
-              for (final language in AppLanguage.values)
+        // Scrolls: with five options the list is taller than a short
+        // screen (a phone in landscape).
+        child: SingleChildScrollView(
+          child: RadioGroup<AppLanguage?>(
+            groupValue: current,
+            onChanged: (value) => Navigator.of(context).pop((language: value)),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
                 RadioListTile<AppLanguage?>(
-                  value: language,
-                  title: Text(language.nativeName),
+                  value: null,
+                  title: Text(l10n.languageSystem),
                 ),
-            ],
+                for (final language in AppLanguage.values)
+                  RadioListTile<AppLanguage?>(
+                    value: language,
+                    title: Text(language.nativeName),
+                  ),
+              ],
+            ),
           ),
         ),
       ),
@@ -149,5 +153,6 @@ extension AppLanguageNames on AppLanguage {
     AppLanguage.en => 'English',
     AppLanguage.uk => 'Українська',
     AppLanguage.ru => 'Русский',
+    AppLanguage.pl => 'Polski',
   };
 }
