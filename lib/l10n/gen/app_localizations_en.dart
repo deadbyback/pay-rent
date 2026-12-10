@@ -2084,4 +2084,138 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get syncTitle => 'Account and sync';
+
+  @override
+  String get syncSubtitle => 'Sign in to keep your data on all your phones';
+
+  @override
+  String get syncSignInTitle => 'Sign in';
+
+  @override
+  String get syncSignInBody =>
+      'Your readings, bills and settings will be kept on the server and appear on every phone you sign in on. There is no password: we send a code by email.';
+
+  @override
+  String get syncEmailLabel => 'Email';
+
+  @override
+  String get syncSendCode => 'Send code';
+
+  @override
+  String syncCodeSent(String email) {
+    return 'We sent a 6-digit code to $email';
+  }
+
+  @override
+  String get syncCodeLabel => 'Code';
+
+  @override
+  String get syncVerify => 'Sign in';
+
+  @override
+  String get syncChangeEmail => 'Use another email';
+
+  @override
+  String get syncGoogle => 'Sign in with Google';
+
+  @override
+  String get syncOr => 'or';
+
+  @override
+  String get syncErrorEmail => 'Check the email address.';
+
+  @override
+  String get syncErrorCode => 'The code is wrong or has expired.';
+
+  @override
+  String get syncErrorOffline => 'No connection. Try again later.';
+
+  @override
+  String get syncErrorRate => 'Too many attempts. Wait a few minutes.';
+
+  @override
+  String get syncErrorServer => 'The server is not answering. Try again later.';
+
+  @override
+  String get syncErrorGoogle =>
+      'Google sign-in did not work. Try the email code.';
+
+  @override
+  String syncSignedInAs(String email) {
+    return 'Signed in as $email';
+  }
+
+  @override
+  String get syncSwitch => 'Synchronize';
+
+  @override
+  String get syncSwitchSubtitle =>
+      'Send changes to the server and get changes from your other phones.';
+
+  @override
+  String get syncNow => 'Sync now';
+
+  @override
+  String get syncStatusOff => 'Sync is off';
+
+  @override
+  String get syncStatusRunning => 'Syncing…';
+
+  @override
+  String syncStatusIdle(String when) {
+    return 'Synced $when';
+  }
+
+  @override
+  String get syncStatusNever => 'Not synced yet';
+
+  @override
+  String syncPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count changes waiting to be sent',
+      one: '$count change waiting to be sent',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncProblemOffline =>
+      'No connection. Changes will be sent when it returns.';
+
+  @override
+  String get syncProblemSignIn => 'The session ended. Sign in again.';
+
+  @override
+  String get syncProblemUpgrade =>
+      'This version of the app is too old for the server. Update the app.';
+
+  @override
+  String get syncProblemServer =>
+      'The server could not process the sync. We will try again.';
+
+  @override
+  String syncRejected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'The server refused $count changes',
+      one: 'The server refused $count change',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncPhotosNote => 'Photos of meters stay on this phone for now.';
+
+  @override
+  String get syncSignOut => 'Sign out';
+
+  @override
+  String get syncSignOutBody =>
+      'Your data stays on this phone, but sync stops until you sign in again.';
 }

@@ -43,6 +43,10 @@ jobs:
       # Crash reports and feedback; without it the build sends nothing.
       SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
       SENTRY_SAMPLES_DSN: ${{ secrets.SENTRY_SAMPLES_DSN }}
+      # The server and Google's web client ID for sign-in (repository
+      # variables, not secrets); without them the build has no account.
+      PAYRENT_API_URL: ${{ vars.PAYRENT_API_URL }}
+      GOOGLE_SERVER_CLIENT_ID: ${{ vars.GOOGLE_SERVER_CLIENT_ID }}
     steps:
       - uses: actions/checkout@v7
 
@@ -92,6 +96,8 @@ jobs:
           --build-number=${{ github.run_number }}
           --dart-define=SENTRY_DSN=$SENTRY_DSN
           --dart-define=SENTRY_SAMPLES_DSN=$SENTRY_SAMPLES_DSN
+          --dart-define=PAYRENT_API_URL=$PAYRENT_API_URL
+          --dart-define=GOOGLE_SERVER_CLIENT_ID=$GOOGLE_SERVER_CLIENT_ID
 
       # Only the APK checks GitHub Releases for updates: Google Play updates
       # the bundle itself and forbids other update channels.
@@ -102,6 +108,8 @@ jobs:
           --dart-define=PAYRENT_GITHUB_UPDATES=true
           --dart-define=SENTRY_DSN=$SENTRY_DSN
           --dart-define=SENTRY_SAMPLES_DSN=$SENTRY_SAMPLES_DSN
+          --dart-define=PAYRENT_API_URL=$PAYRENT_API_URL
+          --dart-define=GOOGLE_SERVER_CLIENT_ID=$GOOGLE_SERVER_CLIENT_ID
 
       - name: Check the build is signed with the upload key
         run: |
