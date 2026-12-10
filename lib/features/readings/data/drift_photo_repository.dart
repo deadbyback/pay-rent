@@ -69,7 +69,10 @@ class DriftPhotoRepository implements PhotoRepository {
     final row = await (_db.select(
       _db.photos,
     )..where((r) => r.id.equals(id) & r.deletedAt.isNull())).getSingleOrNull();
-    return row?.toDomain();
+    // A photo row that came from the server has no file here: sync carries
+    // the rows, not the pictures yet.
+    if (row == null || row.path.isEmpty) return null;
+    return row.toDomain();
   }
 
   @override
