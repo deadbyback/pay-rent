@@ -1,0 +1,1 @@
+Pierwsza wersja testowa w Google Play: zdjęcia liczników, rachunki, eksport dla właściciela i przypomnienia. Interfejs po polsku, w złotych.

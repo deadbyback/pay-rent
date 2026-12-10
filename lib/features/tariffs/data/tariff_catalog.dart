@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/properties/domain/ua_region.dart';
+import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/suppliers/domain/supplier.dart';
 import 'package:pay_rent/features/tariffs/domain/catalog_tariff.dart';
 import 'package:pay_rent/features/tariffs/domain/charge.dart';
@@ -191,7 +192,13 @@ class TariffCatalog {
   }
 }
 
-/// The tariff directory. Loads the bundled copy.
+/// The tariff directory. Loads the bundled copy; empty for a property
+/// whose region pack has no directory, so prices are typed in.
 @Riverpod(keepAlive: true)
-Future<TariffCatalog> tariffCatalog(Ref ref) async =>
-    TariffCatalog.parse(await rootBundle.loadString(TariffCatalog.assetPath));
+Future<TariffCatalog> tariffCatalog(Ref ref) async {
+  final pack = await ref.watch(regionPackProvider.future);
+  if (!pack.hasTariffDirectory) return TariffCatalog.empty;
+  return TariffCatalog.parse(
+    await rootBundle.loadString(TariffCatalog.assetPath),
+  );
+}

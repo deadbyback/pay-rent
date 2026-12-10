@@ -2958,6 +2958,24 @@ abstract class AppLocalizations {
   /// **'Not set'**
   String get propertyRegionNone;
 
+  /// No description provided for @propertyCurrency.
+  ///
+  /// In en, this message translates to:
+  /// **'Currency'**
+  String get propertyCurrency;
+
+  /// No description provided for @propertyCurrencyHelper.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose it once: amounts are never converted afterwards.'**
+  String get propertyCurrencyHelper;
+
+  /// No description provided for @propertyCurrencyFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed once the place is created, because amounts are not converted.'**
+  String get propertyCurrencyFixed;
+
   /// Title of the map screen for finding the address.
   ///
   /// In en, this message translates to:

@@ -8,12 +8,14 @@ part of 'tariff_catalog.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-/// The tariff directory. Loads the bundled copy.
+/// The tariff directory. Loads the bundled copy; empty for a property
+/// whose region pack has no directory, so prices are typed in.
 
 @ProviderFor(tariffCatalog)
 final tariffCatalogProvider = TariffCatalogProvider._();
 
-/// The tariff directory. Loads the bundled copy.
+/// The tariff directory. Loads the bundled copy; empty for a property
+/// whose region pack has no directory, so prices are typed in.
 
 final class TariffCatalogProvider
     extends
@@ -23,7 +25,8 @@ final class TariffCatalogProvider
           FutureOr<TariffCatalog>
         >
     with $FutureModifier<TariffCatalog>, $FutureProvider<TariffCatalog> {
-  /// The tariff directory. Loads the bundled copy.
+  /// The tariff directory. Loads the bundled copy; empty for a property
+  /// whose region pack has no directory, so prices are typed in.
   TariffCatalogProvider._()
     : super(
         from: null,
@@ -50,4 +53,4 @@ final class TariffCatalogProvider
   }
 }
 
-String _$tariffCatalogHash() => r'b3d4677c2dc48c1492223b151e5ccde7ba80e003';
+String _$tariffCatalogHash() => r'a9336d8c78a83604aed7dabb34d35ad12865ebfd';

@@ -1804,6 +1804,17 @@ class AppLocalizationsRu extends AppLocalizations {
   String get propertyRegionNone => 'Не указана';
 
   @override
+  String get propertyCurrency => 'Валюта';
+
+  @override
+  String get propertyCurrencyHelper =>
+      'Выбирается один раз: суммы потом не пересчитываются.';
+
+  @override
+  String get propertyCurrencyFixed =>
+      'Не меняется после создания жилья, потому что суммы не пересчитываются.';
+
+  @override
   String get addressMapTitle => 'Жильё на карте';
 
   @override

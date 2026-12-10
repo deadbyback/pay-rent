@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/properties/domain/ua_region.dart';
+import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/suppliers/domain/submission_window.dart';
 import 'package:pay_rent/features/suppliers/domain/supplier.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -90,6 +91,10 @@ class SupplierCatalog {
 }
 
 @Riverpod(keepAlive: true)
-Future<SupplierCatalog> supplierCatalog(Ref ref) async => SupplierCatalog.parse(
-  await rootBundle.loadString(SupplierCatalog.assetPath),
-);
+Future<SupplierCatalog> supplierCatalog(Ref ref) async {
+  final pack = await ref.watch(regionPackProvider.future);
+  if (!pack.hasSupplierDirectory) return const SupplierCatalog([]);
+  return SupplierCatalog.parse(
+    await rootBundle.loadString(SupplierCatalog.assetPath),
+  );
+}

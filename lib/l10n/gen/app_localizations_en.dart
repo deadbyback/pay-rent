@@ -1772,6 +1772,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get propertyRegionNone => 'Not set';
 
   @override
+  String get propertyCurrency => 'Currency';
+
+  @override
+  String get propertyCurrencyHelper =>
+      'Choose it once: amounts are never converted afterwards.';
+
+  @override
+  String get propertyCurrencyFixed =>
+      'Fixed once the place is created, because amounts are not converted.';
+
+  @override
   String get addressMapTitle => 'Your home on the map';
 
   @override
