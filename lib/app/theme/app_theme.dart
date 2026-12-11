@@ -378,4 +378,7 @@ extension AppThemeContext on BuildContext {
   DrumColors get drumColors => Theme.of(this).extension<DrumColors>()!;
 
   AppTextStyles get appTextStyles => Theme.of(this).extension<AppTextStyles>()!;
+
+  /// Tokens of the "Night" design; only in a theme from [AppTheme.night].
+  NightTokens get night => Theme.of(this).extension<NightTokens>()!;
 }
