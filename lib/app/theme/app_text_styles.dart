@@ -107,6 +107,43 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
     ),
   );
 
+  /// The "Night" design, from the design system's type scale. Weights are
+  /// Rubik's: it looks heavier than Roboto Flex at the same value.
+  static final night = AppTextStyles(
+    amountDisplay: TextStyle(
+      fontFamily: AppFonts.ui,
+      fontSize: 48,
+      height: 50 / 48,
+      letterSpacing: -1,
+      fontWeight: FontWeight.w700,
+      fontVariations: AppFonts.weight(FontWeight.w700),
+      fontFeatures: _tabular,
+    ),
+    amountRow: TextStyle(
+      fontFamily: AppFonts.ui,
+      fontSize: 20,
+      height: 24 / 20,
+      fontWeight: FontWeight.w700,
+      fontVariations: AppFonts.weight(FontWeight.w700),
+      fontFeatures: _tabular,
+    ),
+    drumDigit: TextStyle(
+      fontFamily: AppFonts.ui,
+      fontSize: 20,
+      height: 24 / 20,
+      fontWeight: FontWeight.w500,
+      fontVariations: AppFonts.weight(FontWeight.w500),
+      fontFeatures: _tabular,
+    ),
+    pageTitle: TextStyle(
+      fontFamily: AppFonts.ui,
+      fontSize: 24,
+      height: 28 / 24,
+      fontWeight: FontWeight.w700,
+      fontVariations: AppFonts.weight(FontWeight.w700),
+    ),
+  );
+
   @override
   AppTextStyles copyWith({
     TextStyle? amountDisplay,
