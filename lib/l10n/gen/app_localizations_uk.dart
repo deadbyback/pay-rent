@@ -2054,11 +2054,11 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'дня до здачі',
-      many: 'днів до здачі',
-      few: 'дні до здачі',
-      one: 'день до здачі',
-      zero: 'Здати сьогодні',
+      other: 'дня до передачі',
+      many: 'днів до передачі',
+      few: 'дні до передачі',
+      one: 'день до передачі',
+      zero: 'Передати сьогодні',
     );
     return '$_temp0';
   }
@@ -2068,11 +2068,11 @@ class AppLocalizationsUk extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count дня до здачі показників',
-      many: '$count днів до здачі показників',
-      few: '$count дні до здачі показників',
-      one: '$count день до здачі показників',
-      zero: 'Показники здати сьогодні',
+      other: '$count дня до передачі показань',
+      many: '$count днів до передачі показань',
+      few: '$count дні до передачі показань',
+      one: '$count день до передачі показань',
+      zero: 'Показання передати сьогодні',
     );
     return '$_temp0';
   }
