@@ -2,10 +2,9 @@ import 'package:material_ui/material_ui.dart';
 
 /// Font families bundled as assets, so the app works offline.
 abstract final class AppFonts {
-  static const ui = 'RobotoFlex';
-  static const mono = 'RobotoMono';
+  static const ui = 'Rubik';
 
-  /// Both fonts are variable; the `wght` axis must follow [weight].
+  /// The font is variable; the `wght` axis must follow [weight].
   static List<FontVariation> weight(FontWeight weight) => [
     FontVariation.weight(weight.value.toDouble()),
   ];
@@ -27,7 +26,7 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
   /// Amounts in rows: 16/24 w500.
   final TextStyle amountRow;
 
-  /// Digits on a meter drum: 20/28 mono w600.
+  /// Digits on a meter drum: 20/28 w600, tabular figures.
   final TextStyle drumDigit;
 
   /// The month name above the home plates: 40/44 w800, tight.
@@ -54,7 +53,7 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
       fontFeatures: _tabular,
     ),
     drumDigit: TextStyle(
-      fontFamily: AppFonts.mono,
+      fontFamily: AppFonts.ui,
       fontSize: 20,
       height: 28 / 20,
       fontWeight: FontWeight.w600,
@@ -91,7 +90,7 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
       fontFeatures: _tabular,
     ),
     drumDigit: TextStyle(
-      fontFamily: AppFonts.mono,
+      fontFamily: AppFonts.ui,
       fontSize: 20,
       height: 28 / 20,
       fontWeight: FontWeight.w600,

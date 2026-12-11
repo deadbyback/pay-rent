@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/theme/app_text_styles.dart';
 import 'package:pay_rent/app/theme/drum_colors.dart';
 
 /// Brand colors of the logo. Fixed in both themes, like the launcher icon.
@@ -148,7 +149,7 @@ class AppLogoPainter extends CustomPainter {
       text: TextSpan(
         text: '$value',
         style: const TextStyle(
-          fontFamily: 'RobotoMono',
+          fontFamily: AppFonts.ui,
           fontVariations: [FontVariation.weight(600)],
           fontSize: 10,
           height: 1,

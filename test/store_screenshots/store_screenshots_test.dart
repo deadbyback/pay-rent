@@ -109,10 +109,9 @@ Future<void> _loadFonts() async {
     await loader.load();
   }
 
-  await load('RobotoFlex', 'assets/fonts/RobotoFlex.ttf');
+  await load('Rubik', 'assets/fonts/Rubik.ttf');
   // Widgets that don't take the theme's font fall back to Roboto.
-  await load('Roboto', 'assets/fonts/RobotoFlex.ttf');
-  await load('RobotoMono', 'assets/fonts/RobotoMono.ttf');
+  await load('Roboto', 'assets/fonts/Rubik.ttf');
   await load(
     'packages/material_symbols_icons/MaterialSymbolsRounded',
     'packages/material_symbols_icons/lib/fonts/MaterialSymbolsRounded.ttf',

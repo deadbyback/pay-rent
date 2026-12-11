@@ -10,7 +10,7 @@ import 'package:pay_rent/features/meters/presentation/meter_type_style.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 
-/// Fonts embedded in exported PDFs: Roboto Flex at two weights, with
+/// Fonts embedded in exported PDFs: Rubik at two weights, with
 /// Cyrillic and the hryvnia sign.
 class PdfFonts {
   const new({required this.regular, required this.bold});
@@ -22,8 +22,8 @@ class PdfFonts {
     Future<pw.Font> font(String name) async =>
         pw.Font.ttf(await rootBundle.load('assets/fonts/export/$name'));
     return PdfFonts(
-      regular: await font('RobotoFlex-Regular.ttf'),
-      bold: await font('RobotoFlex-Bold.ttf'),
+      regular: await font('Rubik-Regular.ttf'),
+      bold: await font('Rubik-Bold.ttf'),
     );
   }
 }

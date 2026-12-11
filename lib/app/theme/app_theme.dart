@@ -280,7 +280,7 @@ abstract final class AppTheme {
     );
   }
 
-  /// Roboto Flex is a variable font: set the `wght` axis to match each
+  /// Rubik is a variable font: set the `wght` axis to match each
   /// style's weight, otherwise every style renders at the default weight.
   static TextTheme _withVariableWeights(TextTheme theme) {
     TextStyle? apply(TextStyle? style) {
