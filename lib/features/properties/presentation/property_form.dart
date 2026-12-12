@@ -1,11 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/numbers/decimal_input.dart';
 import 'package:pay_rent/features/properties/data/address_locator.dart';
 import 'package:pay_rent/features/properties/domain/found_address.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
 import 'package:pay_rent/features/properties/domain/property_validation.dart';
+import 'package:pay_rent/features/properties/domain/region_pack.dart';
 import 'package:pay_rent/features/properties/domain/ua_region.dart';
 import 'package:pay_rent/features/properties/presentation/address_map_screen.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -22,12 +24,31 @@ class PropertyFormController extends ChangeNotifier {
       ),
       _role = initial?.role ?? PropertyRole.own,
       _region = initial?.region,
-      _city = initial?.city;
+      _city = initial?.city,
+      isNew = initial == null,
+      _currency = initial?.currency ?? MoneyFormat.activeCurrency;
 
   final TextEditingController name;
   final TextEditingController address;
   final TextEditingController area;
   final TextEditingController residents;
+
+  /// The property is being created: its currency can still be chosen.
+  /// Amounts are not converted, so it is fixed once the property exists.
+  final bool isNew;
+
+  String _currency;
+  String get currency => _currency;
+  set currency(String value) {
+    if (value == _currency) return;
+    _currency = value;
+    // Regions belong to the Ukrainian pack.
+    if (!RegionPack.forCurrency(value).hasRegions) {
+      _region = null;
+      _city = null;
+    }
+    notifyListeners();
+  }
 
   PropertyRole _role;
   PropertyRole get role => _role;
@@ -99,6 +120,7 @@ class PropertyFormController extends ChangeNotifier {
     city: city,
     areaM2: parseDecimalInput(area.text),
     residents: int.parse(residents.text),
+    currency: currency,
   );
 
   /// [property] with the edited fields. Call only after the form validated.
@@ -215,32 +237,60 @@ class PropertyFormFields extends ConsumerWidget {
         const SizedBox(height: 8),
         ListenableBuilder(
           listenable: controller,
-          builder: (context, _) => KeyedSubtree(
-            key: const Key('property.region'),
-            child: DropdownButtonFormField<UaRegion?>(
-              // Rebuilt when a lookup sets the region.
-              key: ValueKey(('property.region', controller.region)),
-              initialValue: controller.region,
-              isExpanded: true,
-              decoration: InputDecoration(
-                labelText: l10n.propertyRegion,
-                helperText: l10n.propertyRegionHelper,
-                helperMaxLines: 2,
-              ),
-              items: [
-                DropdownMenuItem(child: Text(l10n.propertyRegionNone)),
-                for (final region in _sortedRegions(l10n.localeName))
-                  DropdownMenuItem(
-                    value: region,
-                    child: Text(
-                      region.nameIn(l10n.localeName),
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                  ),
-              ],
-              onChanged: (region) => controller.region = region,
+          builder: (context, _) => DropdownButtonFormField<String>(
+            key: ValueKey(('property.currency', controller.currency)),
+            initialValue: controller.currency,
+            isExpanded: true,
+            decoration: InputDecoration(
+              labelText: l10n.propertyCurrency,
+              helperText: controller.isNew
+                  ? l10n.propertyCurrencyHelper
+                  : l10n.propertyCurrencyFixed,
+              helperMaxLines: 2,
             ),
+            items: [
+              for (final code in RegionPack.currencies)
+                DropdownMenuItem(value: code, child: Text(_currencyName(code))),
+            ],
+            onChanged: controller.isNew
+                ? (code) {
+                    if (code != null) controller.currency = code;
+                  }
+                : null,
           ),
+        ),
+        const SizedBox(height: 16),
+        ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) =>
+              !RegionPack.forCurrency(controller.currency).hasRegions
+              ? const SizedBox.shrink()
+              : KeyedSubtree(
+                  key: const Key('property.region'),
+                  child: DropdownButtonFormField<UaRegion?>(
+                    // Rebuilt when a lookup sets the region.
+                    key: ValueKey(('property.region', controller.region)),
+                    initialValue: controller.region,
+                    isExpanded: true,
+                    decoration: InputDecoration(
+                      labelText: l10n.propertyRegion,
+                      helperText: l10n.propertyRegionHelper,
+                      helperMaxLines: 2,
+                    ),
+                    items: [
+                      DropdownMenuItem(child: Text(l10n.propertyRegionNone)),
+                      for (final region in _sortedRegions(l10n.localeName))
+                        DropdownMenuItem(
+                          value: region,
+                          child: Text(
+                            region.nameIn(l10n.localeName),
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                    ],
+                    onChanged: (region) => controller.region = region,
+                  ),
+                ),
         ),
         const SizedBox(height: 16),
         Row(
@@ -314,6 +364,10 @@ class PropertyFormFields extends ConsumerWidget {
       ],
     );
   }
+
+  /// `UAH · ₴`: the code and the sign, the same in every language.
+  static String _currencyName(String code) =>
+      '$code · ${MoneyFormat('en', currency: code).symbol}';
 
   static List<UaRegion> _sortedRegions(String language) => [...UaRegion.values]
     ..sort((a, b) => compareCyrillic(a.nameIn(language), b.nameIn(language)));

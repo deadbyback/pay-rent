@@ -49,3 +49,46 @@ final class CurrentPropertyProvider
 }
 
 String _$currentPropertyHash() => r'e1695da7fd29953ae19ef1550a05d87d58cd6e9e';
+
+/// The pack of the property on screen; Ukraine until one exists.
+
+@ProviderFor(regionPack)
+final regionPackProvider = RegionPackProvider._();
+
+/// The pack of the property on screen; Ukraine until one exists.
+
+final class RegionPackProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<RegionPack>,
+          RegionPack,
+          FutureOr<RegionPack>
+        >
+    with $FutureModifier<RegionPack>, $FutureProvider<RegionPack> {
+  /// The pack of the property on screen; Ukraine until one exists.
+  RegionPackProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'regionPackProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$regionPackHash();
+
+  @$internal
+  @override
+  $FutureProviderElement<RegionPack> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<RegionPack> create(Ref ref) {
+    return regionPack(ref);
+  }
+}
+
+String _$regionPackHash() => r'5e99125b75f9a40e284f4423a4b281554873a230';

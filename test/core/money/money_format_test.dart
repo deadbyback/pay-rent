@@ -26,6 +26,15 @@ void main() {
     expect(MoneyFormat('en', currency: 'EUR').format(amount), '€19,384.34');
   });
 
+  test('uses the active currency unless one is named', () {
+    addTearDown(() => MoneyFormat.activeCurrency = 'UAH');
+    MoneyFormat.activeCurrency = 'PLN';
+
+    expect(MoneyFormat('en').format(amount), 'zł19,384.34');
+    expect(MoneyFormat('pl').symbol, 'zł');
+    expect(MoneyFormat('en', currency: 'UAH').format(amount), '₴19,384.34');
+  });
+
   test('keeps kopiykas exact', () {
     expect(MoneyFormat('en').format(const Money.minor(5)), '₴0.05');
   });

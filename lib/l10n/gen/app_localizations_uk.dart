@@ -1804,6 +1804,17 @@ class AppLocalizationsUk extends AppLocalizations {
   String get propertyRegionNone => 'Не вказано';
 
   @override
+  String get propertyCurrency => 'Валюта';
+
+  @override
+  String get propertyCurrencyHelper =>
+      'Обирається один раз: суми потім не переводяться.';
+
+  @override
+  String get propertyCurrencyFixed =>
+      'Не змінюється після створення житла, бо суми не переводяться.';
+
+  @override
   String get addressMapTitle => 'Житло на мапі';
 
   @override

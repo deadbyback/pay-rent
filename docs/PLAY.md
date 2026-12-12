@@ -8,13 +8,13 @@
 |---|---|
 | Подписанный App Bundle (AAB) без проверки обновлений через GitHub | `.github/workflows/release.yml`, шаг «Build App Bundle» |
 | Загрузка AAB в Play из CI (после первой ручной загрузки) | тот же workflow, шаги «Upload to Google Play» |
-| Название, краткое и полное описание, «Что нового» en/uk/ru | `fastlane/metadata/android/<язык>/` |
+| Название, краткое и полное описание, «Что нового» en/uk/ru/pl | `fastlane/metadata/android/<язык>/` |
 | Иконка 512×512 и графика 1024×500 | `fastlane/metadata/android/<язык>/images/`, исходники в `tool/store_graphics/` |
 | 6 скриншотов телефона на каждый язык, 1080×1920 | `fastlane/metadata/android/<язык>/images/phoneScreenshots/` |
 | Политика конфиденциальности на публичном адресе | `docs/PRIVACY.md` → `https://deadbyback.github.io/pay-rent/privacy/` (workflow `pages.yml`) |
 | Ответы для «Безопасности данных», рейтинга и деклараций | разделы ниже |
 
-Языки в Play: `en-US` — основной, `uk` — украинский, `ru-RU` — русский. Структура папок — как у `fastlane supply`, так что позже карточку можно обновлять и из CI.
+Языки в Play: `en-US` — основной, `uk` — украинский, `ru-RU` — русский, `pl-PL` — польский (тексты без картинок: скриншоты и графика берутся с языка по умолчанию, пока их нет). Структура папок — как у `fastlane supply`, так что позже карточку можно обновлять и из CI.
 
 ### Почему в Play-сборке нет проверки обновлений
 
