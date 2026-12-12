@@ -46,4 +46,4 @@ final class SupplierCatalogProvider
   }
 }
 
-String _$supplierCatalogHash() => r'5f3c6d5d6ee2f00eaa684f3e8502ff65fb07a055';
+String _$supplierCatalogHash() => r'64d2ef19c64c3a5aeaeaf425645f34aca989ccb9';

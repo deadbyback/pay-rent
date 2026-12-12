@@ -7,10 +7,12 @@ import 'package:pay_rent/app/router/app_router.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/app/theme/night_design.dart';
 import 'package:pay_rent/app/theme/night_tokens.dart';
+import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/features/app_lock/presentation/app_lock_gate.dart';
 import 'package:pay_rent/features/experiments/domain/design_experiment.dart';
 import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
 import 'package:pay_rent/features/ocr/presentation/sample_upload_starter.dart';
+import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/reminders/presentation/reminder_sync.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
@@ -35,6 +37,11 @@ class _PayRentAppState extends ConsumerState<PayRentApp> {
       designControllerProvider.select((state) => state.design),
     );
     final fresh = design == UiDesign.fresh;
+    // Money is shown in the property's currency everywhere; the property
+    // changing rebuilds this and, with it, every screen below.
+    MoneyFormat.activeCurrency =
+        ref.watch(currentPropertyProvider).value?.currency ??
+        MoneyFormat.activeCurrency;
     final night = ref.watch(nightDesignProvider);
     // The two designs' themes can't be blended (their text styles differ in
     // structure), so a design switch applies at once; light and dark still

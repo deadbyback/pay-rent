@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -54,7 +55,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get appLockSettingHint => 'Отпечаток, лицо или PIN телефона при входе';
 
   @override
-  String get appLockUnavailable => 'Сначала включите блокировку экрана на телефоне.';
+  String get appLockUnavailable =>
+      'Сначала включите блокировку экрана на телефоне.';
 
   @override
   String get appLockReason => 'Разблокировать PayRent';
@@ -89,7 +91,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get updateChecks => 'Проверять обновления';
 
   @override
-  String get updateChecksSubtitle => 'Раз в день, на странице приложения в GitHub';
+  String get updateChecksSubtitle =>
+      'Раз в день, на странице приложения в GitHub';
 
   @override
   String get feedbackTitle => 'Отправить отзыв';
@@ -98,7 +101,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get feedbackSubtitle => 'Сообщить об ошибке или предложить идею';
 
   @override
-  String get feedbackIntro => 'Нашли ошибку или есть идея? Напишите здесь. Если показание не распозналось, приложите фото счётчика.';
+  String get feedbackIntro =>
+      'Нашли ошибку или есть идея? Напишите здесь. Если показание не распозналось, приложите фото счётчика.';
 
   @override
   String get feedbackMessage => 'Ваше сообщение';
@@ -110,13 +114,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get feedbackContactHint => 'Почта или Telegram';
 
   @override
-  String get feedbackSentWith => 'Вместе с отзывом уходят только версия приложения и модель телефона.';
+  String get feedbackSentWith =>
+      'Вместе с отзывом уходят только версия приложения и модель телефона.';
 
   @override
-  String get feedbackShareInstead => 'Отчёты о сбоях выключены, поэтому откроется меню «Поделиться»: выберите почту или мессенджер.';
+  String get feedbackShareInstead =>
+      'Отчёты о сбоях выключены, поэтому откроется меню «Поделиться»: выберите почту или мессенджер.';
 
   @override
-  String get feedbackShareNoDirect => 'Эта сборка не умеет отправлять отзыв напрямую, поэтому откроется меню «Поделиться»: выберите почту или мессенджер.';
+  String get feedbackShareNoDirect =>
+      'Эта сборка не умеет отправлять отзыв напрямую, поэтому откроется меню «Поделиться»: выберите почту или мессенджер.';
 
   @override
   String get feedbackSend => 'Отправить';
@@ -131,7 +138,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get crashReports => 'Отправлять отчёты о сбоях';
 
   @override
-  String get crashReportsSubtitle => 'Описание ошибки и версия приложения, без ваших данных';
+  String get crashReportsSubtitle =>
+      'Описание ошибки и версия приложения, без ваших данных';
 
   @override
   String get themeSystem => 'Системная';
@@ -143,7 +151,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get themeDark => 'Тёмная';
 
   @override
-  String get errorGeneric => 'Что-то пошло не так. Перезапустите приложение и попробуйте снова.';
+  String get errorGeneric =>
+      'Что-то пошло не так. Перезапустите приложение и попробуйте снова.';
 
   @override
   String get propertyAdd => 'Добавить жильё';
@@ -176,7 +185,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get propertyAreaNotPositive => 'Площадь должна быть больше 0';
 
   @override
-  String get propertyAreaTooLarge => 'Слишком большая площадь. Проверьте число.';
+  String get propertyAreaTooLarge =>
+      'Слишком большая площадь. Проверьте число.';
 
   @override
   String get propertyAreaTooPrecise => 'Не больше двух знаков после запятой';
@@ -210,13 +220,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get onboardingPlaceTitle => 'Ваше жильё';
 
   @override
-  String get onboardingPlaceBody => 'Площадь и число жильцов нужны для счетов без счётчика.';
+  String get onboardingPlaceBody =>
+      'Площадь и число жильцов нужны для счетов без счётчика.';
 
   @override
   String get onboardingMetersTitle => 'Ваши счётчики';
 
   @override
-  String get onboardingMetersBody => 'Отметьте свои счётчики и введите, что они показывают сегодня. Серийные номера можно добавить позже.';
+  String get onboardingMetersBody =>
+      'Отметьте свои счётчики и введите, что они показывают сегодня. Серийные номера можно добавить позже.';
 
   @override
   String get metersNoPlaceBody => 'Сначала добавьте жильё, затем его счётчики.';
@@ -249,7 +261,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get meterType => 'Тип';
 
   @override
-  String get meterTypeLocked => 'Чтобы сменить тип, удалите счётчик и добавьте новый';
+  String get meterTypeLocked =>
+      'Чтобы сменить тип, удалите счётчик и добавьте новый';
 
   @override
   String get meterScheme => 'Тариф';
@@ -264,7 +277,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get meterSchemeSince => 'Новый тариф с';
 
   @override
-  String get meterSchemeSinceHelper => 'Прошлые месяцы останутся по старому тарифу';
+  String get meterSchemeSinceHelper =>
+      'Прошлые месяцы останутся по старому тарифу';
 
   @override
   String get meterInitialReading => 'Начальное показание';
@@ -288,7 +302,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get meterInstalledAt => 'Дата начального показания';
 
   @override
-  String get meterInstalledAtHelper => 'Когда счётчик установили или впервые сняли показания';
+  String get meterInstalledAtHelper =>
+      'Когда счётчик установили или впервые сняли показания';
 
   @override
   String get meterSerial => 'Серийный номер';
@@ -404,13 +419,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get readingSourceOcrEdited => 'Исправлено';
 
   @override
-  String get readingDateBeforeStart => 'Это раньше начального показания счётчика';
+  String get readingDateBeforeStart =>
+      'Это раньше начального показания счётчика';
 
   @override
   String get readingDateInFuture => 'Дата не может быть в будущем';
 
   @override
-  String get readingDateDuplicate => 'На этот день уже есть показание. Измените его.';
+  String get readingDateDuplicate =>
+      'На этот день уже есть показание. Измените его.';
 
   @override
   String readingBelowPrevious(String value) {
@@ -426,7 +443,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get readingDeleteTitle => 'Удалить это показание?';
 
   @override
-  String get readingDeleteBody => 'Расход пересчитается по соседним показаниям.';
+  String get readingDeleteBody =>
+      'Расход пересчитается по соседним показаниям.';
 
   @override
   String readingAnomaly(int factor) {
@@ -434,10 +452,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get readingAnomalyLow => 'Это намного меньше обычного расхода. Проверьте цифры перед сохранением.';
+  String get readingAnomalyLow =>
+      'Это намного меньше обычного расхода. Проверьте цифры перед сохранением.';
 
   @override
-  String get readingAnomalyScanned => 'Распознанное значение сильно отличается от обычного расхода. Сверьте его с барабанами перед сохранением.';
+  String get readingAnomalyScanned =>
+      'Распознанное значение сильно отличается от обычного расхода. Сверьте его с барабанами перед сохранением.';
 
   @override
   String readingMissedMonths(String months) {
@@ -521,7 +541,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get meterReplacedNote => 'Этот счётчик заменён. Его история сохранена для прошлых счетов.';
+  String get meterReplacedNote =>
+      'Этот счётчик заменён. Его история сохранена для прошлых счетов.';
 
   @override
   String meterReplaceTitle(String meter) {
@@ -529,13 +550,15 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get meterReplaceBody => 'Старый счётчик сохраняет историю. Новый начинает со своего показания, поэтому замена не даст отрицательного расхода.';
+  String get meterReplaceBody =>
+      'Старый счётчик сохраняет историю. Новый начинает со своего показания, поэтому замена не даст отрицательного расхода.';
 
   @override
   String get meterReplaceDate => 'Дата замены';
 
   @override
-  String get meterReplaceDateTooEarly => 'У старого счётчика есть показания после этой даты';
+  String get meterReplaceDateTooEarly =>
+      'У старого счётчика есть показания после этой даты';
 
   @override
   String get meterReplaceOld => 'Старый счётчик';
@@ -544,7 +567,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get meterReplaceFinal => 'Последнее показание';
 
   @override
-  String get meterReplaceFinalHelper => 'Необязательно. Учитывается в счёте за месяц.';
+  String get meterReplaceFinalHelper =>
+      'Необязательно. Учитывается в счёте за месяц.';
 
   @override
   String get meterReplaceNew => 'Новый счётчик';
@@ -559,7 +583,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get tariffsEmptyTitle => 'Начислений пока нет';
 
   @override
-  String get tariffsEmptyBody => 'Добавьте то, что платите каждый месяц: коммуналку по счётчикам, аренду, отопление и другие взносы. Начните с предложения ниже.';
+  String get tariffsEmptyBody =>
+      'Добавьте то, что платите каждый месяц: коммуналку по счётчикам, аренду, отопление и другие взносы. Начните с предложения ниже.';
 
   @override
   String get tariffsSuggested => 'Предложения';
@@ -577,7 +602,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chargeKind => 'Как считается';
 
   @override
-  String get chargeKindLocked => 'Способ расчёта нельзя изменить после сохранения. Удалите начисление и добавьте новое.';
+  String get chargeKindLocked =>
+      'Способ расчёта нельзя изменить после сохранения. Удалите начисление и добавьте новое.';
 
   @override
   String get chargeKindPerUnit => 'По счётчику';
@@ -592,7 +618,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chargeKindPerPerson => 'За каждого жильца';
 
   @override
-  String get chargeKindPerCapacity => 'По годовой мощности (распределение газа)';
+  String get chargeKindPerCapacity =>
+      'По годовой мощности (распределение газа)';
 
   @override
   String get chargeTitle => 'Название';
@@ -614,7 +641,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chargeMeter => 'Счётчик';
 
   @override
-  String get chargeMeterRequired => 'Счётчиков пока нет. Сначала добавьте его на вкладке «Счётчики».';
+  String get chargeMeterRequired =>
+      'Счётчиков пока нет. Сначала добавьте его на вкладке «Счётчики».';
 
   @override
   String get chargeZone => 'Зона';
@@ -643,19 +671,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get chargeAllYear => 'Круглый год';
 
   @override
-  String get chargeSeasonHelper => 'Выключите, чтобы начислять только в некоторые месяцы, как, например, отопление.';
+  String get chargeSeasonHelper =>
+      'Выключите, чтобы начислять только в некоторые месяцы, как, например, отопление.';
 
   @override
   String get chargeMonthsRequired => 'Выберите хотя бы один месяц';
 
   @override
-  String get chargeAreaMissing => 'Укажите площадь в настройках жилья, чтобы это начисление можно было рассчитать.';
+  String get chargeAreaMissing =>
+      'Укажите площадь в настройках жилья, чтобы это начисление можно было рассчитать.';
 
   @override
   String get chargeCapacity => 'Годовая заказанная мощность';
 
   @override
-  String get chargeCapacityHelper => 'Обычно это ваше потребление за прошлый газовый год (с октября по сентябрь). Есть в платёжке за распределение газа или в личном кабинете оператора. Каждый месяц: мощность ÷ 12 × цена.';
+  String get chargeCapacityHelper =>
+      'Обычно это ваше потребление за прошлый газовый год (с октября по сентябрь). Есть в платёжке за распределение газа или в личном кабинете оператора. Каждый месяц: мощность ÷ 12 × цена.';
 
   @override
   String get chargeCapacityInvalid => 'Укажите м³ в год, например 1200';
@@ -767,10 +798,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statementNoCharges => 'Пока нечего начислять';
 
   @override
-  String get statementNoChargesBody => 'Добавьте тарифы, чтобы увидеть счёт за месяц.';
+  String get statementNoChargesBody =>
+      'Добавьте тарифы, чтобы увидеть счёт за месяц.';
 
   @override
-  String get statementAdjustHint => 'Нажмите на строку, чтобы скорректировать её, например после перерасчёта или для скидки.';
+  String get statementAdjustHint =>
+      'Нажмите на строку, чтобы скорректировать её, например после перерасчёта или для скидки.';
 
   @override
   String statementAdjustment(String amount) {
@@ -786,13 +819,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get statementAdjustAmount => 'Сумма к счёту';
 
   @override
-  String get statementAdjustAmountHelper => 'Минус для скидки или возврата. Пустое поле убирает корректировку.';
+  String get statementAdjustAmountHelper =>
+      'Минус для скидки или возврата. Пустое поле убирает корректировку.';
 
   @override
   String get statementAdjustComment => 'Комментарий';
 
   @override
-  String get statementAmountInvalid => 'Укажите сумму, до 2 знаков после запятой';
+  String get statementAmountInvalid =>
+      'Укажите сумму, до 2 знаков после запятой';
 
   @override
   String get statementClose => 'Закрыть месяц';
@@ -803,10 +838,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get statementCloseBody => 'Счёт будет зафиксирован: дальнейшие изменения показаний и тарифов его не изменят. Его можно открыть снова.';
+  String get statementCloseBody =>
+      'Счёт будет зафиксирован: дальнейшие изменения показаний и тарифов его не изменят. Его можно открыть снова.';
 
   @override
-  String get statementCloseBlocked => 'Заполните строки без данных, чтобы закрыть месяц.';
+  String get statementCloseBlocked =>
+      'Заполните строки без данных, чтобы закрыть месяц.';
 
   @override
   String get statementReopen => 'Открыть снова';
@@ -906,7 +943,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get billChangeAdjustments => 'Корректировки';
 
   @override
-  String get billChangeIncomplete => 'Строки, где в одном из месяцев не хватает данных, не учтены.';
+  String get billChangeIncomplete =>
+      'Строки, где в одном из месяцев не хватает данных, не учтены.';
 
   @override
   String get monthRoundDone => 'Все показания сняты';
@@ -927,7 +965,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get monthChangeHint => 'Расход в день по сравнению с прошлым показанием';
+  String get monthChangeHint =>
+      'Расход в день по сравнению с прошлым показанием';
 
   @override
   String get monthSubmitSent => 'Передано';
@@ -952,13 +991,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reminderReadings => 'Снять показания';
 
   @override
-  String get reminderReadingsBody => 'В выбранный день и в последний день месяца, если какого-то показания ещё нет.';
+  String get reminderReadingsBody =>
+      'В выбранный день и в последний день месяца, если какого-то показания ещё нет.';
 
   @override
   String get reminderPayment => 'Оплатить счёт';
 
   @override
-  String get reminderPaymentBody => 'За два дня до срока, в день срока и один раз на следующий день, если счёт не оплачен полностью.';
+  String get reminderPaymentBody =>
+      'За два дня до срока, в день срока и один раз на следующий день, если счёт не оплачен полностью.';
 
   @override
   String get reminderDay => 'День месяца';
@@ -970,10 +1011,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reminderTime => 'Время';
 
   @override
-  String get remindersQuietHours => 'Без уведомлений с 22:00 до 8:00 и не больше одного в день.';
+  String get remindersQuietHours =>
+      'Без уведомлений с 22:00 до 8:00 и не больше одного в день.';
 
   @override
-  String get remindersPermissionDenied => 'Уведомления для PayRent выключены. Включите их в настройках Android.';
+  String get remindersPermissionDenied =>
+      'Уведомления для PayRent выключены. Включите их в настройках Android.';
 
   @override
   String get notificationChannelReadings => 'Показания счётчиков';
@@ -1117,7 +1160,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get exportFormatText => 'Текст';
 
   @override
-  String get exportTextHint => 'Готовое сообщение для Telegram, Viber или WhatsApp. Что вы уберёте, запомнится для этого жилья.';
+  String get exportTextHint =>
+      'Готовое сообщение для Telegram, Viber или WhatsApp. Что вы уберёте, запомнится для этого жилья.';
 
   @override
   String get exportTextReadings => 'Показания (было → стало)';
@@ -1152,10 +1196,12 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get exportPdfHint => 'В PDF те же данные, а фото на отдельных страницах в полном размере.';
+  String get exportPdfHint =>
+      'В PDF те же данные, а фото на отдельных страницах в полном размере.';
 
   @override
-  String get exportImageHint => 'Компактная картинка для мессенджеров, с миниатюрами фото.';
+  String get exportImageHint =>
+      'Компактная картинка для мессенджеров, с миниатюрами фото.';
 
   @override
   String get exportShare => 'Поделиться';
@@ -1227,7 +1273,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupCreateTitle => 'Создать копию';
 
   @override
-  String get backupCreateBody => 'Один zip-файл со всем: жильё, счётчики, показания, фото, тарифы, счета и напоминания. Сохраните его в Google Drive, «Избранном» Telegram или на почте.';
+  String get backupCreateBody =>
+      'Один zip-файл со всем: жильё, счётчики, показания, фото, тарифы, счета и напоминания. Сохраните его в Google Drive, «Избранном» Telegram или на почте.';
 
   @override
   String get backupCreate => 'Создать и поделиться';
@@ -1236,7 +1283,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupRestoreTitle => 'Восстановить из копии';
 
   @override
-  String get backupRestoreBody => 'Все данные на этом телефоне будут заменены данными из файла.';
+  String get backupRestoreBody =>
+      'Все данные на этом телефоне будут заменены данными из файла.';
 
   @override
   String get backupRestore => 'Выбрать файл';
@@ -1297,22 +1345,27 @@ class AppLocalizationsRu extends AppLocalizations {
   String get backupRestored => 'Данные восстановлены';
 
   @override
-  String get backupErrorNotABackup => 'Этот файл не является резервной копией PayRent.';
+  String get backupErrorNotABackup =>
+      'Этот файл не является резервной копией PayRent.';
 
   @override
-  String get backupErrorTooNew => 'Эта копия создана более новой версией PayRent. Сначала обновите приложение.';
+  String get backupErrorTooNew =>
+      'Эта копия создана более новой версией PayRent. Сначала обновите приложение.';
 
   @override
-  String get backupErrorDamaged => 'Копия повреждена, её нельзя восстановить. Ваши данные не изменены.';
+  String get backupErrorDamaged =>
+      'Копия повреждена, её нельзя восстановить. Ваши данные не изменены.';
 
   @override
   String get backupFailed => 'Что-то пошло не так. Попробуйте ещё раз.';
 
   @override
-  String get scanHint => 'Наведите рамку на цифры. Её можно перетащить, растянуть за угол или повернуть под счётчик.';
+  String get scanHint =>
+      'Наведите рамку на цифры. Её можно перетащить, растянуть за угол или повернуть под счётчик.';
 
   @override
-  String get scanCameraFailed => 'Не удалось открыть камеру. Проверьте разрешение в настройках системы.';
+  String get scanCameraFailed =>
+      'Не удалось открыть камеру. Проверьте разрешение в настройках системы.';
 
   @override
   String get scanTorch => 'Фонарик';
@@ -1330,7 +1383,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanRecognizing => 'Распознаю цифры…';
 
   @override
-  String get scanNothingFound => 'Не удалось распознать цифры. Введите показание вручную.';
+  String get scanNothingFound =>
+      'Не удалось распознать цифры. Введите показание вручную.';
 
   @override
   String get scanRecognized => 'Распознано:';
@@ -1339,7 +1393,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanRotate => 'Повернуть рамку';
 
   @override
-  String get scanTypeFraction => 'Красные цифры не распознались. Допишите цифры после точки.';
+  String get scanTypeFraction =>
+      'Красные цифры не распознались. Допишите цифры после точки.';
 
   @override
   String notifySubmitTitle(String supplier) {
@@ -1383,7 +1438,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get notifySubmitLastDayBody => 'Позже могут начислить по среднему потреблению.';
+  String get notifySubmitLastDayBody =>
+      'Позже могут начислить по среднему потреблению.';
 
   @override
   String supplierDayOfMonth(int day) {
@@ -1443,7 +1499,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supplierRemove => 'Убрать поставщика';
 
   @override
-  String get supplierIntro => 'Выберите, кто принимает показания этого счётчика. Приложение напомнит, когда их принимают, и откроет бот или форму с уже скопированным лицевым счётом.';
+  String get supplierIntro =>
+      'Выберите, кто принимает показания этого счётчика. Приложение напомнит, когда их принимают, и откроет бот или форму с уже скопированным лицевым счётом.';
 
   @override
   String get supplierName => 'Поставщик';
@@ -1472,13 +1529,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supplierLink => 'Ваша ссылка или телефон';
 
   @override
-  String get supplierLinkHelper => 'Бот, форма или телефон из квитанции. Необязательно';
+  String get supplierLinkHelper =>
+      'Бот, форма или телефон из квитанции. Необязательно';
 
   @override
-  String get supplierLinkHelperKnown => 'Добавится к каналам поставщика, если вашего там нет. Необязательно';
+  String get supplierLinkHelperKnown =>
+      'Добавится к каналам поставщика, если вашего там нет. Необязательно';
 
   @override
-  String get supplierLinkInvalid => 'Укажите ссылку вида t.me/bot или номер телефона';
+  String get supplierLinkInvalid =>
+      'Укажите ссылку вида t.me/bot или номер телефона';
 
   @override
   String get supplierWindow => 'Когда принимают показания';
@@ -1490,7 +1550,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supplierWindowTo => 'До';
 
   @override
-  String get supplierDirectoryNote => 'Каналы поставщиков проверены 30.11.2026, они могут меняться. Если какой-то перестал работать, добавьте свою ссылку выше.';
+  String get supplierDirectoryNote =>
+      'Каналы поставщиков проверены 30.11.2026, они могут меняться. Если какой-то перестал работать, добавьте свою ссылку выше.';
 
   @override
   String supplierCopied(String text) {
@@ -1498,7 +1559,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get supplierOpenFailed => 'Не удалось открыть. Приложение установлено?';
+  String get supplierOpenFailed =>
+      'Не удалось открыть. Приложение установлено?';
 
   @override
   String get supplierCopy => 'Копировать';
@@ -1509,19 +1571,23 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get supplierSubmitHint => 'Выберите канал: мы скопируем лицевой счёт и откроем его. Вставьте счёт, потом отправьте показание.';
+  String get supplierSubmitHint =>
+      'Выберите канал: мы скопируем лицевой счёт и откроем его. Вставьте счёт, потом отправьте показание.';
 
   @override
-  String get supplierSubmitHintNoAccount => 'Выберите канал: мы скопируем показание и откроем его. Вставьте и отправьте.';
+  String get supplierSubmitHintNoAccount =>
+      'Выберите канал: мы скопируем показание и откроем его. Вставьте и отправьте.';
 
   @override
-  String get supplierNoChannels => 'Для этого поставщика пока нет каналов. Добавьте ссылку или телефон в настройках.';
+  String get supplierNoChannels =>
+      'Для этого поставщика пока нет каналов. Добавьте ссылку или телефон в настройках.';
 
   @override
   String get supplierMarkTitle => 'Отметить переданным';
 
   @override
-  String get supplierMarkHint => 'Сохраните доказательство на случай спора: номер обращения или снимок ответа.';
+  String get supplierMarkHint =>
+      'Сохраните доказательство на случай спора: номер обращения или снимок ответа.';
 
   @override
   String get supplierMarkChannel => 'Как передано';
@@ -1545,13 +1611,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get supplierSetUpTitle => 'Передавать показания поставщику';
 
   @override
-  String get supplierSetUpBody => 'Добавьте поставщика и лицевой счёт, чтобы получать напоминание, когда принимают показания, и передавать их в одно касание.';
+  String get supplierSetUpBody =>
+      'Добавьте поставщика и лицевой счёт, чтобы получать напоминание, когда принимают показания, и передавать их в одно касание.';
 
   @override
   String get supplierSetUp => 'Настроить';
 
   @override
-  String get supplierSentQuestion => 'Передали? Отметьте, чтобы сохранить доказательство.';
+  String get supplierSentQuestion =>
+      'Передали? Отметьте, чтобы сохранить доказательство.';
 
   @override
   String get supplierMark => 'Отметить';
@@ -1601,16 +1669,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get reminderSubmission => 'Передача поставщикам';
 
   @override
-  String get reminderSubmissionBody => 'Когда поставщик счётчика начинает и заканчивает принимать показания';
+  String get reminderSubmissionBody =>
+      'Когда поставщик счётчика начинает и заканчивает принимать показания';
 
   @override
-  String get welcomeTagline => 'Показания счётчиков, счета и аренда в одном месте. Сфотографируйте счётчик — и месяц посчитается сам.';
+  String get welcomeTagline =>
+      'Показания счётчиков, счета и аренда в одном месте. Сфотографируйте счётчик — и месяц посчитается сам.';
 
   @override
   String get samplesConsentTitle => 'Помочь улучшить распознавание?';
 
   @override
-  String get samplesConsentBody => 'PayRent может хранить фото цифр с каждого сканирования вместе с сохранённым значением и отправлять их разработчику по Wi-Fi, чтобы улучшить распознавание. Отправляются только цифры: без адреса, номера счётчика и других данных о вас. Выключить отправку или удалить образцы можно в разделе «Резервная копия».';
+  String get samplesConsentBody =>
+      'PayRent может хранить фото цифр с каждого сканирования вместе с сохранённым значением и отправлять их разработчику по Wi-Fi, чтобы улучшить распознавание. Отправляются только цифры: без адреса, номера счётчика и других данных о вас. Выключить отправку или удалить образцы можно в разделе «Резервная копия».';
 
   @override
   String get samplesConsentDecline => 'Нет, спасибо';
@@ -1622,7 +1693,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get csvTitle => 'Таблицы';
 
   @override
-  String get csvBody => 'Показания, счета и оплаты этого жилья в таблицах CSV для Excel или Google Таблиц.';
+  String get csvBody =>
+      'Показания, счета и оплаты этого жилья в таблицах CSV для Excel или Google Таблиц.';
 
   @override
   String get csvExport => 'Выгрузить CSV';
@@ -1631,13 +1703,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get samplesTitle => 'Образцы для распознавания';
 
   @override
-  String get samplesBody => 'Фото цифр счётчиков со значениями, которые вы подтвердили. Они остаются на телефоне, пока вы не отправите их или не включите отправку, чтобы помочь улучшить распознавание.';
+  String get samplesBody =>
+      'Фото цифр счётчиков со значениями, которые вы подтвердили. Они остаются на телефоне, пока вы не отправите их или не включите отправку, чтобы помочь улучшить распознавание.';
 
   @override
   String get samplesKeep => 'Сохранять отсканированные цифры';
 
   @override
-  String get samplesUploadBody => 'Только по Wi-Fi. Если выключить отправку или удалить образцы, уже отправленные тоже удалятся.';
+  String get samplesUploadBody =>
+      'Только по Wi-Fi. Если выключить отправку или удалить образцы, уже отправленные тоже удалятся.';
 
   @override
   String get samplesUpload => 'Отправлять образцы автоматически';
@@ -1723,10 +1797,22 @@ class AppLocalizationsRu extends AppLocalizations {
   String get propertyRegion => 'Область';
 
   @override
-  String get propertyRegionHelper => 'Помогает подобрать поставщиков и тарифы. Необязательно';
+  String get propertyRegionHelper =>
+      'Помогает подобрать поставщиков и тарифы. Необязательно';
 
   @override
   String get propertyRegionNone => 'Не указана';
+
+  @override
+  String get propertyCurrency => 'Валюта';
+
+  @override
+  String get propertyCurrencyHelper =>
+      'Выбирается один раз: суммы потом не пересчитываются.';
+
+  @override
+  String get propertyCurrencyFixed =>
+      'Не меняется после создания жилья, потому что суммы не пересчитываются.';
 
   @override
   String get addressMapTitle => 'Жильё на карте';
@@ -1741,25 +1827,32 @@ class AppLocalizationsRu extends AppLocalizations {
   String get addressMapConfirm => 'Выбрать это место';
 
   @override
-  String get addressFound => 'Адрес заполнен. Добавьте номер квартиры, если есть.';
+  String get addressFound =>
+      'Адрес заполнен. Добавьте номер квартиры, если есть.';
 
   @override
-  String get addressRegionOnly => 'Здесь нашлась только область. Введите улицу и дом.';
+  String get addressRegionOnly =>
+      'Здесь нашлась только область. Введите улицу и дом.';
 
   @override
-  String get addressNotFound => 'Не удалось найти адрес. Проверьте интернет или введите его вручную.';
+  String get addressNotFound =>
+      'Не удалось найти адрес. Проверьте интернет или введите его вручную.';
 
   @override
-  String get locateServiceOff => 'Геолокация выключена. Включите её или сдвиньте карту вручную.';
+  String get locateServiceOff =>
+      'Геолокация выключена. Включите её или сдвиньте карту вручную.';
 
   @override
-  String get locateDenied => 'Нет доступа к геолокации. Карту можно сдвинуть вручную.';
+  String get locateDenied =>
+      'Нет доступа к геолокации. Карту можно сдвинуть вручную.';
 
   @override
-  String get locateDeniedForever => 'Доступ к геолокации для PayRent выключен. Разрешите его в настройках или сдвиньте карту вручную.';
+  String get locateDeniedForever =>
+      'Доступ к геолокации для PayRent выключен. Разрешите его в настройках или сдвиньте карту вручную.';
 
   @override
-  String get locateUnavailable => 'Не удалось определить местоположение. Сдвиньте карту вручную.';
+  String get locateUnavailable =>
+      'Не удалось определить местоположение. Сдвиньте карту вручную.';
 
   @override
   String get locateOpenSettings => 'Настройки';
@@ -1770,7 +1863,8 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get supplierAreaHint => 'Укажите область в данных жилья, и ваши поставщики будут первыми в списке.';
+  String get supplierAreaHint =>
+      'Укажите область в данных жилья, и ваши поставщики будут первыми в списке.';
 
   @override
   String get scanShoot => 'Сделать фото';
@@ -1790,7 +1884,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanRetake => 'Переснять';
 
   @override
-  String get scanRecognizedFix => 'Распознано · нажмите на цифру, чтобы исправить';
+  String get scanRecognizedFix =>
+      'Распознано · нажмите на цифру, чтобы исправить';
 
   @override
   String get scanRecognizedEdited => 'Распознано и исправлено';
@@ -1830,7 +1925,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanLiveReading => 'Читаю фото…';
 
   @override
-  String get scanLiveFailed => 'Распознавание не работает. Введите показание вручную';
+  String get scanLiveFailed =>
+      'Распознавание не работает. Введите показание вручную';
 
   @override
   String get scanLiveSure => 'Распознано. Можно снимать';
@@ -1842,7 +1938,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanLiveUnsure => 'Пока не уверенно. Держите ровно';
 
   @override
-  String get scanPhotoHint => 'Наведите рамку на цифры. Фото двигается одним пальцем, масштаб — двумя.';
+  String get scanPhotoHint =>
+      'Наведите рамку на цифры. Фото двигается одним пальцем, масштаб — двумя.';
 
   @override
   String get scanUsePhoto => 'Использовать фото';
@@ -1860,10 +1957,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get meterInitialPhotoScan => 'Считать с фото';
 
   @override
-  String get meterInitialPhotoHint => 'Есть фото счётчика со дня заезда? Нажмите значок сканирования и выберите его в галерее: показание и дата заполнятся сами.';
+  String get meterInitialPhotoHint =>
+      'Есть фото счётчика со дня заезда? Нажмите значок сканирования и выберите его в галерее: показание и дата заполнятся сами.';
 
   @override
-  String get meterInitialPhotoPick => 'Цифры распознаны неуверенно. Выберите значение ниже или введите его.';
+  String get meterInitialPhotoPick =>
+      'Цифры распознаны неуверенно. Выберите значение ниже или введите его.';
 
   @override
   String get readingDateFromPhoto => 'Дата с фото';
@@ -1908,16 +2007,19 @@ class AppLocalizationsRu extends AppLocalizations {
   String get usageStats => 'Помогать сравнивать дизайны';
 
   @override
-  String get usageStatsSubtitle => 'Анонимные счётчики и время, без ваших данных';
+  String get usageStatsSubtitle =>
+      'Анонимные счётчики и время, без ваших данных';
 
   @override
-  String get usageStatsNeedsCrashReports => 'Работает вместе с отчётами о сбоях';
+  String get usageStatsNeedsCrashReports =>
+      'Работает вместе с отчётами о сбоях';
 
   @override
   String get designConsentTitle => 'Помогите выбрать дизайн';
 
   @override
-  String get designConsentBody => 'В ближайшие недели вы попробуете оба дизайна PayRent, один за другим, а потом оставите тот, что понравится.\n\nЕсли согласитесь, приложение будет отправлять анонимные цифры: какой дизайн включён, сколько времени занимает показание, как часто вы открываете и отправляете счета, ваши оценки. Никаких показаний, сумм, фото и адресов. Выключить можно в «Ещё».';
+  String get designConsentBody =>
+      'В ближайшие недели вы попробуете оба дизайна PayRent, один за другим, а потом оставите тот, что понравится.\n\nЕсли согласитесь, приложение будет отправлять анонимные цифры: какой дизайн включён, сколько времени занимает показание, как часто вы открываете и отправляете счета, ваши оценки. Никаких показаний, сумм, фото и адресов. Выключить можно в «Ещё».';
 
   @override
   String get designConsentAgree => 'Помочь';
@@ -1946,7 +2048,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get designRatingSend => 'Отправить';
 
   @override
-  String get designNextClassic => 'Теперь классический дизайн. Переключить можно в «Ещё».';
+  String get designNextClassic =>
+      'Теперь классический дизайн. Переключить можно в «Ещё».';
 
   @override
   String get designNextNew => 'Теперь новый дизайн. Переключить можно в «Ещё».';
@@ -1955,7 +2058,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get designChoiceTitle => 'Какой дизайн оставить?';
 
   @override
-  String get designChoiceBody => 'Вы попробовали оба. Поменять можно потом в «Ещё».';
+  String get designChoiceBody =>
+      'Вы попробовали оба. Поменять можно потом в «Ещё».';
 
   @override
   String monthDaysToSubmit(int count) {
@@ -2022,7 +2126,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get billStubSettled => 'оплачено полностью';
 
   @override
-  String get billTearHint => 'Потяните корешок вниз: чек оторвётся и откроется «Поделиться». Корешок с оплатой останется в истории.';
+  String get billTearHint =>
+      'Потяните корешок вниз: чек оторвётся и откроется «Поделиться». Корешок с оплатой останется в истории.';
 
   @override
   String get billTearOff => 'Оторвать и отправить';
@@ -2047,13 +2152,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get syncTitle => 'Аккаунт и синхронизация';
 
   @override
-  String get syncSubtitle => 'Войдите, чтобы данные были на всех ваших телефонах';
+  String get syncSubtitle =>
+      'Войдите, чтобы данные были на всех ваших телефонах';
 
   @override
   String get syncSignInTitle => 'Вход';
 
   @override
-  String get syncSignInBody => 'Показания, счета и настройки будут храниться на сервере и появятся на каждом телефоне, где вы войдёте. Пароля нет: мы пришлём код на почту.';
+  String get syncSignInBody =>
+      'Показания, счета и настройки будут храниться на сервере и появятся на каждом телефоне, где вы войдёте. Пароля нет: мы пришлём код на почту.';
 
   @override
   String get syncEmailLabel => 'Электронная почта';
@@ -2091,13 +2198,15 @@ class AppLocalizationsRu extends AppLocalizations {
   String get syncErrorOffline => 'Нет связи. Попробуйте позже.';
 
   @override
-  String get syncErrorRate => 'Слишком много попыток. Подождите несколько минут.';
+  String get syncErrorRate =>
+      'Слишком много попыток. Подождите несколько минут.';
 
   @override
   String get syncErrorServer => 'Сервер не отвечает. Попробуйте позже.';
 
   @override
-  String get syncErrorGoogle => 'Вход через Google не удался. Попробуйте код из почты.';
+  String get syncErrorGoogle =>
+      'Вход через Google не удался. Попробуйте код из почты.';
 
   @override
   String syncSignedInAs(String email) {
@@ -2108,7 +2217,8 @@ class AppLocalizationsRu extends AppLocalizations {
   String get syncSwitch => 'Синхронизировать';
 
   @override
-  String get syncSwitchSubtitle => 'Отправлять изменения на сервер и получать изменения с других ваших телефонов.';
+  String get syncSwitchSubtitle =>
+      'Отправлять изменения на сервер и получать изменения с других ваших телефонов.';
 
   @override
   String get syncNow => 'Синхронизировать сейчас';
@@ -2141,16 +2251,19 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get syncProblemOffline => 'Нет связи. Изменения отправятся, когда она появится.';
+  String get syncProblemOffline =>
+      'Нет связи. Изменения отправятся, когда она появится.';
 
   @override
   String get syncProblemSignIn => 'Сеанс завершён. Войдите снова.';
 
   @override
-  String get syncProblemUpgrade => 'Эта версия приложения слишком старая для сервера. Обновите приложение.';
+  String get syncProblemUpgrade =>
+      'Эта версия приложения слишком старая для сервера. Обновите приложение.';
 
   @override
-  String get syncProblemServer => 'Сервер не смог обработать синхронизацию. Попробуем ещё раз.';
+  String get syncProblemServer =>
+      'Сервер не смог обработать синхронизацию. Попробуем ещё раз.';
 
   @override
   String syncRejected(int count) {
@@ -2172,5 +2285,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get syncSignOut => 'Выйти';
 
   @override
-  String get syncSignOutBody => 'Данные останутся на этом телефоне, но синхронизация остановится, пока вы не войдёте снова.';
+  String get syncSignOutBody =>
+      'Данные останутся на этом телефоне, но синхронизация остановится, пока вы не войдёте снова.';
 }

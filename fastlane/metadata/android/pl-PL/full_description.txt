@@ -1,0 +1,28 @@
+PayRent trzyma odczyty liczników, taryfy i miesięczne rachunki w jednym miejscu. Zawsze wiesz, ile będzie kosztował miesiąc, i możesz potwierdzić każdą liczbę.
+
+Aplikacja działa po polsku, angielsku, ukraińsku i rosyjsku. Kwoty liczy w złotych, hrywnach lub euro, zależnie od mieszkania. Wbudowane katalogi taryf i dostawców obejmują na razie Ukrainę; w Polsce ceny wpisujesz ręcznie, raz, a aplikacja liczy resztę.
+
+ODCZYTY ZE ZDJĘCIA
+• Skieruj aparat na licznik, a aplikacja odczyta liczbę na telefonie, bez internetu.
+• Przed zapisem zawsze potwierdzasz lub poprawiasz wartość.
+• Zimna i ciepła woda, prąd (jedna taryfa lub dzień/noc), gaz. Ogrzewanie według powierzchni.
+• Każdy odczyt zapisuje się ze zdjęciem, więc masz dowód dla właściciela lub dostawcy.
+
+RACHUNEK, ZANIM PRZYJDZIE
+• Zużycie × taryfa dla każdego licznika oraz czynsz, ogrzewanie, opłaty administracyjne, internet i inne stałe płatności.
+• Miesiące, które już minęły, nie zmieniają się, gdy zmienia się cena.
+• Oznaczaj płatności i sprawdzaj, ile zostało do zapłaty, niedopłatę lub nadpłatę.
+
+WYŚLIJ WŁAŚCICIELOWI
+• Eksport miesiąca do PDF lub obrazu ze zdjęciami liczników, do udostępnienia w dowolnym komunikatorze.
+• Język dokumentu wybierasz osobno od języka aplikacji.
+
+PRZYPOMNIENIA
+• Przypomina, kiedy odczytać liczniki i kiedy zapłacić, z przyciskami w samym powiadomieniu.
+
+TWOJE DANE ZOSTAJĄ NA TELEFONIE
+• Bez konta i bez reklam. Wszystko jest zapisane na urządzeniu.
+• Kopia zapasowa w jednym pliku i przywracanie na nowym telefonie.
+• Z telefonu wychodzą tylko raporty o awariach (można je wyłączyć), opinie wysyłane przez Ciebie oraz, jeśli się zgodzisz, próbki do ulepszania rozpoznawania cyfr. Szczegóły w polityce prywatności.
+
+PayRent to niezależna aplikacja. Nie jest powiązana z żadnym dostawcą usług i nie wykonuje płatności: liczy, przypomina i przechowuje dowody.
