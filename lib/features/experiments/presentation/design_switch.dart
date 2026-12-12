@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pay_rent/app/theme/night_design.dart';
 import 'package:pay_rent/features/experiments/domain/design_experiment.dart';
 import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
 
@@ -12,8 +13,10 @@ class DesignSwitch extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) =>
-      ref.watch(designControllerProvider.select((s) => s.design)) ==
-          UiDesign.fresh
+      // "Night" builds on the fresh layouts.
+      ref.watch(nightDesignProvider) ||
+          ref.watch(designControllerProvider.select((s) => s.design)) ==
+              UiDesign.fresh
       ? fresh
       : classic;
 }
