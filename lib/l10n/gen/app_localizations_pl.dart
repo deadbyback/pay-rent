@@ -2092,6 +2092,18 @@ class AppLocalizationsPl extends AppLocalizations {
   String get monthScanShort => 'Skanuj';
 
   @override
+  String get monthTakeReading => 'Odczytaj licznik';
+
+  @override
+  String get monthEnterManually => 'Wpisz ręcznie';
+
+  @override
+  String get monthEditReading => 'Zmień';
+
+  @override
+  String get monthPreviousReading => 'Poprzedni odczyt';
+
+  @override
   String get billStubPaid => 'Odcinek · zapłacony';
 
   @override
