@@ -38,6 +38,31 @@ abstract final class AppTheme {
       pageTransitionsTheme: const PageTransitionsTheme(
         builders: {TargetPlatform.android: AppPageTransitionsBuilder()},
       ),
+      // Fields of the shared forms look like NightField: a box on
+      // surfaceHigh with a strong 1 px border, 2 px plate color on focus
+      // and 2 px danger on an error.
+      inputDecorationTheme: _nightInputs(tokens),
+      floatingActionButtonTheme: FloatingActionButtonThemeData(
+        backgroundColor: tokens.surfaceHigh,
+        foregroundColor: NightTokens.text,
+        elevation: 0,
+        focusElevation: 0,
+        hoverElevation: 0,
+        highlightElevation: 0,
+        shape: StadiumBorder(side: BorderSide(color: tokens.borderStrong)),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: tokens.surfaceHigh,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: tokens.surfaceHigh,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+      ),
       extensions: [
         tokens,
         tokens.utilityColors,
@@ -45,6 +70,28 @@ abstract final class AppTheme {
         AppTextStyles.night,
         AppDesign.freshDesign,
       ],
+    );
+  }
+
+  static InputDecorationTheme _nightInputs(NightTokens tokens) {
+    OutlineInputBorder border(Color color, double width) => OutlineInputBorder(
+      borderRadius: BorderRadius.circular(16),
+      borderSide: BorderSide(color: color, width: width),
+    );
+    return InputDecorationTheme(
+      filled: true,
+      fillColor: tokens.surfaceHigh,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+      border: border(tokens.borderStrong, 1),
+      enabledBorder: border(tokens.borderStrong, 1),
+      focusedBorder: border(tokens.plateFrom, 2),
+      errorBorder: border(tokens.danger, 2),
+      focusedErrorBorder: border(tokens.danger, 2),
+      disabledBorder: border(tokens.line, 1),
+      labelStyle: const TextStyle(color: NightTokens.textMuted),
+      floatingLabelStyle: TextStyle(color: tokens.plateFrom),
+      helperStyle: const TextStyle(color: NightTokens.textMuted),
+      errorStyle: TextStyle(color: tokens.danger),
     );
   }
 
@@ -381,4 +428,8 @@ extension AppThemeContext on BuildContext {
 
   /// Tokens of the "Night" design; only in a theme from [AppTheme.night].
   NightTokens get night => Theme.of(this).extension<NightTokens>()!;
+
+  /// Whether the theme is "Night", for shared screens that dress it with
+  /// its own components.
+  bool get isNight => Theme.of(this).extension<NightTokens>() != null;
 }

@@ -46,8 +46,9 @@ class SharedPrefsSettingsRepository implements SettingsRepository {
       AppLanguage.fromCode(_prefs.getString(exportLanguageKey));
 
   @override
-  Future<void> setExportLanguage(AppLanguage language) =>
-      _prefs.setString(exportLanguageKey, language.code);
+  Future<void> setExportLanguage(AppLanguage? language) => language == null
+      ? _prefs.remove(exportLanguageKey)
+      : _prefs.setString(exportLanguageKey, language.code);
 }
 
 @Riverpod(keepAlive: true)

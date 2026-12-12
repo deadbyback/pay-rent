@@ -9,6 +9,7 @@ import 'package:pay_rent/features/experiments/presentation/design_section.dart';
 import 'package:pay_rent/features/feedback/presentation/diagnostics_section.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
+import 'package:pay_rent/features/settings/presentation/language_names.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 import 'package:pay_rent/features/updates/presentation/update_section.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -66,7 +67,9 @@ class SettingsScreen extends ConsumerWidget {
             leading: const Icon(Symbols.language_rounded),
             title: Text(l10n.settingsLanguage),
             subtitle: Text(language?.nativeName ?? l10n.languageSystem),
-            onTap: () => _pickLanguage(context, ref, language),
+            onTap: () => night
+                ? context.push(AppRoutes.language)
+                : _pickLanguage(context, ref, language),
           ),
           if (!night) ...[
             ListTile(
@@ -136,7 +139,7 @@ class SettingsScreen extends ConsumerWidget {
                   value: null,
                   title: Text(l10n.languageSystem),
                 ),
-                for (final language in AppLanguage.values)
+                for (final language in ref.read(languagePolicyProvider).visible)
                   RadioListTile<AppLanguage?>(
                     value: language,
                     title: Text(language.nativeName),
@@ -150,14 +153,4 @@ class SettingsScreen extends ConsumerWidget {
     if (picked == null) return;
     await ref.read(languageControllerProvider.notifier).select(picked.language);
   }
-}
-
-extension AppLanguageNames on AppLanguage {
-  /// Each language is shown in its own name, as is conventional.
-  String get nativeName => switch (this) {
-    AppLanguage.en => 'English',
-    AppLanguage.uk => 'Українська',
-    AppLanguage.ru => 'Русский',
-    AppLanguage.pl => 'Polski',
-  };
 }

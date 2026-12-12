@@ -2,16 +2,19 @@ import 'package:intl/intl.dart' show DateFormat;
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/app/theme/color_schemes.dart';
+import 'package:pay_rent/app/theme/night_tokens.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/motion/motion.dart';
 import 'package:pay_rent/core/widgets/amount_text.dart';
 import 'package:pay_rent/features/statements/domain/statement.dart';
+import 'package:pay_rent/features/statements/presentation/night_bills_screen.dart';
 import 'package:pay_rent/features/statements/presentation/statement_labels.dart';
 import 'package:pay_rent/features/statements/presentation/widgets/status_chip.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
-/// Colors of the receipt: black in the light theme, white in the dark one.
+/// Colors of the receipt: black in the light theme, white in the dark one,
+/// and the Brand theme in "Night".
 @immutable
 class ReceiptColors {
   const new({
@@ -23,8 +26,17 @@ class ReceiptColors {
     required this.action,
   });
 
-  factory of(BuildContext context) =>
-      Theme.of(context).brightness == Brightness.light
+  factory of(BuildContext context) => context.isNight
+      ? ReceiptColors(
+          // The receipt is always in the Brand theme, whoever sends it.
+          paper: NightTokens.brand.surface,
+          ink: NightTokens.text,
+          muted: NightTokens.textMuted,
+          rule: NightTokens.brand.borderStrong,
+          error: NightTokens.brand.danger,
+          action: NightTokens.brand.plateFrom,
+        )
+      : Theme.of(context).brightness == Brightness.light
       ? const ReceiptColors(
           paper: Color(0xFF16191F),
           ink: Color(0xFFF2F2EF),
@@ -84,6 +96,7 @@ class _BillReceiptState extends State<BillReceipt> {
 
   @override
   Widget build(BuildContext context) {
+    if (context.isNight) return _buildNight(context);
     final l10n = context.l10n;
     final theme = Theme.of(context);
     final c = ReceiptColors.of(context);
@@ -179,6 +192,201 @@ class _BillReceiptState extends State<BillReceipt> {
       key: const Key('statement.total'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [top, stub],
+    );
+  }
+
+  /// "Night": the lines on a ticket, closed by the Brand total plate.
+  Widget _buildNight(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    final c = ReceiptColors.of(context);
+    final s = widget.statement;
+    final missing = s.lines.where((l) => l.issue != null).length;
+    final top = Container(
+      padding: const EdgeInsets.fromLTRB(18, 18, 18, 8),
+      decoration: BoxDecoration(
+        color: c.paper,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  widget.title ?? l10n.periodName(s.period),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.titleMedium?.copyWith(color: c.ink),
+                ),
+              ),
+              NightBillStatus(s),
+            ],
+          ),
+          const SizedBox(height: 8),
+          ...widget.lines,
+        ],
+      ),
+    );
+    final stub = GestureDetector(
+      key: const Key('bill.stub'),
+      onVerticalDragUpdate: widget.onTear == null
+          ? null
+          : (d) => setState(
+              () => _pull = (_pull + d.delta.dy).clamp(0, _tearAt * 1.4),
+            ),
+      onVerticalDragEnd: widget.onTear == null
+          ? null
+          : (_) {
+              if (_pull >= _tearAt) widget.onTear!();
+              setState(() => _pull = 0);
+            },
+      child: Transform.translate(
+        offset: Offset(0, _pull),
+        child: Column(
+          children: [
+            _Perforation(colors: c),
+            _NightTotal(statement: s, missing: missing),
+          ],
+        ),
+      ),
+    );
+    return Column(
+      key: const Key('statement.total'),
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [top, stub],
+    );
+  }
+}
+
+/// The Brand plate that closes the night receipt: the total, what is paid
+/// and what is left.
+class _NightTotal extends StatelessWidget {
+  const new({required this.statement, required this.missing});
+
+  final Statement statement;
+  final int missing;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final theme = Theme.of(context);
+    const brand = NightTokens.brand;
+    final onPlate = brand.onPlate;
+    final s = statement;
+    final money = MoneyFormat(l10n.localeName);
+    final dates = DateFormat.yMMMd(l10n.localeName);
+    final state = s.paymentState;
+    final estimate = s.isDraft && missing > 0;
+    final body = theme.textTheme.bodySmall?.copyWith(color: onPlate);
+    final note = switch (s) {
+      _ when missing > 0 => l10n.statementLinesMissing(missing),
+      Statement(paidAt: final at?) => l10n.statementLastPayment(
+        dates.format(at),
+      ),
+      Statement(closedAt: final at?) => l10n.statementClosedOn(
+        dates.format(at.toLocal()),
+      ),
+      _ => null,
+    };
+    final balance = switch (state) {
+      PaymentState.unpaid || PaymentState.underpaid => l10n.statementLeftToPay(
+        money.format(s.balance),
+      ),
+      PaymentState.overpaid => l10n.statementOverpaidBy(
+        money.format(-s.balance),
+      ),
+      PaymentState.paid => l10n.billStubSettled,
+      null => null,
+    };
+    final share = s.total.minor <= 0
+        ? 0.0
+        : (s.paidTotal.minor / s.total.minor).clamp(0.0, 1.0);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: brand.plateGradient,
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              estimate ? l10n.statementEstimate : l10n.statementTotal,
+              style: theme.textTheme.labelLarge?.copyWith(color: onPlate),
+            ),
+            TweenAnimationBuilder<double>(
+              tween: Tween(end: s.total.minor.toDouble()),
+              duration: Motion.of(context, Motion.extraLong),
+              curve: Motion.emphasizedDecelerate,
+              builder: (context, minor, _) => FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: AmountText(
+                  money.format(Money.minor(minor.round())),
+                  key: const Key('statement.totalAmount'),
+                  style: context.appTextStyles.amountDisplay.copyWith(
+                    color: onPlate,
+                  ),
+                ),
+              ),
+            ),
+            if (state != null) ...[
+              const SizedBox(height: 12),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(999),
+                child: SizedBox(
+                  key: const Key('statement.paymentBar'),
+                  height: 6,
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: ColoredBox(
+                          color: onPlate.withValues(alpha: 0.2),
+                        ),
+                      ),
+                      Positioned.fill(
+                        child: FractionallySizedBox(
+                          alignment: AlignmentDirectional.centerStart,
+                          widthFactor: share,
+                          child: ColoredBox(color: onPlate),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                l10n.statementPaidOf(
+                  money.format(s.paidTotal),
+                  money.format(s.total),
+                ),
+                key: const Key('statement.paidOf'),
+                style: body,
+              ),
+              if (balance != null)
+                Text(
+                  balance,
+                  key: const Key('statement.balance'),
+                  style: body?.copyWith(fontWeight: FontWeight.w700),
+                ),
+            ],
+            if (note != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(note, style: body),
+              ),
+            if (state == null && note == null)
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(l10n.statementAdjustHint, style: body),
+              ),
+          ],
+        ),
+      ),
     );
   }
 }

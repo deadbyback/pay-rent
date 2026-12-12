@@ -566,5 +566,14 @@
   "billTearHint": "Потягніть корінець униз: чек відірветься і відкриється «Поділитися». Корінець з оплатою залишиться в історії.",
   "billTearOff": "Відірвати й надіслати",
   "billDraftStamp": "Чернетка",
-  "billsMonthCount": "{count, plural, one{{count} місяць} few{{count} місяці} many{{count} місяців} other{{count} місяця}}"
+  "billsMonthCount": "{count, plural, one{{count} місяць} few{{count} місяці} many{{count} місяців} other{{count} місяця}}",
+  "languageAppGroup": "Мова застосунку",
+  "languageReceiptGroup": "Мова чека, який ви надсилаєте",
+  "languageAsInApp": "Як у застосунку",
+  "languageReceiptHint": "Перекладаються лише назви послуг і підсумки, ваші нотатки не перекладаються.",
+  "languageProofreading": "Переклад перевіряється",
+  "languageChangedNotice": "Мову змінено на «{language}». Змінити можна в «Ще → Мова».",
+  "monthAnomalyHigh": "Помітно більше за звичне",
+  "monthAnomalyLow": "Помітно менше за звичне",
+  "monthAnomalyCheck": "{what}. Якщо цифри правильні, нічого робити не треба, якщо ні — змініть показання."
 }

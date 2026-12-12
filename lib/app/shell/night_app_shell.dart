@@ -12,8 +12,8 @@ import 'package:pay_rent/features/updates/presentation/update_providers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 /// Scaffold of the four main tabs in the "Night" design: the floating bar
-/// with four labeled destinations and, on the first two tabs, the round
-/// scan button above it.
+/// with four labeled destinations and, on the first tab, the round scan
+/// button above it.
 class NightAppShell extends ConsumerWidget {
   const new({required this.navigationShell, super.key});
 
@@ -27,7 +27,8 @@ class NightAppShell extends ConsumerWidget {
     final hasUpdate = ref.watch(availableUpdateProvider).value != null;
     return Scaffold(
       body: FadeThroughOnChange(index: index, child: navigationShell),
-      floatingActionButton: index <= 1 ? const _ScanButton() : null,
+      // Meters has its own button to add a meter.
+      floatingActionButton: index == 0 ? const _ScanButton() : null,
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),

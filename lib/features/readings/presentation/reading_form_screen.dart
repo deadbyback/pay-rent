@@ -9,6 +9,7 @@ import 'package:intl/intl.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
+import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
@@ -18,6 +19,7 @@ import 'package:pay_rent/core/numbers/decimal_input.dart';
 import 'package:pay_rent/core/time/calendar_date.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/date_form_field.dart';
+import 'package:pay_rent/core/widgets/night/night_banner.dart';
 import 'package:pay_rent/core/widgets/photo_viewer.dart';
 import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
@@ -1240,6 +1242,16 @@ class _Banner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (context.isNight) {
+      return NightBanner(
+        kind: switch (tone) {
+          _BannerTone.warning => NightBannerKind.due,
+          _BannerTone.info => NightBannerKind.info,
+        },
+        message: text,
+        actions: action,
+      );
+    }
     final scheme = Theme.of(context).colorScheme;
     final (bg, fg, icon) = switch (tone) {
       _BannerTone.warning => (

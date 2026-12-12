@@ -186,7 +186,7 @@ class _BillCard extends ConsumerWidget {
                         ),
                       ),
                     ),
-                    if (statement != null) _Status(statement),
+                    if (statement != null) NightBillStatus(statement),
                   ],
                 ),
                 if (statement != null) ...[
@@ -228,8 +228,8 @@ class _BillCard extends ConsumerWidget {
 }
 
 /// Draft, or where a closed bill stands. A word and an icon, always.
-class _Status extends StatelessWidget {
-  const new(this.statement);
+class NightBillStatus extends StatelessWidget {
+  const new(this.statement, {super.key});
 
   final Statement statement;
 

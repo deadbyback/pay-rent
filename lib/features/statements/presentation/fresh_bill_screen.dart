@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
+import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/core/money/money.dart';
 import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/money/money_input.dart';
@@ -13,6 +14,7 @@ import 'package:pay_rent/core/time/calendar_date.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/date_form_field.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
+import 'package:pay_rent/core/widgets/night/night_button.dart';
 import 'package:pay_rent/core/widgets/skeleton.dart';
 import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
@@ -90,12 +92,19 @@ class _FreshBillScreenState extends ConsumerState<FreshBillScreen> {
                   icon: Symbols.receipt_long_rounded,
                   title: l10n.statementNoCharges,
                   message: l10n.statementNoChargesBody,
-                  action: FilledButton.icon(
-                    key: const Key('bill.setUpTariffs'),
-                    onPressed: () => context.push(AppRoutes.tariffs),
-                    icon: const Icon(Symbols.add_rounded),
-                    label: Text(l10n.tariffsTitle),
-                  ),
+                  action: context.isNight
+                      ? NightButton(
+                          key: const Key('bill.setUpTariffs'),
+                          label: l10n.tariffsTitle,
+                          icon: Symbols.add_rounded,
+                          onPressed: () => context.push(AppRoutes.tariffs),
+                        )
+                      : FilledButton.icon(
+                          key: const Key('bill.setUpTariffs'),
+                          onPressed: () => context.push(AppRoutes.tariffs),
+                          icon: const Icon(Symbols.add_rounded),
+                          label: Text(l10n.tariffsTitle),
+                        ),
                 )
               : ListView(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
@@ -115,12 +124,16 @@ class _FreshBillScreenState extends ConsumerState<FreshBillScreen> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    Text(
-                      s.isDraft ? l10n.statementAdjustHint : l10n.billTearHint,
-                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant,
+                    // The receipt of a draft already carries the hint.
+                    if (!(context.isNight && s.isDraft && s.isComplete))
+                      Text(
+                        s.isDraft
+                            ? l10n.statementAdjustHint
+                            : l10n.billTearHint,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
                       ),
-                    ),
                     if (ref.watch(billChangeProvider(periodKey)).value
                         case final change?) ...[
                       const SizedBox(height: 16),
@@ -336,7 +349,18 @@ class _Actions extends ConsumerWidget {
     final l10n = context.l10n;
     final repository = ref.read(statementRepositoryProvider);
     final s = statement;
-    final addPayment = s.needsPayment
+    final night = context.isNight;
+    final addPayment = night
+        ? NightButton(
+            key: const Key('bill.addPayment'),
+            label: l10n.statementAddPayment,
+            icon: Symbols.payments_rounded,
+            kind: s.needsPayment
+                ? NightButtonKind.gradient
+                : NightButtonKind.secondary,
+            onPressed: () => _addPayment(context, ref, statement),
+          )
+        : s.needsPayment
         ? FilledButton.icon(
             key: const Key('bill.addPayment'),
             onPressed: () => _addPayment(context, ref, statement),
@@ -352,12 +376,19 @@ class _Actions extends ConsumerWidget {
     final buttons = switch (s.status) {
       StatementStatus.draft => [
         Expanded(
-          child: FilledButton.icon(
-            key: const Key('bill.close'),
-            onPressed: s.isComplete ? () => _close(context, ref) : null,
-            icon: const Icon(Symbols.lock_rounded),
-            label: Text(l10n.statementClose),
-          ),
+          child: night
+              ? NightButton(
+                  key: const Key('bill.close'),
+                  label: l10n.statementClose,
+                  icon: Symbols.lock_rounded,
+                  onPressed: s.isComplete ? () => _close(context, ref) : null,
+                )
+              : FilledButton.icon(
+                  key: const Key('bill.close'),
+                  onPressed: s.isComplete ? () => _close(context, ref) : null,
+                  icon: const Icon(Symbols.lock_rounded),
+                  label: Text(l10n.statementClose),
+                ),
         ),
       ],
       _ when s.paidTotal.isZero => [

@@ -2107,4 +2107,36 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get languageAppGroup => 'App language';
+
+  @override
+  String get languageReceiptGroup => 'Language of the bill you send';
+
+  @override
+  String get languageAsInApp => 'Same as the app';
+
+  @override
+  String get languageReceiptHint =>
+      'Only service names and totals are translated, never your notes.';
+
+  @override
+  String get languageProofreading => 'Translation is being proofread';
+
+  @override
+  String languageChangedNotice(String language) {
+    return 'Language changed to $language. You can change it in More → Language.';
+  }
+
+  @override
+  String get monthAnomalyHigh => 'Much more than usual';
+
+  @override
+  String get monthAnomalyLow => 'Much less than usual';
+
+  @override
+  String monthAnomalyCheck(String what) {
+    return '$what. If the digits are right, nothing to do; if not, change the reading.';
+  }
 }

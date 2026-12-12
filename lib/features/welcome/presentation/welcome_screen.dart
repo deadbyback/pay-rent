@@ -7,8 +7,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
+import 'package:pay_rent/features/settings/presentation/language_names.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
-import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
 import 'package:pay_rent/features/welcome/data/welcome_store.dart';
 import 'package:pay_rent/features/welcome/presentation/widgets/welcome_intro.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -93,7 +93,8 @@ class WelcomeScreen extends ConsumerWidget {
                         spacing: 8,
                         runSpacing: 8,
                         children: [
-                          for (final language in AppLanguage.values)
+                          for (final language
+                              in ref.watch(languagePolicyProvider).visible)
                             ChoiceChip(
                               key: Key('welcome.language.${language.code}'),
                               label: Text(language.nativeName),

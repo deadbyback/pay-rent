@@ -2,15 +2,15 @@ import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/core/motion/motion.dart';
 import 'package:pay_rent/features/welcome/presentation/widgets/app_logo.dart';
 
-/// "Light in the window", the first-launch entrance of the welcome screen
-/// (docs/DESIGN.md, Motion).
+/// The first-launch entrance of the welcome screen.
 ///
-/// It picks up from the system splash (the launcher icon on `primary`):
-/// dusk falls, the window lights up warm and the drum ticks over, the light
-/// floods the screen and becomes the app's surface, the logo settles into
-/// its place and the content comes in. About 1.6 s; a tap skips to the end
-/// and the buttons work from the start. With animations turned off in the
-/// system the splash just fades into the finished screen.
+/// It picks up from the system splash (the launcher icon on the Brand
+/// background): the two brackets of the mark turn once around the equals
+/// sign, a warm light floods the screen and becomes the app's surface, the
+/// logo settles into its place and the content comes in. About 1.6 s; a
+/// tap skips to the end and the buttons work from the start. With
+/// animations turned off in the system the splash just fades into the
+/// finished screen.
 ///
 /// [child] holds an [IntroLogoSlot] where the logo ends up, and wraps its
 /// items in [IntroItem] to come in one after another.
@@ -27,9 +27,6 @@ class WelcomeIntro extends StatefulWidget {
   @override
   State<WelcomeIntro> createState() => _WelcomeIntroState();
 }
-
-/// Dusk over the splash background, before the window lights up.
-const _dusk = Color(0xFF0E3A31);
 
 class _WelcomeIntroState extends State<WelcomeIntro>
     with SingleTickerProviderStateMixin {
@@ -146,7 +143,7 @@ class _ReducedSplash extends StatelessWidget {
   );
 }
 
-/// One frame of the full entrance at [t] (0 to 1): the sky and the light
+/// One frame of the full entrance at [t] (0 to 1): the background and the light
 /// when [background], otherwise the logo.
 class _Scene extends StatelessWidget {
   const new({
@@ -171,8 +168,6 @@ class _Scene extends StatelessWidget {
     builder: (context, constraints) {
       final size = constraints.biggest;
       final center = size.center(Offset.zero);
-      final dusk = _phase(t, 0, 0.25);
-      final glow = _phase(t, 0.25, 0.5, Motion.emphasizedDecelerate);
       final roll = _phase(t, 0.28, 0.72);
       final flood = _phase(t, 0.56, 0.875);
       final settle = _phase(t, 0.59, 0.875);
@@ -188,18 +183,16 @@ class _Scene extends StatelessWidget {
         settle,
       );
       final tile = target.width * _lerp(240 / 112, 1, settle);
-      // The window sits a little below the middle of the artwork.
-      final window = logoCenter + Offset(0, 9.5 * unit);
 
       if (background) {
         return Stack(
           fit: StackFit.expand,
           children: [
-            ColoredBox(color: Color.lerp(LogoColors.tile, _dusk, dusk)!),
-            // The warm light from the window spreads into the app's surface.
+            const ColoredBox(color: LogoColors.tile),
+            // The light behind the mark spreads into the app's surface.
             CustomPaint(
               painter: _FloodPainter(
-                center: window,
+                center: logoCenter,
                 radius: coverRadius(size) * flood,
                 color: surface,
                 warmth: 0.12 * (1 - _phase(t, 0.85, 1)),
@@ -221,11 +214,7 @@ class _Scene extends StatelessWidget {
                 borderRadius: BorderRadius.circular(tile / 4),
               ),
               child: CustomPaint(
-                painter: AppLogoPainter(
-                  unit: unit,
-                  roll: roll,
-                  glow: glow * (1 - settle * 0.85),
-                ),
+                painter: AppLogoPainter(unit: unit, roll: roll),
               ),
             ),
           ),
@@ -249,7 +238,7 @@ class _FloodPainter extends CustomPainter {
   final double radius;
   final Color color;
 
-  /// How much of the window's warm light tints the middle, 0 to 1.
+  /// How much of the warm light tints the middle, 0 to 1.
   final double warmth;
 
   @override

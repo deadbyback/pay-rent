@@ -118,4 +118,59 @@ void main() {
     expect(find.byKey(Key('month.edit.${water.id}')), findsOneWidget);
     expect(find.byKey(Key('month.scan.${water.id}')), findsNothing);
   });
+
+  Future<void> readThreeMonths() async {
+    final readings = DriftReadingRepository(db, ids, clock);
+    for (final (date, value) in [
+      (DateTime.utc(2026, 8, 31), '110'),
+      (DateTime.utc(2026, 9, 30), '120'),
+      (DateTime.utc(2026, 10, 31), '130'),
+    ]) {
+      await readings.create(
+        ReadingDraft(
+          meterId: water.id,
+          takenAt: date,
+          value: Decimal.parse(value),
+        ),
+      );
+    }
+  }
+
+  testWidgets('a jump in usage is flagged in the row and explained', (
+    tester,
+  ) async {
+    await readThreeMonths();
+    await DriftReadingRepository(db, ids, clock).create(
+      ReadingDraft(
+        meterId: water.id,
+        takenAt: DateTime.utc(2026, 11, 20),
+        value: Decimal.parse('230'),
+      ),
+    );
+    await tester.pumpApp(database: db, night: true);
+    final row = tester.widget<NightMeterRow>(find.byType(NightMeterRow));
+    expect(row.anomaly, isTrue);
+    expect(row.anomalyLabel, 'Much more than usual');
+
+    await tester.tapAndSettle(find.byKey(Key('month.meter.${water.id}')));
+    expect(find.byKey(Key('month.anomaly.${water.id}')), findsOneWidget);
+  });
+
+  testWidgets('a usual month is not flagged', (tester) async {
+    await readThreeMonths();
+    await DriftReadingRepository(db, ids, clock).create(
+      ReadingDraft(
+        meterId: water.id,
+        takenAt: DateTime.utc(2026, 11, 20),
+        value: Decimal.parse('137'),
+      ),
+    );
+    await tester.pumpApp(database: db, night: true);
+    expect(
+      tester.widget<NightMeterRow>(find.byType(NightMeterRow)).anomaly,
+      isFalse,
+    );
+    await tester.tapAndSettle(find.byKey(Key('month.meter.${water.id}')));
+    expect(find.byKey(Key('month.anomaly.${water.id}')), findsNothing);
+  });
 }

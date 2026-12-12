@@ -19,7 +19,8 @@ import 'package:pay_rent/features/export/presentation/bill_pdf.dart';
 import 'package:pay_rent/features/export/presentation/bill_texts.dart';
 import 'package:pay_rent/features/export/presentation/export_providers.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
-import 'package:pay_rent/features/settings/presentation/settings_screen.dart';
+import 'package:pay_rent/features/settings/presentation/language_names.dart';
+import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 enum ExportFormat { pdf, image, text }
@@ -61,10 +62,14 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
   String _message(BillDocument doc, BillTexts texts) =>
       buildBillMessage(doc, texts, options: _optionsFor(doc));
 
-  AppLanguage _language(BuildContext context) =>
-      ref.watch(exportLanguageControllerProvider) ??
-      AppLanguage.fromCode(context.l10n.localeName) ??
-      AppLanguage.en;
+  AppLanguage _language(BuildContext context) {
+    final saved = ref.watch(exportLanguageControllerProvider);
+    final hidden = ref.watch(languagePolicyProvider).hidden;
+    // A hidden language gives way to the app language, as in the app.
+    return saved != null && !hidden.contains(saved)
+        ? saved
+        : AppLanguage.fromCode(context.l10n.localeName) ?? AppLanguage.en;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -170,7 +175,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
             initialValue: language,
             decoration: InputDecoration(labelText: l10n.exportLanguage),
             items: [
-              for (final value in AppLanguage.values)
+              for (final value in ref.watch(languagePolicyProvider).visible)
                 DropdownMenuItem(value: value, child: Text(value.nativeName)),
             ],
             onChanged: (value) {

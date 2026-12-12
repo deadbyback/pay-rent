@@ -46,7 +46,7 @@ void main() {
     });
   }
 
-  testWidgets('the scan button is on the first two tabs only', (tester) async {
+  testWidgets('the scan button is on the Month tab only', (tester) async {
     await tester.pumpApp(database: db, night: true);
     expect(find.byKey(const Key('nav.scan')), findsOneWidget);
     await tester.tap(find.text('Bills'));

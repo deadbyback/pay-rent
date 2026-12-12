@@ -2147,4 +2147,36 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get languageAppGroup => 'Язык приложения';
+
+  @override
+  String get languageReceiptGroup => 'Язык чека, который вы отправляете';
+
+  @override
+  String get languageAsInApp => 'Как в приложении';
+
+  @override
+  String get languageReceiptHint =>
+      'Переводятся только названия услуг и итоги, ваши заметки не переводятся.';
+
+  @override
+  String get languageProofreading => 'Перевод проверяется';
+
+  @override
+  String languageChangedNotice(String language) {
+    return 'Язык изменён на «$language». Изменить можно в «Ещё → Язык».';
+  }
+
+  @override
+  String get monthAnomalyHigh => 'Заметно больше обычного';
+
+  @override
+  String get monthAnomalyLow => 'Заметно меньше обычного';
+
+  @override
+  String monthAnomalyCheck(String what) {
+    return '$what. Если цифры верны, ничего делать не нужно, если нет — измените показание.';
+  }
 }
