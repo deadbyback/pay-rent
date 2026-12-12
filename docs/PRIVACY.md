@@ -28,6 +28,23 @@ Like any internet request, these reach the server together with your IP address.
 
 Crash reports, feedback and design-test numbers are kept for up to 90 days, used only to fix bugs and improve the app, and never sold or shared with third parties for advertising. The app has no ads and no advertising or tracking analytics; the design-test numbers above are the only usage statistics, and only with your consent.
 
+## Legal bases and your rights (EU/EEA, GDPR)
+
+This section applies if you use PayRent in the European Union or the European Economic Area, for example in Poland.
+
+**Who is responsible.** The developer of PayRent (GitHub account `deadbyback`) decides why and how the data described above is processed. Contact: open an issue at <https://github.com/deadbyback/pay-rent/issues> or use the contact in the Google Play listing.
+
+**Why and on what basis.**
+- Recognition samples and the design test: your **consent** (Art. 6(1)(a) GDPR). You give it in the app and can withdraw it at any time in **More → Backup** or **More → Help compare designs**; withdrawing does not affect processing done before.
+- Crash reports and feedback: the developer's **legitimate interest** in finding and fixing errors (Art. 6(1)(f)). The reports contain no content you entered, and you can turn them off in **More → Send crash reports**.
+- Everything stored only on your phone is not processed by the developer.
+
+**Where data goes.** Sentry servers in the EU (Germany). Map tiles come from the OpenStreetMap Foundation, and the address lookup goes to your phone's built-in geocoder (on most Android phones provided by Google); both are described above.
+
+**Your rights.** You can ask for access to, correction or deletion of data about you, restriction or objection to processing, and, where processing is based on consent, withdraw it. Because the data carries only random IDs, to find yours we may ask you to send the ID shown in the app or in your report. You can also complain to the data protection authority of your country; in Poland it is the President of the Personal Data Protection Office (UODO, <https://uodo.gov.pl>).
+
+**Retention.** As stated above: crash reports, feedback and design-test numbers up to 90 days; recognition samples until you ask for their deletion (done within 7 days) or the recognition work ends.
+
 ## Permissions
 
 - **Camera** — to photograph meters. Optional: readings can be typed in.
@@ -64,3 +81,23 @@ PayRent зберігає житло, лічильники, показники, �
 **Пошук адреси на мапі** працює лише після натискання «Знайти на мапі»: мапа завантажується з OpenStreetMap, місцезнаходження зчитується один раз (якщо ви дозволили), а координати обраної точки йдуть лише до вбудованого геокодера телефона (зазвичай Google), щоб визначити адресу. Координати не зберігаються, на телефоні лишаються тільки адреса й область.
 
 Реклами й рекламної аналітики немає; цифри тесту дизайну надсилаються лише за згодою. Щоб видалити надіслані звіти чи відгуки, створіть issue на <https://github.com/deadbyback/pay-rent/issues>.
+
+---
+
+# PayRent — Polityka prywatności (skrót)
+
+PayRent przechowuje mieszkania, liczniki, odczyty, zdjęcia, taryfy i rachunki wyłącznie na Twoim telefonie. Aplikacja nie ma kont i niczego stąd nie wysyła. Dane opuszczają telefon tylko wtedy, gdy sam udostępniasz rachunek (PDF lub obraz) albo kopię zapasową.
+
+Twórcy aplikacji trafia tylko:
+
+- **raport o awarii** do Sentry (serwery w UE, Niemcy): błąd, wersja aplikacji, model telefonu, wersja Androida i losowy identyfikator instalacji, bez Twoich odczytów, zdjęć i kwot. Wyłączysz go w **Więcej → Wysyłaj raporty o awariach**;
+- **opinia**, którą wysyłasz sam: tekst oraz opcjonalnie kontakt i zdjęcie;
+- **próbki do rozpoznawania**, jeśli na to pozwolisz: wycięty fragment zdjęcia tylko z cyframi licznika, zapisana wartość, to, co rozpoznała aplikacja, i typ licznika, bez adresu, numeru licznika i innych danych o Tobie. Wysyłane automatycznie, tylko przez Wi-Fi, do osobnego projektu Sentry (UE). Wyłączysz wysyłanie i usuniesz wysłane próbki w **Więcej → Kopia zapasowa**;
+- **test wyglądu, tylko za Twoją zgodą**: anonimowe liczby (który wygląd jest włączony, ile sekund trwa wpisanie odczytu, otwarcie i udostępnienie rachunków, Twoje oceny 1–5 i wybrany wygląd) z losowym identyfikatorem testera, bez odczytów, kwot, zdjęć i adresów. Działa tylko razem z raportami o awariach, wyłączysz go w **Więcej → Pomóż porównać wyglądy**;
+- **sprawdzanie aktualizacji** w wersjach z GitHuba: raz na dobę, bez żadnych danych o Tobie.
+
+**Wyszukiwanie adresu na mapie** działa tylko po dotknięciu „Znajdź na mapie”: mapa pochodzi z OpenStreetMap, lokalizacja jest odczytywana jeden raz (jeśli pozwolisz), a współrzędne wybranego punktu trafiają tylko do wbudowanego geokodera telefonu (zwykle Google), by ustalić adres. Współrzędne nie są zapisywane.
+
+**Podstawy prawne (RODO).** Próbki i test wyglądu: Twoja zgoda (art. 6 ust. 1 lit. a), możesz ją wycofać w każdej chwili. Raporty o awariach i opinie: uzasadniony interes twórcy w naprawianiu błędów (art. 6 ust. 1 lit. f). Masz prawo dostępu, sprostowania, usunięcia, ograniczenia przetwarzania i sprzeciwu oraz prawo wniesienia skargi do Prezesa Urzędu Ochrony Danych Osobowych (UODO, <https://uodo.gov.pl>). Raporty, opinie i liczby testu przechowujemy do 90 dni; próbki do czasu Twojej prośby o usunięcie (do 7 dni) lub zakończenia prac nad rozpoznawaniem. Administrator: twórca PayRent (konto GitHub `deadbyback`), kontakt przez <https://github.com/deadbyback/pay-rent/issues> lub dane w sklepie Google Play.
+
+Aplikacja nie ma reklam ani reklamowej analityki. Aby usunąć wysłane raporty lub opinie, utwórz zgłoszenie (issue) pod adresem <https://github.com/deadbyback/pay-rent/issues>.

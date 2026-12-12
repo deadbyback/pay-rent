@@ -10,3 +10,4 @@
 | [0010](https://github.com/deadbyback/pay-rent-server/blob/main/docs/adr/0010-hosting-single-vps-eu.md) | Один VPS в ЕС, Docker Compose, WAL-G + restic | предложено, в pay-rent-server |
 | [0011](0011-separate-server-repo.md) | Сервер в отдельном репозитории `pay-rent-server`, контракт OpenAPI с тегами | принято 2026-12-02 |
 | [0012](0012-sync-protocol.md) | Синхронизация строками: версии жилья, LWW, детерминированные id смет | предложено |
+| [0013](0013-ukraine-polygon-then-poland.md) | Украина — полигон, выход в Польшу по метрикам | предложено, пороги ждут подтверждения |
