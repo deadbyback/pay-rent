@@ -3,6 +3,7 @@ import 'package:pay_rent/app/theme/app_design.dart';
 import 'package:pay_rent/app/theme/app_text_styles.dart';
 import 'package:pay_rent/app/theme/color_schemes.dart';
 import 'package:pay_rent/app/theme/drum_colors.dart';
+import 'package:pay_rent/app/theme/night_tokens.dart';
 import 'package:pay_rent/app/theme/utility_colors.dart';
 import 'package:pay_rent/core/motion/page_transitions.dart';
 
@@ -19,6 +20,67 @@ abstract final class AppTheme {
 
   static ThemeData get freshDark =>
       _buildFresh(AppColorSchemes.freshDark, UtilityColors.dark);
+
+  /// The "Night" design: dark only, one palette per role. Component themes
+  /// are added with the components that use them.
+  static ThemeData night(NightTokens tokens) {
+    final scheme = tokens.colorScheme;
+    final base = ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme,
+      fontFamily: AppFonts.ui,
+    );
+    return base.copyWith(
+      textTheme: _nightTextTheme(base.textTheme),
+      scaffoldBackgroundColor: tokens.bg,
+      canvasColor: tokens.bg,
+      dividerColor: tokens.line,
+      pageTransitionsTheme: const PageTransitionsTheme(
+        builders: {TargetPlatform.android: AppPageTransitionsBuilder()},
+      ),
+      extensions: [
+        tokens,
+        tokens.utilityColors,
+        NightTokens.drum,
+        AppTextStyles.night,
+        AppDesign.freshDesign,
+      ],
+    );
+  }
+
+  /// The design system's type scale on the Material slots (size / line /
+  /// weight): headlineSmall = title-screen 24/28/700, titleLarge =
+  /// title-bar 18/24/600, titleMedium = title 15/20/600, titleSmall =
+  /// row-title 14/20/600, bodyLarge and bodyMedium = body 14/20/400,
+  /// bodySmall = caption 12/16/400, labelLarge = button 15/20/700,
+  /// labelMedium and labelSmall = caption-strong 12/16/600. Nothing below 12.
+  static TextTheme _nightTextTheme(TextTheme theme) {
+    TextStyle? style(
+      TextStyle? base,
+      double size,
+      double line,
+      FontWeight weight,
+    ) => base?.copyWith(
+      fontSize: size,
+      height: line / size,
+      letterSpacing: 0,
+      fontWeight: weight,
+      fontVariations: AppFonts.weight(weight),
+    );
+
+    return theme.copyWith(
+      headlineSmall: style(theme.headlineSmall, 24, 28, FontWeight.w700),
+      titleLarge: style(theme.titleLarge, 18, 24, FontWeight.w600),
+      titleMedium: style(theme.titleMedium, 15, 20, FontWeight.w600),
+      titleSmall: style(theme.titleSmall, 14, 20, FontWeight.w600),
+      bodyLarge: style(theme.bodyLarge, 14, 20, FontWeight.w400),
+      bodyMedium: style(theme.bodyMedium, 14, 20, FontWeight.w400),
+      bodySmall: style(theme.bodySmall, 12, 16, FontWeight.w400),
+      labelLarge: style(theme.labelLarge, 15, 20, FontWeight.w700),
+      labelMedium: style(theme.labelMedium, 12, 16, FontWeight.w600),
+      labelSmall: style(theme.labelSmall, 12, 16, FontWeight.w600),
+    );
+  }
 
   static ThemeData _build(ColorScheme scheme, UtilityColors utilities) {
     final base = ThemeData(
@@ -280,7 +342,7 @@ abstract final class AppTheme {
     );
   }
 
-  /// Roboto Flex is a variable font: set the `wght` axis to match each
+  /// Rubik is a variable font: set the `wght` axis to match each
   /// style's weight, otherwise every style renders at the default weight.
   static TextTheme _withVariableWeights(TextTheme theme) {
     TextStyle? apply(TextStyle? style) {
@@ -316,4 +378,7 @@ extension AppThemeContext on BuildContext {
   DrumColors get drumColors => Theme.of(this).extension<DrumColors>()!;
 
   AppTextStyles get appTextStyles => Theme.of(this).extension<AppTextStyles>()!;
+
+  /// Tokens of the "Night" design; only in a theme from [AppTheme.night].
+  NightTokens get night => Theme.of(this).extension<NightTokens>()!;
 }

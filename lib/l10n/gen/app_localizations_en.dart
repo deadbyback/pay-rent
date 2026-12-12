@@ -2054,6 +2054,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthScanShort => 'Scan';
 
   @override
+  String get monthTakeReading => 'Take reading';
+
+  @override
+  String get monthEnterManually => 'Enter manually';
+
+  @override
+  String get monthEditReading => 'Edit';
+
+  @override
+  String get monthPreviousReading => 'Previous reading';
+
+  @override
   String get billStubPaid => 'Stub · paid';
 
   @override

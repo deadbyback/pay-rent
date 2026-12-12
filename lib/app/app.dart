@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_router.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
+import 'package:pay_rent/app/theme/night_design.dart';
+import 'package:pay_rent/app/theme/night_tokens.dart';
 import 'package:pay_rent/features/app_lock/presentation/app_lock_gate.dart';
 import 'package:pay_rent/features/experiments/domain/design_experiment.dart';
 import 'package:pay_rent/features/experiments/presentation/experiment_providers.dart';
@@ -33,6 +35,7 @@ class _PayRentAppState extends ConsumerState<PayRentApp> {
       designControllerProvider.select((state) => state.design),
     );
     final fresh = design == UiDesign.fresh;
+    final night = ref.watch(nightDesignProvider);
     // The two designs' themes can't be blended (their text styles differ in
     // structure), so a design switch applies at once; light and dark still
     // cross-fade.
@@ -41,16 +44,27 @@ class _PayRentAppState extends ConsumerState<PayRentApp> {
     return MaterialApp.router(
       onGenerateTitle: (context) => context.l10n.appTitle,
       debugShowCheckedModeBanner: false,
-      theme: fresh ? AppTheme.freshLight : AppTheme.light,
-      darkTheme: fresh ? AppTheme.freshDark : AppTheme.dark,
+      // "Night" is dark only: the light/dark setting doesn't apply to it.
+      theme: night
+          ? AppTheme.night(NightTokens.zakat)
+          : fresh
+          ? AppTheme.freshLight
+          : AppTheme.light,
+      darkTheme: night
+          ? AppTheme.night(NightTokens.zakat)
+          : fresh
+          ? AppTheme.freshDark
+          : AppTheme.dark,
       themeAnimationDuration: designChanged
           ? Duration.zero
           : kThemeAnimationDuration,
-      themeMode: switch (themeMode) {
-        AppThemeMode.system => ThemeMode.system,
-        AppThemeMode.light => ThemeMode.light,
-        AppThemeMode.dark => ThemeMode.dark,
-      },
+      themeMode: night
+          ? ThemeMode.dark
+          : switch (themeMode) {
+              AppThemeMode.system => ThemeMode.system,
+              AppThemeMode.light => ThemeMode.light,
+              AppThemeMode.dark => ThemeMode.dark,
+            },
       locale: language == null ? null : Locale(language.code),
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [

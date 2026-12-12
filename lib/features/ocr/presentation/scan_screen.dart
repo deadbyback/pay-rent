@@ -1467,7 +1467,7 @@ class _FlyingDigits extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.titleMedium?.copyWith(
       color: Colors.white,
-      fontFamily: AppFonts.mono,
+      fontFamily: AppFonts.ui,
       fontWeight: FontWeight.w600,
       fontFeatures: const [FontFeature.tabularFigures()],
     );

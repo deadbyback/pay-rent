@@ -2055,11 +2055,11 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'дня до сдачи',
-      many: 'дней до сдачи',
-      few: 'дня до сдачи',
-      one: 'день до сдачи',
-      zero: 'Сдать сегодня',
+      other: 'дня до передачи',
+      many: 'дней до передачи',
+      few: 'дня до передачи',
+      one: 'день до передачи',
+      zero: 'Передать сегодня',
     );
     return '$_temp0';
   }
@@ -2069,11 +2069,11 @@ class AppLocalizationsRu extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count дня до сдачи показаний',
-      many: '$count дней до сдачи показаний',
-      few: '$count дня до сдачи показаний',
-      one: '$count день до сдачи показаний',
-      zero: 'Показания сдать сегодня',
+      other: '$count дня до передачи показаний',
+      many: '$count дней до передачи показаний',
+      few: '$count дня до передачи показаний',
+      one: '$count день до передачи показаний',
+      zero: 'Показания передать сегодня',
     );
     return '$_temp0';
   }
@@ -2090,6 +2090,18 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get monthScanShort => 'Снять';
+
+  @override
+  String get monthTakeReading => 'Снять показание';
+
+  @override
+  String get monthEnterManually => 'Ввести вручную';
+
+  @override
+  String get monthEditReading => 'Изменить';
+
+  @override
+  String get monthPreviousReading => 'Прошлое показание';
 
   @override
   String get billStubPaid => 'Корешок · оплачено';

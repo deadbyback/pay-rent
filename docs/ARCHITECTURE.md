@@ -36,7 +36,7 @@ Local-first мобильное приложение на Flutter. На этап�
 | Модели | freezed + json_serializable |
 | OCR | google_mlkit_text_recognition (на устройстве); позже своя TFLite-модель |
 | Камера | camera |
-| PDF | pdf (шрифт Roboto Flex: статические Regular и Bold в `assets/fonts/export/`) |
+| PDF | pdf (шрифт Rubik: статические Regular и Bold в `assets/fonts/export/`) |
 | Изображение сметы | рендер виджета в PNG (RepaintBoundary) |
 | Уведомления | flutter_local_notifications + timezone |
 | Поделиться | share_plus |

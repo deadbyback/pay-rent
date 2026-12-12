@@ -10,6 +10,7 @@ import 'package:pay_rent/features/meters/presentation/meter_form_screen.dart';
 import 'package:pay_rent/features/meters/presentation/meters_screen.dart';
 import 'package:pay_rent/features/month/presentation/fresh_month_screen.dart';
 import 'package:pay_rent/features/month/presentation/month_screen.dart';
+import 'package:pay_rent/features/month/presentation/night_month_screen.dart';
 import 'package:pay_rent/features/onboarding/presentation/onboarding_screen.dart';
 import 'package:pay_rent/features/properties/presentation/property_screen.dart';
 import 'package:pay_rent/features/readings/presentation/meter_detail_screen.dart';
@@ -58,6 +59,7 @@ GoRouter appRouter(Ref ref) {
                 builder: (context, state) => const DesignSwitch(
                   classic: MonthScreen(),
                   fresh: FreshMonthScreen(),
+                  night: NightMonthScreen(),
                 ),
               ),
             ],

@@ -64,7 +64,7 @@ class _FreshMonthScreenState extends ConsumerState<FreshMonthScreen> {
           (_, AsyncData(value: final s?)) => ListView(
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
             children: [
-              _PeriodSwitcher(
+              MonthPeriodSwitcher(
                 period: period,
                 onPrevious: periods.last.isBefore(period)
                     ? () => setState(() => _selected = period.previous)
@@ -75,7 +75,7 @@ class _FreshMonthScreenState extends ConsumerState<FreshMonthScreen> {
               ),
               const SizedBox(height: 12),
               if (s.lines.isEmpty)
-                _NoCharges()
+                const MonthNoCharges()
               else ...[
                 _TotalPlate(
                   statement: s,
@@ -103,8 +103,8 @@ class _FreshMonthScreenState extends ConsumerState<FreshMonthScreen> {
 }
 
 /// The month name, big and heavy, with arrows to the months around it.
-class _PeriodSwitcher extends StatelessWidget {
-  const new({required this.period, this.onPrevious, this.onNext});
+class MonthPeriodSwitcher extends StatelessWidget {
+  const new({required this.period, this.onPrevious, this.onNext, super.key});
 
   final BillingPeriod period;
   final VoidCallback? onPrevious;
@@ -201,7 +201,9 @@ class _TotalPlate extends ConsumerWidget {
   }
 }
 
-class _NoCharges extends StatelessWidget {
+class MonthNoCharges extends StatelessWidget {
+  const new({super.key});
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
