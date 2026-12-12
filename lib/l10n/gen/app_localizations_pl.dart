@@ -2179,4 +2179,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String monthAnomalyCheck(String what) {
     return '$what. Jeśli cyfry się zgadzają, nic nie rób, jeśli nie — popraw odczyt.';
   }
+
+  @override
+  String docPhotosAttached(int count) {
+    return 'Dołączone zdjęcia: $count';
+  }
 }

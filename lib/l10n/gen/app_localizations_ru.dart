@@ -2179,4 +2179,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String monthAnomalyCheck(String what) {
     return '$what. Если цифры верны, ничего делать не нужно, если нет — измените показание.';
   }
+
+  @override
+  String docPhotosAttached(int count) {
+    return 'К чеку приложены фото: $count';
+  }
 }

@@ -574,5 +574,6 @@
   "languageChangedNotice": "Язык изменён на «{language}». Изменить можно в «Ещё → Язык».",
   "monthAnomalyHigh": "Заметно больше обычного",
   "monthAnomalyLow": "Заметно меньше обычного",
-  "monthAnomalyCheck": "{what}. Если цифры верны, ничего делать не нужно, если нет — измените показание."
+  "monthAnomalyCheck": "{what}. Если цифры верны, ничего делать не нужно, если нет — измените показание.",
+  "docPhotosAttached": "К чеку приложены фото: {count}"
 }
