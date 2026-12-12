@@ -565,5 +565,11 @@
   "billTearHint": "Потяните корешок вниз: чек оторвётся и откроется «Поделиться». Корешок с оплатой останется в истории.",
   "billTearOff": "Оторвать и отправить",
   "billDraftStamp": "Черновик",
-  "billsMonthCount": "{count, plural, one{{count} месяц} few{{count} месяца} many{{count} месяцев} other{{count} месяца}}"
+  "billsMonthCount": "{count, plural, one{{count} месяц} few{{count} месяца} many{{count} месяцев} other{{count} месяца}}",
+  "languageAppGroup": "Язык приложения",
+  "languageReceiptGroup": "Язык чека, который вы отправляете",
+  "languageAsInApp": "Как в приложении",
+  "languageReceiptHint": "Переводятся только названия услуг и итоги, ваши заметки не переводятся.",
+  "languageProofreading": "Перевод проверяется",
+  "languageChangedNotice": "Язык изменён на «{language}». Изменить можно в «Ещё → Язык»."
 }

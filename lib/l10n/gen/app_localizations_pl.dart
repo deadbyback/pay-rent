@@ -2147,4 +2147,25 @@ class AppLocalizationsPl extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get languageAppGroup => 'Język aplikacji';
+
+  @override
+  String get languageReceiptGroup => 'Język rachunku, który wysyłasz';
+
+  @override
+  String get languageAsInApp => 'Jak w aplikacji';
+
+  @override
+  String get languageReceiptHint =>
+      'Tłumaczymy tylko nazwy usług i sumy, nigdy Twoje notatki.';
+
+  @override
+  String get languageProofreading => 'Tłumaczenie jest sprawdzane';
+
+  @override
+  String languageChangedNotice(String language) {
+    return 'Zmieniono język na: $language. Możesz to zmienić w Więcej → Język.';
+  }
 }

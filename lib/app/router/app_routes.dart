@@ -51,4 +51,7 @@ abstract final class AppRoutes {
   static const report = '/report';
 
   static const feedback = '/feedback';
+
+  /// App and bill language.
+  static const language = '/language';
 }

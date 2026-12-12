@@ -565,5 +565,11 @@
   "billTearHint": "Pociągnij odcinek w dół: pokwitowanie się oderwie i otworzy Udostępnianie. Odcinek z płatnością zostanie w historii.",
   "billTearOff": "Oderwij i wyślij",
   "billDraftStamp": "Szkic",
-  "billsMonthCount": "{count, plural, =1{1 miesiąc} few{{count} miesiące} many{{count} miesięcy} other{{count} miesiąca}}"
+  "billsMonthCount": "{count, plural, =1{1 miesiąc} few{{count} miesiące} many{{count} miesięcy} other{{count} miesiąca}}",
+  "languageAppGroup": "Język aplikacji",
+  "languageReceiptGroup": "Język rachunku, który wysyłasz",
+  "languageAsInApp": "Jak w aplikacji",
+  "languageReceiptHint": "Tłumaczymy tylko nazwy usług i sumy, nigdy Twoje notatki.",
+  "languageProofreading": "Tłumaczenie jest sprawdzane",
+  "languageChangedNotice": "Zmieniono język na: {language}. Możesz to zmienić w Więcej → Język."
 }

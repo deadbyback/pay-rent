@@ -51,7 +51,8 @@ class ExportLanguageController extends _$ExportLanguageController {
   @override
   AppLanguage? build() => ref.watch(settingsRepositoryProvider).exportLanguage;
 
-  Future<void> select(AppLanguage language) async {
+  /// `null` follows the app language.
+  Future<void> select(AppLanguage? language) async {
     state = language;
     await ref.read(settingsRepositoryProvider).setExportLanguage(language);
   }

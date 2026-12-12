@@ -3497,6 +3497,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 month} other{{count} months}}'**
   String billsMonthCount(int count);
+
+  /// Label above the list of interface languages.
+  ///
+  /// In en, this message translates to:
+  /// **'App language'**
+  String get languageAppGroup;
+
+  /// Label above the list of languages the shared bill can be written in.
+  ///
+  /// In en, this message translates to:
+  /// **'Language of the bill you send'**
+  String get languageReceiptGroup;
+
+  /// Option of the bill language that follows the app language.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the app'**
+  String get languageAsInApp;
+
+  /// Line under the bill language list.
+  ///
+  /// In en, this message translates to:
+  /// **'Only service names and totals are translated, never your notes.'**
+  String get languageReceiptHint;
+
+  /// Subtitle of a language whose translation a native speaker has not checked yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation is being proofread'**
+  String get languageProofreading;
+
+  /// Shown once when a hidden language is replaced by another; says where to change it.
+  ///
+  /// In en, this message translates to:
+  /// **'Language changed to {language}. You can change it in More → Language.'**
+  String languageChangedNotice(String language);
 }
 
 class _AppLocalizationsDelegate
