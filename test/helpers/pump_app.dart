@@ -5,6 +5,7 @@ import 'package:pay_rent/app/app.dart';
 import 'package:pay_rent/app/preference_keys.dart';
 import 'package:pay_rent/app/theme/night_design.dart';
 import 'package:pay_rent/core/db/app_database.dart';
+import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/preferences/shared_preferences_provider.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/features/experiments/data/remote_experiment_source.dart';
@@ -59,6 +60,8 @@ extension PumpApp on WidgetTester {
     ExperimentConfigSource? experimentConfig,
     bool night = false,
   }) async {
+    // The app sets the currency of the property it shows; start clean.
+    MoneyFormat.activeCurrency = 'UAH';
     final prefs = await createTestPreferences({
       if (welcomed) WelcomeStore.key: '1',
       ...preferences,

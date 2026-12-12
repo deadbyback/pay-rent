@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/core/db/app_database.dart';
+import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/features/meters/domain/meter_scheme.dart';
 import 'package:pay_rent/features/meters/domain/meter_type.dart';
 import 'package:pay_rent/features/properties/domain/property.dart';
@@ -83,6 +84,29 @@ void main() {
     );
     final scheme = await db.select(db.meterSchemes).getSingle();
     expect(scheme.scheme, MeterScheme.dayNight.dbName);
+  });
+
+  testWidgets('a place can be created in zloty, without Ukrainian regions', (
+    tester,
+  ) async {
+    await tester.pumpApp(database: db);
+    await tester.tapAndSettle(find.text('Add your place'));
+    expect(find.byKey(const Key('property.region')), findsOneWidget);
+
+    await tester.enterText(
+      find.byKey(const Key('property.name')),
+      'Mieszkanie',
+    );
+    await tester.tapAndSettle(find.text('UAH · ₴'));
+    await tester.tapAndSettle(find.text('PLN · zł').last);
+    expect(find.byKey(const Key('property.region')), findsNothing);
+
+    await tester.tapAndSettle(find.byKey(const Key('onboarding.next')));
+    await tester.tapAndSettle(find.byKey(const Key('onboarding.next')));
+
+    final property = await db.select(db.properties).getSingle();
+    expect(property.currency, 'PLN');
+    expect(MoneyFormat.activeCurrency, 'PLN');
   });
 
   testWidgets('a place can be created without meters', (tester) async {

@@ -1808,6 +1808,17 @@ class AppLocalizationsPl extends AppLocalizations {
   String get propertyRegionNone => 'Nie ustawiono';
 
   @override
+  String get propertyCurrency => 'Waluta';
+
+  @override
+  String get propertyCurrencyHelper =>
+      'Wybierasz ją raz: kwoty nie są później przeliczane.';
+
+  @override
+  String get propertyCurrencyFixed =>
+      'Nie można jej zmienić po utworzeniu mieszkania, bo kwoty nie są przeliczane.';
+
+  @override
   String get addressMapTitle => 'Twój dom na mapie';
 
   @override
@@ -2092,7 +2103,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get monthScanShort => 'Skanuj';
 
   @override
-  String get monthTakeReading => 'Odczytaj licznik';
+  String get monthTakeReading => 'Zrób odczyt';
 
   @override
   String get monthEnterManually => 'Wpisz ręcznie';

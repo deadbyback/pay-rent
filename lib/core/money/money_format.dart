@@ -7,7 +7,11 @@ import 'package:pay_rent/core/money/money.dart';
 /// en: `₴19,384.34`, uk/ru: `19 384,34 ₴` (narrow no-break spaces),
 /// pl: `19 384,34 zł`.
 class MoneyFormat {
-  new(String locale, {this.currency = 'UAH'})
+  /// Formats in [currency], or in [activeCurrency] when none is named.
+  new(String locale, {String? currency})
+    : this._(locale, currency ?? activeCurrency);
+
+  new _(String locale, this.currency)
     : _format = NumberFormat.currency(
         locale: locale,
         name: currency,
@@ -22,6 +26,12 @@ class MoneyFormat {
             )
             ..minimumFractionDigits = 2
             ..maximumFractionDigits = 4;
+
+  /// The currency of the property on screen, which every [MoneyFormat]
+  /// built without a currency uses. The app sets it when the current
+  /// property changes; documents and notifications of that property read
+  /// it the same way. Ukraine's hryvnia until a property says otherwise.
+  static String activeCurrency = 'UAH';
 
   final String currency;
 
