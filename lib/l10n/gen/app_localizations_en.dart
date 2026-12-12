@@ -2128,4 +2128,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String languageChangedNotice(String language) {
     return 'Language changed to $language. You can change it in More → Language.';
   }
+
+  @override
+  String get monthAnomalyHigh => 'Much more than usual';
+
+  @override
+  String get monthAnomalyLow => 'Much less than usual';
+
+  @override
+  String monthAnomalyCheck(String what) {
+    return '$what. If the digits are right, nothing to do; if not, change the reading.';
+  }
 }

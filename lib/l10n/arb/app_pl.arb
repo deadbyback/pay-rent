@@ -571,5 +571,8 @@
   "languageAsInApp": "Jak w aplikacji",
   "languageReceiptHint": "Tłumaczymy tylko nazwy usług i sumy, nigdy Twoje notatki.",
   "languageProofreading": "Tłumaczenie jest sprawdzane",
-  "languageChangedNotice": "Zmieniono język na: {language}. Możesz to zmienić w Więcej → Język."
+  "languageChangedNotice": "Zmieniono język na: {language}. Możesz to zmienić w Więcej → Język.",
+  "monthAnomalyHigh": "Wyraźnie więcej niż zwykle",
+  "monthAnomalyLow": "Wyraźnie mniej niż zwykle",
+  "monthAnomalyCheck": "{what}. Jeśli cyfry się zgadzają, nic nie rób, jeśli nie — popraw odczyt."
 }

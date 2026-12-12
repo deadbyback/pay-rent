@@ -236,7 +236,7 @@ ReadingCheck checkReading({
         (needsNight && valueNight != null && nightBefore != null
             ? valueNight - nightBefore
             : Decimal.zero);
-    anomaly = _anomaly(
+    anomaly = detectAnomaly(
       usage,
       _daysBetween(previous.takenAt, takenAt),
       recent.toList(),
@@ -259,8 +259,14 @@ ReadingCheck checkReading({
   );
 }
 
-/// Needs at least two earlier intervals, so a first month never warns.
-UsageAnomaly? _anomaly(Decimal usage, int days, List<ReadingUsage> history) {
+/// Whether [usage] over [days] is far from the recent [history] (newest
+/// first). Needs at least two earlier intervals, so a first month never
+/// warns.
+UsageAnomaly? detectAnomaly(
+  Decimal usage,
+  int days,
+  List<ReadingUsage> history,
+) {
   if (history.length < 2) return null;
   final rates = [for (final h in history) h.total.toDouble() / h.days];
   final average = rates.reduce((a, b) => a + b) / rates.length;

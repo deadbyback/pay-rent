@@ -6,7 +6,7 @@ import 'package:pay_rent/features/statements/domain/billing_period.dart';
 /// Where one meter stands in a month: its reading, if taken, and how its
 /// consumption changed.
 class MeterMonth {
-  const new({required this.meter, this.usage, this.change});
+  const new({required this.meter, this.usage, this.change, this.anomaly});
 
   final Meter meter;
 
@@ -18,6 +18,9 @@ class MeterMonth {
   /// fraction (0.12 is +12 %). `null` without an earlier interval or when
   /// nothing was used then.
   final double? change;
+
+  /// The usage is far from the meter's usual; worth a second look.
+  final UsageAnomaly? anomaly;
 
   Reading? get reading => usage?.reading;
 
@@ -67,5 +70,15 @@ MeterMonth _month(Meter meter, List<Reading> readings, BillingPeriod period) {
       change = current.total.toDouble() / current.days / rateBefore - 1;
     }
   }
-  return MeterMonth(meter: meter, usage: current, change: change);
+  final recent = history
+      .sublist(0, index)
+      .reversed
+      .take(averageWindow)
+      .toList();
+  return MeterMonth(
+    meter: meter,
+    usage: current,
+    change: change,
+    anomaly: detectAnomaly(current.total, current.days, recent),
+  );
 }

@@ -24,6 +24,7 @@ class NightBanner extends StatelessWidget {
     this.title,
     this.actionLabel,
     this.onAction,
+    this.actions,
     super.key,
   }) : assert(
          (actionLabel == null) == (onAction == null),
@@ -37,6 +38,9 @@ class NightBanner extends StatelessWidget {
   /// Optional text action, at least 48 high.
   final String? actionLabel;
   final VoidCallback? onAction;
+
+  /// More than one action, for example two text buttons in a [Wrap].
+  final Widget? actions;
 
   @override
   Widget build(BuildContext context) {
@@ -85,6 +89,7 @@ class NightBanner extends StatelessWidget {
                         color: NightTokens.text,
                       ),
                     ),
+                    ?actions,
                     if (actionLabel != null)
                       TextButton(
                         onPressed: onAction,

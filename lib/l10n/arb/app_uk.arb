@@ -572,5 +572,8 @@
   "languageAsInApp": "Як у застосунку",
   "languageReceiptHint": "Перекладаються лише назви послуг і підсумки, ваші нотатки не перекладаються.",
   "languageProofreading": "Переклад перевіряється",
-  "languageChangedNotice": "Мову змінено на «{language}». Змінити можна в «Ще → Мова»."
+  "languageChangedNotice": "Мову змінено на «{language}». Змінити можна в «Ще → Мова».",
+  "monthAnomalyHigh": "Помітно більше за звичне",
+  "monthAnomalyLow": "Помітно менше за звичне",
+  "monthAnomalyCheck": "{what}. Якщо цифри правильні, нічого робити не треба, якщо ні — змініть показання."
 }

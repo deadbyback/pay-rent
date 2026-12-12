@@ -12,6 +12,7 @@ import 'package:pay_rent/core/motion/state_switcher.dart';
 import 'package:pay_rent/core/numbers/decimal_format.dart';
 import 'package:pay_rent/core/time/clock.dart';
 import 'package:pay_rent/core/widgets/empty_state.dart';
+import 'package:pay_rent/core/widgets/night/night_banner.dart';
 import 'package:pay_rent/core/widgets/night/night_button.dart';
 import 'package:pay_rent/core/widgets/night/night_meter_row.dart';
 import 'package:pay_rent/core/widgets/night/night_plate.dart';
@@ -25,6 +26,7 @@ import 'package:pay_rent/features/month/presentation/month_providers.dart';
 import 'package:pay_rent/features/month/presentation/widgets/month_plates.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/readings/domain/reading.dart';
+import 'package:pay_rent/features/readings/presentation/reading_labels.dart';
 import 'package:pay_rent/features/readings/presentation/readings_providers.dart';
 import 'package:pay_rent/features/statements/domain/billing_period.dart';
 import 'package:pay_rent/features/statements/domain/statement.dart';
@@ -302,6 +304,10 @@ class _MeterItem extends ConsumerWidget {
           ? null
           : MoneyFormat(locale).format(cost),
       delta: usage == null ? null : '${formatUsage(usage, locale)} $unit',
+      anomaly: item.anomaly != null,
+      anomalyLabel: item.anomaly == null
+          ? null
+          : l10n.monthAnomaly(item.anomaly!),
       expanded: expanded,
       onTap: onTap,
       child: reading == null
@@ -327,7 +333,7 @@ class _ReadActions extends StatelessWidget {
     final l10n = context.l10n;
     final meter = item.meter;
     final reading = item.reading!;
-    return Row(
+    final row = Row(
       crossAxisAlignment: CrossAxisAlignment.end,
       children: [
         Expanded(
@@ -352,6 +358,20 @@ class _ReadActions extends StatelessWidget {
           onPressed: () =>
               context.push(AppRoutes.readingEdit(meter.id, reading.id)),
         ),
+      ],
+    );
+    final anomaly = item.anomaly;
+    if (anomaly == null) return row;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        NightBanner(
+          key: Key('month.anomaly.${meter.id}'),
+          kind: NightBannerKind.due,
+          message: l10n.monthAnomalyCheck(l10n.monthAnomaly(anomaly)),
+        ),
+        const SizedBox(height: 12),
+        row,
       ],
     );
   }

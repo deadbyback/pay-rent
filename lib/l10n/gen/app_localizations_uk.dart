@@ -2167,4 +2167,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String languageChangedNotice(String language) {
     return 'Мову змінено на «$language». Змінити можна в «Ще → Мова».';
   }
+
+  @override
+  String get monthAnomalyHigh => 'Помітно більше за звичне';
+
+  @override
+  String get monthAnomalyLow => 'Помітно менше за звичне';
+
+  @override
+  String monthAnomalyCheck(String what) {
+    return '$what. Якщо цифри правильні, нічого робити не треба, якщо ні — змініть показання.';
+  }
 }

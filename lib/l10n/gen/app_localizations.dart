@@ -3533,6 +3533,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language changed to {language}. You can change it in More → Language.'**
   String languageChangedNotice(String language);
+
+  /// Row warning: consumption far above the meter's usual.
+  ///
+  /// In en, this message translates to:
+  /// **'Much more than usual'**
+  String get monthAnomalyHigh;
+
+  /// Row warning: consumption far below the meter's usual.
+  ///
+  /// In en, this message translates to:
+  /// **'Much less than usual'**
+  String get monthAnomalyLow;
+
+  /// Banner in an open meter row whose usage looks unusual; what is the short warning.
+  ///
+  /// In en, this message translates to:
+  /// **'{what}. If the digits are right, nothing to do; if not, change the reading.'**
+  String monthAnomalyCheck(String what);
 }
 
 class _AppLocalizationsDelegate
