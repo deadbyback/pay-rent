@@ -381,4 +381,8 @@ extension AppThemeContext on BuildContext {
 
   /// Tokens of the "Night" design; only in a theme from [AppTheme.night].
   NightTokens get night => Theme.of(this).extension<NightTokens>()!;
+
+  /// Whether the theme is "Night", for shared screens that dress it with
+  /// its own components.
+  bool get isNight => Theme.of(this).extension<NightTokens>() != null;
 }
