@@ -121,6 +121,20 @@ void main() {
       expect(source.existsSync(), isTrue);
       expect(await photos.findById(photo.id), photo);
     });
+
+    test(
+      'a photo row without a file, as sync brings it, is not found',
+      () async {
+        await db.customStatement(
+          'INSERT INTO photos (id, path, sha256, taken_at, created_at, '
+          "updated_at) VALUES ('from-server', '', 'abc', "
+          "'2026-11-29T00:00:00.000Z', '2026-11-29T00:00:00.000Z', "
+          "'2026-11-29T00:00:00.000Z')",
+        );
+
+        expect(await photos.findById('from-server'), isNull);
+      },
+    );
   });
 
   group('ReplaceMeter', () {

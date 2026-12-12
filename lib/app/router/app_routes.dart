@@ -47,6 +47,9 @@ abstract final class AppRoutes {
 
   static const backup = '/backup';
 
+  /// Sign in and switch sync on.
+  static const account = '/account';
+
   /// Spending and usage over several months.
   static const report = '/report';
 

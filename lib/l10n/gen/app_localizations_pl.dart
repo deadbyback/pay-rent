@@ -2149,6 +2149,146 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get syncTitle => 'Konto i synchronizacja';
+
+  @override
+  String get syncSubtitle =>
+      'Zaloguj się, aby mieć dane na wszystkich telefonach';
+
+  @override
+  String get syncSignInTitle => 'Logowanie';
+
+  @override
+  String get syncSignInBody =>
+      'Odczyty, rachunki i ustawienia będą przechowywane na serwerze i pojawią się na każdym telefonie, na którym się zalogujesz. Nie ma hasła: wyślemy kod e-mailem.';
+
+  @override
+  String get syncEmailLabel => 'E-mail';
+
+  @override
+  String get syncSendCode => 'Wyślij kod';
+
+  @override
+  String syncCodeSent(String email) {
+    return 'Wysłaliśmy 6-cyfrowy kod na adres $email';
+  }
+
+  @override
+  String get syncCodeLabel => 'Kod';
+
+  @override
+  String get syncVerify => 'Zaloguj się';
+
+  @override
+  String get syncChangeEmail => 'Użyj innego adresu';
+
+  @override
+  String get syncGoogle => 'Zaloguj się przez Google';
+
+  @override
+  String get syncOr => 'lub';
+
+  @override
+  String get syncErrorEmail => 'Sprawdź adres e-mail.';
+
+  @override
+  String get syncErrorCode => 'Kod jest nieprawidłowy lub wygasł.';
+
+  @override
+  String get syncErrorOffline => 'Brak połączenia. Spróbuj później.';
+
+  @override
+  String get syncErrorRate => 'Za dużo prób. Poczekaj kilka minut.';
+
+  @override
+  String get syncErrorServer => 'Serwer nie odpowiada. Spróbuj później.';
+
+  @override
+  String get syncErrorGoogle =>
+      'Logowanie przez Google nie zadziałało. Użyj kodu z e-maila.';
+
+  @override
+  String syncSignedInAs(String email) {
+    return 'Zalogowano jako $email';
+  }
+
+  @override
+  String get syncSwitch => 'Synchronizuj';
+
+  @override
+  String get syncSwitchSubtitle =>
+      'Wysyłaj zmiany na serwer i pobieraj zmiany z innych telefonów.';
+
+  @override
+  String get syncNow => 'Synchronizuj teraz';
+
+  @override
+  String get syncStatusOff => 'Synchronizacja wyłączona';
+
+  @override
+  String get syncStatusRunning => 'Synchronizacja…';
+
+  @override
+  String syncStatusIdle(String when) {
+    return 'Zsynchronizowano $when';
+  }
+
+  @override
+  String get syncStatusNever => 'Jeszcze nie zsynchronizowano';
+
+  @override
+  String syncPending(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count zmiany czekają na wysłanie',
+      many: '$count zmian czeka na wysłanie',
+      few: '$count zmiany czekają na wysłanie',
+      one: '$count zmiana czeka na wysłanie',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncProblemOffline =>
+      'Brak połączenia. Zmiany zostaną wysłane, gdy wróci.';
+
+  @override
+  String get syncProblemSignIn => 'Sesja wygasła. Zaloguj się ponownie.';
+
+  @override
+  String get syncProblemUpgrade =>
+      'Ta wersja aplikacji jest zbyt stara dla serwera. Zaktualizuj aplikację.';
+
+  @override
+  String get syncProblemServer =>
+      'Serwer nie mógł przetworzyć synchronizacji. Spróbujemy ponownie.';
+
+  @override
+  String syncRejected(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Serwer odrzucił $count zmiany',
+      many: 'Serwer odrzucił $count zmian',
+      few: 'Serwer odrzucił $count zmiany',
+      one: 'Serwer odrzucił $count zmianę',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get syncPhotosNote =>
+      'Zdjęcia liczników na razie zostają na tym telefonie.';
+
+  @override
+  String get syncSignOut => 'Wyloguj się';
+
+  @override
+  String get syncSignOutBody =>
+      'Dane zostaną na tym telefonie, ale synchronizacja zatrzyma się do ponownego zalogowania.';
+
+  @override
   String get languageAppGroup => 'Język aplikacji';
 
   @override

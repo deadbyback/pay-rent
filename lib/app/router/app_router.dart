@@ -26,6 +26,7 @@ import 'package:pay_rent/features/statements/presentation/fresh_bill_screen.dart
 import 'package:pay_rent/features/statements/presentation/fresh_bills_screen.dart';
 import 'package:pay_rent/features/statements/presentation/night_bills_screen.dart';
 import 'package:pay_rent/features/suppliers/presentation/supplier_form_screen.dart';
+import 'package:pay_rent/features/sync/presentation/account_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/charge_form_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/tariffs_screen.dart';
 import 'package:pay_rent/features/welcome/data/welcome_store.dart';
@@ -200,6 +201,10 @@ GoRouter appRouter(Ref ref) {
       GoRoute(
         path: AppRoutes.language,
         builder: (context, state) => const LanguageScreen(),
+      ),
+      GoRoute(
+        path: AppRoutes.account,
+        builder: (context, state) => const AccountScreen(),
       ),
       GoRoute(
         path: AppRoutes.feedback,

@@ -3498,6 +3498,216 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{1 month} other{{count} months}}'**
   String billsMonthCount(int count);
 
+  /// Settings item and screen title: sign in and sync data between phones.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and sync'**
+  String get syncTitle;
+
+  /// No description provided for @syncSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in to keep your data on all your phones'**
+  String get syncSubtitle;
+
+  /// No description provided for @syncSignInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get syncSignInTitle;
+
+  /// No description provided for @syncSignInBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your readings, bills and settings will be kept on the server and appear on every phone you sign in on. There is no password: we send a code by email.'**
+  String get syncSignInBody;
+
+  /// No description provided for @syncEmailLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get syncEmailLabel;
+
+  /// No description provided for @syncSendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get syncSendCode;
+
+  /// No description provided for @syncCodeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'We sent a 6-digit code to {email}'**
+  String syncCodeSent(String email);
+
+  /// No description provided for @syncCodeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get syncCodeLabel;
+
+  /// No description provided for @syncVerify.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get syncVerify;
+
+  /// No description provided for @syncChangeEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Use another email'**
+  String get syncChangeEmail;
+
+  /// No description provided for @syncGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with Google'**
+  String get syncGoogle;
+
+  /// No description provided for @syncOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get syncOr;
+
+  /// No description provided for @syncErrorEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the email address.'**
+  String get syncErrorEmail;
+
+  /// No description provided for @syncErrorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is wrong or has expired.'**
+  String get syncErrorCode;
+
+  /// No description provided for @syncErrorOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Try again later.'**
+  String get syncErrorOffline;
+
+  /// No description provided for @syncErrorRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Wait a few minutes.'**
+  String get syncErrorRate;
+
+  /// No description provided for @syncErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is not answering. Try again later.'**
+  String get syncErrorServer;
+
+  /// No description provided for @syncErrorGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in did not work. Try the email code.'**
+  String get syncErrorGoogle;
+
+  /// No description provided for @syncSignedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {email}'**
+  String syncSignedInAs(String email);
+
+  /// No description provided for @syncSwitch.
+  ///
+  /// In en, this message translates to:
+  /// **'Synchronize'**
+  String get syncSwitch;
+
+  /// No description provided for @syncSwitchSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send changes to the server and get changes from your other phones.'**
+  String get syncSwitchSubtitle;
+
+  /// No description provided for @syncNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync now'**
+  String get syncNow;
+
+  /// No description provided for @syncStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync is off'**
+  String get syncStatusOff;
+
+  /// No description provided for @syncStatusRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing…'**
+  String get syncStatusRunning;
+
+  /// Sync status; {when} is a date and time.
+  ///
+  /// In en, this message translates to:
+  /// **'Synced {when}'**
+  String syncStatusIdle(String when);
+
+  /// No description provided for @syncStatusNever.
+  ///
+  /// In en, this message translates to:
+  /// **'Not synced yet'**
+  String get syncStatusNever;
+
+  /// No description provided for @syncPending.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{{count} change waiting to be sent} other{{count} changes waiting to be sent}}'**
+  String syncPending(int count);
+
+  /// No description provided for @syncProblemOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Changes will be sent when it returns.'**
+  String get syncProblemOffline;
+
+  /// No description provided for @syncProblemSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'The session ended. Sign in again.'**
+  String get syncProblemSignIn;
+
+  /// No description provided for @syncProblemUpgrade.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of the app is too old for the server. Update the app.'**
+  String get syncProblemUpgrade;
+
+  /// No description provided for @syncProblemServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The server could not process the sync. We will try again.'**
+  String get syncProblemServer;
+
+  /// No description provided for @syncRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{The server refused {count} change} other{The server refused {count} changes}}'**
+  String syncRejected(int count);
+
+  /// No description provided for @syncPhotosNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos of meters stay on this phone for now.'**
+  String get syncPhotosNote;
+
+  /// No description provided for @syncSignOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get syncSignOut;
+
+  /// No description provided for @syncSignOutBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data stays on this phone, but sync stops until you sign in again.'**
+  String get syncSignOutBody;
+
   /// Label above the list of interface languages.
   ///
   /// In en, this message translates to:

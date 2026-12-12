@@ -11,6 +11,7 @@ import 'package:pay_rent/features/properties/presentation/properties_providers.d
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
 import 'package:pay_rent/features/settings/presentation/language_names.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
+import 'package:pay_rent/features/sync/presentation/sync_providers.dart';
 import 'package:pay_rent/features/updates/presentation/update_section.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
@@ -61,6 +62,14 @@ class SettingsScreen extends ConsumerWidget {
             subtitle: Text(l10n.backupSubtitle),
             onTap: () => context.push(AppRoutes.backup),
           ),
+          if (ref.watch(syncAvailableProvider))
+            ListTile(
+              key: const Key('settings.account'),
+              leading: const Icon(Symbols.cloud_sync_rounded),
+              title: Text(l10n.syncTitle),
+              subtitle: Text(l10n.syncSubtitle),
+              onTap: () => context.push(AppRoutes.account),
+            ),
           const Divider(),
           ListTile(
             key: const Key('settings.language'),

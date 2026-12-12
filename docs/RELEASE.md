@@ -59,6 +59,17 @@ mkdir E:\keys
 
 и запускать `flutter run --dart-define-from-file=dart_defines.json`. Такие отчёты приходят с окружением `debug`.
 
+### Аккаунт и синхронизация (сервер)
+
+Экран «Аккаунт и синхронизация» в «Ещё» появляется, только если сборка знает сервер. Адрес и клиентский ID Google задаются **переменными репозитория** (Settings → Secrets and variables → Actions → **Variables**, не секреты: оба значения всё равно видны в приложении):
+
+| Переменная | Что это |
+|---|---|
+| `PAYRENT_API_URL` | адрес сервера без слеша в конце, например `https://api.example.com` |
+| `GOOGLE_SERVER_CLIENT_ID` | OAuth client ID типа **Web** (тот же, что у сервера в `PAYRENT_GOOGLE_CLIENT_IDS`); кнопка «Войти через Google» скрыта, пока он пуст |
+
+Для входа через Google в том же проекте Google Cloud нужен ещё OAuth-клиент типа **Android** с `app.payrent` и SHA-1 ключа загрузки (и ключа подписи Google Play для сборок из Play). Подробно — `docs/PRODUCTION-KEYS.md` в pay-rent-server.
+
 ### Образцы для распознавания (Sentry, на время закрытого теста)
 
 Если пользователь разрешил, приложение само отправляет каждый сохранённый образец (кроп цифр + `sample.json`: подтверждённое значение, кандидаты ML Kit, тип счётчика) по Wi-Fi в **отдельный** проект Sentry. Это мост до своего сервера: к открытому тесту и публикации в Play отправка переезжает на эндпоинт pay-rent-server (тот же интерфейс `SampleSink` в `lib/features/ocr/data/sample_uploader.dart`).
