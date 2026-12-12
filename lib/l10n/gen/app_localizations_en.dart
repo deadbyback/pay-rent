@@ -1838,6 +1838,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanShoot => 'Take the photo';
 
   @override
+  String get scanCameraTitle => 'Camera isn’t available';
+
+  @override
+  String get scanCameraPickPhoto => 'Choose a photo';
+
+  @override
   String get scanTypeInstead => 'Type it instead';
 
   @override

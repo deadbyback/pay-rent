@@ -1871,6 +1871,12 @@ class AppLocalizationsUk extends AppLocalizations {
   String get scanShoot => 'Зробити фото';
 
   @override
+  String get scanCameraTitle => 'Камера недоступна';
+
+  @override
+  String get scanCameraPickPhoto => 'Обрати фото';
+
+  @override
   String get scanTypeInstead => 'Ввести вручну';
 
   @override

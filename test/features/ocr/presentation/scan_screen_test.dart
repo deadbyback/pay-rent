@@ -1,11 +1,13 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:decimal/decimal.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart'
     show GlobalWidgetsLocalizations;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
+import 'package:pay_rent/app/theme/night_tokens.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/data/preview_prep.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
@@ -40,11 +42,27 @@ void main() {
   Future<List<ScanOutcome?>> open(
     WidgetTester tester, {
     ReadingExpectation? expectation,
+    bool night = false,
+    bool cameraDenied = false,
   }) async {
+    if (cameraDenied) {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(
+            const MethodChannel('plugins.flutter.io/camera'),
+            (_) async => throw PlatformException(code: 'CameraAccessDenied'),
+          );
+      addTearDown(
+        () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+            .setMockMethodCallHandler(
+              const MethodChannel('plugins.flutter.io/camera'),
+              null,
+            ),
+      );
+    }
     final results = <ScanOutcome?>[];
     await tester.pumpWidget(
       MaterialApp(
-        theme: AppTheme.light,
+        theme: night ? AppTheme.night(NightTokens.zakat) : AppTheme.light,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Builder(
@@ -76,6 +94,26 @@ void main() {
     expect(find.text('Last 3418.112 · Oct 28'), findsOneWidget);
     expect(find.byKey(const Key('scan.rotate')), findsOneWidget);
     expect(find.byKey(const Key('scan.torch')), findsOneWidget);
+  });
+
+  testWidgets('Night: no camera leaves two ways forward', (tester) async {
+    final results = await open(tester, night: true, cameraDenied: true);
+    expect(find.byKey(const Key('scan.cameraDown')), findsOneWidget);
+    expect(find.text('Camera isn’t available'), findsOneWidget);
+    expect(find.byKey(const Key('scan.shoot')), findsNothing);
+
+    await tester.tap(find.text('Choose a photo'));
+    await tester.pump();
+    expect(picker.lastSource, isNotNull);
+    expect(find.byKey(const Key('scan.use')), findsOneWidget);
+    expect(results, isEmpty);
+  });
+
+  testWidgets('Night: no camera still lets the user type', (tester) async {
+    final results = await open(tester, night: true, cameraDenied: true);
+    await tester.tap(find.text('Type it instead'));
+    await tester.pumpAndSettle();
+    expect(results.single, isA<ScanTypeInstead>());
   });
 
   testWidgets('opens a gallery photo in place of the camera', (tester) async {
