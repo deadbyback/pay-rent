@@ -28,8 +28,10 @@ import 'package:pay_rent/features/meters/presentation/meter_labels.dart';
 import 'package:pay_rent/features/meters/presentation/meters_providers.dart';
 import 'package:pay_rent/features/meters/presentation/widgets/drum_field.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
+import 'package:pay_rent/features/ocr/data/onnx_drum_nets.dart';
 import 'package:pay_rent/features/ocr/data/recognition_samples.dart';
 import 'package:pay_rent/features/ocr/data/scan_frame_store.dart';
+import 'package:pay_rent/features/ocr/domain/drum_candidate.dart';
 import 'package:pay_rent/features/ocr/domain/frame_geometry.dart';
 import 'package:pay_rent/features/ocr/domain/ocr_text.dart';
 import 'package:pay_rent/features/ocr/domain/reading_candidates.dart';
@@ -294,7 +296,14 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
     // The gallery photo was read with this very frame while it was aimed:
     // reading it again would give the same.
     if (capture.fromGallery && capture.candidates.isNotEmpty) {
-      setState(() => _applyCandidates(capture.candidates, night: night));
+      final withDrums = await _withDrums(
+        capture.originalPath,
+        frame: capture.frame,
+        candidates: capture.candidates,
+        night: night,
+      );
+      if (!mounted) return;
+      setState(() => _applyCandidates(withDrums, night: night));
       return;
     }
     await _recognize(
@@ -355,18 +364,45 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
       results = const [];
     }
     if (!mounted) return;
-    final candidates = mergeCandidates(
-      pickReadingCandidates(
-        results,
-        _expectation(_check, night: night),
-        limit: 3,
+    final candidates = await _withDrums(
+      path,
+      frame: frame,
+      candidates: mergeCandidates(
+        pickReadingCandidates(
+          results,
+          _expectation(_check, night: night),
+          limit: 3,
+        ),
+        live,
       ),
-      live,
+      night: night,
     );
+    if (!mounted) return;
     setState(() {
       _recognizingNight = null;
       _applyCandidates(candidates, night: night);
     });
+  }
+
+  /// Adds what the drum model reads from the framed photo, when the model
+  /// is on the phone (an experiment, see [drumPipelineProvider]).
+  Future<List<ReadingCandidate>> _withDrums(
+    String path, {
+    required ViewFrame? frame,
+    required List<ReadingCandidate> candidates,
+    required bool night,
+  }) async {
+    try {
+      final pipeline = await ref.read(drumPipelineProvider.future);
+      if (pipeline == null) return candidates;
+      return withDrumReading(
+        candidates,
+        await pipeline.read(path, frame: frame),
+        _expectation(_check, night: night),
+      );
+    } on Object {
+      return candidates;
+    }
   }
 
   /// Offers [candidates] for the zone and fills in the best one if it is
