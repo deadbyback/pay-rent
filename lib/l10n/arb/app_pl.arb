@@ -574,5 +574,6 @@
   "languageChangedNotice": "Zmieniono język na: {language}. Możesz to zmienić w Więcej → Język.",
   "monthAnomalyHigh": "Wyraźnie więcej niż zwykle",
   "monthAnomalyLow": "Wyraźnie mniej niż zwykle",
-  "monthAnomalyCheck": "{what}. Jeśli cyfry się zgadzają, nic nie rób, jeśli nie — popraw odczyt."
+  "monthAnomalyCheck": "{what}. Jeśli cyfry się zgadzają, nic nie rób, jeśli nie — popraw odczyt.",
+  "docPhotosAttached": "Dołączone zdjęcia: {count}"
 }

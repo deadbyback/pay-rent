@@ -3551,6 +3551,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{what}. If the digits are right, nothing to do; if not, change the reading.'**
   String monthAnomalyCheck(String what);
+
+  /// Line on the shared bill picture: how many meter photos come with it.
+  ///
+  /// In en, this message translates to:
+  /// **'Photos attached: {count}'**
+  String docPhotosAttached(int count);
 }
 
 class _AppLocalizationsDelegate

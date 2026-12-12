@@ -28,14 +28,17 @@ class PdfFonts {
   }
 }
 
-// The light palette: exports never use the dark theme (docs/DESIGN.md).
-const _primary = PdfColor.fromInt(0xFF1F6B5A);
-const _onSurface = PdfColor.fromInt(0xFF171D1B);
-const _muted = PdfColor.fromInt(0xFF5B6360);
-const _line = PdfColor.fromInt(0xFFD6DBD8);
-const _tint = PdfColor.fromInt(0xFFE6F2EE);
+// Paper stays white so the bill prints well; the Brand theme shows in the
+// ink, the gradient plate of the total and the rule under the title.
+const _primary = PdfColor.fromInt(0xFF1E0F2E);
+const _onSurface = PdfColor.fromInt(0xFF1B1822);
+const _muted = PdfColor.fromInt(0xFF5E5A68);
+const _line = PdfColor.fromInt(0xFFD9D6DF);
 const _error = PdfColor.fromInt(0xFFBA1A1A);
 const _warning = PdfColor.fromInt(0xFFFFF1D6);
+const _plateFrom = PdfColor.fromInt(0xFFFFA17A);
+const _plateTo = PdfColor.fromInt(0xFFA58CFF);
+const _onPlate = PdfColor.fromInt(0xFF1E0F2E);
 
 PdfColor _color(int argb) => PdfColor.fromInt(argb);
 
@@ -161,27 +164,42 @@ Future<Uint8List> buildBillPdf(
           ),
         ),
         pw.Container(
-          padding: const pw.EdgeInsets.all(12),
+          padding: const pw.EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: pw.BoxDecoration(
-            color: _tint,
-            borderRadius: pw.BorderRadius.circular(8),
+            gradient: const pw.LinearGradient(
+              begin: pw.Alignment.topLeft,
+              end: pw.Alignment.bottomRight,
+              colors: [_plateFrom, _plateTo],
+            ),
+            borderRadius: pw.BorderRadius.circular(12),
           ),
           child: pw.Column(
             crossAxisAlignment: pw.CrossAxisAlignment.end,
             children: [
-              pw.Text(l10n.statementTotal, style: small),
+              pw.Text(
+                l10n.statementTotal,
+                style: const pw.TextStyle(fontSize: 9, color: _onPlate),
+              ),
               pw.Text(
                 texts.money.format(s.total),
                 style: const pw.TextStyle(
                   fontSize: 20,
                   fontWeight: pw.FontWeight.bold,
-                  color: _primary,
+                  color: _onPlate,
                 ),
               ),
             ],
           ),
         ),
       ],
+    ),
+    // A thin gradient rule: the mark of the Brand theme on paper.
+    pw.Container(
+      height: 2,
+      margin: const pw.EdgeInsets.only(top: 12),
+      decoration: const pw.BoxDecoration(
+        gradient: pw.LinearGradient(colors: [_plateFrom, _plateTo]),
+      ),
     ),
     if (s.isDraft)
       pw.Container(
@@ -215,7 +233,8 @@ Future<Uint8List> buildBillPdf(
             children: [
               dotted(line.title, _accent(meters[line.meterId])),
               cell(
-                texts.lineDetail(line),
+                // The embedded Rubik has no arrow glyph.
+                texts.lineDetail(line).replaceAll('→', '–'),
                 style: line.issue == null
                     ? small
                     : small.copyWith(color: _error),

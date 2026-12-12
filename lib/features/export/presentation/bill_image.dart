@@ -2,14 +2,15 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
-import 'package:pay_rent/app/theme/utility_colors.dart';
+import 'package:pay_rent/app/theme/night_tokens.dart';
 import 'package:pay_rent/features/export/domain/bill_document.dart';
 import 'package:pay_rent/features/export/presentation/bill_texts.dart';
 import 'package:pay_rent/features/meters/domain/meter.dart';
 import 'package:pay_rent/features/meters/presentation/meter_type_style.dart';
 
 /// The bill as a compact picture for messengers (FR-23), always in the
-/// light palette. With [photos], each meter shows a thumbnail.
+/// Brand theme, whoever sends it: a ticket with the lines and the readings,
+/// closed by the total plate. With [photos], each meter shows a thumbnail.
 class BillImage extends StatelessWidget {
   const new({
     required this.document,
@@ -26,158 +27,158 @@ class BillImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Theme(
-    data: AppTheme.light,
+    data: AppTheme.night(NightTokens.brand),
     child: Builder(builder: _build),
   );
 
   Widget _build(BuildContext context) {
     final l10n = texts.l10n;
+    const brand = NightTokens.brand;
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final textTheme = theme.textTheme;
-    final muted = textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant);
+    final onPlate = brand.onPlate;
+    final muted = textTheme.bodySmall?.copyWith(color: NightTokens.textMuted);
     final s = document.statement;
     final meters = {for (final r in document.readings) r.meter.id: r.meter};
     final payment = texts.payment(s);
     final property = document.property;
+    final withPhotos =
+        photos && document.readings.any((r) => r.photos.isNotEmpty);
 
     Widget heading(String text) => Padding(
       padding: const EdgeInsets.only(top: 20, bottom: 4),
       child: Text(
         text,
-        style: textTheme.titleSmall?.copyWith(color: colors.primary),
+        style: textTheme.titleSmall?.copyWith(color: brand.plateFrom),
       ),
     );
 
     return DefaultTextStyle(
-      style: textTheme.bodyMedium!.copyWith(color: colors.onSurface),
+      style: textTheme.bodyMedium!.copyWith(color: NightTokens.text),
       child: Container(
-        color: colors.surface,
+        color: brand.bg,
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        texts.period(s),
-                        style: textTheme.headlineSmall?.copyWith(
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      Text(l10n.docSubtitle, style: muted),
-                      const SizedBox(height: 8),
-                      Text(property.name, style: textTheme.titleSmall),
-                      if (property.address case final address?
-                          when address.isNotEmpty)
-                        Text(address, style: muted),
-                    ],
-                  ),
+            Container(
+              padding: const EdgeInsets.fromLTRB(20, 20, 20, 12),
+              decoration: BoxDecoration(
+                color: brand.surface,
+                borderRadius: const BorderRadius.vertical(
+                  top: Radius.circular(24),
                 ),
-                const SizedBox(width: 12),
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  decoration: BoxDecoration(
-                    color: colors.primaryContainer,
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      Text(
-                        l10n.statementTotal,
-                        style: textTheme.labelMedium?.copyWith(
-                          color: colors.onPrimaryContainer,
-                        ),
-                      ),
-                      Text(
-                        texts.money.format(s.total),
-                        style: context.appTextStyles.amountRow.copyWith(
-                          fontSize: 22,
-                          fontWeight: FontWeight.w700,
-                          color: colors.onPrimaryContainer,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            if (s.isDraft)
-              Container(
-                margin: const EdgeInsets.only(top: 12),
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFFFF1D6),
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Text(l10n.docDraft, style: textTheme.bodySmall),
               ),
-            heading(l10n.docCharges),
-            for (final line in s.lines)
-              _Row(
-                dot: _accent(meters[line.meterId], colors),
-                title: line.title,
-                detail: texts.lineDetail(line),
-                detailColor: line.issue == null ? null : colors.error,
-                trailing: texts.lineTotal(line),
-              ),
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Row(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Expanded(
-                    child: Text(
-                      l10n.statementTotal,
-                      style: textTheme.titleSmall,
-                    ),
-                  ),
                   Text(
-                    texts.money.format(s.total),
-                    style: context.appTextStyles.amountRow.copyWith(
+                    texts.period(s),
+                    style: textTheme.headlineSmall?.copyWith(
                       fontWeight: FontWeight.w700,
                     ),
                   ),
+                  Text(l10n.docSubtitle, style: muted),
+                  const SizedBox(height: 8),
+                  Text(property.name, style: textTheme.titleSmall),
+                  if (property.address case final address?
+                      when address.isNotEmpty)
+                    Text(address, style: muted),
+                  if (s.isDraft)
+                    Container(
+                      margin: const EdgeInsets.only(top: 12),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        border: Border.all(color: brand.due, width: 1.5),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(l10n.docDraft, style: textTheme.bodySmall),
+                    ),
+                  heading(l10n.docCharges),
+                  for (final line in s.lines)
+                    _Row(
+                      dot: _accent(meters[line.meterId]),
+                      title: line.title,
+                      detail: texts.lineDetail(line),
+                      detailColor: line.issue == null ? null : brand.danger,
+                      trailing: texts.lineTotal(line),
+                    ),
+                  if (document.readings.isNotEmpty) ...[
+                    heading(l10n.docReadings),
+                    for (final r in document.readings)
+                      _Row(
+                        dot: _accent(r.meter),
+                        title: texts.meterName(r.meter),
+                        detail:
+                            '${texts.values(r.previous, r.previousNight)}'
+                            ' (${texts.shortDate(r.previousDate)})'
+                            ' → '
+                            '${texts.values(r.current, r.currentNight)}'
+                            ' (${texts.shortDate(r.currentDate)})',
+                        trailing: texts.usage(r),
+                        thumbnail: photos ? r.photos.firstOrNull?.path : null,
+                      ),
+                  ],
                 ],
               ),
             ),
-            if (payment != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(
-                  payment,
-                  style: textTheme.bodySmall?.copyWith(
-                    color: s.needsPayment
-                        ? colors.error
-                        : colors.onSurfaceVariant,
-                  ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: brand.plateGradient,
+                borderRadius: const BorderRadius.vertical(
+                  bottom: Radius.circular(24),
                 ),
               ),
-            if (document.readings.isNotEmpty) ...[
-              heading(l10n.docReadings),
-              for (final r in document.readings)
-                _Row(
-                  dot: _accent(r.meter, colors),
-                  title: texts.meterName(r.meter),
-                  detail:
-                      '${texts.values(r.previous, r.previousNight)}'
-                      ' (${texts.shortDate(r.previousDate)})'
-                      ' → '
-                      '${texts.values(r.current, r.currentNight)}'
-                      ' (${texts.shortDate(r.currentDate)})',
-                  trailing: texts.usage(r),
-                  thumbnail: photos ? r.photos.firstOrNull?.path : null,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 16, 20, 18),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text(
+                      l10n.statementTotal,
+                      style: textTheme.labelLarge?.copyWith(color: onPlate),
+                    ),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerStart,
+                      child: Text(
+                        texts.money.format(s.total),
+                        style: context.appTextStyles.amountDisplay.copyWith(
+                          color: onPlate,
+                        ),
+                      ),
+                    ),
+                    if (payment != null)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          payment,
+                          style: textTheme.bodyMedium?.copyWith(
+                            color: onPlate,
+                            fontWeight: s.needsPayment
+                                ? FontWeight.w700
+                                : FontWeight.w400,
+                          ),
+                        ),
+                      ),
+                    if (withPhotos)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          l10n.docPhotosAttached(
+                            document.readings.fold<int>(
+                              0,
+                              (n, r) => n + r.photos.length,
+                            ),
+                          ),
+                          style: textTheme.bodySmall?.copyWith(color: onPlate),
+                        ),
+                      ),
+                  ],
                 ),
-            ],
-            const SizedBox(height: 16),
+              ),
+            ),
+            const SizedBox(height: 12),
             Text(
               l10n.docMadeWith(texts.date(createdAt)),
               style: muted,
@@ -189,9 +190,9 @@ class BillImage extends StatelessWidget {
     );
   }
 
-  static Color _accent(Meter? meter, ColorScheme colors) =>
-      meter?.type.palette(UtilityColors.light).accent ??
-      colors.onSurfaceVariant;
+  static Color _accent(Meter? meter) =>
+      meter?.type.palette(NightTokens.brand.utilityColors).accent ??
+      NightTokens.textMuted;
 }
 
 class _Row extends StatelessWidget {

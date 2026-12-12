@@ -2139,4 +2139,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String monthAnomalyCheck(String what) {
     return '$what. If the digits are right, nothing to do; if not, change the reading.';
   }
+
+  @override
+  String docPhotosAttached(int count) {
+    return 'Photos attached: $count';
+  }
 }

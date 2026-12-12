@@ -575,5 +575,6 @@
   "languageChangedNotice": "Мову змінено на «{language}». Змінити можна в «Ще → Мова».",
   "monthAnomalyHigh": "Помітно більше за звичне",
   "monthAnomalyLow": "Помітно менше за звичне",
-  "monthAnomalyCheck": "{what}. Якщо цифри правильні, нічого робити не треба, якщо ні — змініть показання."
+  "monthAnomalyCheck": "{what}. Якщо цифри правильні, нічого робити не треба, якщо ні — змініть показання.",
+  "docPhotosAttached": "До чека додано фото: {count}"
 }
