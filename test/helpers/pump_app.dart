@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:pay_rent/app/app.dart';
 import 'package:pay_rent/app/preference_keys.dart';
+import 'package:pay_rent/app/theme/night_design.dart';
 import 'package:pay_rent/core/db/app_database.dart';
 import 'package:pay_rent/core/money/money_format.dart';
 import 'package:pay_rent/core/preferences/shared_preferences_provider.dart';
@@ -42,7 +43,8 @@ Future<SharedPreferencesWithCache> createTestPreferences([
 }
 
 extension PumpApp on WidgetTester {
-  /// Pumps the whole app with in-memory preferences.
+  /// Pumps the whole app with in-memory preferences. [night] turns on the
+  /// "Night" design, which the other tests leave off.
   ///
   /// With a [database], the app reads and writes it for real; otherwise
   /// the current property is fixed to [property].
@@ -56,6 +58,7 @@ extension PumpApp on WidgetTester {
     CrashReporter? crashReporter,
     TariffCatalog tariffs = TariffCatalog.empty,
     ExperimentConfigSource? experimentConfig,
+    bool night = false,
   }) async {
     // The app sets the currency of the property it shows; start clean.
     MoneyFormat.activeCurrency = 'UAH';
@@ -90,6 +93,8 @@ extension PumpApp on WidgetTester {
             currentPropertyProvider.overrideWith(
               (ref) => Stream.value(property),
             ),
+          // Most tests are written for the classic and "L" designs.
+          nightDesignProvider.overrideWithValue(night),
           ...overrides,
         ],
         child: const PayRentApp(),

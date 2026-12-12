@@ -71,9 +71,6 @@ flutter:
     - assets/tariffs/
 
   fonts:
-    - family: RobotoFlex
+    - family: Rubik
       fonts:
-        - asset: assets/fonts/RobotoFlex.ttf
-    - family: RobotoMono
-      fonts:
-        - asset: assets/fonts/RobotoMono.ttf
+        - asset: assets/fonts/Rubik.ttf
