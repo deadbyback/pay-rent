@@ -4,10 +4,13 @@ import 'package:pay_rent/app/theme/night_tokens.dart';
 
 /// A destination of a [NightNavBar].
 class NightNavDestination {
-  const new({required this.icon, required this.label});
+  const new({required this.icon, required this.label, this.badge = false});
 
   final IconData icon;
   final String label;
+
+  /// A dot on the icon: something new waits behind this destination.
+  final bool badge;
 }
 
 /// A floating bottom bar with four destinations: an icon in a 56 x 30 pill
@@ -83,12 +86,21 @@ class NightNavBar extends StatelessWidget {
                                         : null,
                                     borderRadius: BorderRadius.circular(15),
                                   ),
-                                  child: Icon(
-                                    destinations[i].icon,
-                                    size: 22,
-                                    color: i == selectedIndex
-                                        ? night.plateFrom
-                                        : NightTokens.textMuted,
+                                  child: Badge(
+                                    isLabelVisible: destinations[i].badge,
+                                    smallSize: 8,
+                                    backgroundColor: night.due,
+                                    alignment: const AlignmentDirectional(
+                                      0.5,
+                                      -0.6,
+                                    ),
+                                    child: Icon(
+                                      destinations[i].icon,
+                                      size: 22,
+                                      color: i == selectedIndex
+                                          ? night.plateFrom
+                                          : NightTokens.textMuted,
+                                    ),
                                   ),
                                 ),
                               ),

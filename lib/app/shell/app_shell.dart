@@ -3,6 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/shell/fresh_app_shell.dart';
+import 'package:pay_rent/app/shell/night_app_shell.dart';
+import 'package:pay_rent/app/theme/night_design.dart';
 import 'package:pay_rent/core/motion/page_transitions.dart';
 import 'package:pay_rent/features/experiments/domain/design_experiment.dart';
 import 'package:pay_rent/features/experiments/presentation/design_experiment_host.dart';
@@ -18,6 +20,10 @@ class AppShell extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // "Night" has no design test: the old designs wait for the cleanup.
+    if (ref.watch(nightDesignProvider)) {
+      return NightAppShell(navigationShell: navigationShell);
+    }
     final fresh =
         ref.watch(designControllerProvider.select((s) => s.design)) ==
         UiDesign.fresh;

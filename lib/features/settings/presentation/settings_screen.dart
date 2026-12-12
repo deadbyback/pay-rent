@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/router/app_routes.dart';
+import 'package:pay_rent/app/theme/night_design.dart';
 import 'package:pay_rent/features/app_lock/presentation/app_lock_tile.dart';
 import 'package:pay_rent/features/experiments/presentation/design_section.dart';
 import 'package:pay_rent/features/feedback/presentation/diagnostics_section.dart';
@@ -21,6 +22,8 @@ class SettingsScreen extends ConsumerWidget {
     final l10n = context.l10n;
     final language = ref.watch(languageControllerProvider);
     final themeMode = ref.watch(themeModeControllerProvider);
+    // "Night" is dark only and has no design test.
+    final night = ref.watch(nightDesignProvider);
     final property = ref.watch(currentPropertyProvider).value;
     return Scaffold(
       appBar: AppBar(title: Text(l10n.navMore)),
@@ -65,38 +68,40 @@ class SettingsScreen extends ConsumerWidget {
             subtitle: Text(language?.nativeName ?? l10n.languageSystem),
             onTap: () => _pickLanguage(context, ref, language),
           ),
-          ListTile(
-            leading: const Icon(Symbols.contrast_rounded),
-            title: Text(l10n.settingsTheme),
-          ),
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: SegmentedButton<AppThemeMode>(
-              // Three segments share a phone-wide row: the check mark would
-              // push longer labels ("Системная") onto a second line.
-              showSelectedIcon: false,
-              segments: [
-                ButtonSegment(
-                  value: AppThemeMode.system,
-                  label: Text(l10n.themeSystem),
-                ),
-                ButtonSegment(
-                  value: AppThemeMode.light,
-                  label: Text(l10n.themeLight),
-                ),
-                ButtonSegment(
-                  value: AppThemeMode.dark,
-                  label: Text(l10n.themeDark),
-                ),
-              ],
-              selected: {themeMode},
-              onSelectionChanged: (selection) => ref
-                  .read(themeModeControllerProvider.notifier)
-                  .select(selection.single),
+          if (!night) ...[
+            ListTile(
+              leading: const Icon(Symbols.contrast_rounded),
+              title: Text(l10n.settingsTheme),
             ),
-          ),
-          const SizedBox(height: 8),
-          const DesignSection(),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: SegmentedButton<AppThemeMode>(
+                // Three segments share a phone-wide row: the check mark would
+                // push longer labels ("Системная") onto a second line.
+                showSelectedIcon: false,
+                segments: [
+                  ButtonSegment(
+                    value: AppThemeMode.system,
+                    label: Text(l10n.themeSystem),
+                  ),
+                  ButtonSegment(
+                    value: AppThemeMode.light,
+                    label: Text(l10n.themeLight),
+                  ),
+                  ButtonSegment(
+                    value: AppThemeMode.dark,
+                    label: Text(l10n.themeDark),
+                  ),
+                ],
+                selected: {themeMode},
+                onSelectionChanged: (selection) => ref
+                    .read(themeModeControllerProvider.notifier)
+                    .select(selection.single),
+              ),
+            ),
+            const SizedBox(height: 8),
+            const DesignSection(),
+          ],
           const AppLockTile(),
           const Divider(),
           const DiagnosticsSection(),
