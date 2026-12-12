@@ -494,6 +494,8 @@
   "supplierServesProperty": "Обслуживает ваш адрес · {regions}",
   "supplierAreaHint": "Укажите область в данных жилья, и ваши поставщики будут первыми в списке.",
   "scanShoot": "Сделать фото",
+  "scanCameraTitle": "Камера недоступна",
+  "scanCameraPickPhoto": "Выбрать фото",
   "scanTypeInstead": "Ввести вручную",
   "scanLastReading": "Последнее {value} · {date}",
   "scanShort": "Сканировать",

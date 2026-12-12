@@ -3066,6 +3066,18 @@ abstract class AppLocalizations {
   /// **'Take the photo'**
   String get scanShoot;
 
+  /// Scan screen: title when the camera can’t be opened.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera isn’t available'**
+  String get scanCameraTitle;
+
+  /// Scan screen: main button when the camera is unavailable; opens the gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo'**
+  String get scanCameraPickPhoto;
+
   /// Scan screen: button that closes the camera to type the reading by hand.
   ///
   /// In en, this message translates to:

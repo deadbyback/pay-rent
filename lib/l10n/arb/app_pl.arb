@@ -494,6 +494,8 @@
   "supplierServesProperty": "Obsługuje Twój adres · {regions}",
   "supplierAreaHint": "Ustaw region w danych mieszkania, aby najpierw zobaczyć swoich dostawców.",
   "scanShoot": "Zrób zdjęcie",
+  "scanCameraTitle": "Aparat jest niedostępny",
+  "scanCameraPickPhoto": "Wybierz zdjęcie",
   "scanTypeInstead": "Wpisz ręcznie",
   "scanLastReading": "Ostatni {value} · {date}",
   "scanShort": "Skanuj",

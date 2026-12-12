@@ -8,8 +8,12 @@ import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart' as p;
 import 'package:pay_rent/app/theme/app_design.dart';
 import 'package:pay_rent/app/theme/app_text_styles.dart';
+import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/app/theme/color_schemes.dart';
+import 'package:pay_rent/app/theme/drum_colors.dart';
+import 'package:pay_rent/app/theme/night_tokens.dart';
 import 'package:pay_rent/core/numbers/decimal_format.dart';
+import 'package:pay_rent/core/widgets/night/night_state_screen.dart';
 import 'package:pay_rent/features/ocr/data/meter_text_recognizer.dart';
 import 'package:pay_rent/features/ocr/data/ocr_image_prep.dart';
 import 'package:pay_rent/features/ocr/data/preview_prep.dart';
@@ -727,11 +731,13 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
     final title = widget.title;
     final subtitle = widget.subtitle;
     final photo = _photo;
+    final look = _lookOf(context);
+    final cameraDown = _failed && photo == null && context.isNight;
     final hint = photo != null
         ? l10n.scanPhotoHint
         : (_failed ? l10n.scanCameraFailed : l10n.scanHint);
     return Scaffold(
-      backgroundColor: _background,
+      backgroundColor: look.background,
       body: SafeArea(
         child: Column(
           children: [
@@ -743,10 +749,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                     key: const Key('scan.close'),
                     tooltip: l10n.cancel,
                     onPressed: () => Navigator.of(context).pop(),
-                    icon: const Icon(
-                      Symbols.close_rounded,
-                      color: Colors.white,
-                    ),
+                    icon: Icon(Symbols.close_rounded, color: look.title),
                   ),
                   Expanded(
                     child: Column(
@@ -759,7 +762,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.titleMedium?.copyWith(
-                              color: Colors.white,
+                              color: look.title,
                             ),
                           ),
                         if (subtitle != null)
@@ -770,7 +773,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: _muted,
+                              color: look.muted,
                             ),
                           ),
                       ],
@@ -786,72 +789,86 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                       _torch
                           ? Symbols.flash_on_rounded
                           : Symbols.flash_off_rounded,
-                      color: Colors.white,
+                      color: look.title,
                     ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: 8),
-            Expanded(child: _feed(context, controller)),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
-              child: Text(
-                hint,
-                key: const Key('scan.hint'),
-                textAlign: TextAlign.center,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: const Color(0xFFDCE3E0),
+            if (cameraDown)
+              Expanded(
+                child: NightStateScreen(
+                  key: const Key('scan.cameraDown'),
+                  icon: Symbols.videocam_off_rounded,
+                  title: l10n.scanCameraTitle,
+                  body: l10n.scanCameraFailed,
+                  primaryLabel: l10n.scanCameraPickPhoto,
+                  onPrimary: _pickPhoto,
+                  secondaryLabel: l10n.scanTypeInstead,
+                  onSecondary: () =>
+                      Navigator.of(context).pop(const ScanTypeInstead()),
+                ),
+              )
+            else ...[
+              const SizedBox(height: 8),
+              Expanded(child: _feed(context, controller)),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 12, 24, 0),
+                child: Text(
+                  hint,
+                  key: const Key('scan.hint'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(color: look.hint),
                 ),
               ),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  if (photo == null)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    if (photo == null)
+                      _SideButton(
+                        key: const Key('scan.gallery'),
+                        icon: Symbols.photo_library_rounded,
+                        tooltip: l10n.readingPhotoPick,
+                        onPressed: _busy ? null : _pickPhoto,
+                      )
+                    else
+                      _SideButton(
+                        key: const Key('scan.camera'),
+                        icon: Symbols.photo_camera_rounded,
+                        tooltip: l10n.scanBackToCamera,
+                        onPressed: _backToCamera,
+                      ),
+                    if (photo == null)
+                      _Shutter(
+                        key: const Key('scan.shoot'),
+                        busy: _busy,
+                        label: l10n.scanShoot,
+                        onTap: controller == null ? null : _shoot,
+                      )
+                    else
+                      _Shutter(
+                        key: const Key('scan.use'),
+                        busy: _photoReading || _photoFrame() == null,
+                        label: l10n.scanUsePhoto,
+                        icon: Symbols.check_rounded,
+                        onTap: _usePhoto,
+                      ),
                     _SideButton(
-                      key: const Key('scan.gallery'),
-                      icon: Symbols.photo_library_rounded,
-                      tooltip: l10n.readingPhotoPick,
-                      onPressed: _busy ? null : _pickPhoto,
-                    )
-                  else
-                    _SideButton(
-                      key: const Key('scan.camera'),
-                      icon: Symbols.photo_camera_rounded,
-                      tooltip: l10n.scanBackToCamera,
-                      onPressed: _backToCamera,
+                      key: const Key('scan.type'),
+                      icon: Symbols.keyboard_rounded,
+                      tooltip: l10n.scanTypeInstead,
+                      onPressed: _busy
+                          ? null
+                          : () =>
+                                Navigator.of(context)
+                                    .pop(const ScanTypeInstead()),
                     ),
-                  if (photo == null)
-                    _Shutter(
-                      key: const Key('scan.shoot'),
-                      busy: _busy,
-                      label: l10n.scanShoot,
-                      onTap: controller == null ? null : _shoot,
-                    )
-                  else
-                    _Shutter(
-                      key: const Key('scan.use'),
-                      busy: _photoReading || _photoFrame() == null,
-                      label: l10n.scanUsePhoto,
-                      icon: Symbols.check_rounded,
-                      onTap: _usePhoto,
-                    ),
-                  _SideButton(
-                    key: const Key('scan.type'),
-                    icon: Symbols.keyboard_rounded,
-                    tooltip: l10n.scanTypeInstead,
-                    onPressed: _busy
-                        ? null
-                        : () =>
-                              Navigator.of(context)
-                                  .pop(const ScanTypeInstead()),
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
+            ],
           ],
         ),
       ),
@@ -886,7 +903,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                const ColoredBox(color: _feedBackground),
+                ColoredBox(color: _lookOf(context).feed),
                 if (_photo case final photo?)
                   if (photo.size case final size?)
                     Positioned.fromRect(
@@ -919,6 +936,7 @@ class _ScanScreenState extends State<ScanScreen> with WidgetsBindingObserver {
                   key: const Key('scan.frame'),
                   painter: _FramePainter(
                     frame,
+                    _lookOf(context),
                     sure: _liveState == LiveState.sure,
                     fresh: context.isFreshDesign,
                   ),
@@ -1031,6 +1049,7 @@ class LiveReadout extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final theme = Theme.of(context);
+    final look = _lookOf(context);
     final c = candidate;
     final Widget child;
     if (state == LiveState.searching || c == null) {
@@ -1038,14 +1057,20 @@ class LiveReadout extends StatelessWidget {
         key: const ValueKey('searching'),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
-          color: Colors.black54,
+          color: look.night
+              ? look.readoutIdle.withValues(alpha: 0.92)
+              : Colors.black54,
+          border: look.night ? Border.all(color: look.sideBorder!) : null,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (scanning && !failed) ...[
-              const _ScanSpinner(key: Key('scan.live.spinner'), color: _muted),
+              _ScanSpinner(
+                key: const Key('scan.live.spinner'),
+                color: look.muted,
+              ),
               const SizedBox(width: 10),
             ],
             Flexible(
@@ -1055,7 +1080,7 @@ class LiveReadout extends StatelessWidget {
                     : reading && scanning
                     ? l10n.scanLiveReading
                     : l10n.scanLiveSearching,
-                style: theme.textTheme.bodyMedium?.copyWith(color: _muted),
+                style: theme.textTheme.bodyMedium?.copyWith(color: look.muted),
               ),
             ),
           ],
@@ -1069,7 +1094,13 @@ class LiveReadout extends StatelessWidget {
       // warning, never filled in; a shot takes it to the form to decide.
       final previous = expectation.previous;
       final below = !sure && !partial && c.belowPrevious && previous != null;
-      final background = sure
+      final background = look.night
+          ? (sure
+                ? look.readoutSure
+                : partial
+                ? look.readoutPartial
+                : look.readoutIdle)
+          : sure
           ? (fresh
                 ? AppColorSchemes.accent
                 : AppColorSchemes.light.primaryContainer)
@@ -1080,7 +1111,9 @@ class LiveReadout extends StatelessWidget {
                 : Colors.black87);
       final radius = BorderRadius.circular(fresh ? 28 : 16);
       final foreground = sure || partial
-          ? const Color(0xFF0B0D0C)
+          ? look.onReadout
+          : look.night
+          ? NightTokens.text
           : Colors.white;
       final caption = reading && scanning && !sure && !partial
           ? l10n.scanLiveReading
@@ -1094,7 +1127,12 @@ class LiveReadout extends StatelessWidget {
       child = Material(
         key: ValueKey(state),
         color: background,
-        borderRadius: radius,
+        shape: look.night && !sure && !partial
+            ? RoundedRectangleBorder(
+                borderRadius: radius,
+                side: BorderSide(color: look.sideBorder!),
+              )
+            : RoundedRectangleBorder(borderRadius: radius),
         child: InkWell(
           borderRadius: radius,
           onTap: sure || partial || below ? onTap : null,
@@ -1120,7 +1158,7 @@ class LiveReadout extends StatelessWidget {
                         ? Symbols.warning_rounded
                         : Symbols.help_rounded,
                     key: below ? const Key('scan.live.below') : null,
-                    color: below ? _warning : foreground,
+                    color: below ? look.warning : foreground,
                     size: 22,
                   ),
                 const SizedBox(width: 10),
@@ -1289,20 +1327,104 @@ class _SweepPainter extends CustomPainter {
   bool shouldRepaint(_SweepPainter old) => old.t != t;
 }
 
-/// The warning icon on the dark readout.
-const _warning = Color(0xFFFFB74D);
+/// Colors of the camera screen. It is dark in every design; in "Night" they
+/// come from the theme's tokens, otherwise they are the fixed ones of the
+/// mockup.
+class _Look {
+  const new({
+    required this.night,
+    required this.warning,
+    required this.background,
+    required this.feed,
+    required this.sureCorner,
+    required this.idleCorner,
+    required this.muted,
+    required this.hint,
+    required this.title,
+    required this.sideButton,
+    required this.sideBorder,
+    required this.readoutIdle,
+    required this.readoutSure,
+    required this.readoutPartial,
+    required this.onReadout,
+    required this.gradient,
+  });
 
-/// The screen behind the camera, as in the mockup.
-const _background = Color(0xFF0B0D0C);
+  final bool night;
 
-/// Shown until the camera starts.
-const _feedBackground = Color(0xFF2A2D2C);
+  /// The warning icon on the dark readout.
+  final Color warning;
 
-/// The frame's corners once the digits read surely.
-const _sureCorner = Color(0xFF7BE0A0);
+  /// The screen behind the camera.
+  final Color background;
 
-/// Secondary text on the dark screen.
-const _muted = Color(0xFFB8C2BE);
+  /// Shown until the camera starts.
+  final Color feed;
+
+  /// The frame's corners once the digits read surely.
+  final Color sureCorner;
+
+  /// The frame's corners while it looks.
+  final Color idleCorner;
+
+  /// Secondary text on the dark screen.
+  final Color muted;
+  final Color hint;
+  final Color title;
+  final Color sideButton;
+  final Color? sideBorder;
+  final Color readoutIdle;
+  final Color readoutSure;
+  final Color readoutPartial;
+
+  /// Text and icons on a sure or partial readout.
+  final Color onReadout;
+
+  /// The shutter's fill; white when null.
+  final Gradient? gradient;
+}
+
+_Look _lookOf(BuildContext context) {
+  if (!context.isNight) {
+    return const _Look(
+      night: false,
+      warning: Color(0xFFFFB74D),
+      background: Color(0xFF0B0D0C),
+      feed: Color(0xFF2A2D2C),
+      sureCorner: Color(0xFF7BE0A0),
+      idleCorner: Color(0xFFA8F2DB),
+      muted: Color(0xFFB8C2BE),
+      hint: Color(0xFFDCE3E0),
+      title: Colors.white,
+      sideButton: Color(0xFF262A28),
+      sideBorder: null,
+      readoutIdle: Colors.black87,
+      readoutSure: Color(0xFFA8F2DB),
+      readoutPartial: Color(0xFFFFE08A),
+      onReadout: Color(0xFF0B0D0C),
+      gradient: null,
+    );
+  }
+  final n = context.night;
+  return _Look(
+    night: true,
+    warning: n.due,
+    background: n.bg,
+    feed: n.surface,
+    sureCorner: n.plus,
+    idleCorner: n.plateFrom,
+    muted: NightTokens.textMuted,
+    hint: NightTokens.text,
+    title: NightTokens.text,
+    sideButton: n.surfaceHigh,
+    sideBorder: n.borderStrong,
+    readoutIdle: n.surface,
+    readoutSure: n.plus,
+    readoutPartial: n.due,
+    onReadout: n.onPlate,
+    gradient: n.plateGradient,
+  );
+}
 
 /// A round dark button next to the shutter.
 class _SideButton extends StatelessWidget {
@@ -1321,6 +1443,7 @@ class _SideButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final look = _lookOf(context);
     final side = small ? 40.0 : 48.0;
     return IconButton(
       tooltip: tooltip,
@@ -1328,9 +1451,12 @@ class _SideButton extends StatelessWidget {
       style: IconButton.styleFrom(
         fixedSize: Size.square(side),
         minimumSize: Size.square(side),
-        backgroundColor: small ? Colors.black54 : const Color(0xFF262A28),
-        foregroundColor: Colors.white,
+        backgroundColor: small ? Colors.black54 : look.sideButton,
+        foregroundColor: look.night ? NightTokens.text : Colors.white,
         disabledForegroundColor: Colors.white38,
+        side: look.sideBorder == null || small
+            ? null
+            : BorderSide(color: look.sideBorder!),
       ),
       icon: Icon(icon, size: small ? 20 : 24),
     );
@@ -1355,37 +1481,56 @@ class _Shutter extends StatelessWidget {
   final IconData? icon;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    button: true,
-    label: label,
-    child: GestureDetector(
-      onTap: busy ? null : onTap,
-      child: Container(
-        width: 80,
-        height: 80,
-        padding: const EdgeInsets.all(6),
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(color: Colors.white, width: 3),
-        ),
-        child: DecoratedBox(
+  Widget build(BuildContext context) {
+    final look = _lookOf(context);
+    final ring = look.night ? NightTokens.text : Colors.white;
+    return Semantics(
+      button: true,
+      label: label,
+      child: GestureDetector(
+        onTap: busy ? null : onTap,
+        child: Container(
+          width: 80,
+          height: 80,
+          padding: const EdgeInsets.all(6),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: busy ? Colors.white54 : Colors.white,
+            border: Border.all(color: ring, width: 3),
           ),
-          child: icon == null ? null : Icon(icon, color: _background, size: 32),
+          // Night: the plate gradient inside the ring, a calm white
+          // otherwise.
+          child: Opacity(
+            opacity: busy && look.night ? 0.5 : 1,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: look.gradient != null
+                    ? null
+                    : (busy ? Colors.white54 : Colors.white),
+                gradient: look.gradient,
+              ),
+              child: icon == null
+                  ? null
+                  : Icon(
+                      icon,
+                      color: look.night ? look.onReadout : look.background,
+                      size: 32,
+                    ),
+            ),
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 /// Dims everything outside the frame and marks its corners, which resize
 /// it.
 class _FramePainter extends CustomPainter {
-  const new(this.frame, {this.sure = false, this.fresh = false});
+  const new(this.frame, this.look, {this.sure = false, this.fresh = false});
 
   final Rect frame;
+  final _Look look;
 
   /// The digits inside read surely: the corners light up.
   final bool sure;
@@ -1402,9 +1547,11 @@ class _FramePainter extends CustomPainter {
     // Classic: the light theme's primary container, as in the mockup; it
     // stays light on the camera in both themes. New: warm light while
     // searching, the accent once the digits read surely.
-    final color = fresh
+    final color = look.night
+        ? (sure ? look.sureCorner : look.idleCorner)
+        : fresh
         ? (sure ? AppColorSchemes.accent : AppColorSchemes.windowLight)
-        : (sure ? _sureCorner : AppColorSchemes.light.primaryContainer);
+        : (sure ? look.sureCorner : AppColorSchemes.light.primaryContainer);
     final corner = Paint()
       ..color = color
       ..style = PaintingStyle.stroke
@@ -1452,7 +1599,10 @@ class _FramePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_FramePainter old) =>
-      old.frame != frame || old.sure != sure || old.fresh != fresh;
+      old.frame != frame ||
+      old.sure != sure ||
+      old.fresh != fresh ||
+      old.look.night != look.night;
 }
 
 /// The read value on drum cells: each digit flies up into its cell when it
@@ -1465,8 +1615,9 @@ class _FlyingDigits extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final drum = context.isNight ? NightTokens.drum : DrumColors.standard;
     final style = Theme.of(context).textTheme.titleMedium?.copyWith(
-      color: Colors.white,
+      color: drum.digit,
       fontFamily: AppFonts.ui,
       fontWeight: FontWeight.w600,
       fontFeatures: const [FontFeature.tabularFigures()],
@@ -1479,7 +1630,7 @@ class _FlyingDigits extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(
-          color: const Color(0xFF16191F),
+          color: drum.body,
           borderRadius: BorderRadius.circular(8),
         ),
         child: Row(
@@ -1494,9 +1645,7 @@ class _FlyingDigits extends StatelessWidget {
                   height: 28,
                   margin: const EdgeInsets.symmetric(horizontal: 1),
                   decoration: BoxDecoration(
-                    color: dot >= 0 && i > dot
-                        ? const Color(0xFFD0453C)
-                        : const Color(0xFF2A2F38),
+                    color: dot >= 0 && i > dot ? drum.fractionCell : drum.cell,
                     borderRadius: BorderRadius.circular(4),
                   ),
                   clipBehavior: Clip.hardEdge,

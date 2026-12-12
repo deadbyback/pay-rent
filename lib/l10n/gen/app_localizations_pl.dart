@@ -1875,6 +1875,12 @@ class AppLocalizationsPl extends AppLocalizations {
   String get scanShoot => 'Zrób zdjęcie';
 
   @override
+  String get scanCameraTitle => 'Aparat jest niedostępny';
+
+  @override
+  String get scanCameraPickPhoto => 'Wybierz zdjęcie';
+
+  @override
   String get scanTypeInstead => 'Wpisz ręcznie';
 
   @override
