@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Every string in the English template must be translated: a missing key
-/// silently falls back to English in the uk and ru builds.
+/// silently falls back to English in the uk, ru and pl builds.
 void main() {
   Set<String> keysOf(String locale) {
     final file = File('lib/l10n/arb/app_$locale.arb');
@@ -14,7 +14,7 @@ void main() {
 
   final template = keysOf('en');
 
-  for (final locale in ['uk', 'ru']) {
+  for (final locale in ['uk', 'ru', 'pl']) {
     test('app_$locale.arb has every key of app_en.arb', () {
       final keys = keysOf(locale);
       expect(template.difference(keys), isEmpty, reason: 'missing in $locale');

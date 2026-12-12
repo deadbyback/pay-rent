@@ -23,6 +23,7 @@ import 'package:pay_rent/features/statements/presentation/bill_screen.dart';
 import 'package:pay_rent/features/statements/presentation/bills_screen.dart';
 import 'package:pay_rent/features/statements/presentation/fresh_bill_screen.dart';
 import 'package:pay_rent/features/statements/presentation/fresh_bills_screen.dart';
+import 'package:pay_rent/features/statements/presentation/night_bills_screen.dart';
 import 'package:pay_rent/features/suppliers/presentation/supplier_form_screen.dart';
 import 'package:pay_rent/features/sync/presentation/account_screen.dart';
 import 'package:pay_rent/features/tariffs/presentation/charge_form_screen.dart';
@@ -132,6 +133,7 @@ GoRouter appRouter(Ref ref) {
                 builder: (context, state) => const DesignSwitch(
                   classic: BillsScreen(),
                   fresh: FreshBillsScreen(),
+                  night: NightBillsScreen(),
                 ),
                 routes: [
                   GoRoute(

@@ -1,6 +1,5 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
-
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -28,8 +27,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get monthEmptyTitle => 'No place yet';
 
   @override
-  String get monthEmptyBody =>
-      'Add your place to start tracking meters and bills.';
+  String get monthEmptyBody => 'Add your place to start tracking meters and bills.';
 
   @override
   String get metersEmptyTitle => 'No meters yet';
@@ -53,8 +51,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appLockSetting => 'App lock';
 
   @override
-  String get appLockSettingHint =>
-      'Fingerprint, face or the phone’s PIN when the app opens';
+  String get appLockSettingHint => 'Fingerprint, face or the phone’s PIN when the app opens';
 
   @override
   String get appLockUnavailable => 'Set up a screen lock on the phone first.';
@@ -101,8 +98,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackSubtitle => 'Report a bug or suggest an idea';
 
   @override
-  String get feedbackIntro =>
-      'Found a bug or have an idea? Write it here. If a reading wasn\'t recognized, attach a photo of the meter.';
+  String get feedbackIntro => 'Found a bug or have an idea? Write it here. If a reading wasn\'t recognized, attach a photo of the meter.';
 
   @override
   String get feedbackMessage => 'Your message';
@@ -114,16 +110,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackContactHint => 'Email or Telegram';
 
   @override
-  String get feedbackSentWith =>
-      'Sent with the app version and phone model, nothing else.';
+  String get feedbackSentWith => 'Sent with the app version and phone model, nothing else.';
 
   @override
-  String get feedbackShareInstead =>
-      'Crash reports are off, so the share menu opens: pick email or a messenger.';
+  String get feedbackShareInstead => 'Crash reports are off, so the share menu opens: pick email or a messenger.';
 
   @override
-  String get feedbackShareNoDirect =>
-      'This build can\'t send feedback directly, so the share menu opens: pick email or a messenger.';
+  String get feedbackShareNoDirect => 'This build can\'t send feedback directly, so the share menu opens: pick email or a messenger.';
 
   @override
   String get feedbackSend => 'Send';
@@ -138,8 +131,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crashReports => 'Send crash reports';
 
   @override
-  String get crashReportsSubtitle =>
-      'Error details and the app version, without your data';
+  String get crashReportsSubtitle => 'Error details and the app version, without your data';
 
   @override
   String get themeSystem => 'System';
@@ -151,8 +143,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeDark => 'Dark';
 
   @override
-  String get errorGeneric =>
-      'Something went wrong. Restart the app and try again.';
+  String get errorGeneric => 'Something went wrong. Restart the app and try again.';
 
   @override
   String get propertyAdd => 'Add your place';
@@ -219,15 +210,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingPlaceTitle => 'Your place';
 
   @override
-  String get onboardingPlaceBody =>
-      'Area and residents are used to split bills that are not metered.';
+  String get onboardingPlaceBody => 'Area and residents are used to split bills that are not metered.';
 
   @override
   String get onboardingMetersTitle => 'Your meters';
 
   @override
-  String get onboardingMetersBody =>
-      'Tick the meters you have and enter what they show today. Serial numbers can be added later.';
+  String get onboardingMetersBody => 'Tick the meters you have and enter what they show today. Serial numbers can be added later.';
 
   @override
   String get metersNoPlaceBody => 'Add your place first, then its meters.';
@@ -260,8 +249,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meterType => 'Type';
 
   @override
-  String get meterTypeLocked =>
-      'To change the type, delete the meter and add a new one';
+  String get meterTypeLocked => 'To change the type, delete the meter and add a new one';
 
   @override
   String get meterScheme => 'Tariff';
@@ -300,8 +288,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meterInstalledAt => 'Starting reading date';
 
   @override
-  String get meterInstalledAtHelper =>
-      'When the meter was installed or first read';
+  String get meterInstalledAtHelper => 'When the meter was installed or first read';
 
   @override
   String get meterSerial => 'Serial number';
@@ -335,8 +322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get meterDeleteBody =>
-      'It disappears from the list and from future bills.';
+  String get meterDeleteBody => 'It disappears from the list and from future bills.';
 
   @override
   String get readingErrorNegative => 'A reading cannot be negative';
@@ -416,15 +402,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingSourceOcrEdited => 'Corrected';
 
   @override
-  String get readingDateBeforeStart =>
-      'This is before the meter\'s starting reading';
+  String get readingDateBeforeStart => 'This is before the meter\'s starting reading';
 
   @override
   String get readingDateInFuture => 'The date cannot be in the future';
 
   @override
-  String get readingDateDuplicate =>
-      'There is already a reading on this day. Edit it instead.';
+  String get readingDateDuplicate => 'There is already a reading on this day. Edit it instead.';
 
   @override
   String readingBelowPrevious(String value) {
@@ -440,8 +424,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get readingDeleteTitle => 'Delete this reading?';
 
   @override
-  String get readingDeleteBody =>
-      'Consumption is recalculated from the readings around it.';
+  String get readingDeleteBody => 'Consumption is recalculated from the readings around it.';
 
   @override
   String readingAnomaly(int factor) {
@@ -449,12 +432,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get readingAnomalyLow =>
-      'That is far below your usual consumption. Check the digits before saving.';
+  String get readingAnomalyLow => 'That is far below your usual consumption. Check the digits before saving.';
 
   @override
-  String get readingAnomalyScanned =>
-      'The scanned value is far from your usual consumption. Compare it with the drums before saving.';
+  String get readingAnomalyScanned => 'The scanned value is far from your usual consumption. Compare it with the drums before saving.';
 
   @override
   String readingMissedMonths(String months) {
@@ -538,8 +519,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get meterReplacedNote =>
-      'This meter was replaced. Its history is kept for past bills.';
+  String get meterReplacedNote => 'This meter was replaced. Its history is kept for past bills.';
 
   @override
   String meterReplaceTitle(String meter) {
@@ -547,15 +527,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get meterReplaceBody =>
-      'The old meter keeps its history. The new one starts from its own reading, so the swap never shows negative consumption.';
+  String get meterReplaceBody => 'The old meter keeps its history. The new one starts from its own reading, so the swap never shows negative consumption.';
 
   @override
   String get meterReplaceDate => 'Replacement date';
 
   @override
-  String get meterReplaceDateTooEarly =>
-      'The old meter has readings after this date';
+  String get meterReplaceDateTooEarly => 'The old meter has readings after this date';
 
   @override
   String get meterReplaceOld => 'Old meter';
@@ -564,8 +542,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meterReplaceFinal => 'Final reading';
 
   @override
-  String get meterReplaceFinalHelper =>
-      'Optional. Counts towards this month\'s bill.';
+  String get meterReplaceFinalHelper => 'Optional. Counts towards this month\'s bill.';
 
   @override
   String get meterReplaceNew => 'New meter';
@@ -580,8 +557,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tariffsEmptyTitle => 'No charges yet';
 
   @override
-  String get tariffsEmptyBody =>
-      'Add what you pay every month: utilities by meter, rent, heating and other fees. Tap a suggestion to start.';
+  String get tariffsEmptyBody => 'Add what you pay every month: utilities by meter, rent, heating and other fees. Tap a suggestion to start.';
 
   @override
   String get tariffsSuggested => 'Suggested';
@@ -599,8 +575,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chargeKind => 'How it’s calculated';
 
   @override
-  String get chargeKindLocked =>
-      'The calculation can’t be changed after saving. Delete the charge and add a new one instead.';
+  String get chargeKindLocked => 'The calculation can’t be changed after saving. Delete the charge and add a new one instead.';
 
   @override
   String get chargeKindPerUnit => 'By meter';
@@ -637,8 +612,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chargeMeter => 'Meter';
 
   @override
-  String get chargeMeterRequired =>
-      'No meters yet. Add one on the Meters tab first.';
+  String get chargeMeterRequired => 'No meters yet. Add one on the Meters tab first.';
 
   @override
   String get chargeZone => 'Zone';
@@ -667,22 +641,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chargeAllYear => 'All year';
 
   @override
-  String get chargeSeasonHelper =>
-      'Turn off to bill only in some months, like heating.';
+  String get chargeSeasonHelper => 'Turn off to bill only in some months, like heating.';
 
   @override
   String get chargeMonthsRequired => 'Pick at least one month';
 
   @override
-  String get chargeAreaMissing =>
-      'Set the area in the property settings so this charge can be calculated.';
+  String get chargeAreaMissing => 'Set the area in the property settings so this charge can be calculated.';
 
   @override
   String get chargeCapacity => 'Annual capacity';
 
   @override
-  String get chargeCapacityHelper =>
-      'Usually your consumption over the last gas year (October to September). It is on the gas distribution bill or in the operator’s online account. Each month: capacity ÷ 12 × price.';
+  String get chargeCapacityHelper => 'Usually your consumption over the last gas year (October to September). It is on the gas distribution bill or in the operator’s online account. Each month: capacity ÷ 12 × price.';
 
   @override
   String get chargeCapacityInvalid => 'Enter m³ a year, for example 1200';
@@ -792,12 +763,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statementNoCharges => 'Nothing to bill yet';
 
   @override
-  String get statementNoChargesBody =>
-      'Add tariffs to see the bill for the month.';
+  String get statementNoChargesBody => 'Add tariffs to see the bill for the month.';
 
   @override
-  String get statementAdjustHint =>
-      'Tap a line to adjust it, for example after a recalculation or for a discount.';
+  String get statementAdjustHint => 'Tap a line to adjust it, for example after a recalculation or for a discount.';
 
   @override
   String statementAdjustment(String amount) {
@@ -813,15 +782,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get statementAdjustAmount => 'Amount to add';
 
   @override
-  String get statementAdjustAmountHelper =>
-      'Use a minus for a discount or a refund. Empty removes the adjustment.';
+  String get statementAdjustAmountHelper => 'Use a minus for a discount or a refund. Empty removes the adjustment.';
 
   @override
   String get statementAdjustComment => 'Comment';
 
   @override
-  String get statementAmountInvalid =>
-      'Enter an amount with up to 2 decimal places';
+  String get statementAmountInvalid => 'Enter an amount with up to 2 decimal places';
 
   @override
   String get statementClose => 'Close month';
@@ -832,12 +799,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get statementCloseBody =>
-      'The bill will be fixed: later changes to readings and tariffs won’t alter it. You can reopen it.';
+  String get statementCloseBody => 'The bill will be fixed: later changes to readings and tariffs won’t alter it. You can reopen it.';
 
   @override
-  String get statementCloseBlocked =>
-      'Fill in the missing lines to close the month.';
+  String get statementCloseBlocked => 'Fill in the missing lines to close the month.';
 
   @override
   String get statementReopen => 'Reopen';
@@ -937,8 +902,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billChangeAdjustments => 'Adjustments';
 
   @override
-  String get billChangeIncomplete =>
-      'Lines still missing data in either month are left out.';
+  String get billChangeIncomplete => 'Lines still missing data in either month are left out.';
 
   @override
   String get monthRoundDone => 'All readings are in';
@@ -984,15 +948,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderReadings => 'Read the meters';
 
   @override
-  String get reminderReadingsBody =>
-      'On the chosen day, and on the last day of the month if a reading is still missing.';
+  String get reminderReadingsBody => 'On the chosen day, and on the last day of the month if a reading is still missing.';
 
   @override
   String get reminderPayment => 'Pay the bill';
 
   @override
-  String get reminderPaymentBody =>
-      'Two days before the due day, on it, and once the day after if the bill isn’t paid in full.';
+  String get reminderPaymentBody => 'Two days before the due day, on it, and once the day after if the bill isn’t paid in full.';
 
   @override
   String get reminderDay => 'Day of the month';
@@ -1004,12 +966,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderTime => 'Time';
 
   @override
-  String get remindersQuietHours =>
-      'No notifications from 22:00 to 8:00, and at most one a day.';
+  String get remindersQuietHours => 'No notifications from 22:00 to 8:00, and at most one a day.';
 
   @override
-  String get remindersPermissionDenied =>
-      'Notifications are off for PayRent. Turn them on in Android settings.';
+  String get remindersPermissionDenied => 'Notifications are off for PayRent. Turn them on in Android settings.';
 
   @override
   String get notificationChannelReadings => 'Meter readings';
@@ -1147,8 +1107,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportFormatText => 'Text';
 
   @override
-  String get exportTextHint =>
-      'A ready message for Telegram, Viber or WhatsApp. What you leave out is remembered for this property.';
+  String get exportTextHint => 'A ready message for Telegram, Viber or WhatsApp. What you leave out is remembered for this property.';
 
   @override
   String get exportTextReadings => 'Meter values (previous → current)';
@@ -1181,12 +1140,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get exportPdfHint =>
-      'The PDF holds the same, with full-size photos on their own pages.';
+  String get exportPdfHint => 'The PDF holds the same, with full-size photos on their own pages.';
 
   @override
-  String get exportImageHint =>
-      'A compact picture for messengers, with photo thumbnails.';
+  String get exportImageHint => 'A compact picture for messengers, with photo thumbnails.';
 
   @override
   String get exportShare => 'Share';
@@ -1258,8 +1215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupCreateTitle => 'Create a backup';
 
   @override
-  String get backupCreateBody =>
-      'One zip file with everything: properties, meters, readings, photos, tariffs, bills and reminders. Keep it in Google Drive, Telegram Saved Messages or your email.';
+  String get backupCreateBody => 'One zip file with everything: properties, meters, readings, photos, tariffs, bills and reminders. Keep it in Google Drive, Telegram Saved Messages or your email.';
 
   @override
   String get backupCreate => 'Create and share';
@@ -1268,8 +1224,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupRestoreTitle => 'Restore from a backup';
 
   @override
-  String get backupRestoreBody =>
-      'Everything on this phone is replaced with the data from the file.';
+  String get backupRestoreBody => 'Everything on this phone is replaced with the data from the file.';
 
   @override
   String get backupRestore => 'Choose file';
@@ -1327,23 +1282,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backupErrorNotABackup => 'This file isn’t a PayRent backup.';
 
   @override
-  String get backupErrorTooNew =>
-      'This backup was made by a newer version of PayRent. Update the app first.';
+  String get backupErrorTooNew => 'This backup was made by a newer version of PayRent. Update the app first.';
 
   @override
-  String get backupErrorDamaged =>
-      'The backup is damaged and can’t be restored. Your data was not changed.';
+  String get backupErrorDamaged => 'The backup is damaged and can’t be restored. Your data was not changed.';
 
   @override
   String get backupFailed => 'Something went wrong. Try again.';
 
   @override
-  String get scanHint =>
-      'Fit the digits into the frame. Drag it, pull a corner or turn it to match the meter.';
+  String get scanHint => 'Fit the digits into the frame. Drag it, pull a corner or turn it to match the meter.';
 
   @override
-  String get scanCameraFailed =>
-      'Can’t open the camera. Check the permission in system settings.';
+  String get scanCameraFailed => 'Can’t open the camera. Check the permission in system settings.';
 
   @override
   String get scanTorch => 'Flashlight';
@@ -1361,8 +1312,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanRecognizing => 'Reading the digits…';
 
   @override
-  String get scanNothingFound =>
-      'Couldn’t read the digits. Enter the reading by hand.';
+  String get scanNothingFound => 'Couldn’t read the digits. Enter the reading by hand.';
 
   @override
   String get scanRecognized => 'Recognized:';
@@ -1371,8 +1321,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanRotate => 'Turn the frame';
 
   @override
-  String get scanTypeFraction =>
-      'The red digits didn’t read. Type the digits after the point.';
+  String get scanTypeFraction => 'The red digits didn’t read. Type the digits after the point.';
 
   @override
   String notifySubmitTitle(String supplier) {
@@ -1412,8 +1361,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get notifySubmitLastDayBody =>
-      'Readings sent later may be billed by average use.';
+  String get notifySubmitLastDayBody => 'Readings sent later may be billed by average use.';
 
   @override
   String supplierDayOfMonth(int day) {
@@ -1473,8 +1421,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierRemove => 'Remove supplier';
 
   @override
-  String get supplierIntro =>
-      'Pick who takes this meter\'s readings. The app reminds you when they accept them and opens their bot or form with your account number copied.';
+  String get supplierIntro => 'Pick who takes this meter\'s readings. The app reminds you when they accept them and opens their bot or form with your account number copied.';
 
   @override
   String get supplierName => 'Supplier';
@@ -1503,16 +1450,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierLink => 'Your link or phone';
 
   @override
-  String get supplierLinkHelper =>
-      'A bot, a form or a phone number from the bill. Optional';
+  String get supplierLinkHelper => 'A bot, a form or a phone number from the bill. Optional';
 
   @override
-  String get supplierLinkHelperKnown =>
-      'Added to the supplier\'s own channels, if yours is missing. Optional';
+  String get supplierLinkHelperKnown => 'Added to the supplier\'s own channels, if yours is missing. Optional';
 
   @override
-  String get supplierLinkInvalid =>
-      'Enter a link like t.me/bot or a phone number';
+  String get supplierLinkInvalid => 'Enter a link like t.me/bot or a phone number';
 
   @override
   String get supplierWindow => 'When readings are accepted';
@@ -1524,8 +1468,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierWindowTo => 'To';
 
   @override
-  String get supplierDirectoryNote =>
-      'Supplier channels were checked on Nov 30, 2026 and can change. If one stops working, add your own link above.';
+  String get supplierDirectoryNote => 'Supplier channels were checked on Nov 30, 2026 and can change. If one stops working, add your own link above.';
 
   @override
   String supplierCopied(String text) {
@@ -1544,23 +1487,19 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get supplierSubmitHint =>
-      'Pick a channel: we copy your account number and open it. Paste it there, then send the reading.';
+  String get supplierSubmitHint => 'Pick a channel: we copy your account number and open it. Paste it there, then send the reading.';
 
   @override
-  String get supplierSubmitHintNoAccount =>
-      'Pick a channel: we copy the reading and open it. Paste it there and send.';
+  String get supplierSubmitHintNoAccount => 'Pick a channel: we copy the reading and open it. Paste it there and send.';
 
   @override
-  String get supplierNoChannels =>
-      'No channels for this supplier yet. Add a link or phone in its settings.';
+  String get supplierNoChannels => 'No channels for this supplier yet. Add a link or phone in its settings.';
 
   @override
   String get supplierMarkTitle => 'Mark as sent';
 
   @override
-  String get supplierMarkHint =>
-      'Keep proof in case of a dispute: the request number or a screenshot of the reply.';
+  String get supplierMarkHint => 'Keep proof in case of a dispute: the request number or a screenshot of the reply.';
 
   @override
   String get supplierMarkChannel => 'Sent via';
@@ -1584,8 +1523,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get supplierSetUpTitle => 'Send readings to the supplier';
 
   @override
-  String get supplierSetUpBody =>
-      'Add the supplier and account number to get a reminder when they accept readings and send them in a tap.';
+  String get supplierSetUpBody => 'Add the supplier and account number to get a reminder when they accept readings and send them in a tap.';
 
   @override
   String get supplierSetUp => 'Set up';
@@ -1641,19 +1579,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderSubmission => 'Sending to suppliers';
 
   @override
-  String get reminderSubmissionBody =>
-      'When a meter\'s supplier starts and stops accepting readings';
+  String get reminderSubmissionBody => 'When a meter\'s supplier starts and stops accepting readings';
 
   @override
-  String get welcomeTagline =>
-      'Meter readings, bills and rent in one place. Snap the meter, and the month adds itself up.';
+  String get welcomeTagline => 'Meter readings, bills and rent in one place. Snap the meter, and the month adds itself up.';
 
   @override
   String get samplesConsentTitle => 'Help improve recognition?';
 
   @override
-  String get samplesConsentBody =>
-      'PayRent can keep the photo of the digits from each scan, together with the value you saved, and send them to the developer over Wi-Fi to improve recognition. Only the digits are sent: no address, meter number or anything else about you. You can stop sending or delete the samples in Backup.';
+  String get samplesConsentBody => 'PayRent can keep the photo of the digits from each scan, together with the value you saved, and send them to the developer over Wi-Fi to improve recognition. Only the digits are sent: no address, meter number or anything else about you. You can stop sending or delete the samples in Backup.';
 
   @override
   String get samplesConsentDecline => 'No, thanks';
@@ -1665,8 +1600,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get csvTitle => 'Spreadsheet';
 
   @override
-  String get csvBody =>
-      'Readings, bills and payments of this place as CSV tables for Excel or Google Sheets.';
+  String get csvBody => 'Readings, bills and payments of this place as CSV tables for Excel or Google Sheets.';
 
   @override
   String get csvExport => 'Export CSV';
@@ -1675,15 +1609,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get samplesTitle => 'Recognition samples';
 
   @override
-  String get samplesBody =>
-      'Photos of meter digits with the values you confirmed. They stay on this phone until you share them or turn on sending, to help improve recognition.';
+  String get samplesBody => 'Photos of meter digits with the values you confirmed. They stay on this phone until you share them or turn on sending, to help improve recognition.';
 
   @override
   String get samplesKeep => 'Keep scanned digits';
 
   @override
-  String get samplesUploadBody =>
-      'Over Wi-Fi only. Turning this off or deleting the samples also deletes the ones already sent.';
+  String get samplesUploadBody => 'Over Wi-Fi only. Turning this off or deleting the samples also deletes the ones already sent.';
 
   @override
   String get samplesUpload => 'Send samples automatically';
@@ -1765,8 +1697,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get propertyRegion => 'Region';
 
   @override
-  String get propertyRegionHelper =>
-      'Helps suggest your suppliers and tariffs. Optional';
+  String get propertyRegionHelper => 'Helps suggest your suppliers and tariffs. Optional';
 
   @override
   String get propertyRegionNone => 'Not set';
@@ -1784,32 +1715,25 @@ class AppLocalizationsEn extends AppLocalizations {
   String get addressMapConfirm => 'Use this place';
 
   @override
-  String get addressFound =>
-      'Address filled in. Add the apartment number if there is one.';
+  String get addressFound => 'Address filled in. Add the apartment number if there is one.';
 
   @override
-  String get addressRegionOnly =>
-      'Only the region was found here. Type the street and house.';
+  String get addressRegionOnly => 'Only the region was found here. Type the street and house.';
 
   @override
-  String get addressNotFound =>
-      'Couldn\'t find an address here. Check the internet or type it in.';
+  String get addressNotFound => 'Couldn\'t find an address here. Check the internet or type it in.';
 
   @override
-  String get locateServiceOff =>
-      'Location is off. Turn it on or move the map by hand.';
+  String get locateServiceOff => 'Location is off. Turn it on or move the map by hand.';
 
   @override
-  String get locateDenied =>
-      'No access to location. You can still move the map by hand.';
+  String get locateDenied => 'No access to location. You can still move the map by hand.';
 
   @override
-  String get locateDeniedForever =>
-      'Location access is off for PayRent. Allow it in settings or move the map by hand.';
+  String get locateDeniedForever => 'Location access is off for PayRent. Allow it in settings or move the map by hand.';
 
   @override
-  String get locateUnavailable =>
-      'Couldn\'t find your position. Move the map by hand.';
+  String get locateUnavailable => 'Couldn\'t find your position. Move the map by hand.';
 
   @override
   String get locateOpenSettings => 'Settings';
@@ -1820,8 +1744,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get supplierAreaHint =>
-      'Set the region in your home\'s details to see your suppliers first.';
+  String get supplierAreaHint => 'Set the region in your home\'s details to see your suppliers first.';
 
   @override
   String get scanShoot => 'Take the photo';
@@ -1893,8 +1816,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get scanLiveUnsure => 'Not sure yet. Hold still';
 
   @override
-  String get scanPhotoHint =>
-      'Move the frame onto the digits. Drag the photo with one finger, zoom with two.';
+  String get scanPhotoHint => 'Move the frame onto the digits. Drag the photo with one finger, zoom with two.';
 
   @override
   String get scanUsePhoto => 'Use this photo';
@@ -1912,12 +1834,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get meterInitialPhotoScan => 'Read from a photo';
 
   @override
-  String get meterInitialPhotoHint =>
-      'Have a photo of the meter from move-in day? Tap the scan icon, then pick it from the gallery: the reading and its date are filled in.';
+  String get meterInitialPhotoHint => 'Have a photo of the meter from move-in day? Tap the scan icon, then pick it from the gallery: the reading and its date are filled in.';
 
   @override
-  String get meterInitialPhotoPick =>
-      'Not sure about these digits. Pick a value below or type it in.';
+  String get meterInitialPhotoPick => 'Not sure about these digits. Pick a value below or type it in.';
 
   @override
   String get readingDateFromPhoto => 'Date from the photo';
@@ -1962,8 +1882,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get usageStats => 'Help compare designs';
 
   @override
-  String get usageStatsSubtitle =>
-      'Anonymous counts and times, without your data';
+  String get usageStatsSubtitle => 'Anonymous counts and times, without your data';
 
   @override
   String get usageStatsNeedsCrashReports => 'Works together with crash reports';
@@ -1972,8 +1891,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get designConsentTitle => 'Help pick the design';
 
   @override
-  String get designConsentBody =>
-      'For the next few weeks you’ll try both designs of PayRent, one after the other, and then keep the one you like.\n\nIf you agree, the app sends anonymous numbers: which design is on, how long a reading takes, how often you open and share bills, and your scores. Never readings, amounts, photos or addresses. You can turn it off in More.';
+  String get designConsentBody => 'For the next few weeks you’ll try both designs of PayRent, one after the other, and then keep the one you like.\n\nIf you agree, the app sends anonymous numbers: which design is on, how long a reading takes, how often you open and share bills, and your scores. Never readings, amounts, photos or addresses. You can turn it off in More.';
 
   @override
   String get designConsentAgree => 'Help';
@@ -1988,8 +1906,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get designRatingTitleNew => 'How was the new design?';
 
   @override
-  String get designRatingBody =>
-      'Your score for the period that just ended, from 1 to 5.';
+  String get designRatingBody => 'Your score for the period that just ended, from 1 to 5.';
 
   @override
   String designRatingStar(int score) {
@@ -2003,8 +1920,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get designRatingSend => 'Send';
 
   @override
-  String get designNextClassic =>
-      'Now the classic design. You can switch in More.';
+  String get designNextClassic => 'Now the classic design. You can switch in More.';
 
   @override
   String get designNextNew => 'Now the new design. You can switch in More.';
@@ -2013,8 +1929,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get designChoiceTitle => 'Which design do you keep?';
 
   @override
-  String get designChoiceBody =>
-      'You’ve tried both. You can change it later in More.';
+  String get designChoiceBody => 'You’ve tried both. You can change it later in More.';
 
   @override
   String monthDaysToSubmit(int count) {
@@ -2077,8 +1992,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get billStubSettled => 'paid in full';
 
   @override
-  String get billTearHint =>
-      'Pull the stub down: the receipt tears off and opens Share. The stub with the payment stays in history.';
+  String get billTearHint => 'Pull the stub down: the receipt tears off and opens Share. The stub with the payment stays in history.';
 
   @override
   String get billTearOff => 'Tear off and send';
@@ -2107,8 +2021,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncSignInTitle => 'Sign in';
 
   @override
-  String get syncSignInBody =>
-      'Your readings, bills and settings will be kept on the server and appear on every phone you sign in on. There is no password: we send a code by email.';
+  String get syncSignInBody => 'Your readings, bills and settings will be kept on the server and appear on every phone you sign in on. There is no password: we send a code by email.';
 
   @override
   String get syncEmailLabel => 'Email';
@@ -2152,8 +2065,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncErrorServer => 'The server is not answering. Try again later.';
 
   @override
-  String get syncErrorGoogle =>
-      'Google sign-in did not work. Try the email code.';
+  String get syncErrorGoogle => 'Google sign-in did not work. Try the email code.';
 
   @override
   String syncSignedInAs(String email) {
@@ -2164,8 +2076,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncSwitch => 'Synchronize';
 
   @override
-  String get syncSwitchSubtitle =>
-      'Send changes to the server and get changes from your other phones.';
+  String get syncSwitchSubtitle => 'Send changes to the server and get changes from your other phones.';
 
   @override
   String get syncNow => 'Sync now';
@@ -2196,19 +2107,16 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get syncProblemOffline =>
-      'No connection. Changes will be sent when it returns.';
+  String get syncProblemOffline => 'No connection. Changes will be sent when it returns.';
 
   @override
   String get syncProblemSignIn => 'The session ended. Sign in again.';
 
   @override
-  String get syncProblemUpgrade =>
-      'This version of the app is too old for the server. Update the app.';
+  String get syncProblemUpgrade => 'This version of the app is too old for the server. Update the app.';
 
   @override
-  String get syncProblemServer =>
-      'The server could not process the sync. We will try again.';
+  String get syncProblemServer => 'The server could not process the sync. We will try again.';
 
   @override
   String syncRejected(int count) {
@@ -2228,6 +2136,5 @@ class AppLocalizationsEn extends AppLocalizations {
   String get syncSignOut => 'Sign out';
 
   @override
-  String get syncSignOutBody =>
-      'Your data stays on this phone, but sync stops until you sign in again.';
+  String get syncSignOutBody => 'Your data stays on this phone, but sync stops until you sign in again.';
 }
