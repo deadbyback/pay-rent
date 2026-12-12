@@ -4,6 +4,7 @@ import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/app/theme/night_tokens.dart';
 import 'package:pay_rent/core/widgets/night/night_banner.dart';
 import 'package:pay_rent/core/widgets/night/night_button.dart';
+import 'package:pay_rent/core/widgets/night/night_loader.dart';
 import 'package:pay_rent/core/widgets/night/night_plate.dart';
 import 'package:pay_rent/core/widgets/night/night_status_chip.dart';
 
@@ -101,7 +102,7 @@ void main() {
       await tester.tap(find.text('Отключена'), warnIfMissed: false);
       await tester.tap(find.text('Грузится'), warnIfMissed: false);
       expect(taps, 0);
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+      expect(find.byType(NightLoader), findsOneWidget);
     });
 
     testWidgets('is 52 high, or 44 when medium, with a 48 touch target', (
