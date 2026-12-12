@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:decimal/decimal.dart';
+import 'package:flutter/foundation.dart' show debugPrint, kDebugMode;
 import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -394,15 +395,37 @@ class _ReadingEditorState extends ConsumerState<_ReadingEditor> {
   }) async {
     try {
       final pipeline = await ref.read(drumPipelineProvider.future);
-      if (pipeline == null) return candidates;
+      if (pipeline == null) {
+        _drumNote('модель: файлов нет или не открылись');
+        return candidates;
+      }
+      final reading = await pipeline.read(path, frame: frame);
+      _drumNote(
+        reading == null
+            ? 'модель: фото не прочитано'
+            : 'модель: ${reading.text} '
+                  '(ср. ${reading.meanConfidence.toStringAsFixed(2)})',
+      );
       return withDrumReading(
         candidates,
-        await pipeline.read(path, frame: frame),
+        reading,
         _expectation(_check, night: night),
       );
-    } on Object {
+    } on Object catch (error, stack) {
+      _drumNote('модель: ошибка $error');
+      debugPrint('$stack');
       return candidates;
     }
+  }
+
+  /// Debug builds only: tells what the drum model did, so a test on the
+  /// phone shows whether it ran at all.
+  void _drumNote(String note) {
+    debugPrint('[drums] $note');
+    if (!kDebugMode || !mounted) return;
+    ScaffoldMessenger.maybeOf(context)
+      ?..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(note)));
   }
 
   /// Offers [candidates] for the zone and fills in the best one if it is
