@@ -2285,4 +2285,36 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get syncSignOutBody =>
       'Дані залишаться на цьому телефоні, але синхронізація зупиниться, доки ви не увійдете знову.';
+
+  @override
+  String get languageAppGroup => 'Мова застосунку';
+
+  @override
+  String get languageReceiptGroup => 'Мова чека, який ви надсилаєте';
+
+  @override
+  String get languageAsInApp => 'Як у застосунку';
+
+  @override
+  String get languageReceiptHint =>
+      'Перекладаються лише назви послуг і підсумки, ваші нотатки не перекладаються.';
+
+  @override
+  String get languageProofreading => 'Переклад перевіряється';
+
+  @override
+  String languageChangedNotice(String language) {
+    return 'Мову змінено на «$language». Змінити можна в «Ще → Мова».';
+  }
+
+  @override
+  String get monthAnomalyHigh => 'Помітно більше за звичне';
+
+  @override
+  String get monthAnomalyLow => 'Помітно менше за звичне';
+
+  @override
+  String monthAnomalyCheck(String what) {
+    return '$what. Якщо цифри правильні, нічого робити не треба, якщо ні — змініть показання.';
+  }
 }

@@ -15,6 +15,7 @@ import 'package:pay_rent/features/ocr/presentation/sample_upload_starter.dart';
 import 'package:pay_rent/features/properties/presentation/properties_providers.dart';
 import 'package:pay_rent/features/reminders/presentation/reminder_sync.dart';
 import 'package:pay_rent/features/settings/domain/app_settings.dart';
+import 'package:pay_rent/features/settings/presentation/language_notice_host.dart';
 import 'package:pay_rent/features/settings/presentation/settings_controllers.dart';
 import 'package:pay_rent/features/sync/presentation/sync_starter.dart';
 import 'package:pay_rent/l10n/l10n.dart';
@@ -81,10 +82,12 @@ class _PayRentAppState extends ConsumerState<PayRentApp> {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: ref.watch(appRouterProvider),
-      builder: (context, child) => AppLockGate(
-        child: ReminderSync(
-          child: SampleUploadStarter(
-            child: SyncStarter(child: child ?? const SizedBox.shrink()),
+      builder: (context, child) => LanguageNoticeHost(
+        child: AppLockGate(
+          child: ReminderSync(
+            child: SampleUploadStarter(
+              child: SyncStarter(child: child ?? const SizedBox.shrink()),
+            ),
           ),
         ),
       ),

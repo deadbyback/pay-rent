@@ -14,5 +14,6 @@ abstract interface class SettingsRepository {
   /// Language of exported bills (FR-25); `null` means the app language.
   AppLanguage? get exportLanguage;
 
-  Future<void> setExportLanguage(AppLanguage language);
+  /// `null` follows the app language.
+  Future<void> setExportLanguage(AppLanguage? language);
 }

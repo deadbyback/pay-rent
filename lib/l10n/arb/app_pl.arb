@@ -600,5 +600,14 @@
   "syncRejected": "{count, plural, one{Serwer odrzucił {count} zmianę} few{Serwer odrzucił {count} zmiany} many{Serwer odrzucił {count} zmian} other{Serwer odrzucił {count} zmiany}}",
   "syncPhotosNote": "Zdjęcia liczników na razie zostają na tym telefonie.",
   "syncSignOut": "Wyloguj się",
-  "syncSignOutBody": "Dane zostaną na tym telefonie, ale synchronizacja zatrzyma się do ponownego zalogowania."
+  "syncSignOutBody": "Dane zostaną na tym telefonie, ale synchronizacja zatrzyma się do ponownego zalogowania.",
+  "languageAppGroup": "Język aplikacji",
+  "languageReceiptGroup": "Język rachunku, który wysyłasz",
+  "languageAsInApp": "Jak w aplikacji",
+  "languageReceiptHint": "Tłumaczymy tylko nazwy usług i sumy, nigdy Twoje notatki.",
+  "languageProofreading": "Tłumaczenie jest sprawdzane",
+  "languageChangedNotice": "Zmieniono język na: {language}. Możesz to zmienić w Więcej → Język.",
+  "monthAnomalyHigh": "Wyraźnie więcej niż zwykle",
+  "monthAnomalyLow": "Wyraźnie mniej niż zwykle",
+  "monthAnomalyCheck": "{what}. Jeśli cyfry się zgadzają, nic nie rób, jeśli nie — popraw odczyt."
 }

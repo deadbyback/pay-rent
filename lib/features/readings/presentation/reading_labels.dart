@@ -7,6 +7,12 @@ import 'package:pay_rent/features/readings/domain/reading_rules.dart';
 import 'package:pay_rent/l10n/l10n.dart';
 
 extension ReadingLabels on AppLocalizations {
+  /// Short warning of a meter row whose usage is far from its usual.
+  String monthAnomaly(UsageAnomaly anomaly) => switch (anomaly) {
+    UsageAnomaly.high => monthAnomalyHigh,
+    UsageAnomaly.low => monthAnomalyLow,
+  };
+
   String readingSourceName(ReadingSource source) => switch (source) {
     ReadingSource.manual => readingSourceManual,
     ReadingSource.ocr => readingSourceOcr,

@@ -95,7 +95,7 @@ final class LanguageControllerProvider
 }
 
 String _$languageControllerHash() =>
-    r'1980f35750df9a2f63d2f3a74cc0c0b67778d430';
+    r'e875bd57db2ccdea864cffe2ed99acf5793a1c82';
 
 abstract class _$LanguageController extends $Notifier<AppLanguage?> {
   AppLanguage? build();
