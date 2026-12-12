@@ -2102,6 +2102,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get monthScanShort => 'Зняти';
 
   @override
+  String get monthTakeReading => 'Зняти показання';
+
+  @override
+  String get monthEnterManually => 'Ввести вручну';
+
+  @override
+  String get monthEditReading => 'Змінити';
+
+  @override
+  String get monthPreviousReading => 'Минуле показання';
+
+  @override
   String get billStubPaid => 'Корінець · сплачено';
 
   @override

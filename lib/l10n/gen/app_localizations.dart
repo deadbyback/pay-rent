@@ -3432,6 +3432,30 @@ abstract class AppLocalizations {
   /// **'Scan'**
   String get monthScanShort;
 
+  /// Month list: opens the camera for this meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Take reading'**
+  String get monthTakeReading;
+
+  /// Month list: opens the reading form for this meter.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter manually'**
+  String get monthEnterManually;
+
+  /// Month list: opens the reading taken this month.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get monthEditReading;
+
+  /// Month list: label of the dimmed drum with the last reading.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous reading'**
+  String get monthPreviousReading;
+
   /// Bill receipt: label of the tear-off stub with the amount paid.
   ///
   /// In en, this message translates to:
