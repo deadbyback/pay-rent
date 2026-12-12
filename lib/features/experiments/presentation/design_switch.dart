@@ -6,17 +6,26 @@ import 'package:pay_rent/features/experiments/presentation/experiment_providers.
 
 /// Shows [classic] or [fresh], whichever design is in effect.
 class DesignSwitch extends ConsumerWidget {
-  const new({required this.classic, required this.fresh, super.key});
+  const new({
+    required this.classic,
+    required this.fresh,
+    this.night,
+    super.key,
+  });
 
   final Widget classic;
   final Widget fresh;
 
+  /// The "Night" version; without one "Night" shows [fresh].
+  final Widget? night;
+
   @override
-  Widget build(BuildContext context, WidgetRef ref) =>
-      // "Night" builds on the fresh layouts.
-      ref.watch(nightDesignProvider) ||
-          ref.watch(designControllerProvider.select((s) => s.design)) ==
-              UiDesign.fresh
-      ? fresh
-      : classic;
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isNight = ref.watch(nightDesignProvider);
+    if (isNight) return night ?? fresh;
+    return ref.watch(designControllerProvider.select((s) => s.design)) ==
+            UiDesign.fresh
+        ? fresh
+        : classic;
+  }
 }

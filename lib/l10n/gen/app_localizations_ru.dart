@@ -2092,6 +2092,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get monthScanShort => 'Снять';
 
   @override
+  String get monthTakeReading => 'Снять показание';
+
+  @override
+  String get monthEnterManually => 'Ввести вручную';
+
+  @override
+  String get monthEditReading => 'Изменить';
+
+  @override
+  String get monthPreviousReading => 'Прошлое показание';
+
+  @override
   String get billStubPaid => 'Корешок · оплачено';
 
   @override
