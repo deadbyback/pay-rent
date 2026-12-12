@@ -9,7 +9,7 @@
 - [x] Flutter-проект (Android), package id, иконка-заглушка
 - [x] Линтер, форматирование, структура папок по ARCHITECTURE.md
 - [x] Riverpod, go_router, тема (светлая/тёмная)
-- [x] Локализация: ARB для en/uk/ru, переключатель языка
+- [x] Локализация: ARB для en/uk/ru/pl, переключатель языка
 - [x] Drift: база, первые таблицы (Property, Meter), миграции, тест in-memory
 - [x] Money и UUID v7 утилиты с тестами
 - [x] GitHub Actions: analyze, format, test, debug APK

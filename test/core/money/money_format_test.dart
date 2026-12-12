@@ -17,6 +17,15 @@ void main() {
     expect(MoneyFormat('ru').format(amount), expected);
   });
 
+  test('formats Polish zloty with the symbol after the amount', () {
+    expect(
+      MoneyFormat('pl', currency: 'PLN').format(amount),
+      '19${nnbsp}384,34${nnbsp}zł',
+    );
+    expect(MoneyFormat('pl', currency: 'PLN').symbol, 'zł');
+    expect(MoneyFormat('en', currency: 'EUR').format(amount), '€19,384.34');
+  });
+
   test('keeps kopiykas exact', () {
     expect(MoneyFormat('en').format(const Money.minor(5)), '₴0.05');
   });

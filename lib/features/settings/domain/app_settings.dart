@@ -5,7 +5,8 @@ enum AppThemeMode { system, light, dark }
 enum AppLanguage {
   en,
   uk,
-  ru;
+  ru,
+  pl;
 
   String get code => name;
 
