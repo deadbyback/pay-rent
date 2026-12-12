@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pay_rent/app/theme/app_theme.dart';
 import 'package:pay_rent/app/theme/night_tokens.dart';
+import 'package:pay_rent/core/widgets/night/night_loader.dart';
 
 /// How a [NightButton] looks.
 enum NightButtonKind {
@@ -84,14 +85,7 @@ class NightButton extends StatelessWidget {
     final style = Theme.of(context).textTheme.labelLarge!
         .copyWith(color: foreground);
     final lead = loading
-        ? SizedBox.square(
-            dimension: 24,
-            child: CircularProgressIndicator(
-              strokeWidth: 2.5,
-              color: foreground,
-              backgroundColor: Colors.transparent,
-            ),
-          )
+        ? NightLoader(semanticLabel: label, size: 24, color: foreground)
         : icon == null
         ? null
         : Icon(icon, size: 20, color: foreground);
