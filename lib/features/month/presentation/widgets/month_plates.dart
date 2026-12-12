@@ -374,7 +374,7 @@ class ReadMeterPlate extends ConsumerWidget {
               Text(
                 status == null
                     ? DateFormat.MMMd(locale).format(reading.takenAt)
-                    : _submissionText(l10n, status, locale),
+                    : submissionText(l10n, status, locale),
                 key: status == null
                     ? null
                     : Key('month.meter.${status.state.name}'),
@@ -395,7 +395,8 @@ class ReadMeterPlate extends ConsumerWidget {
     );
   }
 
-  static String _submissionText(
+  /// "Sent", "Send by 12 Dec" or "Opens 5 Dec" for a supplier window.
+  static String submissionText(
     AppLocalizations l10n,
     SubmissionStatus status,
     String locale,
